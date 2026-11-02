@@ -74,28 +74,61 @@ export default function ProductView({ product, related }: ProductViewProps) {
       <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 py-8 sm:py-12 flex flex-wrap gap-10 lg:gap-14 items-start">
         {/* Left: Gallery */}
         <div className="flex-1 min-w-[320px] lg:min-w-[500px] flex flex-col gap-4">
-          <div className="relative bg-[#ECEAE4] rounded-2xl h-[420px] sm:h-[520px] flex items-center justify-center border border-[#E3E1DA]">
+          <div className="relative bg-[#ECEAE4] rounded-2xl h-[420px] sm:h-[520px] flex items-center justify-center border border-[#E3E1DA] p-6">
             <span className="absolute top-5 left-5 bg-[#0E1116] text-[#F6F5F1] text-xs font-semibold px-3 py-1.5 rounded-full z-10">
-              Batch tested
+              Lab tested
             </span>
-            <TubGraphic tubColor={currentTubColor} size="xl" className="h-[320px] sm:h-[400px]" />
+            {product.image ? (
+              <img
+                src={product.image}
+                alt={product.name}
+                className="max-h-full max-w-full object-contain"
+              />
+            ) : (
+              <TubGraphic tubColor={currentTubColor} size="xl" className="h-[320px] sm:h-[400px]" />
+            )}
           </div>
 
           {/* Thumbnails */}
-          <div className="flex gap-3">
-            {[0, 1, 2, 3].map((idx) => (
-              <div
-                key={idx}
-                className={`flex-1 h-20 sm:h-24 rounded-xl bg-[#ECEAE4] border flex items-center justify-center cursor-pointer transition-all ${
-                  idx === 0
-                    ? 'border-2 border-accent shadow-sm'
-                    : 'border-[#E3E1DA] hover:border-accent/50'
-                }`}
-              >
-                <TubGraphic tubColor={currentTubColor} size="sm" className="h-14 sm:h-16" />
-              </div>
-            ))}
-          </div>
+          {product.images && product.images.length > 1 ? (
+            <div className="flex gap-3">
+              {product.images.map((img, idx) => (
+                <div
+                  key={idx}
+                  className={`flex-1 h-20 sm:h-24 rounded-xl bg-[#ECEAE4] border flex items-center justify-center p-2 cursor-pointer transition-all ${
+                    idx === 0
+                      ? 'border-2 border-accent shadow-sm'
+                      : 'border-[#E3E1DA] hover:border-accent/50'
+                  }`}
+                >
+                  <img src={img} alt="" className="max-h-full max-w-full object-contain" />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="flex gap-3">
+              {[0, 1, 2, 3].map((idx) => (
+                <div
+                  key={idx}
+                  className={`flex-1 h-20 sm:h-24 rounded-xl bg-[#ECEAE4] border flex items-center justify-center cursor-pointer transition-all ${
+                    idx === 0
+                      ? 'border-2 border-accent shadow-sm'
+                      : 'border-[#E3E1DA] hover:border-accent/50'
+                  }`}
+                >
+                  {product.image ? (
+                    <img
+                      src={product.image}
+                      alt=""
+                      className="max-h-14 sm:max-h-16 object-contain"
+                    />
+                  ) : (
+                    <TubGraphic tubColor={currentTubColor} size="sm" className="h-14 sm:h-16" />
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Right: Buy Box & Details */}

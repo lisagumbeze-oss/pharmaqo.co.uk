@@ -1,0 +1,3700 @@
+{
+  "meta": {
+    "source": "https://supremesteroids.co.uk/product-brand/pharmaqo-labs",
+    "brand": "Pharmaqo Labs",
+    "total_products": 96,
+    "scraped_at": "2026-10-30T23:50:17.404Z",
+    "categories": [
+      {
+        "name": "Injectable Steroids",
+        "slug": "injectable-steroids",
+        "count": 52
+      },
+      {
+        "name": "Oral Steroids",
+        "slug": "oral-steroids",
+        "count": 24
+      },
+      {
+        "name": "Bundle Deals",
+        "slug": "bundle-deals",
+        "count": 7
+      },
+      {
+        "name": "Sarms",
+        "slug": "sarms",
+        "count": 5
+      },
+      {
+        "name": "Growth Hormone",
+        "slug": "growth-hormone",
+        "count": 2
+      },
+      {
+        "name": "Fat Burner",
+        "slug": "fat-burner",
+        "count": 2
+      },
+      {
+        "name": "PCT",
+        "slug": "pct",
+        "count": 1
+      },
+      {
+        "name": "Testosterone",
+        "slug": "testosterone",
+        "count": 1
+      },
+      {
+        "name": "Needles and Syringes",
+        "slug": "needles-and-syringes",
+        "count": 1
+      },
+      {
+        "name": "Sustanon",
+        "slug": "sustanon",
+        "count": 1
+      }
+    ]
+  },
+  "products": [
+    {
+      "slug": "testosterone-e-300-test-e-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/testosterone-e-300-test-e-pharmaqo-labs",
+      "title": "Testosterone-E 300 – Test E – Pharmaqo Labs",
+      "price_gbp": 4199,
+      "price_raw": "£41.99",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Testosterone-E-300-Test-E-Pharmaqo-Labs- (1).jpeg",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Testosterone-E-300-Test-E-Pharmaqo-Labs- (1).jpeg"
+      ],
+      "source_id": "847",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Category",
+      "description_html": "<div dir=\"ltr\" align=\"left\">\n<table style=\"border-collapse: collapse; border-width: 1px;\" border=\"1\"><colgroup><col style=\"width: 21.1382%;\" width=\"130\"><col style=\"width: 78.6992%;\" width=\"484\"></colgroup>\n<tbody>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\"><strong>Category</strong></p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\"><strong>Details</strong></p>\n</td>\n</tr>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Product Name</p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Testosterone-E 300</p>\n</td>\n</tr>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Type</p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Injectable steroid</p>\n</td>\n</tr>\n<tr style=\"height: 90.5625px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Active Ingredient</p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Testosterone Enanthate (300 mg/mL)</p>\n</td>\n</tr>\n<tr style=\"height: 167.344px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Main Uses</p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<ul>\n<li dir=\"ltr\" aria-level=\"1\">\n<p dir=\"ltr\" role=\"presentation\">Hormone replacement therapy in men with hypogonadism</p>\n</li>\n<li dir=\"ltr\" aria-level=\"1\">\n<p dir=\"ltr\" role=\"presentation\">Muscle growth and strength enhancement</p>\n</li>\n<li dir=\"ltr\" aria-level=\"1\">\n<p dir=\"ltr\" role=\"presentation\">Gender-affirming care for transgender men to induce masculinization.</p>\n</li>\n</ul>\n</td>\n</tr>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Administration</p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Intramuscular injection, slow-release depot</p>\n</td>\n</tr>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Half-life</p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">5-7 days</p>\n</td>\n</tr>\n<tr style=\"height: 90.5625px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Manufacturer Information</p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Pharmaqo Labs</p>\n</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Product Name",
+          "value": "Testosterone-E 300"
+        },
+        {
+          "key": "Type",
+          "value": "Injectable steroid"
+        },
+        {
+          "key": "Active Ingredient",
+          "value": "Testosterone Enanthate (300 mg/mL)"
+        },
+        {
+          "key": "Main Uses",
+          "value": "Hormone replacement therapy in men with hypogonadism\n\n\nMuscle growth and strength enhancement\n\n\nGender-affirming care for transgender men to induce masculinization."
+        },
+        {
+          "key": "Administration",
+          "value": "Intramuscular injection, slow-release depot"
+        },
+        {
+          "key": "Half-life",
+          "value": "5-7 days"
+        },
+        {
+          "key": "Manufacturer Information",
+          "value": "Pharmaqo Labs"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-enanthate-300-proper-labs",
+        "etho-testosterone-enanthate-300mg-beligas-pharmaceuticals",
+        "testosterone-cypionate-200-proper-labs",
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:03.957Z"
+    },
+    {
+      "slug": "anavar-10mg-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/anavar-10mg-pharmaqo-labs",
+      "title": "Anavar 10mg – Pharmaqo Labs",
+      "price_gbp": 4699,
+      "price_raw": "£46.99",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Anavar 10mg – Pharmaqo Labs.jpeg",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Anavar 10mg – Pharmaqo Labs.jpeg"
+      ],
+      "source_id": "849",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "",
+      "description_html": "<div class=\"woocommerce-product-details__short-description\">\n<table width=\"542\">\n<tbody>\n<tr>\n<td><strong>Product Name</strong></td>\n<td>Anavar 10mg</td>\n</tr>\n<tr>\n<td><strong>Active Ingredient</strong></td>\n<td>Oxandrolone</td>\n</tr>\n<tr>\n<td><strong>Dosage</strong></td>\n<td>300mg – 500mg Weekly</td>\n</tr>\n<tr>\n<td><strong>Form</strong></td>\n<td>Oral tablets</td>\n</tr>\n<tr>\n<td><strong>Packaging</strong></td>\n<td>Available in blister packs</td>\n</tr>\n<tr>\n<td><strong>Dosage</strong></td>\n<td>Vary from person to person. It is usually divided into 2-3 doses.</td>\n</tr>\n<tr>\n<td><strong>Used for</strong></td>\n<td><strong>&nbsp;</strong>Chronic illnesses (conditions that cause them to lose weight to gain weight).&nbsp;Muscle preservation during calorie-restricted diets.&nbsp;Enhancing athletic performance and improving physique in bodybuilding.</td>\n</tr>\n<tr>\n<td><strong>Storage</strong></td>\n<td>Room temperature of 20°C to 25°C (68°F to 77°F). Protect from light, moisture, and excessive heat</td>\n</tr>\n<tr>\n<td><strong>Manufacturer Information</strong></td>\n<td><a href=\"https://onlineuksteroidshop.com/product-brand/pharmaqo-labs/\">Pharmaqo Labs</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Product Name",
+          "value": "Anavar 10mg"
+        },
+        {
+          "key": "Active Ingredient",
+          "value": "Oxandrolone"
+        },
+        {
+          "key": "Dosage",
+          "value": "300mg – 500mg Weekly"
+        },
+        {
+          "key": "Form",
+          "value": "Oral tablets"
+        },
+        {
+          "key": "Packaging",
+          "value": "Available in blister packs"
+        },
+        {
+          "key": "Dosage",
+          "value": "Vary from person to person. It is usually divided into 2-3 doses."
+        },
+        {
+          "key": "Used for",
+          "value": "Chronic illnesses (conditions that cause them to lose weight to gain weight). Muscle preservation during calorie-restricted diets. Enhancing athletic performance and improving physique in bodybuilding."
+        },
+        {
+          "key": "Storage",
+          "value": "Room temperature of 20°C to 25°C (68°F to 77°F). Protect from light, moisture, and excessive heat"
+        },
+        {
+          "key": "Manufacturer Information",
+          "value": "Pharmaqo Labs"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "dianabol-10mg-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:03.918Z"
+    },
+    {
+      "slug": "anavar-50mg-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/anavar-50mg-pharmaqo-labs",
+      "title": "Anavar 50mg – Pharmaqo Labs",
+      "price_gbp": 8190,
+      "price_raw": "£81.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/pharmaqo_anavar_50mg.jpeg",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/pharmaqo_anavar_50mg.jpeg"],
+      "source_id": "853",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "Anavar 50 50mg x 60 tabs",
+      "description_html": "<p>Anavar 50 50mg x 60 tabs</p>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "anavar-10mg-pharmaqo-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "dianabol-10mg-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:04.778Z"
+    },
+    {
+      "slug": "tri-ester-test-400-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/tri-ester-test-400-pharmaqo-labs",
+      "title": "Tri Ester Test 400 – Pharmaqo Labs",
+      "price_gbp": 4399,
+      "price_raw": "£43.99",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Pharmaqo-Labs-Tri-Ester-Test-400.jpeg",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Pharmaqo-Labs-Tri-Ester-Test-400.jpeg"
+      ],
+      "source_id": "854",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "<table width=\"542\">\n<tbody>\n<tr>\n<td><strong>Product Name</strong></td>\n<td>Tri Ester Test 400</td>\n</tr>\n<tr>\n<td><strong>Active Ingredient</strong></td>\n<td>Testosterone Cypionate and Enanthate,&nbsp;Decanoate esters</td>\n</tr>\n<tr>\n<td><strong>Dosage</strong></td>\n<td>200 to 400 mg injection every 2 to 4 weeks</td>\n</tr>\n<tr>\n<td><strong>Form</strong></td>\n<td>Injectable solution</td>\n</tr>\n<tr>\n<td><strong>Packaging</strong></td>\n<td>Available in glass bottles</td>\n</tr>\n<tr>\n<td><strong>Used for</strong></td>\n<td>Increasing muscle mass, boosting health, resolving testosterone insufficiency, assisting in weight loss, muscular building, and stimulating sexual desire</td>\n</tr>\n<tr>\n<td><strong>Storage</strong></td>\n<td>&nbsp;Stored at 20º to 25ºC (68º to 77ºF)</td>\n</tr>\n<tr>\n<td><strong>Manufacturer Information</strong></td>\n<td><a href=\"https://onlineuksteroidshop.com/product-brand/pharmaqo-labs/\">Pharmaqo Labs</a></td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Product Name",
+          "value": "Tri Ester Test 400"
+        },
+        {
+          "key": "Active Ingredient",
+          "value": "Testosterone Cypionate and Enanthate, Decanoate esters"
+        },
+        {
+          "key": "Dosage",
+          "value": "200 to 400 mg injection every 2 to 4 weeks"
+        },
+        {
+          "key": "Form",
+          "value": "Injectable solution"
+        },
+        {
+          "key": "Packaging",
+          "value": "Available in glass bottles"
+        },
+        {
+          "key": "Used for",
+          "value": "Increasing muscle mass, boosting health, resolving testosterone insufficiency, assisting in weight loss, muscular building, and stimulating sexual desire"
+        },
+        {
+          "key": "Storage",
+          "value": "Stored at 20º to 25ºC (68º to 77ºF)"
+        },
+        {
+          "key": "Manufacturer Information",
+          "value": "Pharmaqo Labs"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:03.670Z"
+    },
+    {
+      "slug": "supersus-400-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/supersus-400-pharmaqo-labs",
+      "title": "Supersus 400 – Pharmaqo Labs",
+      "price_gbp": 4390,
+      "price_raw": "£43.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Supersus-400-–-Pharmaqo-Labs.jpeg",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Supersus-400-–-Pharmaqo-Labs.jpeg"
+      ],
+      "source_id": "870",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "<div class=\"woocommerce-product-details__short-description\">\n<table style=\"border-collapse: collapse; border-width: 1.5px;\" border=\"1\">\n<tbody>\n<tr style=\"height: 43.3906px;\">\n<td style=\"width: 38.3931%; border-width: 1.5px; padding: 3px;\"><strong>Active Half Life</strong></td>\n<td style=\"width: 53.0038%; border-width: 1.5px; padding: 3px;\">14 Days</td>\n</tr>\n<tr style=\"height: 43.3906px;\">\n<td style=\"width: 38.3931%; border-width: 1.5px; padding: 3px;\"><strong>Dosage</strong></td>\n<td style=\"width: 53.0038%; border-width: 1.5px; padding: 3px;\">400mg – 600mg Weekly</td>\n</tr>\n<tr style=\"height: 43.3906px;\">\n<td style=\"width: 38.3931%; border-width: 1.5px; padding: 3px;\"><strong>Acne</strong></td>\n<td style=\"width: 53.0038%; border-width: 1.5px; padding: 3px;\">Yes</td>\n</tr>\n<tr style=\"height: 58.25px;\">\n<td style=\"width: 38.3931%; border-width: 1.5px; padding: 3px;\"><strong>Water Retention</strong></td>\n<td style=\"width: 53.0038%; border-width: 1.5px; padding: 3px;\">Yes</td>\n</tr>\n<tr style=\"height: 43.3906px;\">\n<td style=\"width: 38.3931%; border-width: 1.5px; padding: 3px;\"><strong>HBR</strong></td>\n<td style=\"width: 53.0038%; border-width: 1.5px; padding: 3px;\">Yes</td>\n</tr>\n<tr style=\"height: 43.3906px;\">\n<td style=\"width: 38.3931%; border-width: 1.5px; padding: 3px;\"><strong>Hepatoxity</strong></td>\n<td style=\"width: 53.0038%; border-width: 1.5px; padding: 3px;\">Yes</td>\n</tr>\n<tr style=\"height: 43.3906px;\">\n<td style=\"width: 38.3931%; border-width: 1.5px; padding: 3px;\"><strong>Aromatization</strong></td>\n<td style=\"width: 53.0038%; border-width: 1.5px; padding: 3px;\">Yes</td>\n</tr>\n<tr style=\"height: 43.3906px;\">\n<td style=\"width: 38.3931%; border-width: 1.5px; padding: 3px;\"><strong>Detection Time</strong></td>\n<td style=\"width: 53.0038%; border-width: 1.5px; padding: 3px;\">90 Days</td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>\n</div>\n<table style=\"border-collapse: collapse; border-width: 1.5px;\" border=\"1\"><colgroup><col style=\"width: 21.1382%;\" width=\"130\"><col style=\"width: 78.6992%;\" width=\"484\"></colgroup>\n<tbody>\n<tr style=\"height: 75.3906px;\">\n<td style=\"border-width: 1.5px; padding: 3px;\">\n<p dir=\"ltr\"><strong>Category</strong></p>\n</td>\n<td style=\"border-width: 1.5px; padding: 3px;\">\n<p dir=\"ltr\"><strong>Details</strong></p>\n</td>\n</tr>\n<tr style=\"height: 75.3906px;\">\n<td style=\"border-width: 1.5px; padding: 3px;\">\n<p dir=\"ltr\">Product Name</p>\n</td>\n<td style=\"border-width: 1.5px; padding: 3px;\">\n<p dir=\"ltr\">Supersus 400</p>\n</td>\n</tr>\n<tr style=\"height: 75.3906px;\">\n<td style=\"border-width: 1.5px; padding: 3px;\">\n<p dir=\"ltr\">Type</p>\n</td>\n<td style=\"border-width: 1.5px; padding: 3px;\">\n<p dir=\"ltr\">Injectable steroid</p>\n</td>\n</tr>\n<tr style=\"height: 120.172px;\">\n<td style=\"border-width: 1.5px; padding: 3px;\">\n<p dir=\"ltr\">Active Ingredients</p>\n</td>\n<td style=\"border-width: 1.5px; padding: 3px;\">\n<p dir=\"ltr\">Testosterone acetate, testosterone propionate, testosterone phenylpropionate, testosterone cypionate, and testosterone decanoate.</p>\n</td>\n</tr>\n<tr style=\"height: 97.7812px;\">\n<td style=\"border-width: 1.5px; padding: 3px;\">\n<p dir=\"ltr\">Main Uses</p>\n</td>\n<td style=\"border-width: 1.5px; padding: 3px;\">\n<p dir=\"ltr\">Natural testosterone replacement, muscle growth, and strength enhancement.</p>\n</td>\n</tr>\n<tr style=\"height: 75.3906px;\">\n<td style=\"border-width: 1.5px; padding: 3px;\">\n<p dir=\"ltr\">Administration</p>\n</td>\n<td style=\"border-width: 1.5px; padding: 3px;\">\n<p dir=\"ltr\">Intramuscular injection, slow-release depot</p>\n</td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Active Half Life",
+          "value": "14 Days"
+        },
+        {
+          "key": "Dosage",
+          "value": "400mg – 600mg Weekly"
+        },
+        {
+          "key": "Acne",
+          "value": "Yes"
+        },
+        {
+          "key": "Water Retention",
+          "value": "Yes"
+        },
+        {
+          "key": "HBR",
+          "value": "Yes"
+        },
+        {
+          "key": "Hepatoxity",
+          "value": "Yes"
+        },
+        {
+          "key": "Aromatization",
+          "value": "Yes"
+        },
+        {
+          "key": "Detection Time",
+          "value": "90 Days"
+        },
+        {
+          "key": "Product Name",
+          "value": "Supersus 400"
+        },
+        {
+          "key": "Type",
+          "value": "Injectable steroid"
+        },
+        {
+          "key": "Active Ingredients",
+          "value": "Testosterone acetate, testosterone propionate, testosterone phenylpropionate, testosterone cypionate, and testosterone decanoate."
+        },
+        {
+          "key": "Main Uses",
+          "value": "Natural testosterone replacement, muscle growth, and strength enhancement."
+        },
+        {
+          "key": "Administration",
+          "value": "Intramuscular injection, slow-release depot"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs",
+        "testex-c-200-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:04.815Z"
+    },
+    {
+      "slug": "masteron-e-200-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/masteron-e-200-pharmaqo-labs",
+      "title": "Masteron-E 200 – Pharmaqo Labs",
+      "price_gbp": 5990,
+      "price_raw": "£59.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Masteron-E-200-–-Pharmaqo-Labs-1.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Masteron-E-200-–-Pharmaqo-Labs-1.webp"
+      ],
+      "source_id": "875",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Masteron E 200 (Drostanolone Enanthate) is a long-acting anabolic steroid ideal for cutting cycles, enhancing muscle definition, vascularity, and strength without water retention.",
+      "description_html": "<div class=\"woocommerce-product-details__short-description\">\n<p data-start=\"0\" data-end=\"206\">Masteron E 200 (Drostanolone Enanthate) is a long-acting anabolic steroid ideal for cutting cycles, enhancing muscle definition, vascularity, and strength without water retention.</p>\n</div>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:06.643Z"
+    },
+    {
+      "slug": "clenbuterol-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/clenbuterol-pharmaqo-labs",
+      "title": "Clenbuterol (Clen) 40mg – Pharmaqo Labs",
+      "price_gbp": 3249,
+      "price_raw": "£32.49",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/clen.webp",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/clen.webp"],
+      "source_id": "851",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "",
+      "description_html": "<table width=\"470\">\n<tbody>\n<tr>\n<td><strong>Product Name</strong></td>\n<td>Clenbuterol (Clen) 40mg</td>\n</tr>\n<tr>\n<td><strong>Dosage</strong></td>\n<td>300mg – 500mg Weekly</td>\n</tr>\n<tr>\n<td><strong>Form</strong></td>\n<td>Tablet</td>\n</tr>\n<tr>\n<td><strong>Packaging</strong></td>\n<td>Available in blister packs</td>\n</tr>\n<tr>\n<td><strong>Dosage</strong></td>\n<td>1 tablet daily.&nbsp;Dosage should be determined by a healthcare professional based on individual needs and goals.</td>\n</tr>\n<tr>\n<td><strong>Used for</strong></td>\n<td>Enhancing fat loss and promoting lean muscle retention.&nbsp;Improving breathing and managing respiratory conditions.&nbsp;Performance enhancement</td>\n</tr>\n<tr>\n<td><strong>Storage</strong></td>\n<td>Store in a cool, dry place at temperatures.&nbsp;Protect from direct sunlight and moisture</td>\n</tr>\n<tr>\n<td><strong>Manufacturer Information</strong></td>\n<td><a href=\"https://onlineuksteroidshop.com/product-brand/pharmaqo-labs/\">Pharmaqo Labs</a></td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Product Name",
+          "value": "Clenbuterol (Clen) 40mg"
+        },
+        {
+          "key": "Dosage",
+          "value": "300mg – 500mg Weekly"
+        },
+        {
+          "key": "Form",
+          "value": "Tablet"
+        },
+        {
+          "key": "Packaging",
+          "value": "Available in blister packs"
+        },
+        {
+          "key": "Dosage",
+          "value": "1 tablet daily. Dosage should be determined by a healthcare professional based on individual needs and goals."
+        },
+        {
+          "key": "Used for",
+          "value": "Enhancing fat loss and promoting lean muscle retention. Improving breathing and managing respiratory conditions. Performance enhancement"
+        },
+        {
+          "key": "Storage",
+          "value": "Store in a cool, dry place at temperatures. Protect from direct sunlight and moisture"
+        },
+        {
+          "key": "Manufacturer Information",
+          "value": "Pharmaqo Labs"
+        }
+      ],
+      "related_product_slugs": [
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "dianabol-10mg-pharmaqo-labs",
+        "tamoxifen-nolvadex-20mg-pharmaqo-labs",
+        "dianabol-proper-labs-100tabs-25mg",
+        "dianabol-10mg-proper-labs",
+        "pct-tabs-pharmaqo-labs-60tab100mg",
+        "intex-pharma-viagra-50mg-x-25-tabs"
+      ],
+      "scraped_at": "2026-10-30T23:48:06.663Z"
+    },
+    {
+      "slug": "trenabolone-ace-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/trenabolone-ace-pharmaqo-labs",
+      "title": "Trenabolone Ace. – Pharmaqo Labs",
+      "price_gbp": 4390,
+      "price_raw": "£43.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Trenabolone-Ace.-–-Pharmaqo-Labs.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Trenabolone-Ace.-–-Pharmaqo-Labs.webp"
+      ],
+      "source_id": "948",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Trenbolone-A  100 Mg/ Ml – Injection",
+      "description_html": "<div class=\"product-add-form\">\n<div class=\"availability orange\">\n<p class=\"display-inline\"><a href=\"https://pharmaqolabs.to/products/14\">&nbsp;Trenbolone-A&nbsp;&nbsp;100 Mg/ Ml – Injection</a></p>\n</div>\n</div>\n<div class=\"short_description_block\">\n<table id=\"product-detail-table\">\n<tbody>\n<tr>\n<th colspan=\"2\">API:</th>\n</tr>\n<tr>\n<td>Trenbolone Acetate</td>\n<td>100 Mg/ml</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Trenbolone Acetate",
+          "value": "100 Mg/ml"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs",
+        "sustanon-250-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:06.702Z"
+    },
+    {
+      "slug": "dianabol-10mg-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/dianabol-10mg-pharmaqo-labs",
+      "title": "Dianabol 10mg – Pharmaqo Labs",
+      "price_gbp": 3299,
+      "price_raw": "£32.99",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Dianabol 10mg Pharmaqo Labs.jpeg",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Dianabol 10mg Pharmaqo Labs.jpeg"
+      ],
+      "source_id": "850",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "Used by bodybuilders and gym enthusiasts to rapidly increase muscle mass and strength",
+      "description_html": "<table style=\"border-collapse: collapse; border-width: 1.5px; width: 442px;\" border=\"1\" width=\"542\">\n<tbody>\n<tr style=\"height: 35.8438px;\">\n<td style=\"border-width: 1.5px; padding: 3px; width: 142.266px;\"><strong>Product Name</strong></td>\n<td style=\"border-width: 1.5px; padding: 3px; width: 384.734px;\">Dianabol 10mg</td>\n</tr>\n<tr style=\"height: 35.8438px;\">\n<td style=\"border-width: 1.5px; padding: 3px; width: 142.266px;\"><strong>Active Ingredient</strong></td>\n<td style=\"border-width: 1.5px; padding: 3px; width: 384.734px;\">Methandienone or Methandrostenolone</td>\n</tr>\n<tr style=\"height: 35.8438px;\">\n<td style=\"border-width: 1.5px; padding: 3px; width: 142.266px;\"><strong>Dosage</strong></td>\n<td style=\"border-width: 1.5px; padding: 3px; width: 384.734px;\">30-50 milligrams daily</td>\n</tr>\n<tr style=\"height: 35.8438px;\">\n<td style=\"border-width: 1.5px; padding: 3px; width: 142.266px;\"><strong>Form</strong></td>\n<td style=\"border-width: 1.5px; padding: 3px; width: 384.734px;\">Dianabol 100 tabs x 10mg&nbsp;</td>\n</tr>\n<tr style=\"height: 35.8438px;\">\n<td style=\"border-width: 1.5px; padding: 3px; width: 142.266px;\"><strong>Packaging</strong></td>\n<td style=\"border-width: 1.5px; padding: 3px; width: 384.734px;\">Available in blister packs</td>\n</tr>\n<tr style=\"height: 58.25px;\">\n<td style=\"border-width: 1.5px; padding: 3px; width: 142.266px;\"><strong>Used for</strong></td>\n<td style=\"border-width: 1.5px; padding: 3px; width: 384.734px;\">\n<p>Used by bodybuilders and gym enthusiasts&nbsp;to rapidly increase muscle mass and strength</p>\n</td>\n</tr>\n<tr style=\"height: 58.25px;\">\n<td style=\"border-width: 1.5px; padding: 3px; width: 142.266px;\"><strong>Storage</strong></td>\n<td style=\"border-width: 1.5px; padding: 3px; width: 384.734px;\">\n<p>Do Not Refrigerate Or Freeze. Do Not</p>\n<p>Store Above 30°c</p>\n</td>\n</tr>\n<tr style=\"height: 58.25px;\">\n<td style=\"border-width: 1.5px; padding: 3px; width: 142.266px;\"><strong>Manufacturer Information</strong></td>\n<td style=\"border-width: 1.5px; padding: 3px; width: 384.734px;\"><a href=\"../../../product-brand/pharmaqo-labs/\">Pharmaqo Labs</a></td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Product Name",
+          "value": "Dianabol 10mg"
+        },
+        {
+          "key": "Active Ingredient",
+          "value": "Methandienone or Methandrostenolone"
+        },
+        {
+          "key": "Dosage",
+          "value": "30-50 milligrams daily"
+        },
+        {
+          "key": "Form",
+          "value": "Dianabol 100 tabs x 10mg"
+        },
+        {
+          "key": "Packaging",
+          "value": "Available in blister packs"
+        },
+        {
+          "key": "Used for",
+          "value": "Used by bodybuilders and gym enthusiasts to rapidly increase muscle mass and strength"
+        },
+        {
+          "key": "Storage",
+          "value": "Do Not Refrigerate Or Freeze. Do Not\nStore Above 30°c"
+        },
+        {
+          "key": "Manufacturer Information",
+          "value": "Pharmaqo Labs"
+        }
+      ],
+      "related_product_slugs": [
+        "anadrol-50mg-pharmaqo-labs",
+        "anavar-10mg-pharmaqo-labs",
+        "dhb-1-testosterone-cypionate-test-cyp-dhb-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs",
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:06.738Z"
+    },
+    {
+      "slug": "testex-c-200-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/testex-c-200-pharmaqo-labs",
+      "title": "Testex-C 200 – Pharmaqo Labs",
+      "price_gbp": 3890,
+      "price_raw": "£38.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Testex-C-200-–-Pharmaqo-Labs--1.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Testex-C-200-–-Pharmaqo-Labs--1.webp"
+      ],
+      "source_id": "881",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:06.685Z"
+    },
+    {
+      "slug": "tamoxifen-nolvadex-20mg-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/tamoxifen-nolvadex-20mg-pharmaqo-labs",
+      "title": "Tamoxifen / Nolvadex 20mg – Pharmaqo Labs",
+      "price_gbp": 3490,
+      "price_raw": "£34.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Pharmaqo-Labs-Tamoxifen-Nolvadex-20mg.jpeg",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Pharmaqo-Labs-Tamoxifen-Nolvadex-20mg.jpeg"
+      ],
+      "source_id": "859",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "",
+      "description_html": "",
+      "specs": [],
+      "related_product_slugs": [
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "dianabol-10mg-pharmaqo-labs",
+        "dianabol-proper-labs-100tabs-25mg",
+        "dianabol-10mg-proper-labs",
+        "intex-pharma-viagra-50mg-x-25-tabs",
+        "clenbuterol-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:08.156Z"
+    },
+    {
+      "slug": "sustanon-250-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/sustanon-250-pharmaqo-labs",
+      "title": "Sustanon 250 – Pharmaqo Labs",
+      "price_gbp": 3890,
+      "price_raw": "£38.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Pharmaqo-Labs-Sustanon-250.jpeg",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/Pharmaqo-Labs-Sustanon-250.jpeg"],
+      "source_id": "864",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Category",
+      "description_html": "<div dir=\"ltr\" align=\"left\">\n<table style=\"border-collapse: collapse; border-width: 1.5px;\" border=\"1\"><colgroup><col width=\"130\"><col width=\"484\"></colgroup>\n<tbody>\n<tr>\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\"><strong>Category</strong></p>\n</td>\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\"><strong>Details</strong></p>\n</td>\n</tr>\n<tr>\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\">Product Name</p>\n</td>\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\">Sustanon 250</p>\n</td>\n</tr>\n<tr>\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\">Type</p>\n</td>\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\">Injectable steroid</p>\n</td>\n</tr>\n<tr>\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\">Active Ingredients</p>\n</td>\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\">Testosterone propionate, testosterone phenylpropionate, testosterone isocaproate, and testosterone decanoate.</p>\n</td>\n</tr>\n<tr>\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\">Major Uses</p>\n</td>\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\">Testosterone replacement therapy (TRT), gender-affirming hormone therapy (GAHT), enhances muscle mass &amp; strength and improves physical endurance.</p>\n</td>\n</tr>\n<tr>\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\">Administration</p>\n</td>\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\">Intramuscular injection</p>\n</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>Pharma Labs Sustanon 250 is a pale yellow solution injection and combined with four main steroids: Testosterone Propionate 50Mg/ml, Testosterone Phenylpropionate 50Mg/ml, Testosterone Isocaproate 50Mg/ml, and Testosterone Decanoate 100Mg/ml.</p>",
+      "specs": [
+        {
+          "key": "Product Name",
+          "value": "Sustanon 250"
+        },
+        {
+          "key": "Type",
+          "value": "Injectable steroid"
+        },
+        {
+          "key": "Active Ingredients",
+          "value": "Testosterone propionate, testosterone phenylpropionate, testosterone isocaproate, and testosterone decanoate."
+        },
+        {
+          "key": "Major Uses",
+          "value": "Testosterone replacement therapy (TRT), gender-affirming hormone therapy (GAHT), enhances muscle mass & strength and improves physical endurance."
+        },
+        {
+          "key": "Administration",
+          "value": "Intramuscular injection"
+        }
+      ],
+      "related_product_slugs": [
+        "supersus-400-pharmaqo-labs",
+        "testosterone-mix5-400-proper-labs",
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:12.208Z"
+    },
+    {
+      "slug": "superbolan-400-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/superbolan-400-pharmaqo-labs",
+      "title": "Superbolan 400 – Pharmaqo Labs",
+      "price_gbp": 5990,
+      "price_raw": "£59.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Superbolan-400-–-Pharmaqo-Labs--1.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Superbolan-400-–-Pharmaqo-Labs--1.webp"
+      ],
+      "source_id": "900",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "<div class=\"woocommerce-product-details__short-description\">\n<table>\n<tbody>\n<tr>\n<td>Product Name</td>\n<td>Superbolan 400</td>\n</tr>\n<tr>\n<td>Type</td>\n<td>Injectable Advanced Anabolic Blend</td>\n</tr>\n<tr>\n<td>Ingredients (per mL)</td>\n<td>Testosterone Enanthate: 150mg, Trenbolone Enanthate: 100mg, Boldenone Undecylenate: 150mg</td>\n</tr>\n<tr>\n<td>Primary Use</td>\n<td>Bulking cycles, mass and strength gain, advanced physique development</td>\n</tr>\n<tr>\n<td>Mechanism of Action</td>\n<td>Sustained anabolic activity through long-acting esters; promotes nitrogen retention, protein synthesis, RBC production, and fat metabolism</td>\n</tr>\n<tr>\n<td>Cycle Duration</td>\n<td>8–12 weeks (or longer depending on goals and experience)</td>\n</tr>\n<tr>\n<td>Recommended Dosage</td>\n<td>400–800mg per week (split into 2 injections)</td>\n</tr>\n<tr>\n<td>Suitable For</td>\n<td>Advanced bodybuilders, Strength athletes, Competitive lifters</td>\n</tr>\n<tr>\n<td>Stacking Options</td>\n<td>Bulking: Stack with Dianabol, Deca Durabolin- Cutting: Stack with Masteron, Winstrol- Strength: Combine with Anavar, Halotestin</td>\n</tr>\n<tr>\n<td>Storage Instructions</td>\n<td>Store at 20–25°C (room temp). Keep away from sunlight and moisture</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Product Name",
+          "value": "Superbolan 400"
+        },
+        {
+          "key": "Type",
+          "value": "Injectable Advanced Anabolic Blend"
+        },
+        {
+          "key": "Ingredients (per mL)",
+          "value": "Testosterone Enanthate: 150mg, Trenbolone Enanthate: 100mg, Boldenone Undecylenate: 150mg"
+        },
+        {
+          "key": "Primary Use",
+          "value": "Bulking cycles, mass and strength gain, advanced physique development"
+        },
+        {
+          "key": "Mechanism of Action",
+          "value": "Sustained anabolic activity through long-acting esters; promotes nitrogen retention, protein synthesis, RBC production, and fat metabolism"
+        },
+        {
+          "key": "Cycle Duration",
+          "value": "8–12 weeks (or longer depending on goals and experience)"
+        },
+        {
+          "key": "Recommended Dosage",
+          "value": "400–800mg per week (split into 2 injections)"
+        },
+        {
+          "key": "Suitable For",
+          "value": "Advanced bodybuilders, Strength athletes, Competitive lifters"
+        },
+        {
+          "key": "Stacking Options",
+          "value": "Bulking: Stack with Dianabol, Deca Durabolin- Cutting: Stack with Masteron, Winstrol- Strength: Combine with Anavar, Halotestin"
+        },
+        {
+          "key": "Storage Instructions",
+          "value": "Store at 20–25°C (room temp). Keep away from sunlight and moisture"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:08.173Z"
+    },
+    {
+      "slug": "pct-tabs-pharmaqo-labs-60tab100mg",
+      "url": "https://supremesteroids.co.uk/product/pct-tabs-pharmaqo-labs-60tab100mg",
+      "title": "PCT Tabs – Pharmaqo Labs [60tab/100mg]",
+      "price_gbp": 5290,
+      "price_raw": "£52.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/PCT-Tabs-–-Pharmaqo-Labs-60tab-100mg.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/PCT-Tabs-–-Pharmaqo-Labs-60tab-100mg.webp"
+      ],
+      "source_id": "954",
+      "category_breadcrumb": ["PCT"],
+      "short_description": "",
+      "description_html": "<div class=\"product-title\">PCT Tabs 100 Mg/ Tab</div>\n<table id=\"product-detail-table\">\n<tbody>\n<tr>\n<th colspan=\"2\">API:</th>\n</tr>\n<tr>\n<td>Tamoxifen Citrate</td>\n<td>20</td>\n</tr>\n<tr>\n<td>Clomifene</td>\n<td>50</td>\n</tr>\n<tr>\n<td>Tadalafil</td>\n<td>5</td>\n</tr>\n<tr>\n<td>Masterolone</td>\n<td>25</td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Tamoxifen Citrate",
+          "value": "20"
+        },
+        {
+          "key": "Clomifene",
+          "value": "50"
+        },
+        {
+          "key": "Tadalafil",
+          "value": "5"
+        },
+        {
+          "key": "Masterolone",
+          "value": "25"
+        }
+      ],
+      "related_product_slugs": [
+        "clenbuterol-pharmaqo-labs",
+        "intex-pharma-cialis-20mg-25tb-tadalafil",
+        "hemi-pharma-hcg-5000iu",
+        "intex-pharma-pct-100-tabs",
+        "intex-pharma-bacteriostatic-water-10ml",
+        "intex-pharma-clenbuterol-clen-40mcg-x-100-tabs",
+        "intex-pharma-proviron-25mg-x-60-tabs",
+        "intex-pharma-t3-100-tabs"
+      ],
+      "scraped_at": "2026-10-30T23:48:08.493Z"
+    },
+    {
+      "slug": "trenbolone-e-200-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/trenbolone-e-200-pharmaqo-labs",
+      "title": "Trenbolone-E 200 – Pharmaqo Labs",
+      "price_gbp": 5590,
+      "price_raw": "£55.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Trenbolone-E-200-–-Pharmaqo-Labs.jpeg",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Trenbolone-E-200-–-Pharmaqo-Labs.jpeg"
+      ],
+      "source_id": "858",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "<table width=\"542\">\n<tbody>\n<tr>\n<td><strong>Product Name</strong></td>\n<td>Trenbolone-E 200</td>\n</tr>\n<tr>\n<td><strong>Active Ingredient</strong></td>\n<td>Trenbolone Enanthate</td>\n</tr>\n<tr>\n<td><strong>Dosage</strong></td>\n<td>200mg – 400mg Weekly</td>\n</tr>\n<tr>\n<td><strong>Form</strong></td>\n<td>Injectable</td>\n</tr>\n<tr>\n<td><strong>Packaging</strong></td>\n<td>Available in glass bottles</td>\n</tr>\n<tr>\n<td><strong>Used for</strong></td>\n<td>Used for bodybuilding and is rarely used for primary hypogonadism, hypogonadotropic hypogonadism</td>\n</tr>\n<tr>\n<td><strong>Storage</strong></td>\n<td>Keep out of direct sunlight and away from heat</td>\n</tr>\n<tr>\n<td><strong>Manufacturer Information</strong></td>\n<td><a href=\"https://onlineuksteroidshop.com/product-brand/pharmaqo-labs/\">Pharmaqo Labs</a></td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Product Name",
+          "value": "Trenbolone-E 200"
+        },
+        {
+          "key": "Active Ingredient",
+          "value": "Trenbolone Enanthate"
+        },
+        {
+          "key": "Dosage",
+          "value": "200mg – 400mg Weekly"
+        },
+        {
+          "key": "Form",
+          "value": "Injectable"
+        },
+        {
+          "key": "Packaging",
+          "value": "Available in glass bottles"
+        },
+        {
+          "key": "Used for",
+          "value": "Used for bodybuilding and is rarely used for primary hypogonadism, hypogonadotropic hypogonadism"
+        },
+        {
+          "key": "Storage",
+          "value": "Keep out of direct sunlight and away from heat"
+        },
+        {
+          "key": "Manufacturer Information",
+          "value": "Pharmaqo Labs"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:08.348Z"
+    },
+    {
+      "slug": "boldenone-300-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/boldenone-300-pharmaqo-labs",
+      "title": "Boldenone 300 – Pharmaqo Labs",
+      "price_gbp": 4190,
+      "price_raw": "£41.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Boldenone-300-–-Pharmaqo-Labs--1.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Boldenone-300-–-Pharmaqo-Labs--1.webp"
+      ],
+      "source_id": "896",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Injectable anabolic steroid",
+      "description_html": "<div class=\"woocommerce-product-details__short-description\">\n<div class=\"mf-features-text\">\n<p>Injectable anabolic steroid</p>\n</div>\n</div>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:15.412Z"
+    },
+    {
+      "slug": "winstrol-50mg-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/winstrol-50mg-pharmaqo-labs",
+      "title": "Winstrol 50mg – Pharmaqo Labs",
+      "price_gbp": 6000,
+      "price_raw": "£60.00",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/winstrol-50mg-pharmaqo-labs-1.jpeg",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/winstrol-50mg-pharmaqo-labs-1.jpeg"
+      ],
+      "source_id": "872",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "",
+      "description_html": "<div class=\"woocommerce-product-details__short-description\">\n<div class=\"zw-line-div\">\n<div>\n<table>\n<tbody>\n<tr>\n<td><strong>Product Name</strong></td>\n<td>Winstrol 50mg</td>\n</tr>\n<tr>\n<td><strong>Active Ingredient</strong></td>\n<td>Stanozolol</td>\n</tr>\n<tr>\n<td><strong>Dosage</strong></td>\n<td>Take 2 mg three times daily</td>\n</tr>\n<tr>\n<td><strong>Form</strong></td>\n<td>100 Tablets</td>\n</tr>\n<tr>\n<td><strong>Packaging</strong></td>\n<td>Available in blister packs</td>\n</tr>\n<tr>\n<td><strong>Used for</strong></td>\n<td>Used in the treatment of hereditary angioedema</td>\n</tr>\n<tr>\n<td><strong>Storage</strong></td>\n<td>Room temperature 15° to 30° C (59° to 86° F)</td>\n</tr>\n<tr>\n<td><strong>Manufacturer Information</strong></td>\n<td>Pharmaqo Labs</td>\n</tr>\n</tbody>\n</table>\n</div>\n</div>\n</div>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Product Name",
+          "value": "Winstrol 50mg"
+        },
+        {
+          "key": "Active Ingredient",
+          "value": "Stanozolol"
+        },
+        {
+          "key": "Dosage",
+          "value": "Take 2 mg three times daily"
+        },
+        {
+          "key": "Form",
+          "value": "100 Tablets"
+        },
+        {
+          "key": "Packaging",
+          "value": "Available in blister packs"
+        },
+        {
+          "key": "Used for",
+          "value": "Used in the treatment of hereditary angioedema"
+        },
+        {
+          "key": "Storage",
+          "value": "Room temperature 15° to 30° C (59° to 86° F)"
+        },
+        {
+          "key": "Manufacturer Information",
+          "value": "Pharmaqo Labs"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:14.211Z"
+    },
+    {
+      "slug": "arimidex-1mg-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/arimidex-1mg-pharmaqo-labs",
+      "title": "Arimidex 1mg – Pharmaqo Labs",
+      "price_gbp": 4388,
+      "price_raw": "£43.88",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Arimidex-1mg-pharmaqo-labs-1.jpeg",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Arimidex-1mg-pharmaqo-labs-1.jpeg"
+      ],
+      "source_id": "892",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "Purchase & earn 88 points!",
+      "description_html": "<p><span class=\"wlr-product-message\">Purchase &amp; earn 88 points!</span></p>",
+      "specs": [],
+      "related_product_slugs": [
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "dianabol-10mg-pharmaqo-labs",
+        "tamoxifen-nolvadex-20mg-pharmaqo-labs",
+        "dianabol-proper-labs-100tabs-25mg",
+        "dianabol-10mg-proper-labs",
+        "intex-pharma-viagra-50mg-x-25-tabs"
+      ],
+      "scraped_at": "2026-10-30T23:48:19.285Z"
+    },
+    {
+      "slug": "nandrodec-300-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/nandrodec-300-pharmaqo-labs",
+      "title": "Nandrodec 300 – Pharmaqo Labs",
+      "price_gbp": 4390,
+      "price_raw": "£43.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Nandrodec 300 – Pharmaqo Labs.png",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Nandrodec 300 – Pharmaqo Labs.png"
+      ],
+      "source_id": "956",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "API:",
+      "description_html": "<p>API:</p>\n<p>Nandrolone Decanoate<br>300 Mg/ml</p>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:15.310Z"
+    },
+    {
+      "slug": "hcg-5000iu-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/hcg-5000iu-pharmaqo-labs",
+      "title": "HCG 5000IU – PHARMAQO LABS",
+      "price_gbp": 4390,
+      "price_raw": "£43.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/HCG-5000IU-–-PHARMAQO-LABS--1.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/HCG-5000IU-–-PHARMAQO-LABS--1.webp"
+      ],
+      "source_id": "862",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "<table>\n<tbody>\n<tr>\n<td>Product name</td>\n<td><strong>HCG (Human Chorionic Gonadotropin) 5000IU</strong></td>\n</tr>\n<tr>\n<td>Brand</td>\n<td><a href=\"https://onlineuksteroidshop.com/product-brand/pharmaqo-labs/\">Pharmaqo Labs</a></td>\n</tr>\n<tr>\n<td>Concentration</td>\n<td>5000IU per vial</td>\n</tr>\n<tr>\n<td><strong>Form</strong></td>\n<td>Injectable (to be reconstituted with bacteriostatic water)</td>\n</tr>\n<tr>\n<td>Primary Use</td>\n<td>Hormone regulation, Post Cycle Therapy (PCT), fertility treatment</td>\n</tr>\n<tr>\n<td>Cycle Duration</td>\n<td>Typically 2-3 weeks during PCT or as needed</td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Product name",
+          "value": "HCG (Human Chorionic Gonadotropin) 5000IU"
+        },
+        {
+          "key": "Brand",
+          "value": "Pharmaqo Labs"
+        },
+        {
+          "key": "Concentration",
+          "value": "5000IU per vial"
+        },
+        {
+          "key": "Form",
+          "value": "Injectable (to be reconstituted with bacteriostatic water)"
+        },
+        {
+          "key": "Primary Use",
+          "value": "Hormone regulation, Post Cycle Therapy (PCT), fertility treatment"
+        },
+        {
+          "key": "Cycle Duration",
+          "value": "Typically 2-3 weeks during PCT or as needed"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:15.682Z"
+    },
+    {
+      "slug": "winstrol-10mg-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/winstrol-10mg-pharmaqo-labs",
+      "title": "Winstrol 10mg – Pharmaqo Labs",
+      "price_gbp": 3390,
+      "price_raw": "£33.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Pharmaqo-Labs-Winstrol-10mg-1.jpeg",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Pharmaqo-Labs-Winstrol-10mg-1.jpeg"
+      ],
+      "source_id": "877",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "",
+      "description_html": "<table border=\"1\">\n<tbody>\n<tr>\n<td><strong>Product Name</strong></td>\n<td>Winstrol 10mg</td>\n</tr>\n<tr>\n<td><strong>Active Ingredient</strong></td>\n<td>Stanozolol</td>\n</tr>\n<tr>\n<td><strong>Dosage</strong></td>\n<td>Take 2 mg three times daily</td>\n</tr>\n<tr>\n<td><strong>Form</strong></td>\n<td>100 Tablets</td>\n</tr>\n<tr>\n<td><strong>Packaging</strong></td>\n<td>Available in blister packs</td>\n</tr>\n<tr>\n<td><strong>Used for</strong></td>\n<td>Used in the treatment of hereditary angioedema</td>\n</tr>\n<tr>\n<td><strong>Storage</strong></td>\n<td>Room temperature 15° to 30° C (59° to 86° F)</td>\n</tr>\n<tr>\n<td><strong>Manufacturer Information</strong></td>\n<td><a href=\"https://onlineuksteroidshop.com/product-brand/pharmaqo-labs/\">Pharmaqo Labs</a></td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Product Name",
+          "value": "Winstrol 10mg"
+        },
+        {
+          "key": "Active Ingredient",
+          "value": "Stanozolol"
+        },
+        {
+          "key": "Dosage",
+          "value": "Take 2 mg three times daily"
+        },
+        {
+          "key": "Form",
+          "value": "100 Tablets"
+        },
+        {
+          "key": "Packaging",
+          "value": "Available in blister packs"
+        },
+        {
+          "key": "Used for",
+          "value": "Used in the treatment of hereditary angioedema"
+        },
+        {
+          "key": "Storage",
+          "value": "Room temperature 15° to 30° C (59° to 86° F)"
+        },
+        {
+          "key": "Manufacturer Information",
+          "value": "Pharmaqo Labs"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:21.209Z"
+    },
+    {
+      "slug": "qomatropin-hgh-100iu-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/qomatropin-hgh-100iu-pharmaqo-labs",
+      "title": "QOMATROPIN HGH 100IU – PHARMAQO LABS",
+      "price_gbp": 19500,
+      "price_raw": "£195.00",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/QOMATROPIN-HGH-100IU-–-PHARMAQO-LABS-.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/QOMATROPIN-HGH-100IU-–-PHARMAQO-LABS-.webp"
+      ],
+      "source_id": "848",
+      "category_breadcrumb": ["Sarms"],
+      "short_description": "Qomatropin 10 x 10iu (3.3mg / Vial)",
+      "description_html": "<table style=\"border-collapse: collapse; border-width: 1.5px;\" border=\"1\">\n<tbody>\n<tr>\n<td style=\"border-width: 1.5px; padding: 3px;\"><strong>Product Name</strong></td>\n<td style=\"border-width: 1.5px; padding: 3px;\"><strong>Qomatropin HGH 100IU</strong>\n<p><strong>Qomatropin 10 x 10iu (3.3mg / Vial)</strong></p>\n</td>\n</tr>\n<tr>\n<td style=\"border-width: 1.5px; padding: 3px;\">Brand name</td>\n<td style=\"border-width: 1.5px; padding: 3px;\">Pharmaqo Labs</td>\n</tr>\n<tr>\n<td style=\"border-width: 1.5px; padding: 3px;\">Concentration</td>\n<td style=\"border-width: 1.5px; padding: 3px;\">100IU</td>\n</tr>\n<tr>\n<td style=\"border-width: 1.5px; padding: 3px;\">Form</td>\n<td style=\"border-width: 1.5px; padding: 3px;\">Injectable Human Growth Hormone</td>\n</tr>\n<tr>\n<td style=\"border-width: 1.5px; padding: 3px;\">Primary Use</td>\n<td style=\"border-width: 1.5px; padding: 3px;\">Muscle growth, fat loss, recovery</td>\n</tr>\n<tr>\n<td style=\"border-width: 1.5px; padding: 3px;\">Cycle Duration</td>\n<td style=\"border-width: 1.5px; padding: 3px;\">6-8 weeks</td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Product Name",
+          "value": "Qomatropin HGH 100IU\nQomatropin 10 x 10iu (3.3mg / Vial)"
+        },
+        {
+          "key": "Brand name",
+          "value": "Pharmaqo Labs"
+        },
+        {
+          "key": "Concentration",
+          "value": "100IU"
+        },
+        {
+          "key": "Form",
+          "value": "Injectable Human Growth Hormone"
+        },
+        {
+          "key": "Primary Use",
+          "value": "Muscle growth, fat loss, recovery"
+        },
+        {
+          "key": "Cycle Duration",
+          "value": "6-8 weeks"
+        }
+      ],
+      "related_product_slugs": [
+        "hemi-pharma-hcg-5000iu",
+        "intex-pharma-hcg-5000iu",
+        "rad-140-20mg-pharmaqo-labs",
+        "intex-pharma-human-growth-hormone-hgh-100iu-10-x-10ius-vials",
+        "intexpharma-cardarine-gsk-516",
+        "intex-pharma-bacteriostatic-water-10ml",
+        "igf1-des-1-3-pharmaqo-labs",
+        "igf1-lr3-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:22.765Z"
+    },
+    {
+      "slug": "anadrol-50mg-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/anadrol-50mg-pharmaqo-labs",
+      "title": "Anadrol 50mg – Pharmaqo Labs",
+      "price_gbp": 5200,
+      "price_raw": "£52.00\n                                £46.90\n                                -10%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Pharmaqo-Labs-Anadrol-50mg.jpeg",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/Pharmaqo-Labs-Anadrol-50mg.jpeg"],
+      "source_id": "857",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "",
+      "description_html": "<table width=\"542\">\n<tbody>\n<tr>\n<td><strong>Product Name</strong></td>\n<td>Anadrol 50mg</td>\n</tr>\n<tr>\n<td><strong>Active Ingredient</strong></td>\n<td>OXYMETHOLONE</td>\n</tr>\n<tr>\n<td><strong>Dosage</strong></td>\n<td>50mg per day</td>\n</tr>\n<tr>\n<td><strong>Form</strong></td>\n<td>Anadrol 50, 60 tabs x 50mg</td>\n</tr>\n<tr>\n<td><strong>Packaging</strong></td>\n<td>Available in blister packs</td>\n</tr>\n<tr>\n<td><strong>Used for</strong></td>\n<td>Treat anaemia patients, Building muscles,&nbsp;</td>\n</tr>\n<tr>\n<td><strong>Storage</strong></td>\n<td>Room temperature, away from excessive heat or cold</td>\n</tr>\n<tr>\n<td><strong>Manufacturer Information</strong></td>\n<td><a href=\"https://onlineuksteroidshop.com/product-brand/pharmaqo-labs/\">Pharmaqo Labs</a></td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Product Name",
+          "value": "Anadrol 50mg"
+        },
+        {
+          "key": "Active Ingredient",
+          "value": "OXYMETHOLONE"
+        },
+        {
+          "key": "Dosage",
+          "value": "50mg per day"
+        },
+        {
+          "key": "Form",
+          "value": "Anadrol 50, 60 tabs x 50mg"
+        },
+        {
+          "key": "Packaging",
+          "value": "Available in blister packs"
+        },
+        {
+          "key": "Used for",
+          "value": "Treat anaemia patients, Building muscles,"
+        },
+        {
+          "key": "Storage",
+          "value": "Room temperature, away from excessive heat or cold"
+        },
+        {
+          "key": "Manufacturer Information",
+          "value": "Pharmaqo Labs"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:21.600Z"
+    },
+    {
+      "slug": "trenbolone-hexy-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/trenbolone-hexy-pharmaqo-labs",
+      "title": "Trenbolone Hexy – Pharmaqo Labs",
+      "price_gbp": 5990,
+      "price_raw": "£59.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Pharmaqo-Labs-Trenbolone-Hexy-1.jpeg",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Pharmaqo-Labs-Trenbolone-Hexy-1.jpeg"
+      ],
+      "source_id": "899",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Purchase & earn 120 points!",
+      "description_html": "<div class=\"woocommerce-product-details__short-description\">\n<table border=\"1\">\n<tbody>\n<tr>\n<td><strong>Manufacturer</strong></td>\n<td>Pharmaqo labs</td>\n</tr>\n<tr>\n<td><strong>Dosage</strong></td>\n<td>100mg/ml</td>\n</tr>\n<tr>\n<td><strong>Form</strong></td>\n<td>injectables</td>\n</tr>\n<tr>\n<td><strong>Active ingredient&nbsp;</strong></td>\n<td>trenbolone hexahydrobenzylcarbonate</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p><span class=\"wlr-product-message\">Purchase &amp; earn 120 points!</span></p>",
+      "specs": [
+        {
+          "key": "Manufacturer",
+          "value": "Pharmaqo labs"
+        },
+        {
+          "key": "Dosage",
+          "value": "100mg/ml"
+        },
+        {
+          "key": "Form",
+          "value": "injectables"
+        },
+        {
+          "key": "Active ingredient",
+          "value": "trenbolone hexahydrobenzylcarbonate"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:27.259Z"
+    },
+    {
+      "slug": "rad-140-20mg-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/rad-140-20mg-pharmaqo-labs",
+      "title": "RAD 140 20mg – PHARMAQO LABS",
+      "price_gbp": 8790,
+      "price_raw": "£87.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/RAD-140-PHARMAQO-LABS-60CAPS20MG-.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/RAD-140-PHARMAQO-LABS-60CAPS20MG-.webp"
+      ],
+      "source_id": "943",
+      "category_breadcrumb": ["Sarms"],
+      "short_description": "Earn up to 176 points.",
+      "description_html": "<div class=\"woocommerce-product-details__short-description\">\n<table>\n<tbody>\n<tr>\n<td>Product Name</td>\n<td>RAD 140 (Testolone) 20MG</td>\n</tr>\n<tr>\n<td>Brand</td>\n<td><a href=\"https://onlineuksteroidshop.com/product-brand/pharmaqo-labs/\">Pharmaqo Labs</a></td>\n</tr>\n<tr>\n<td>Concentration</td>\n<td>20MG per capsule</td>\n</tr>\n<tr>\n<td>Form</td>\n<td>Oral capsules</td>\n</tr>\n<tr>\n<td>Primary Use</td>\n<td>Muscle growth, strength, endurance</td>\n</tr>\n<tr>\n<td>Cycle Duration</td>\n<td>12 weeks</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p><span class=\"wlr-product-message\">Earn up to 176 points.</span></p>",
+      "specs": [
+        {
+          "key": "Product Name",
+          "value": "RAD 140 (Testolone) 20MG"
+        },
+        {
+          "key": "Brand",
+          "value": "Pharmaqo Labs"
+        },
+        {
+          "key": "Concentration",
+          "value": "20MG per capsule"
+        },
+        {
+          "key": "Form",
+          "value": "Oral capsules"
+        },
+        {
+          "key": "Primary Use",
+          "value": "Muscle growth, strength, endurance"
+        },
+        {
+          "key": "Cycle Duration",
+          "value": "12 weeks"
+        }
+      ],
+      "related_product_slugs": [
+        "qomatropin-hgh-100iu-pharmaqo-labs",
+        "intexpharma-cardarine-gsk-516",
+        "intex-pharma-bacteriostatic-water-10ml",
+        "yk11-10mg",
+        "lgd-403-12mg-pharmaqo-labs",
+        "testolone-rad140-deus-medical",
+        "stenabolic-sr-9009-10mg",
+        "sr-9009-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:22.523Z"
+    },
+    {
+      "slug": "superdrol-25-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/superdrol-25-pharmaqo-labs",
+      "title": "Superdrol 25 – Pharmaqo Labs",
+      "price_gbp": 7088,
+      "price_raw": "£70.88",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Superdrol-25-–-Pharmaqo-Labs-.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Superdrol-25-–-Pharmaqo-Labs-.webp"
+      ],
+      "source_id": "961",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:31.212Z"
+    },
+    {
+      "slug": "turinabol-10mg-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/turinabol-10mg-pharmaqo-labs",
+      "title": "Turinabol 10mg – Pharmaqo Labs",
+      "price_gbp": 4890,
+      "price_raw": "£48.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/pharmaqo-labs-turinabol-10mg-instantsteroids.jpeg",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/pharmaqo-labs-turinabol-10mg-instantsteroids.jpeg"
+      ],
+      "source_id": "889",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "Pharmaqo Labs 10mg Turinabol is a high-quality oral anabolic steroid.",
+      "description_html": "<p>Pharmaqo Labs 10mg Turinabol is a high-quality oral anabolic steroid.&nbsp;</p>\n<table>\n<tbody>\n<tr>\n<td><strong>Active Salt&nbsp;</strong></td>\n<td>4-Chlorodehydromethyltestosterone</td>\n</tr>\n<tr>\n<td><strong>Anabolic Properties</strong></td>\n<td>increase muscle mass, strength, and overall athletic performance.</td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Active Salt",
+          "value": "4-Chlorodehydromethyltestosterone"
+        },
+        {
+          "key": "Anabolic Properties",
+          "value": "increase muscle mass, strength, and overall athletic performance."
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:46.201Z"
+    },
+    {
+      "slug": "tri-tren-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/tri-tren-pharmaqo-labs",
+      "title": "Tri-Tren – Pharmaqo Labs",
+      "price_gbp": 5990,
+      "price_raw": "£59.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Tri-Tren-–-Pharmaqo-Labs.webp",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/Tri-Tren-–-Pharmaqo-Labs.webp"],
+      "source_id": "976",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Orange Label",
+      "description_html": "<div class=\"product-title\">Tri-Tren 200 Mg/ Ml</div>\n<div class=\"product-add-form\">\n<div class=\"availability orange\">\n<p>Orange Label</p>\n</div>\n</div>\n<div class=\"short_description_block\">\n<table id=\"product-detail-table\">\n<tbody>\n<tr>\n<th colspan=\"2\">API:</th>\n</tr>\n<tr>\n<td>Trenbolone Acetate</td>\n<td>50 Mg/ml</td>\n</tr>\n<tr>\n<td>Trenbolone Enanthate</td>\n<td>100 Mg/ml</td>\n</tr>\n<tr>\n<td>Trenbolone Hexyhydrobenzylcarbonate</td>\n<td>50 Mg/ml</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Trenbolone Acetate",
+          "value": "50 Mg/ml"
+        },
+        {
+          "key": "Trenbolone Enanthate",
+          "value": "100 Mg/ml"
+        },
+        {
+          "key": "Trenbolone Hexyhydrobenzylcarbonate",
+          "value": "50 Mg/ml"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:33.262Z"
+    },
+    {
+      "slug": "proviron-pharmaqo-labs-50tab-25mg",
+      "url": "https://supremesteroids.co.uk/product/proviron-pharmaqo-labs-50tab-25mg",
+      "title": "Proviron – Pharmaqo Labs [50tab/25mg]",
+      "price_gbp": 3890,
+      "price_raw": "£38.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Proviron-–-Pharmaqo-Labs-50tab-25mg.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Proviron-–-Pharmaqo-Labs-50tab-25mg.webp"
+      ],
+      "source_id": "969",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "50 Tabs1 Tab = 25mg",
+      "description_html": "<p>50 Tabs<br>1 Tab = 25mg</p>",
+      "specs": [],
+      "related_product_slugs": [
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "dianabol-10mg-pharmaqo-labs",
+        "tamoxifen-nolvadex-20mg-pharmaqo-labs",
+        "dianabol-proper-labs-100tabs-25mg",
+        "dianabol-10mg-proper-labs",
+        "intex-pharma-viagra-50mg-x-25-tabs"
+      ],
+      "scraped_at": "2026-10-30T23:48:30.436Z"
+    },
+    {
+      "slug": "igf1-des-1-3-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/igf1-des-1-3-pharmaqo-labs",
+      "title": "IGF1-DES 1-3 – Pharmaqo Labs",
+      "price_gbp": 3890,
+      "price_raw": "£38.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/igf-des-1-3-3-1.webp",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/igf-des-1-3-3-1.webp"],
+      "source_id": "975",
+      "category_breadcrumb": ["Growth Hormone"],
+      "short_description": "",
+      "description_html": "<table>\n<tbody>\n<tr>\n<td><strong>Brand</strong></td>\n<td>Pharmaqo</td>\n</tr>\n<tr>\n<td><strong>Product name&nbsp;</strong></td>\n<td>IGF1-DES 1-3</td>\n</tr>\n<tr>\n<td><strong>Dosage</strong></td>\n<td>50-150 mcg a day</td>\n</tr>\n<tr>\n<td><strong>Benefits</strong></td>\n<td>Repairing of cells</td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Brand",
+          "value": "Pharmaqo"
+        },
+        {
+          "key": "Product name",
+          "value": "IGF1-DES 1-3"
+        },
+        {
+          "key": "Dosage",
+          "value": "50-150 mcg a day"
+        },
+        {
+          "key": "Benefits",
+          "value": "Repairing of cells"
+        }
+      ],
+      "related_product_slugs": [
+        "hemi-pharma-hcg-5000iu",
+        "intex-pharma-hcg-5000iu",
+        "qomatropin-hgh-100iu-pharmaqo-labs",
+        "intex-pharma-human-growth-hormone-hgh-100iu-10-x-10ius-vials",
+        "igf1-lr3-pharmaqo-labs",
+        "evotropin-hgh-100iu-evotech",
+        "viogentropin-hgh-100iu-kit-viogen-pharmaceuticals",
+        "viogentropin-hgh-pen-viogen-pharmaceuticals"
+      ],
+      "scraped_at": "2026-10-30T23:48:35.369Z"
+    },
+    {
+      "slug": "semaglutide-5mg-pharmaqo",
+      "url": "https://supremesteroids.co.uk/product/semaglutide-5mg-pharmaqo",
+      "title": "Semaglutide 5MG – PharmaQo",
+      "price_gbp": 8591,
+      "price_raw": "£85.90\n                                £78.90\n                                -8%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Semaglutide-5MG-–-PharmaQo-1.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Semaglutide-5MG-–-PharmaQo-1.webp"
+      ],
+      "source_id": "971",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Semaglutide (Ozempic, Rybelsus, Wegovy) 5MGInsulin needles & syringes included.Version without PEN – can be used only with insulin needles & syringes (included)Semaglutide aids in weightcontrol, boosting bodybuilding by reducing appetite and caloric intake.",
+      "description_html": "<div class=\"woocommerce-product-details__short-description\">\n<p>Semaglutide (Ozempic, Rybelsus, Wegovy) 5MG<br>Insulin needles &amp; syringes included.<br>Version without PEN – can be used only with insulin needles &amp; syringes (included)<br>Semaglutide aids in weightcontrol, boosting bodybuilding by reducing appetite and caloric intake.</p>\n</div>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:51.146Z"
+    },
+    {
+      "slug": "igf1-lr3-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/igf1-lr3-pharmaqo-labs",
+      "title": "IGF1-LR3 – PHARMAQO LABS",
+      "price_gbp": 19500,
+      "price_raw": "£195.00",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/IGF1-LR3-–-PHARMAQO-LABS-.webp",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/IGF1-LR3-–-PHARMAQO-LABS-.webp"],
+      "source_id": "983",
+      "category_breadcrumb": ["Growth Hormone"],
+      "short_description": "Features",
+      "description_html": "<div dir=\"ltr\" align=\"left\">\n<table style=\"border-collapse: collapse; border-width: 1px;\" border=\"1\"><colgroup><col style=\"width: 33.2183%;\" width=\"197\"><col style=\"width: 66.7817%;\" width=\"396\"></colgroup>\n<tbody>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Features</p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Details</p>\n</td>\n</tr>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Product Name</p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">IGF1-LR3</p>\n</td>\n</tr>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Primary Use</p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Maximise muscle gain, Faster Recovery</p>\n</td>\n</tr>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Dosage</p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">0.1 mg per vial (10 vials)</p>\n</td>\n</tr>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Category</p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Growth Hormone/Peptides</p>\n</td>\n</tr>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Manufacturer Information</p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">PharmaQo Labs</p>\n</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Features",
+          "value": "Details"
+        },
+        {
+          "key": "Product Name",
+          "value": "IGF1-LR3"
+        },
+        {
+          "key": "Primary Use",
+          "value": "Maximise muscle gain, Faster Recovery"
+        },
+        {
+          "key": "Dosage",
+          "value": "0.1 mg per vial (10 vials)"
+        },
+        {
+          "key": "Manufacturer Information",
+          "value": "PharmaQo Labs"
+        }
+      ],
+      "related_product_slugs": [
+        "hemi-pharma-hcg-5000iu",
+        "intex-pharma-hcg-5000iu",
+        "qomatropin-hgh-100iu-pharmaqo-labs",
+        "intexpharma-retatrutide-prefilled-pen",
+        "intex-pharma-human-growth-hormone-hgh-100iu-10-x-10ius-vials",
+        "intex-pharma-bacteriostatic-water-10ml",
+        "igf1-des-1-3-pharmaqo-labs",
+        "intex-pharma-semaglutide-5mg"
+      ],
+      "scraped_at": "2026-10-30T23:48:48.258Z"
+    },
+    {
+      "slug": "oxydrol-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/oxydrol-pharmaqo-labs",
+      "title": "Oxydrol – Pharmaqo Labs",
+      "price_gbp": 4390,
+      "price_raw": "£43.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Oxydrol-–-Pharmaqo-Labs-.webp",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/Oxydrol-–-Pharmaqo-Labs-.webp"],
+      "source_id": "982",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Oxydrol (Oxymetholone) is a powerful oral anabolic steroid designed for rapid muscle mass and strength gains. Best suited for experienced users during bulking cycles.",
+      "description_html": "<div class=\"woocommerce-product-details__short-description\">\n<p data-start=\"0\" data-end=\"193\">Oxydrol (Oxymetholone) is a powerful oral anabolic steroid designed for rapid muscle mass and strength gains. Best suited for experienced users during bulking cycles.</p>\n</div>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:48:51.681Z"
+    },
+    {
+      "slug": "buy-t3-pharmaqo-online-uk",
+      "url": "https://supremesteroids.co.uk/product/buy-t3-pharmaqo-online-uk",
+      "title": "T3 – PharmaQo 25mcg",
+      "price_gbp": 4000,
+      "price_raw": "£40.00\n                                £36.90\n                                -8%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/T3-–-PharmaQo-25mcg.webp",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/T3-–-PharmaQo-25mcg.webp"],
+      "source_id": "894",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Purchase & earn 74 points!",
+      "description_html": "<table>\n<tbody>\n<tr>\n<td><strong>Brand name</strong></td>\n<td>Pharmaqo Labs</td>\n</tr>\n<tr>\n<td><strong>Product name</strong></td>\n<td>T3 (25mcg)</td>\n</tr>\n<tr>\n<td><strong>Dosage</strong></td>\n<td>12.5-25 mcg per day</td>\n</tr>\n<tr>\n<td><strong>Benefits</strong></td>\n<td>burn fat&nbsp;</td>\n</tr>\n</tbody>\n</table>\n<p><span class=\"wlr-product-message\">Purchase &amp; earn 74 points!</span></p>\n<form class=\"cart\" action=\"https://onlineuksteroidshop.com/product/buy-t3-pharmaqo-online-uk/\" enctype=\"multipart/form-data\" method=\"post\">\n<div class=\"quantity\">&nbsp;</div>\n</form>",
+      "specs": [
+        {
+          "key": "Brand name",
+          "value": "Pharmaqo Labs"
+        },
+        {
+          "key": "Product name",
+          "value": "T3 (25mcg)"
+        },
+        {
+          "key": "Dosage",
+          "value": "12.5-25 mcg per day"
+        },
+        {
+          "key": "Benefits",
+          "value": "burn fat"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:49:57.431Z"
+    },
+    {
+      "slug": "bulking-tablets-stack-oral-only-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/bulking-tablets-stack-oral-only-pharmaqo-labs",
+      "title": "Bulking Tablets Stack (Oral only) – Pharmaqo Labs",
+      "price_gbp": 11288,
+      "price_raw": "£112.88\n                                £105.00\n                                -7%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Bulking-Tablets-Stack-Oral-only-Pharmaqo-Labs.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Bulking-Tablets-Stack-Oral-only-Pharmaqo-Labs.webp"
+      ],
+      "source_id": "1035",
+      "category_breadcrumb": ["Bundle Deals"],
+      "short_description": "2 x Dianabol TabletsAnadrol Tablets",
+      "description_html": "<p>2 x Dianabol Tablets<br>Anadrol Tablets</p>",
+      "specs": [],
+      "related_product_slugs": [
+        "dianabol-10mg-pharmaqo-labs",
+        "anadrol-50mg-pharmaqo-labs",
+        "bulking-stack-2-proper-labs",
+        "bulking-stack-1-proper-labs",
+        "sarms-cutting-stack",
+        "weight-loss-tablets-stack-1",
+        "beginners-tablets-bulking-cycle-oral",
+        "beginners-bulking-cycle-injectable",
+        "bulking-stack-injectable-tablets-pharmaqo-labs",
+        "hard-big-muscle-stack-2"
+      ],
+      "scraped_at": "2026-10-30T23:48:54.384Z"
+    },
+    {
+      "slug": "ment-50-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/ment-50-pharmaqo-labs",
+      "title": "Ment 50 – Pharmaqo Labs",
+      "price_gbp": 7589,
+      "price_raw": "£75.89",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Ment-50-–-Pharmaqo-Labs--1.webp",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/Ment-50-–-Pharmaqo-Labs--1.webp"],
+      "source_id": "968",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Ment 50 (Methyltrienolone) is an ultra-potent oral anabolic steroid designed for rapid muscle gains, strength enhancement, and fat loss. Ideal for advanced users.",
+      "description_html": "<div class=\"woocommerce-product-details__short-description\">\n<p data-start=\"0\" data-end=\"189\">Ment 50 (Methyltrienolone) is an ultra-potent oral anabolic steroid designed for rapid muscle gains, strength enhancement, and fat loss. Ideal for advanced users.</p>\n</div>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:49:58.712Z"
+    },
+    {
+      "slug": "androbolan-400-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/androbolan-400-pharmaqo-labs",
+      "title": "Androbolan 400 – Pharmaqo Labs",
+      "price_gbp": 7590,
+      "price_raw": "£75.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Androbolan-400-–-Pharmaqo-Labs-1.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Androbolan-400-–-Pharmaqo-Labs-1.webp"
+      ],
+      "source_id": "945",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Androbolan 400 (Boldenone Undecylenate 400mg/ml) is a powerful anabolic steroid designed for experienced bodybuilders and athletes seeking steady muscle growth, enhanced endurance, and improved vascularity with minimal estrogenic side effects",
+      "description_html": "<div class=\"woocommerce-product-details__short-description\">\n<p data-start=\"0\" data-end=\"270\">Androbolan 400 (Boldenone Undecylenate 400mg/ml) is a powerful anabolic steroid designed for experienced bodybuilders and athletes seeking steady muscle growth, enhanced endurance, and improved vascularity with minimal estrogenic side effects</p>\n</div>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:49:58.877Z"
+    },
+    {
+      "slug": "mgf-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/mgf-pharmaqo-labs",
+      "title": "MGF – Pharmaqo Labs",
+      "price_gbp": 3900,
+      "price_raw": "£39.00",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/MGF-–-Pharmaqo-Labs-.webp",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/MGF-–-Pharmaqo-Labs-.webp"],
+      "source_id": "963",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "<table>\n<tbody>\n<tr>\n<td><strong>Product Name</strong></td>\n<td>MGF (Mechano Growth Factor)</td>\n</tr>\n<tr>\n<td><strong>Classification</strong></td>\n<td>Peptide Hormone (IGF-1 Splice Variant)</td>\n</tr>\n<tr>\n<td><strong>Main Function</strong></td>\n<td>Muscle repair, hypertrophy, and regeneration</td>\n</tr>\n<tr>\n<td><strong>Mechanism of Action</strong></td>\n<td>Stimulates satellite cell activation and new muscle fiber formation</td>\n</tr>\n<tr>\n<td><strong>Administration Method</strong></td>\n<td>Intramuscular (IM) injection</td>\n</tr>\n<tr>\n<td><strong>Recommended Dosage</strong></td>\n<td>200–400 mcg per injection, 2–3 times per week</td>\n</tr>\n<tr>\n<td><strong>Cycle Length</strong></td>\n<td>Typically 4–6 weeks</td>\n</tr>\n<tr>\n<td><strong>Best Time to Use</strong></td>\n<td>Post-workout or after muscular injury</td>\n</tr>\n<tr>\n<td><strong>Purity and Quality</strong></td>\n<td>Pharmaceutical-grade, GMP-certified, third-party lab tested</td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Product Name",
+          "value": "MGF (Mechano Growth Factor)"
+        },
+        {
+          "key": "Classification",
+          "value": "Peptide Hormone (IGF-1 Splice Variant)"
+        },
+        {
+          "key": "Main Function",
+          "value": "Muscle repair, hypertrophy, and regeneration"
+        },
+        {
+          "key": "Mechanism of Action",
+          "value": "Stimulates satellite cell activation and new muscle fiber formation"
+        },
+        {
+          "key": "Administration Method",
+          "value": "Intramuscular (IM) injection"
+        },
+        {
+          "key": "Recommended Dosage",
+          "value": "200–400 mcg per injection, 2–3 times per week"
+        },
+        {
+          "key": "Cycle Length",
+          "value": "Typically 4–6 weeks"
+        },
+        {
+          "key": "Best Time to Use",
+          "value": "Post-workout or after muscular injury"
+        },
+        {
+          "key": "Purity and Quality",
+          "value": "Pharmaceutical-grade, GMP-certified, third-party lab tested"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:49:58.768Z"
+    },
+    {
+      "slug": "lgd-403-12mg-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/lgd-403-12mg-pharmaqo-labs",
+      "title": "LGD 4033 – PHARMAQO LABS",
+      "price_gbp": 5442,
+      "price_raw": "£54.42",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/b-lgd-4033-ligandrol-pharmaqo-1.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/b-lgd-4033-ligandrol-pharmaqo-1.webp"
+      ],
+      "source_id": "960",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "",
+      "description_html": "<table>\n<tbody>\n<tr>\n<td><strong>Product Name</strong></td>\n<td><strong>LGD 4033 (Ligandrol) 10MG</strong></td>\n</tr>\n<tr>\n<td><strong>Brand</strong></td>\n<td><a href=\"https://onlineuksteroidshop.com/product-brand/pharmaqo-labs/\">Pharmaqo Labs</a></td>\n</tr>\n<tr>\n<td><strong>Concentration</strong></td>\n<td>10MG per capsule</td>\n</tr>\n<tr>\n<td><strong>Form</strong></td>\n<td>Oral capsules</td>\n</tr>\n<tr>\n<td><strong>Primary Use</strong></td>\n<td>Muscle growth, strength enhancement</td>\n</tr>\n<tr>\n<td><strong>Recommended Dosage</strong></td>\n<td>5-10mg per day</td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Product Name",
+          "value": "LGD 4033 (Ligandrol) 10MG"
+        },
+        {
+          "key": "Brand",
+          "value": "Pharmaqo Labs"
+        },
+        {
+          "key": "Concentration",
+          "value": "10MG per capsule"
+        },
+        {
+          "key": "Form",
+          "value": "Oral capsules"
+        },
+        {
+          "key": "Primary Use",
+          "value": "Muscle growth, strength enhancement"
+        },
+        {
+          "key": "Recommended Dosage",
+          "value": "5-10mg per day"
+        }
+      ],
+      "related_product_slugs": [
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "dianabol-10mg-pharmaqo-labs",
+        "tamoxifen-nolvadex-20mg-pharmaqo-labs",
+        "dianabol-proper-labs-100tabs-25mg",
+        "dianabol-10mg-proper-labs",
+        "intex-pharma-viagra-50mg-x-25-tabs"
+      ],
+      "scraped_at": "2026-10-30T23:49:58.648Z"
+    },
+    {
+      "slug": "trenbolone-hex-100mg-pharmaqo-labs-amps",
+      "url": "https://supremesteroids.co.uk/product/trenbolone-hex-100mg-pharmaqo-labs-amps",
+      "title": "Trenbolone Hex 100mg – PharmaQo Labs [Amps]",
+      "price_gbp": 6891,
+      "price_raw": "£68.90\n                                £66.90\n                                -3%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Trenbolone-Hex.webp",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/Trenbolone-Hex.webp"],
+      "source_id": "942",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Active substance: Trenbolone Hexahydrobenzylcarbonate",
+      "description_html": "<p>Active substance: Trenbolone Hexahydrobenzylcarbonate</p>\n<p>10 Ampoules, each containing 1ml solution (100mg per 1 ml)</p>\n<p>Intramuscular Use only</p>\n<p>Manufacturer: PharmaQo Labs</p>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:49:58.933Z"
+    },
+    {
+      "slug": "fermaprovi-5mg-100-tabs-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/fermaprovi-5mg-100-tabs-pharmaqo-labs",
+      "title": "FermaProvi 5mg 100 tabs – PharmaQo Labs",
+      "price_gbp": 3890,
+      "price_raw": "£38.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/FermaProvi-5mg-100-tabs-–-PharmaQo-Labs.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/FermaProvi-5mg-100-tabs-–-PharmaQo-Labs.webp"
+      ],
+      "source_id": "941",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "",
+      "description_html": "",
+      "specs": [],
+      "related_product_slugs": [
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "dianabol-10mg-pharmaqo-labs",
+        "tamoxifen-nolvadex-20mg-pharmaqo-labs",
+        "dianabol-proper-labs-100tabs-25mg",
+        "dianabol-10mg-proper-labs",
+        "intex-pharma-viagra-50mg-x-25-tabs"
+      ],
+      "scraped_at": "2026-10-30T23:50:00.187Z"
+    },
+    {
+      "slug": "fermawin-2-5mg-100-tabs-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/fermawin-2-5mg-100-tabs-pharmaqo-labs",
+      "title": "FermaWin 2.5mg 100 tabs – PharmaQo Labs",
+      "price_gbp": 3190,
+      "price_raw": "£31.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/FermaWin-2.5mg-100-tabs-–-PharmaQo-Labs.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/FermaWin-2.5mg-100-tabs-–-PharmaQo-Labs.webp"
+      ],
+      "source_id": "940",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "",
+      "description_html": "",
+      "specs": [],
+      "related_product_slugs": [
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "dianabol-10mg-pharmaqo-labs",
+        "tamoxifen-nolvadex-20mg-pharmaqo-labs",
+        "dianabol-proper-labs-100tabs-25mg",
+        "dianabol-10mg-proper-labs",
+        "intex-pharma-viagra-50mg-x-25-tabs"
+      ],
+      "scraped_at": "2026-10-30T23:50:00.331Z"
+    },
+    {
+      "slug": "methyltrienolone-1mg-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/methyltrienolone-1mg-pharmaqo-labs",
+      "title": "Methyltrienolone 1mg – PharmaQo Labs",
+      "price_gbp": 4890,
+      "price_raw": "£48.90\n                                £43.90\n                                -10%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Methyltrienolone-1mg-–-PharmaQo-Labs.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Methyltrienolone-1mg-–-PharmaQo-Labs.webp"
+      ],
+      "source_id": "939",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:00.452Z"
+    },
+    {
+      "slug": "halotestin-pharmaqo-labs-10mg-60tabs",
+      "url": "https://supremesteroids.co.uk/product/halotestin-pharmaqo-labs-10mg-60tabs",
+      "title": "Halotestin – Pharmaqo Labs [10mg/60tabs]",
+      "price_gbp": 5990,
+      "price_raw": "£59.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Halotestin-–-Pharmaqo-Labs-10mg-60tabs.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Halotestin-–-Pharmaqo-Labs-10mg-60tabs.webp"
+      ],
+      "source_id": "978",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "60 tabs x 10mgHalotestin/Fluoxymesterone",
+      "description_html": "<p>60 tabs x 10mg<br>Halotestin/Fluoxymesterone</p>",
+      "specs": [],
+      "related_product_slugs": [
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "dianabol-10mg-pharmaqo-labs",
+        "tamoxifen-nolvadex-20mg-pharmaqo-labs",
+        "dianabol-proper-labs-100tabs-25mg",
+        "dianabol-10mg-proper-labs",
+        "intex-pharma-viagra-50mg-x-25-tabs"
+      ],
+      "scraped_at": "2026-10-30T23:50:00.358Z"
+    },
+    {
+      "slug": "masteron-p-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/masteron-p-pharmaqo-labs",
+      "title": "Drostanolone-P 100 – Pharmaqo Labs",
+      "price_gbp": 3990,
+      "price_raw": "£39.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/drostanolone-p-100-2-700x700.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/drostanolone-p-100-2-700x700.webp"
+      ],
+      "source_id": "1105",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "While you may notice a few side effects with this one like increased aggression or acne, Masterone P-100 has some powerful effects. It has an active half-life of two to three days, and most take it at a rate of 200 – 300 mg per week over the course of twelve weeks.",
+      "description_html": "<table id=\"product-detail-table\">\n<tbody>\n<tr>\n<th colspan=\"2\">API:</th>\n</tr>\n<tr>\n<td>Drostanolone Propionate</td>\n<td>100 Mg/ml</td>\n</tr>\n</tbody>\n</table>\n<p>While you may notice a few side effects with this one like increased aggression or acne, Masterone P-100 has some powerful effects. It has an active half-life of two to three days, and most take it at a rate of 200 – 300 mg per week over the course of twelve weeks.</p>",
+      "specs": [
+        {
+          "key": "Drostanolone Propionate",
+          "value": "100 Mg/ml"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:00.470Z"
+    },
+    {
+      "slug": "dapoxetine-60mg-pharmaqo-labs-60mg-x-50-pills",
+      "url": "https://supremesteroids.co.uk/product/dapoxetine-60mg-pharmaqo-labs-60mg-x-50-pills",
+      "title": "Dapoxetine 60mg – PharmaQo Labs (60mg x 50 pills)",
+      "price_gbp": 5490,
+      "price_raw": "£54.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Dapoxetine-60mg-–-PharmaQo-Labs-60mg-x-50-pills.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Dapoxetine-60mg-–-PharmaQo-Labs-60mg-x-50-pills.webp"
+      ],
+      "source_id": "973",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "",
+      "description_html": "",
+      "specs": [],
+      "related_product_slugs": [
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "dianabol-10mg-pharmaqo-labs",
+        "tamoxifen-nolvadex-20mg-pharmaqo-labs",
+        "dianabol-proper-labs-100tabs-25mg",
+        "dianabol-10mg-proper-labs",
+        "intex-pharma-viagra-50mg-x-25-tabs"
+      ],
+      "scraped_at": "2026-10-30T23:50:01.837Z"
+    },
+    {
+      "slug": "cutting-stack-injectable-tablets-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/cutting-stack-injectable-tablets-pharmaqo-labs",
+      "title": "Cutting Stack (Injectable + Tablets) – Pharmaqo Labs",
+      "price_gbp": 23528,
+      "price_raw": "£235.28",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Cutting-Stack-Injectable-Tablets-–-Pharmaqo-Labs-1.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Cutting-Stack-Injectable-Tablets-–-Pharmaqo-Labs-1.webp"
+      ],
+      "source_id": "1080",
+      "category_breadcrumb": ["Bundle Deals"],
+      "short_description": "1 × Anavar 50mg – Pharmaqo Labs",
+      "description_html": "<p>1 ×&nbsp;Anavar 50mg – Pharmaqo Labs</p>\n<p>2 ×&nbsp;TestoProp 100 – Pharmaqo Labs</p>\n<div class=\"woosb-availability\">2 × Trenabolone Ace. - Pharmaqo Labs</div>",
+      "specs": [],
+      "related_product_slugs": [
+        "anavar-50mg-pharmaqo-labs",
+        "testoprop-100-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "bulking-stack-2-proper-labs",
+        "bulking-tablets-stack-oral-only-pharmaqo-labs",
+        "bulking-stack-1-proper-labs",
+        "beginners-tablets-bulking-cycle-oral",
+        "bulking-stack-injectable-tablets-pharmaqo-labs",
+        "beginners-bulking-cycle-injectable",
+        "weight-loss-tablets-stack-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:01.828Z"
+    },
+    {
+      "slug": "beginners-bulking-stack-injectable-tablets-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/beginners-bulking-stack-injectable-tablets-pharmaqo-labs",
+      "title": "Beginners Bulking Stack (Injectable + Tablets) – Pharmaqo Labs",
+      "price_gbp": 22068,
+      "price_raw": "£220.68\n                                £210.00\n                                -5%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Beginners-Bulking-Stack-Pharmaqo-Labs.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Beginners-Bulking-Stack-Pharmaqo-Labs.webp"
+      ],
+      "source_id": "1092",
+      "category_breadcrumb": ["Bundle Deals"],
+      "short_description": "2 x Testosterone Enanthate1 x Turinabol Tablets 10MG1 x HCG 5000iu1 x Arimidex AI",
+      "description_html": "<p>2 x Testosterone Enanthate<br>1 x Turinabol Tablets 10MG<br>1 x HCG 5000iu<br>1 x Arimidex AI</p>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "turinabol-10mg-pharmaqo-labs",
+        "hcg-5000iu-pharmaqo-labs",
+        "arimidex-1mg-pharmaqo-labs",
+        "bulking-stack-2-proper-labs",
+        "bulking-tablets-stack-oral-only-pharmaqo-labs",
+        "bulking-stack-1-proper-labs",
+        "beginners-tablets-bulking-cycle-oral",
+        "weight-loss-tablets-stack-pharmaqo-labs",
+        "bulking-stack-injectable-tablets-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:01.741Z"
+    },
+    {
+      "slug": "weight-loss-tablets-stack-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/weight-loss-tablets-stack-pharmaqo-labs",
+      "title": "Weight Loss Tablets Stack – Pharmaqo Labs",
+      "price_gbp": 15129,
+      "price_raw": "£151.29\n                                £146.00\n                                -3%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/weightloss-stack.webp",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/weightloss-stack.webp"],
+      "source_id": "1036",
+      "category_breadcrumb": ["Bundle Deals"],
+      "short_description": "Anavar 50mg TabletsT3 Cytomel TabletsClenbuterol Tablets",
+      "description_html": "<p>Anavar 50mg Tablets<br>T3 Cytomel Tablets<br>Clenbuterol Tablets</p>",
+      "specs": [],
+      "related_product_slugs": [
+        "anavar-50mg-pharmaqo-labs",
+        "buy-t3-pharmaqo-online-uk",
+        "clenbuterol-proper-labs",
+        "bulking-stack-2-proper-labs",
+        "bulking-tablets-stack-oral-only-pharmaqo-labs",
+        "bulking-stack-1-proper-labs",
+        "beginners-tablets-bulking-cycle-oral",
+        "bulking-stack-injectable-tablets-pharmaqo-labs",
+        "beginners-bulking-cycle-injectable",
+        "sarms-bulking-stack"
+      ],
+      "scraped_at": "2026-10-30T23:50:02.084Z"
+    },
+    {
+      "slug": "bulking-stack-injectable-tablets-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/bulking-stack-injectable-tablets-pharmaqo-labs",
+      "title": "Bulking Stack Injectable & Tablets – PharmaQo Labs",
+      "price_gbp": 24867,
+      "price_raw": "£248.67\n                                £240.00\n                                -3%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/bulking-pharmaqo-injct (1).webp",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/bulking-pharmaqo-injct (1).webp"],
+      "source_id": "1047",
+      "category_breadcrumb": ["Bundle Deals"],
+      "short_description": "2 x Testosterone Enanthate2 x Nandrolone Decanoate1 Dianabol 10mg pharmaqo Lab Tablets1 Arimidex 1mg Pharmaqo Labs Tablets",
+      "description_html": "<p>2 x Testosterone Enanthate<br>2 x Nandrolone Decanoate<br>1 Dianabol 10mg pharmaqo Lab Tablets<br>1 Arimidex 1mg Pharmaqo Labs Tablets</p>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "nandrodec-300-pharmaqo-labs",
+        "dianabol-10mg-pharmaqo-labs",
+        "arimidex-1mg-pharmaqo-labs",
+        "bulking-stack-2-proper-labs",
+        "bulking-tablets-stack-oral-only-pharmaqo-labs",
+        "bulking-stack-1-proper-labs",
+        "beginners-tablets-bulking-cycle-oral",
+        "weight-loss-tablets-stack-pharmaqo-labs",
+        "beginners-bulking-cycle-injectable"
+      ],
+      "scraped_at": "2026-10-30T23:50:02.101Z"
+    },
+    {
+      "slug": "cutting-tablets-stack-oral-only-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/cutting-tablets-stack-oral-only-pharmaqo-labs",
+      "title": "Cutting Tablets Stack (Oral only) – Pharmaqo Labs",
+      "price_gbp": 18647,
+      "price_raw": "£186.47\n                                £180.13\n                                -3%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Cutting-Tablets-Stack-Oral-only-–-Pharmaqo-Labs.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Cutting-Tablets-Stack-Oral-only-–-Pharmaqo-Labs.webp"
+      ],
+      "source_id": "1088",
+      "category_breadcrumb": ["Bundle Deals"],
+      "short_description": "2 x Anavar Tablets",
+      "description_html": "<p class=\"yith-wcpb-product-bundled-item-data__title\">2 x Anavar Tablets</p>\n<p class=\"yith-wcpb-product-bundled-item-data__title\">1 Winstrol 50mg Tablets</p>\n<p class=\"yith-wcpb-product-bundled-item-data__title\">1 Clenbuterol Tablets</p>",
+      "specs": [],
+      "related_product_slugs": [
+        "anavar-10mg-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "winstrol-50mg-pharmaqo-labs",
+        "bulking-stack-2-proper-labs",
+        "bulking-tablets-stack-oral-only-pharmaqo-labs",
+        "bulking-stack-1-proper-labs",
+        "beginners-bulking-cycle-injectable",
+        "weight-loss-tablets-stack-pharmaqo-labs",
+        "bulking-stack-injectable-tablets-pharmaqo-labs",
+        "sarms-bulking-stack"
+      ],
+      "scraped_at": "2026-10-30T23:50:03.728Z"
+    },
+    {
+      "slug": "yk11-5mg-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/yk11-5mg-pharmaqo-labs",
+      "title": "YK11 5MG – PHARMAQO LABS",
+      "price_gbp": 3890,
+      "price_raw": "£38.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/YK11-PHARMAQO-LABS-60CAPS5MG-.jpeg",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/YK11-PHARMAQO-LABS-60CAPS5MG-.jpeg"
+      ],
+      "source_id": "977",
+      "category_breadcrumb": ["Sarms"],
+      "short_description": "Features",
+      "description_html": "<div dir=\"ltr\" align=\"left\">\n<table style=\"border-collapse: collapse; border-width: 1.5px; width: 74.1155%; height: 477.167px; border-spacing: 5px; border-style: solid; margin-left: auto; margin-right: auto;\" border=\"1\"><colgroup><col style=\"width: 33.165%;\" width=\"197\"><col style=\"width: 66.6667%;\" width=\"396\"></colgroup>\n<tbody>\n<tr style=\"height: 68.1667px;\">\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\"><strong>Features</strong></p>\n</td>\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\"><strong>Details</strong></p>\n</td>\n</tr>\n<tr style=\"height: 68.1667px;\">\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\">Product Name</p>\n</td>\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\">YK11 5MG</p>\n</td>\n</tr>\n<tr style=\"height: 68.1667px;\">\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\">Primary Use</p>\n</td>\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\">Muscle growth, strength enhancement</p>\n</td>\n</tr>\n<tr style=\"height: 68.1667px;\">\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\">Dosage</p>\n</td>\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\">5- 10 mg per day</p>\n</td>\n</tr>\n<tr style=\"height: 68.1667px;\">\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\">Form&nbsp;</p>\n</td>\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\"><a href=\"../../../product-category/oral-steroids\">Oral Solutions</a></p>\n</td>\n</tr>\n<tr style=\"height: 68.1667px;\">\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\">Manufacturer Information</p>\n</td>\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\"><a href=\"../../../product-brand/pharmaqo-labs\">PharmaQo Labs</a></p>\n</td>\n</tr>\n<tr style=\"height: 68.1667px;\">\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\">Cycle Duration</p>\n</td>\n<td style=\"border-width: 1.5px; padding: 10px;\">\n<p dir=\"ltr\">6 to 8 weeks</p>\n</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Features",
+          "value": "Details"
+        },
+        {
+          "key": "Product Name",
+          "value": "YK11 5MG"
+        },
+        {
+          "key": "Primary Use",
+          "value": "Muscle growth, strength enhancement"
+        },
+        {
+          "key": "Dosage",
+          "value": "5- 10 mg per day"
+        },
+        {
+          "key": "Form",
+          "value": "Oral Solutions"
+        },
+        {
+          "key": "Manufacturer Information",
+          "value": "PharmaQo Labs"
+        },
+        {
+          "key": "Cycle Duration",
+          "value": "6 to 8 weeks"
+        }
+      ],
+      "related_product_slugs": [
+        "qomatropin-hgh-100iu-pharmaqo-labs",
+        "rad-140-20mg-pharmaqo-labs",
+        "intexpharma-cardarine-gsk-516",
+        "intex-pharma-bacteriostatic-water-10ml",
+        "yk11-10mg",
+        "lgd-403-12mg-pharmaqo-labs",
+        "testolone-rad140-deus-medical",
+        "stenabolic-sr-9009-10mg"
+      ],
+      "scraped_at": "2026-10-30T23:50:03.843Z"
+    },
+    {
+      "slug": "sr-9009-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/sr-9009-pharmaqo-labs",
+      "title": "SR-9009 – PHARMAQO LABS",
+      "price_gbp": 7700,
+      "price_raw": "£77.00",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/SR-9009-PHARMAQO-LABS-60CAPS-15MG-.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/SR-9009-PHARMAQO-LABS-60CAPS-15MG-.webp"
+      ],
+      "source_id": "950",
+      "category_breadcrumb": ["Sarms"],
+      "short_description": "Features",
+      "description_html": "<div dir=\"ltr\" align=\"left\">\n<table style=\"border-collapse: collapse; border-width: 2px; border-spacing: 15px; margin-left: auto; margin-right: auto;\" border=\"1\"><colgroup><col style=\"width: 33.165%;\" width=\"197\"><col style=\"width: 66.6667%;\" width=\"396\"></colgroup>\n<tbody>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 2px; padding: 5px;\">\n<p dir=\"ltr\"><strong>Features</strong></p>\n</td>\n<td style=\"border-width: 2px; padding: 5px;\">\n<p dir=\"ltr\"><strong>Details</strong></p>\n</td>\n</tr>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 2px; padding: 5px;\">\n<p dir=\"ltr\">Product Name</p>\n</td>\n<td style=\"border-width: 2px; padding: 5px;\">\n<p dir=\"ltr\">SR-9009</p>\n</td>\n</tr>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 2px; padding: 5px;\">\n<p dir=\"ltr\">Primary Use</p>\n</td>\n<td style=\"border-width: 2px; padding: 5px;\">\n<p dir=\"ltr\">Fat Loss, endurance, metabolic enhancement&nbsp;</p>\n</td>\n</tr>\n<tr style=\"height: 90.5625px;\">\n<td style=\"border-width: 2px; padding: 5px;\">\n<p dir=\"ltr\">Mechanism</p>\n</td>\n<td style=\"border-width: 2px; padding: 5px;\">\n<p dir=\"ltr\">activates Rev-Erb proteins, which regulate the body’s circadian rhythm and metabolism.</p>\n</td>\n</tr>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 2px; padding: 5px;\">\n<p dir=\"ltr\">Dosage</p>\n</td>\n<td style=\"border-width: 2px; padding: 5px;\">\n<p dir=\"ltr\">20-30mg per day</p>\n</td>\n</tr>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 2px; padding: 5px;\">\n<p dir=\"ltr\">Form&nbsp;</p>\n</td>\n<td style=\"border-width: 2px; padding: 5px;\">\n<p dir=\"ltr\">Oral Solutions</p>\n</td>\n</tr>\n<tr style=\"height: 127.734px;\">\n<td style=\"border-width: 2px; padding: 5px;\">\n<p dir=\"ltr\">Benefits</p>\n</td>\n<td style=\"border-width: 2px; padding: 5px;\">\n<p dir=\"ltr\">Fat Loss and improves metabolism</p>\n</td>\n</tr>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 2px; padding: 5px;\">\n<p dir=\"ltr\">Manufacturer Information</p>\n</td>\n<td style=\"border-width: 2px; padding: 5px;\">\n<p dir=\"ltr\">PharmaQo Labs</p>\n</td>\n</tr>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 2px; padding: 5px;\">\n<p dir=\"ltr\">Cycle Duration</p>\n</td>\n<td style=\"border-width: 2px; padding: 5px;\">\n<p dir=\"ltr\">6 to 8 weeks</p>\n</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Features",
+          "value": "Details"
+        },
+        {
+          "key": "Product Name",
+          "value": "SR-9009"
+        },
+        {
+          "key": "Primary Use",
+          "value": "Fat Loss, endurance, metabolic enhancement"
+        },
+        {
+          "key": "Mechanism",
+          "value": "activates Rev-Erb proteins, which regulate the body’s circadian rhythm and metabolism."
+        },
+        {
+          "key": "Dosage",
+          "value": "20-30mg per day"
+        },
+        {
+          "key": "Form",
+          "value": "Oral Solutions"
+        },
+        {
+          "key": "Benefits",
+          "value": "Fat Loss and improves metabolism"
+        },
+        {
+          "key": "Manufacturer Information",
+          "value": "PharmaQo Labs"
+        },
+        {
+          "key": "Cycle Duration",
+          "value": "6 to 8 weeks"
+        }
+      ],
+      "related_product_slugs": [
+        "qomatropin-hgh-100iu-pharmaqo-labs",
+        "rad-140-20mg-pharmaqo-labs",
+        "intexpharma-cardarine-gsk-516",
+        "intex-pharma-bacteriostatic-water-10ml",
+        "yk11-10mg",
+        "lgd-403-12mg-pharmaqo-labs",
+        "testolone-rad140-deus-medical",
+        "stenabolic-sr-9009-10mg"
+      ],
+      "scraped_at": "2026-10-30T23:50:04.233Z"
+    },
+    {
+      "slug": "npp-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/npp-pharmaqo-labs",
+      "title": "NPP – Pharmaqo Labs",
+      "price_gbp": 3890,
+      "price_raw": "£38.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/NPP-–-Pharmaqo-Labs.jpg",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/NPP-–-Pharmaqo-Labs.jpg"],
+      "source_id": "964",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:03.856Z"
+    },
+    {
+      "slug": "beginners-cutting-stack-injectable-tablets-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/beginners-cutting-stack-injectable-tablets-pharmaqo-labs",
+      "title": "Beginners Cutting Stack (Injectable + Tablets) – Pharmaqo Labs",
+      "price_gbp": 19227,
+      "price_raw": "£192.27\n                                £187.48\n                                -2%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Beginners-Cutting-Stack-Injectable-Tablets-–-Pharmaqo-Labs.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Beginners-Cutting-Stack-Injectable-Tablets-–-Pharmaqo-Labs.webp"
+      ],
+      "source_id": "1083",
+      "category_breadcrumb": ["Bundle Deals"],
+      "short_description": "2 x Testosterone Propionate Pharmaqo Labs",
+      "description_html": "<p class=\"yith-wcpb-product-bundled-item-data__title\">2 x Testosterone Propionate Pharmaqo Labs</p>\n<p class=\"yith-wcpb-product-bundled-item-data__title\">1 Clenbuterol Tablets Pharmaqo Labs</p>\n<p class=\"yith-wcpb-product-bundled-item-data__title\">2 x Anavar Tablets Pharmaqo Labs</p>",
+      "specs": [],
+      "related_product_slugs": [
+        "testoprop-100-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "anavar-10mg-pharmaqo-labs",
+        "bulking-stack-2-proper-labs",
+        "bulking-tablets-stack-oral-only-pharmaqo-labs",
+        "bulking-stack-1-proper-labs",
+        "beginners-bulking-cycle-injectable",
+        "weight-loss-tablets-stack-pharmaqo-labs",
+        "bulking-stack-injectable-tablets-pharmaqo-labs",
+        "sarms-bulking-stack"
+      ],
+      "scraped_at": "2026-10-30T23:50:04.196Z"
+    },
+    {
+      "slug": "testosterone-aq-50-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/testosterone-aq-50-pharmaqo-labs",
+      "title": "Testosterone-AQ 50 – PharmaQo Labs",
+      "price_gbp": 4090,
+      "price_raw": "£40.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Testosterone-AQ-50-–-PharmaQo-Labs.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Testosterone-AQ-50-–-PharmaQo-Labs.webp"
+      ],
+      "source_id": "952",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "WATER BASED",
+      "description_html": "<p><strong>WATER BASED</strong></p>\n<p>Active Substance : Testosterone Base<br>FORM : 10 ml x 50 mg/ml<br>Manufacturer : PharmaQo Labs</p>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "testosterone-gel-5g-x14"
+      ],
+      "scraped_at": "2026-10-30T23:50:05.831Z"
+    },
+    {
+      "slug": "caber-cabergoline-pharmaqo-labs-10tab1mg",
+      "url": "https://supremesteroids.co.uk/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
+      "title": "Caber Cabergoline – Pharmaqo Labs [10tab/1mg]",
+      "price_gbp": 7990,
+      "price_raw": "£79.90",
+      "thumbnail": "https://supremestd.b-cdn.net/files/caber-1-1.webp",
+      "images": ["https://supremestd.b-cdn.net/files/caber-1-1.webp"],
+      "source_id": "1121",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "10 tablets x 1mg",
+      "description_html": "<p>10 tablets x 1mg</p>",
+      "specs": [],
+      "related_product_slugs": [
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "dianabol-10mg-pharmaqo-labs",
+        "tamoxifen-nolvadex-20mg-pharmaqo-labs",
+        "dianabol-proper-labs-100tabs-25mg",
+        "dianabol-10mg-proper-labs",
+        "intex-pharma-viagra-50mg-x-25-tabs"
+      ],
+      "scraped_at": "2026-10-30T23:50:05.783Z"
+    },
+    {
+      "slug": "pharmaqo-labs-ultimate-precontest-stack",
+      "url": "https://supremesteroids.co.uk/product/pharmaqo-labs-ultimate-precontest-stack",
+      "title": "PharmaQo Labs Ultimate Pre-contest Hardness Stack",
+      "price_gbp": 25000,
+      "price_raw": "£250.00\n                                £245.00\n                                -2%",
+      "thumbnail": "https://supremestd.b-cdn.net/files/cd62e4b8-254c-4b13-8818-e50aafdbd056.png",
+      "images": ["https://supremestd.b-cdn.net/files/cd62e4b8-254c-4b13-8818-e50aafdbd056.png"],
+      "source_id": "3157",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:05.843Z"
+    },
+    {
+      "slug": "sarms-advanced-hardness-stack",
+      "url": "https://supremesteroids.co.uk/product/sarms-advanced-hardness-stack",
+      "title": "Sarms Advanced Hardness Stack",
+      "price_gbp": 13000,
+      "price_raw": "£130.00\n                                £120.00\n                                -8%",
+      "thumbnail": "https://supremestd.b-cdn.net/files/Sarms Advanced Hardness Stack-1.png",
+      "images": ["https://supremestd.b-cdn.net/files/Sarms Advanced Hardness Stack-1.png"],
+      "source_id": "3162",
+      "category_breadcrumb": ["Fat Burner"],
+      "short_description": "Core SARMs Duo Advanced hardness + metabolic cutting stack",
+      "description_html": "<div class=\"space-y-2.5 mb-4\" data-v-831f7c91=\"\">\n<div class=\"text-[13px] text-shop-text-muted leading-relaxed whitespace-pre-line\" data-v-831f7c91=\"\">\n<p>Core SARMs Duo Advanced hardness + metabolic cutting stack</p>\n</div>\n</div>",
+      "specs": [],
+      "related_product_slugs": [
+        "clenbuterol-pharmaqo-labs",
+        "clenbuterol-proper-labs",
+        "intexpharma-retatrutide-prefilled-pen",
+        "buy-t3-proper-labs-online-uk",
+        "bulking-stack-2-proper-labs",
+        "intex-pharma-tpm-400",
+        "salbutamol-4mg-proper-labs",
+        "bulking-stack-1-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:05.817Z"
+    },
+    {
+      "slug": "primobolan-depot-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/primobolan-depot-pharmaqo-labs",
+      "title": "Primobolan Depot 100 – Pharmaqo Labs",
+      "price_gbp": 5500,
+      "price_raw": "£55.00",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Primobolan-Depot-–-Pharmaqo-Labs.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Primobolan-Depot-–-Pharmaqo-Labs.webp"
+      ],
+      "source_id": "867",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Primobolan Depot – Pharmaqo Labs is widely favored for preserving muscle mass during fat loss phases, particularly in cutting cycles. It is highly regarded for its minimal side effects compared to other anabolic steroids, making it a preferred option for both men and women.",
+      "description_html": "<div class=\"woocommerce-product-details__short-description\">\n<p>Primobolan Depot – Pharmaqo Labs is widely favored for preserving muscle mass during fat loss phases, particularly in cutting cycles. It is highly regarded for its minimal side effects compared to other anabolic steroids, making it a preferred option for both men and women.</p>\n<p>&nbsp;</p>\n<table>\n<tbody>\n<tr>\n<td><strong>Aspect</strong></td>\n<td><strong>Details</strong></td>\n</tr>\n<tr>\n<td><strong>Product Name</strong></td>\n<td>Primobolan Depot – Pharmaqo Labs</td>\n</tr>\n<tr>\n<td><strong>Chemical Name</strong></td>\n<td>Methenolone Enanthate</td>\n</tr>\n<tr>\n<td><strong>Common Use</strong></td>\n<td>Cutting cycles, lean muscle growth, muscle preservation</td>\n</tr>\n<tr>\n<td><strong>Form</strong></td>\n<td>Injectable solution</td>\n</tr>\n<tr>\n<td><strong>Benefits</strong></td>\n<td>Lean muscle gain, fat loss, minimal water retention, mild side effects</td>\n</tr>\n<tr>\n<td><strong>Dosage</strong></td>\n<td>400mg to 600mg per week (adjust based on experience)</td>\n</tr>\n<tr>\n<td><strong>Cycle Length</strong></td>\n<td>8 to 12 weeks</td>\n</tr>\n<tr>\n<td><strong>Target Users</strong></td>\n<td>Bodybuilders and athletes aiming to cut cycles</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Aspect",
+          "value": "Details"
+        },
+        {
+          "key": "Product Name",
+          "value": "Primobolan Depot – Pharmaqo Labs"
+        },
+        {
+          "key": "Chemical Name",
+          "value": "Methenolone Enanthate"
+        },
+        {
+          "key": "Common Use",
+          "value": "Cutting cycles, lean muscle growth, muscle preservation"
+        },
+        {
+          "key": "Form",
+          "value": "Injectable solution"
+        },
+        {
+          "key": "Benefits",
+          "value": "Lean muscle gain, fat loss, minimal water retention, mild side effects"
+        },
+        {
+          "key": "Dosage",
+          "value": "400mg to 600mg per week (adjust based on experience)"
+        },
+        {
+          "key": "Cycle Length",
+          "value": "8 to 12 weeks"
+        },
+        {
+          "key": "Target Users",
+          "value": "Bodybuilders and athletes aiming to cut cycles"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:05.801Z"
+    },
+    {
+      "slug": "fastrip150-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/fastrip150-pharmaqo-labs",
+      "title": "Fastrip150 – Pharmaqo labs",
+      "price_gbp": 4890,
+      "price_raw": "£48.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Fastrip150-–-Pharmaqo-labs--1.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Fastrip150-–-Pharmaqo-labs--1.webp"
+      ],
+      "source_id": "887",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Fastrip150 (Tren Acetate 150mg/ml) is a fast-acting anabolic steroid designed for rapid muscle growth, strength enhancement, and fat reduction. Ideal for bodybuilders and athletes during cutting phases, it boosts protein synthesis and nitrogen retention for accelerated recovery.",
+      "description_html": "<p>Fastrip150 (Tren Acetate 150mg/ml) is a fast-acting anabolic steroid designed for rapid muscle growth, strength enhancement, and fat reduction. Ideal for bodybuilders and athletes during cutting phases, it boosts protein synthesis and nitrogen retention for accelerated recovery.</p>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "testosterone-gel-5g-x14"
+      ],
+      "scraped_at": "2026-10-30T23:50:07.098Z"
+    },
+    {
+      "slug": "clomid-50mg-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/clomid-50mg-pharmaqo-labs",
+      "title": "Clomid 50mg – Pharmaqo Labs",
+      "price_gbp": 4090,
+      "price_raw": "£40.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Clomid-50mg-–-Pharmaqo-Labs.jpeg",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Clomid-50mg-–-Pharmaqo-Labs.jpeg"
+      ],
+      "source_id": "874",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "",
+      "description_html": "<table>\n<tbody>\n<tr>\n<td><strong>Active Ingredient&nbsp;</strong></td>\n<td>Clomifene Citrate or Clomiphene Citrate</td>\n</tr>\n<tr>\n<td><strong>Dosage</strong></td>\n<td>Depend on age</td>\n</tr>\n<tr>\n<td><strong>Price</strong></td>\n<td>£35.10</td>\n</tr>\n<tr>\n<td><strong>Manufacturer</strong></td>\n<td><a href=\"https://onlineuksteroidshop.com/product-brand/pharmaqo-labs/\">Pharmaqo Labs</a></td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Active Ingredient",
+          "value": "Clomifene Citrate or Clomiphene Citrate"
+        },
+        {
+          "key": "Dosage",
+          "value": "Depend on age"
+        },
+        {
+          "key": "Price",
+          "value": "£35.10"
+        },
+        {
+          "key": "Manufacturer",
+          "value": "Pharmaqo Labs"
+        }
+      ],
+      "related_product_slugs": [
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "dianabol-10mg-pharmaqo-labs",
+        "tamoxifen-nolvadex-20mg-pharmaqo-labs",
+        "dianabol-proper-labs-100tabs-25mg",
+        "dianabol-10mg-proper-labs",
+        "pct-tabs-pharmaqo-labs-60tab100mg"
+      ],
+      "scraped_at": "2026-10-30T23:50:07.190Z"
+    },
+    {
+      "slug": "trt-formula-pharmaqo-labs-200-5mg",
+      "url": "https://supremesteroids.co.uk/product/trt-formula-pharmaqo-labs-200-5mg",
+      "title": "TRT Formula – PharmaQo Labs [200.5mg]",
+      "price_gbp": 3890,
+      "price_raw": "£38.90\n                                £36.90\n                                -5%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/TRT-Formula-–-PharmaQo-Labs-200.5mg.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/TRT-Formula-–-PharmaQo-Labs-200.5mg.webp"
+      ],
+      "source_id": "951",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "testosterone-gel-5g-x14"
+      ],
+      "scraped_at": "2026-10-30T23:50:07.170Z"
+    },
+    {
+      "slug": "trenbolone-aq-50-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/trenbolone-aq-50-pharmaqo-labs",
+      "title": "TRENBOLONE-AQ 50 PharmaQo Labs",
+      "price_gbp": 4890,
+      "price_raw": "£48.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/TRENBOLONE-AQ-50-PharmaQo-Labs.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/TRENBOLONE-AQ-50-PharmaQo-Labs.webp"
+      ],
+      "source_id": "984",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "<div dir=\"auto\">TRENBOLONE BASE</div>\n<div dir=\"auto\"><strong>WATER</strong></div>\n<div dir=\"auto\">50MG/ML</div>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:07.281Z"
+    },
+    {
+      "slug": "dhb-1-testosterone-cypionate-test-cyp-dhb-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/dhb-1-testosterone-cypionate-test-cyp-dhb-pharmaqo-labs",
+      "title": "DHB 1-Testosterone Cypionate (Test Cyp – DHB) – PharmaQo Labs",
+      "price_gbp": 4900,
+      "price_raw": "£49.00",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Primobolan-Depot-–-Pharmaqo-Labs-2.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Primobolan-Depot-–-Pharmaqo-Labs-2.webp"
+      ],
+      "source_id": "868",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "<table>\n<tbody>\n<tr>\n<td><strong>Packaging</strong></td>\n<td>Available in glass bottles</td>\n</tr>\n<tr>\n<td><strong>Used for</strong></td>\n<td>Treat symptoms of hypogonadism in males</td>\n</tr>\n<tr>\n<td><strong>Storage</strong></td>\n<td>Store at 20° to 25°C (68° to 77°F)</td>\n</tr>\n<tr>\n<td><strong>Manufacturer Information</strong></td>\n<td><a href=\"https://onlineuksteroidshop.com/product-brand/pharmaqo-labs/\">Pharmaqo Labs</a></td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Packaging",
+          "value": "Available in glass bottles"
+        },
+        {
+          "key": "Used for",
+          "value": "Treat symptoms of hypogonadism in males"
+        },
+        {
+          "key": "Storage",
+          "value": "Store at 20° to 25°C (68° to 77°F)"
+        },
+        {
+          "key": "Manufacturer Information",
+          "value": "Pharmaqo Labs"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "testosterone-gel-5g-x14"
+      ],
+      "scraped_at": "2026-10-30T23:50:07.345Z"
+    },
+    {
+      "slug": "superdrol-10mg-100-tabs-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/superdrol-10mg-100-tabs-pharmaqo-labs",
+      "title": "Superdrol 10mg / 100 tabs – PharmaQo Labs",
+      "price_gbp": 5390,
+      "price_raw": "£53.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Superdrol-10mg-100-tabs-PharmaQo-Labs-1.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Superdrol-10mg-100-tabs-PharmaQo-Labs-1.webp"
+      ],
+      "source_id": "962",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "",
+      "description_html": "",
+      "specs": [],
+      "related_product_slugs": [
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "dianabol-10mg-pharmaqo-labs",
+        "tamoxifen-nolvadex-20mg-pharmaqo-labs",
+        "dianabol-proper-labs-100tabs-25mg",
+        "dianabol-10mg-proper-labs",
+        "intex-pharma-viagra-50mg-x-25-tabs"
+      ],
+      "scraped_at": "2026-10-30T23:50:08.541Z"
+    },
+    {
+      "slug": "primobol-5mg-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/primobol-5mg-pharmaqo-labs",
+      "title": "Primobol 5mg – PharmaQo Labs",
+      "price_gbp": 4290,
+      "price_raw": "£42.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/primobol-5mg-pharmaqo-labs-1.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/primobol-5mg-pharmaqo-labs-1.webp"
+      ],
+      "source_id": "907",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "Earn up to 86 points.",
+      "description_html": "<div class=\"woocommerce-product-details__short-description\">\n<table>\n<tbody>\n<tr>\n<td><strong>Aspect</strong></td>\n<td><strong>Details</strong></td>\n</tr>\n<tr>\n<td><strong>Chemical Name</strong></td>\n<td>Methenolone Acetate</td>\n</tr>\n<tr>\n<td><strong>Common Use</strong></td>\n<td>Cutting cycles, muscle preservation, fat loss</td>\n</tr>\n<tr>\n<td><strong>Form</strong></td>\n<td>Oral tablets (5 mg per tablet)</td>\n</tr>\n<tr>\n<td><strong>Benefits</strong></td>\n<td>Muscle retention, fat loss, mild side effects, strength gains</td>\n</tr>\n<tr>\n<td><strong>Dosage</strong></td>\n<td>Typically, 5mg to 50mg per day (adjusted based on experience)</td>\n</tr>\n<tr>\n<td><strong>Cycle Length</strong></td>\n<td>6 to 8 weeks</td>\n</tr>\n<tr>\n<td><strong>Target Users</strong></td>\n<td>Both beginners and experienced bodybuilders</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p><span class=\"wlr-product-message\">Earn up to 86 points.</span></p>",
+      "specs": [
+        {
+          "key": "Aspect",
+          "value": "Details"
+        },
+        {
+          "key": "Chemical Name",
+          "value": "Methenolone Acetate"
+        },
+        {
+          "key": "Common Use",
+          "value": "Cutting cycles, muscle preservation, fat loss"
+        },
+        {
+          "key": "Form",
+          "value": "Oral tablets (5 mg per tablet)"
+        },
+        {
+          "key": "Benefits",
+          "value": "Muscle retention, fat loss, mild side effects, strength gains"
+        },
+        {
+          "key": "Dosage",
+          "value": "Typically, 5mg to 50mg per day (adjusted based on experience)"
+        },
+        {
+          "key": "Cycle Length",
+          "value": "6 to 8 weeks"
+        },
+        {
+          "key": "Target Users",
+          "value": "Both beginners and experienced bodybuilders"
+        }
+      ],
+      "related_product_slugs": [
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "dianabol-10mg-pharmaqo-labs",
+        "tamoxifen-nolvadex-20mg-pharmaqo-labs",
+        "dianabol-proper-labs-100tabs-25mg",
+        "dianabol-10mg-proper-labs",
+        "intex-pharma-viagra-50mg-x-25-tabs"
+      ],
+      "scraped_at": "2026-10-30T23:50:08.801Z"
+    },
+    {
+      "slug": "masteron-drostanolone-propionate-100mg-pharmaqo-labs-amps",
+      "url": "https://supremesteroids.co.uk/product/masteron-drostanolone-propionate-100mg-pharmaqo-labs-amps",
+      "title": "Masteron – Drostanolone Propionate 100mg – PharmaQo Labs [Amps]",
+      "price_gbp": 5000,
+      "price_raw": "£50.00\n                                £39.90\n                                -20%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Masteron-–-Drostanolone-Propionate-100mg-–-PharmaQo-Labs-Amps-.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Masteron-–-Drostanolone-Propionate-100mg-–-PharmaQo-Labs-Amps-.webp"
+      ],
+      "source_id": "972",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "<table>\n<tbody>\n<tr>\n<td><strong>Characteristic</strong></td>\n<td><strong>Details</strong></td>\n</tr>\n<tr>\n<td>Active Ingredient</td>\n<td>Drostanolone Propionate</td>\n</tr>\n<tr>\n<td>Dosage Strength</td>\n<td>100mg per mL</td>\n</tr>\n<tr>\n<td>Half-life</td>\n<td>~2 days</td>\n</tr>\n<tr>\n<td>Injection Frequency</td>\n<td>Every other day (EOD)</td>\n</tr>\n<tr>\n<td>Form</td>\n<td>Sterile, oil-based injectable</td>\n</tr>\n<tr>\n<td>Pack Contents</td>\n<td>10 ampoules × 1mL each</td>\n</tr>\n<tr>\n<td>Estrogenic Activity</td>\n<td>None</td>\n</tr>\n<tr>\n<td>Androgenic Activity</td>\n<td>High (DHT-derived)</td>\n</tr>\n<tr>\n<td>Liver Toxicity</td>\n<td>Negligible</td>\n</tr>\n<tr>\n<td>Manufacturer Grade</td>\n<td>Pharmaceutical/Research Use</td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Characteristic",
+          "value": "Details"
+        },
+        {
+          "key": "Active Ingredient",
+          "value": "Drostanolone Propionate"
+        },
+        {
+          "key": "Dosage Strength",
+          "value": "100mg per mL"
+        },
+        {
+          "key": "Half-life",
+          "value": "~2 days"
+        },
+        {
+          "key": "Injection Frequency",
+          "value": "Every other day (EOD)"
+        },
+        {
+          "key": "Form",
+          "value": "Sterile, oil-based injectable"
+        },
+        {
+          "key": "Pack Contents",
+          "value": "10 ampoules × 1mL each"
+        },
+        {
+          "key": "Estrogenic Activity",
+          "value": "None"
+        },
+        {
+          "key": "Androgenic Activity",
+          "value": "High (DHT-derived)"
+        },
+        {
+          "key": "Liver Toxicity",
+          "value": "Negligible"
+        },
+        {
+          "key": "Manufacturer Grade",
+          "value": "Pharmaceutical/Research Use"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:08.810Z"
+    },
+    {
+      "slug": "mt-2-melanotan-10mg-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/mt-2-melanotan-10mg-pharmaqo-labs",
+      "title": "MT-2 MELANOTAN 10mg – PharmaQo Labs",
+      "price_gbp": 3590,
+      "price_raw": "£35.90\n                                £28.90\n                                -19%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/MT-2-MELANOTAN-10mg-–-PharmaQo-Labs.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/MT-2-MELANOTAN-10mg-–-PharmaQo-Labs.webp"
+      ],
+      "source_id": "947",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "MELANOTAN-21 VIAL X 10MG MT-2Sterile, Non-Pyrogenic, Multi Dose VialBrand PharmaQo Labs",
+      "description_html": "<p>MELANOTAN-2<br>1 VIAL X 10MG MT-2<br>Sterile, Non-Pyrogenic, Multi Dose Vial<br>Brand PharmaQo Labs</p>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:08.675Z"
+    },
+    {
+      "slug": "drostanolone-e-200mg-pharmaqo-labs-amps",
+      "url": "https://supremesteroids.co.uk/product/drostanolone-e-200mg-pharmaqo-labs-amps",
+      "title": "Drostanolone E 200mg – PharmaQo Labs [Amps]",
+      "price_gbp": 4190,
+      "price_raw": "£41.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Drostanolone-E-200mg-–-PharmaQo-Labs-Amps.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Drostanolone-E-200mg-–-PharmaQo-Labs-Amps.webp"
+      ],
+      "source_id": "974",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:08.653Z"
+    },
+    {
+      "slug": "testoprop-100-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/testoprop-100-pharmaqo-labs",
+      "title": "TestoProp 100 – Pharmaqo Labs",
+      "price_gbp": 3290,
+      "price_raw": "£32.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/TestoProp-100-–-Pharmaqo-Labs-.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/TestoProp-100-–-Pharmaqo-Labs-.webp"
+      ],
+      "source_id": "905",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Testoprop 100 (Testosterone Propionate) is a fast-acting anabolic steroid that promotes rapid muscle growth, strength gains, and enhanced athletic performance. Ideal for both bulking and cutting cycles.",
+      "description_html": "<div class=\"woocommerce-product-details__short-description\">\n<p data-start=\"0\" data-end=\"229\">Testoprop 100 (Testosterone Propionate) is a fast-acting anabolic steroid that promotes rapid muscle growth, strength gains, and enhanced athletic performance. Ideal for both bulking and cutting cycles.</p>\n</div>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:10.027Z"
+    },
+    {
+      "slug": "eq-tren-400mg-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/eq-tren-400mg-pharmaqo-labs",
+      "title": "EQ-TREN 400mg PharmaQo Labs",
+      "price_gbp": 6000,
+      "price_raw": "£60.00",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/EQ-TREN-400-510x510.jpg.webp",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/EQ-TREN-400-510x510.jpg.webp"],
+      "source_id": "965",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "<table>\n<tbody>\n<tr>\n<td><strong>Product Name</strong></td>\n<td>EQ-TREN 400mg</td>\n</tr>\n<tr>\n<td><strong>Main Compounds</strong></td>\n<td>200mg Boldenone Undecylenate + 200mg Trenbolone Enanthate</td>\n</tr>\n<tr>\n<td><strong>Anabolic/Androgenic Ratio</strong></td>\n<td>High anabolic, moderate-to-high androgenic activity</td>\n</tr>\n<tr>\n<td><strong>Administration</strong></td>\n<td>Intramuscular injection</td>\n</tr>\n<tr>\n<td><strong>Cycle Length</strong></td>\n<td>8–12 weeks</td>\n</tr>\n<tr>\n<td><strong>Common Stack Options</strong></td>\n<td>Testosterone Enanthate, Masteron, Anavar</td>\n</tr>\n<tr>\n<td><strong>Purpose</strong></td>\n<td>Lean mass gains, strength increase, improved endurance</td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Product Name",
+          "value": "EQ-TREN 400mg"
+        },
+        {
+          "key": "Main Compounds",
+          "value": "200mg Boldenone Undecylenate + 200mg Trenbolone Enanthate"
+        },
+        {
+          "key": "Anabolic/Androgenic Ratio",
+          "value": "High anabolic, moderate-to-high androgenic activity"
+        },
+        {
+          "key": "Administration",
+          "value": "Intramuscular injection"
+        },
+        {
+          "key": "Cycle Length",
+          "value": "8–12 weeks"
+        },
+        {
+          "key": "Common Stack Options",
+          "value": "Testosterone Enanthate, Masteron, Anavar"
+        },
+        {
+          "key": "Purpose",
+          "value": "Lean mass gains, strength increase, improved endurance"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:10.165Z"
+    },
+    {
+      "slug": "mk677-25mg-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/mk677-25mg-pharmaqo-labs",
+      "title": "MK677 25MG – PHARMAQO LABS",
+      "price_gbp": 7590,
+      "price_raw": "£75.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/MK677-PHARMAQO-LABS-60CAPS25MG-.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/MK677-PHARMAQO-LABS-60CAPS25MG-.webp"
+      ],
+      "source_id": "885",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "Earn up to 152 points.",
+      "description_html": "<div class=\"woocommerce-product-details__short-description\">\n<table>\n<thead>\n<tr>\n<th><strong>Product Name</strong></th>\n<th><strong>MK-677 (Ibutamoren) 25MG</strong></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Brand</strong></td>\n<td><a href=\"https://onlineuksteroidshop.com/product-brand/pharmaqo-labs/\">Pharmaqo Labs</a></td>\n</tr>\n<tr>\n<td><strong>Concentration</strong></td>\n<td>25MG per capsule</td>\n</tr>\n<tr>\n<td><strong>Form</strong></td>\n<td>Oral capsules</td>\n</tr>\n<tr>\n<td><strong>Primary Use</strong></td>\n<td>Muscle growth, fat loss, recovery, HGH stimulation</td>\n</tr>\n<tr>\n<td><strong>Cycle Duration</strong></td>\n<td>12-16 weeks</td>\n</tr>\n<tr>\n<td><strong>Recommended Dosage</strong></td>\n<td>10-25mg per day</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p><span class=\"wlr-product-message\">Earn up to 152 points.</span></p>",
+      "specs": [
+        {
+          "key": "Brand",
+          "value": "Pharmaqo Labs"
+        },
+        {
+          "key": "Concentration",
+          "value": "25MG per capsule"
+        },
+        {
+          "key": "Form",
+          "value": "Oral capsules"
+        },
+        {
+          "key": "Primary Use",
+          "value": "Muscle growth, fat loss, recovery, HGH stimulation"
+        },
+        {
+          "key": "Cycle Duration",
+          "value": "12-16 weeks"
+        },
+        {
+          "key": "Recommended Dosage",
+          "value": "10-25mg per day"
+        }
+      ],
+      "related_product_slugs": [
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "dianabol-10mg-pharmaqo-labs",
+        "tamoxifen-nolvadex-20mg-pharmaqo-labs",
+        "dianabol-proper-labs-100tabs-25mg",
+        "dianabol-10mg-proper-labs",
+        "intex-pharma-viagra-50mg-x-25-tabs"
+      ],
+      "scraped_at": "2026-10-30T23:50:10.263Z"
+    },
+    {
+      "slug": "xxx-tabs-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/xxx-tabs-pharmaqo-labs",
+      "title": "XXX Tabs – PharmaQo Labs",
+      "price_gbp": 5400,
+      "price_raw": "£54.00",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/XXX-pharmawo.webp",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/XXX-pharmawo.webp"],
+      "source_id": "980",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "",
+      "description_html": "",
+      "specs": [],
+      "related_product_slugs": [
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "dianabol-10mg-pharmaqo-labs",
+        "tamoxifen-nolvadex-20mg-pharmaqo-labs",
+        "dianabol-proper-labs-100tabs-25mg",
+        "dianabol-10mg-proper-labs",
+        "intex-pharma-viagra-50mg-x-25-tabs"
+      ],
+      "scraped_at": "2026-10-30T23:50:10.170Z"
+    },
+    {
+      "slug": "bpc-157-pharmaqo-labs-5mg",
+      "url": "https://supremesteroids.co.uk/product/bpc-157-pharmaqo-labs-5mg",
+      "title": "BPC-157 – PharmaQo Labs [5mg]",
+      "price_gbp": 4890,
+      "price_raw": "£48.90\n                                £44.00\n                                -10%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/BPC-157-–-PharmaQo-Labs.webp",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/BPC-157-–-PharmaQo-Labs.webp"],
+      "source_id": "949",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "1 VIAL X 5MG BPC-157",
+      "description_html": "<div dir=\"auto\">\n<p>1 VIAL X 5MG BPC-157</p>\n</div>\n<div dir=\"auto\">\n<p>Sterile, Non-Pyrogenic, Multi-Dose Vial</p>\n</div>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:10.292Z"
+    },
+    {
+      "slug": "drostanolone-e-100mg-pharmaqo",
+      "url": "https://supremesteroids.co.uk/product/drostanolone-e-100mg-pharmaqo",
+      "title": "Drostanolone P 100mg – PharmaQo Labs [Amps]",
+      "price_gbp": 5000,
+      "price_raw": "£50.00\n                                £39.90\n                                -20%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Dros-P-5-700x700.webp",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/Dros-P-5-700x700.webp"],
+      "source_id": "1106",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Active substance: Drostanolone Propionate (Masteron Prop)10 Ampoules, each containing 1ml solution (100mg per 1 ml)Intramuscular Use onlyManufacturer: PharmaQo Labs",
+      "description_html": "<p>Active substance:&nbsp;<strong>Drostanolone Propionate (Masteron Prop)</strong><br><strong>10 Ampoules</strong>, each containing&nbsp;<strong>1ml solution</strong>&nbsp;(<strong>100mg per 1 ml</strong>)<br><strong>Intramuscular</strong>&nbsp;Use only<br>Manufacturer:&nbsp;<strong>PharmaQo&nbsp;Labs</strong></p>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:11.608Z"
+    },
+    {
+      "slug": "super-lean-tab-pharmaqo-labs-60tabs-100mg",
+      "url": "https://supremesteroids.co.uk/product/super-lean-tab-pharmaqo-labs-60tabs-100mg",
+      "title": "Super Lean Tab – Pharmaqo Labs [60tabs/100mg]",
+      "price_gbp": 7991,
+      "price_raw": "£79.90\n                                £73.90\n                                -8%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Super-Lean-Tab-–-Pharmaqo-Labs.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Super-Lean-Tab-–-Pharmaqo-Labs.webp"
+      ],
+      "source_id": "946",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "Turinabol 33mg",
+      "description_html": "<p>Turinabol 33mg</p>\n<p>Stanozolol 33mg</p>\n<p>Oxandrolone 33mg<br>Methyl Tren 1mg</p>\n<p>Packaging: 100mg x 60 Tabs</p>",
+      "specs": [],
+      "related_product_slugs": [
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "dianabol-10mg-pharmaqo-labs",
+        "tamoxifen-nolvadex-20mg-pharmaqo-labs",
+        "dianabol-proper-labs-100tabs-25mg",
+        "dianabol-10mg-proper-labs",
+        "intex-pharma-viagra-50mg-x-25-tabs"
+      ],
+      "scraped_at": "2026-10-30T23:50:11.770Z"
+    },
+    {
+      "slug": "masteron-p-100-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/masteron-p-100-pharmaqo-labs",
+      "title": "Masteron-P 100 – Pharmaqo Labs",
+      "price_gbp": 3990,
+      "price_raw": "£39.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Masteron-P-100-–-Pharmaqo-Labs.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Masteron-P-100-–-Pharmaqo-Labs.webp"
+      ],
+      "source_id": "986",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "API:",
+      "description_html": "<p>API:</p>\n<p>Drostanolone Propionate<br>100 Mg/ml</p>\n<p>While you may notice a few side effects with this one like increased aggression or acne, Masterone P-100 has some powerful effects. It has an active half-life of two to three days, and most take it at a rate of 200 – 300 mg per week over the course of twelve weeks.</p>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:11.623Z"
+    },
+    {
+      "slug": "trenbolone-e-200mg-pharmaqo-labs-amps",
+      "url": "https://supremesteroids.co.uk/product/trenbolone-e-200mg-pharmaqo-labs-amps",
+      "title": "Trenbolone E 200mg – PharmaQo Labs [Amps]",
+      "price_gbp": 6591,
+      "price_raw": "£65.90\n                                £58.90\n                                -11%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Trenbolone-E-200mg-–-PharmaQo-Labs-Amps.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Trenbolone-E-200mg-–-PharmaQo-Labs-Amps.webp"
+      ],
+      "source_id": "958",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Active substance: Trenbolone Enanthate10 Ampoules, each containing 1ml solution (200mg per 1 ml)Intramuscular Use onlyManufacturer: PharmaQo Labs",
+      "description_html": "<p>Active substance:&nbsp;<strong>Trenbolone Enanthate</strong><br><strong>10 Ampoules</strong>, each containing&nbsp;<strong>1ml solution</strong>&nbsp;(<strong>200mg per 1 ml</strong>)<br><strong>Intramuscular</strong>&nbsp;Use only<br>Manufacturer:&nbsp;<strong>PharmaQo&nbsp;Labs</strong></p>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:11.784Z"
+    },
+    {
+      "slug": "nandrolone-d-300mg-pharmaqo-labs-amps",
+      "url": "https://supremesteroids.co.uk/product/nandrolone-d-300mg-pharmaqo-labs-amps",
+      "title": "Nandrolone D 300mg – PharmaQo Labs [Amps]",
+      "price_gbp": 4890,
+      "price_raw": "£48.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Nandrolone-D-300mg-–-PharmaQo-Labs-Amps.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Nandrolone-D-300mg-–-PharmaQo-Labs-Amps.webp"
+      ],
+      "source_id": "985",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:11.506Z"
+    },
+    {
+      "slug": "ostarine-mk2866-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/ostarine-mk2866-pharmaqo-labs",
+      "title": "OSTARINE MK2866 – PHARMAQO LABS",
+      "price_gbp": 4890,
+      "price_raw": "£48.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/OSTARINE-MK2866-PHARMAQO-LABS.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/OSTARINE-MK2866-PHARMAQO-LABS.webp"
+      ],
+      "source_id": "938",
+      "category_breadcrumb": ["Sarms"],
+      "short_description": "Features",
+      "description_html": "<div dir=\"ltr\" align=\"left\">\n<table style=\"border-collapse: collapse; border-width: 1px;\" border=\"1\"><colgroup><col width=\"197\"><col width=\"396\"></colgroup>\n<tbody>\n<tr>\n<td style=\"border-width: 1px; padding: 4px;\">\n<p dir=\"ltr\"><strong>Features</strong></p>\n</td>\n<td style=\"border-width: 1px; padding: 4px;\">\n<p dir=\"ltr\"><strong>Details</strong></p>\n</td>\n</tr>\n<tr>\n<td style=\"border-width: 1px; padding: 4px;\">\n<p dir=\"ltr\">Product Name</p>\n</td>\n<td style=\"border-width: 1px; padding: 4px;\">\n<p dir=\"ltr\">OSTARINE MK2866</p>\n</td>\n</tr>\n<tr>\n<td style=\"border-width: 1px; padding: 4px;\">\n<p dir=\"ltr\">Primary Use</p>\n</td>\n<td style=\"border-width: 1px; padding: 4px;\">\n<p dir=\"ltr\">Lean muscle growth, fat loss, joint healing</p>\n</td>\n</tr>\n<tr>\n<td style=\"border-width: 1px; padding: 4px;\">\n<p dir=\"ltr\">Mechanism</p>\n</td>\n<td style=\"border-width: 1px; padding: 4px;\">\n<p dir=\"ltr\">Mimics the effect of a naturally occurring hormone in your body.&nbsp;</p>\n</td>\n</tr>\n<tr>\n<td style=\"border-width: 1px; padding: 4px;\">\n<p dir=\"ltr\">Dosage</p>\n</td>\n<td style=\"border-width: 1px; padding: 4px;\">\n<p dir=\"ltr\">10-30mg per day</p>\n</td>\n</tr>\n<tr>\n<td style=\"border-width: 1px; padding: 4px;\">\n<p dir=\"ltr\">Form&nbsp;</p>\n</td>\n<td style=\"border-width: 1px; padding: 4px;\">\n<p dir=\"ltr\">Tablets</p>\n</td>\n</tr>\n<tr>\n<td style=\"border-width: 1px; padding: 4px;\">\n<p dir=\"ltr\">Benefits</p>\n</td>\n<td style=\"border-width: 1px; padding: 4px;\">\n<p dir=\"ltr\">Muscle Growth, Fat Loss and Recovery</p>\n<div dir=\"ltr\" align=\"left\">\n<table><colgroup><col width=\"2\"></colgroup>\n<tbody>\n<tr>\n<td>&nbsp;</td>\n</tr>\n</tbody>\n</table>\n</div>\n<br>\n<div dir=\"ltr\" align=\"left\">\n<table><colgroup><col width=\"2\"></colgroup>\n<tbody>\n<tr>\n<td>&nbsp;</td>\n</tr>\n</tbody>\n</table>\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"border-width: 1px; padding: 4px;\">\n<p dir=\"ltr\">Manufacturer Information</p>\n</td>\n<td style=\"border-width: 1px; padding: 4px;\">\n<p dir=\"ltr\"><a href=\"../../../product-brand/pharmaqo-labs\">PharmaQo Labs</a></p>\n</td>\n</tr>\n<tr>\n<td style=\"border-width: 1px; padding: 4px;\">\n<p dir=\"ltr\">Cycle Duration</p>\n</td>\n<td style=\"border-width: 1px; padding: 4px;\">\n<p dir=\"ltr\">8 to 12 weeks</p>\n</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>Earn up to 98 points.</p>",
+      "specs": [
+        {
+          "key": "Features",
+          "value": "Details"
+        },
+        {
+          "key": "Product Name",
+          "value": "OSTARINE MK2866"
+        },
+        {
+          "key": "Primary Use",
+          "value": "Lean muscle growth, fat loss, joint healing"
+        },
+        {
+          "key": "Mechanism",
+          "value": "Mimics the effect of a naturally occurring hormone in your body."
+        },
+        {
+          "key": "Dosage",
+          "value": "10-30mg per day"
+        },
+        {
+          "key": "Form",
+          "value": "Tablets"
+        },
+        {
+          "key": "Benefits",
+          "value": "Muscle Growth, Fat Loss and Recovery"
+        },
+        {
+          "key": "Manufacturer Information",
+          "value": "PharmaQo Labs"
+        },
+        {
+          "key": "Cycle Duration",
+          "value": "8 to 12 weeks"
+        }
+      ],
+      "related_product_slugs": [
+        "qomatropin-hgh-100iu-pharmaqo-labs",
+        "rad-140-20mg-pharmaqo-labs",
+        "intexpharma-cardarine-gsk-516",
+        "intex-pharma-bacteriostatic-water-10ml",
+        "yk11-10mg",
+        "yk11-5mg-pharmaqo-labs",
+        "stenabolic-sr-9009-10mg",
+        "sr-9009-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:13.094Z"
+    },
+    {
+      "slug": "winstrol-100-inject-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/winstrol-100-inject-pharmaqo-labs",
+      "title": "Winstrol 100 (Inject.) – Pharmaqo Labs",
+      "price_gbp": 4290,
+      "price_raw": "£42.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Winstrol-100-Inject.-–-Pharmaqo-Labs.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Winstrol-100-Inject.-–-Pharmaqo-Labs.webp"
+      ],
+      "source_id": "955",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Injectable Stanazolol/Winstrol – Water BaseVial = 10ml1ml = 100mg",
+      "description_html": "<p>Injectable Stanazolol/Winstrol – Water Base<br>Vial = 10ml<br>1ml = 100mg</p>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:13.220Z"
+    },
+    {
+      "slug": "testosterone-c-200mg-pharmaqo-labs-amps",
+      "url": "https://supremesteroids.co.uk/product/testosterone-c-200mg-pharmaqo-labs-amps",
+      "title": "Testosterone C 200mg – PharmaQo Labs [Amps]",
+      "price_gbp": 4890,
+      "price_raw": "£48.90\n                                £41.90\n                                -14%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Testosterone-C-200mg-–-PharmaQo-Labs-Amps.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Testosterone-C-200mg-–-PharmaQo-Labs-Amps.webp"
+      ],
+      "source_id": "957",
+      "category_breadcrumb": ["Testosterone"],
+      "short_description": "Active substance: Testosterone Cypionate10 Ampoules, each containing 1ml solution (200mg per 1 ml)Intramuscular Use onlyManufacturer: PharmaQo Labs",
+      "description_html": "<p>Active substance:&nbsp;<strong>Testosterone Cypionate</strong><br><strong>10 Ampoules</strong>, each containing&nbsp;<strong>1ml solution</strong>&nbsp;(2<strong>00mg per 1 ml</strong>)<br><strong>Intramuscular</strong>&nbsp;Use only<br>Manufacturer:&nbsp;<strong>PharmaQo&nbsp;Labs</strong></p>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "testosterone-gel-5g-x14",
+        "testosterone-mix3-400-proper-labs",
+        "hemi-pharma-test-enanthate-300",
+        "intex-pharma-te-300-testosterone-enanthate-test-e",
+        "testosterone-propionate-100-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:13.137Z"
+    },
+    {
+      "slug": "eq-test-500mg-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/eq-test-500mg-pharmaqo-labs",
+      "title": "EQ-Test 500mg – PharmaQo Labs",
+      "price_gbp": 7600,
+      "price_raw": "£76.00",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/EQ-Test-500mg-–-PharmaQo-Labs--1.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/EQ-Test-500mg-–-PharmaQo-Labs--1.webp"
+      ],
+      "source_id": "981",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "<div class=\"woocommerce-product-details__short-description\">\n<table>\n<tbody>\n<tr>\n<td>Product Name</td>\n<td>EQ-Test 500mg</td>\n</tr>\n<tr>\n<td>Active Ingredients</td>\n<td>Boldenone Undecylenate (200mg) + Testosterone Enanthate (300mg)</td>\n</tr>\n<tr>\n<td>Total Strength</td>\n<td>500mg per ml</td>\n</tr>\n<tr>\n<td>Form</td>\n<td>Injectable oil-based solution</td>\n</tr>\n<tr>\n<td>Administration Route</td>\n<td>Intramuscular injection</td>\n</tr>\n<tr>\n<td>Esters Used</td>\n<td>Long-acting (Undecylenate and Enanthate)</td>\n</tr>\n<tr>\n<td>Purpose</td>\n<td>Bulking, strength, endurance, recovery</td>\n</tr>\n<tr>\n<td>User Level</td>\n<td>Intermediate to advanced</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Product Name",
+          "value": "EQ-Test 500mg"
+        },
+        {
+          "key": "Active Ingredients",
+          "value": "Boldenone Undecylenate (200mg) + Testosterone Enanthate (300mg)"
+        },
+        {
+          "key": "Total Strength",
+          "value": "500mg per ml"
+        },
+        {
+          "key": "Form",
+          "value": "Injectable oil-based solution"
+        },
+        {
+          "key": "Administration Route",
+          "value": "Intramuscular injection"
+        },
+        {
+          "key": "Esters Used",
+          "value": "Long-acting (Undecylenate and Enanthate)"
+        },
+        {
+          "key": "Purpose",
+          "value": "Bulking, strength, endurance, recovery"
+        },
+        {
+          "key": "User Level",
+          "value": "Intermediate to advanced"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:12.993Z"
+    },
+    {
+      "slug": "testosterone-p-100mg-pharmaqo-labs-amps",
+      "url": "https://supremesteroids.co.uk/product/testosterone-p-100mg-pharmaqo-labs-amps",
+      "title": "Testosterone P 100mg – PharmaQo Labs [Amps]",
+      "price_gbp": 3290,
+      "price_raw": "£32.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Testosterone-P-100mg-–-PharmaQo-Labs-Amps.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Testosterone-P-100mg-–-PharmaQo-Labs-Amps.webp"
+      ],
+      "source_id": "967",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:13.247Z"
+    },
+    {
+      "slug": "tadalafil-pharmaqo-labs-50tab20mg",
+      "url": "https://supremesteroids.co.uk/product/tadalafil-pharmaqo-labs-50tab20mg",
+      "title": "Tadalafil – Pharmaqo Labs [50tab/20mg]",
+      "price_gbp": 4990,
+      "price_raw": "£49.90\n                                £44.90\n                                -10%",
+      "thumbnail": "https://supremestd.b-cdn.net/files/Tadalafil-Pharmaqolabs.webp",
+      "images": ["https://supremestd.b-cdn.net/files/Tadalafil-Pharmaqolabs.webp"],
+      "source_id": "1782",
+      "category_breadcrumb": ["Oral Steroids"],
+      "short_description": "",
+      "description_html": "",
+      "specs": [],
+      "related_product_slugs": [
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "clenbuterol-pharmaqo-labs",
+        "dianabol-10mg-pharmaqo-labs",
+        "tamoxifen-nolvadex-20mg-pharmaqo-labs",
+        "dianabol-proper-labs-100tabs-25mg",
+        "dianabol-10mg-proper-labs",
+        "intex-pharma-viagra-50mg-x-25-tabs"
+      ],
+      "scraped_at": "2026-10-30T23:50:14.677Z"
+    },
+    {
+      "slug": "dianabolan-50-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/dianabolan-50-pharmaqo-labs",
+      "title": "Dianabolan 50 – Pharmaqo Labs",
+      "price_gbp": 4190,
+      "price_raw": "£41.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/dianabolan-50-1-1.webp",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/dianabolan-50-1-1.webp"],
+      "source_id": "925",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "<div class=\"woocommerce-product-details__short-description\">\n<table width=\"542\">\n<tbody>\n<tr>\n<td><strong>Product Name</strong></td>\n<td>Dianabolan 50</td>\n</tr>\n<tr>\n<td><strong>Active Ingredient</strong></td>\n<td>Metandienone, also known as methandienone or methandrostenolone</td>\n</tr>\n<tr>\n<td><strong>Dosage</strong></td>\n<td>50mg of Dbol each day (preferably when you eat) for a cycle of 4-6 weeks</td>\n</tr>\n<tr>\n<td><strong>Form</strong></td>\n<td>Injectable</td>\n</tr>\n<tr>\n<td><strong>Packaging</strong></td>\n<td>Available in glass bottles</td>\n</tr>\n<tr>\n<td><strong>Used for</strong></td>\n<td>Muscle regeneration process and muscular development</td>\n</tr>\n<tr>\n<td><strong>Storage</strong></td>\n<td>&nbsp;Room temperature (68°F to 77°F or 20°C to 25°C)</td>\n</tr>\n<tr>\n<td><strong>Manufacturer Information</strong></td>\n<td><a href=\"https://onlineuksteroidshop.com/product-brand/pharmaqo-labs/\">Pharmaqo Labs</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Product Name",
+          "value": "Dianabolan 50"
+        },
+        {
+          "key": "Active Ingredient",
+          "value": "Metandienone, also known as methandienone or methandrostenolone"
+        },
+        {
+          "key": "Dosage",
+          "value": "50mg of Dbol each day (preferably when you eat) for a cycle of 4-6 weeks"
+        },
+        {
+          "key": "Form",
+          "value": "Injectable"
+        },
+        {
+          "key": "Packaging",
+          "value": "Available in glass bottles"
+        },
+        {
+          "key": "Used for",
+          "value": "Muscle regeneration process and muscular development"
+        },
+        {
+          "key": "Storage",
+          "value": "Room temperature (68°F to 77°F or 20°C to 25°C)"
+        },
+        {
+          "key": "Manufacturer Information",
+          "value": "Pharmaqo Labs"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:14.446Z"
+    },
+    {
+      "slug": "ett-500-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/ett-500-pharmaqo-labs",
+      "title": "ETT-500 – PharmaQo Labs",
+      "price_gbp": 5890,
+      "price_raw": "£58.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/ETT-500-–-PharmaQo-Labs.webp",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/ETT-500-–-PharmaQo-Labs.webp"],
+      "source_id": "966",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:14.578Z"
+    },
+    {
+      "slug": "gw-501516-cardarine-20mg-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/gw-501516-cardarine-20mg-pharmaqo-labs",
+      "title": "GW 501516 Cardarine 20mg | Pharmaqo Labs",
+      "price_gbp": 6190,
+      "price_raw": "£61.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/GW-501516-Cardarine-20mg-Pharmaqo-Labs.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/GW-501516-Cardarine-20mg-Pharmaqo-Labs.webp"
+      ],
+      "source_id": "979",
+      "category_breadcrumb": ["Fat Burner"],
+      "short_description": "",
+      "description_html": "",
+      "specs": [],
+      "related_product_slugs": [
+        "clenbuterol-pharmaqo-labs",
+        "clenbuterol-proper-labs",
+        "intexpharma-retatrutide-prefilled-pen",
+        "buy-t3-proper-labs-online-uk",
+        "intex-pharma-tpm-400",
+        "salbutamol-4mg-proper-labs",
+        "buy-t3-pharmaqo-online-uk",
+        "hemi-pharma-clenbuterol"
+      ],
+      "scraped_at": "2026-10-30T23:50:14.594Z"
+    },
+    {
+      "slug": "trenbolone-acetate-100mg-pharmaqo-labs-amps",
+      "url": "https://supremesteroids.co.uk/product/trenbolone-acetate-100mg-pharmaqo-labs-amps",
+      "title": "Trenbolone Acetate 100mg – PharmaQo Labs [Amps]",
+      "price_gbp": 4790,
+      "price_raw": "£47.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Tren-A-5-1.webp",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/Tren-A-5-1.webp"],
+      "source_id": "932",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Purchase & earn 96 points!",
+      "description_html": "<table>\n<tbody>\n<tr>\n<td><strong>Brand</strong></td>\n<td>PharmaQo Labs</td>\n</tr>\n<tr>\n<td><strong>Compound</strong></td>\n<td>Trenbolone Acetate</td>\n</tr>\n<tr>\n<td><strong>Concentration</strong></td>\n<td>100mg/ml</td>\n</tr>\n<tr>\n<td><strong>Form</strong></td>\n<td>Ampoules</td>\n</tr>\n<tr>\n<td><strong>Packaging</strong></td>\n<td>[Number of amps per box]&nbsp;<em>(specify if known)</em></td>\n</tr>\n<tr>\n<td><strong>Administration</strong></td>\n<td>Intramuscular injection</td>\n</tr>\n<tr>\n<td><strong>Half-Life</strong></td>\n<td>Approximately 2–3 days</td>\n</tr>\n<tr>\n<td><strong>Recommended For</strong></td>\n<td>Advanced anabolic users</td>\n</tr>\n<tr>\n<td><strong>Classification</strong></td>\n<td>Anabolic Androgenic Steroid (AAS)</td>\n</tr>\n</tbody>\n</table>\n<p><span class=\"wlr-product-message\">Purchase &amp; earn 96 points!</span></p>\n<form class=\"cart\" action=\"https://onlineuksteroidshop.com/product/trenbolone-acetate-100mg-pharmaqo-labs-amps/\" enctype=\"multipart/form-data\" method=\"post\">\n<div class=\"quantity\">&nbsp;</div>\n</form>",
+      "specs": [
+        {
+          "key": "Brand",
+          "value": "PharmaQo Labs"
+        },
+        {
+          "key": "Compound",
+          "value": "Trenbolone Acetate"
+        },
+        {
+          "key": "Concentration",
+          "value": "100mg/ml"
+        },
+        {
+          "key": "Form",
+          "value": "Ampoules"
+        },
+        {
+          "key": "Packaging",
+          "value": "[Number of amps per box] (specify if known)"
+        },
+        {
+          "key": "Administration",
+          "value": "Intramuscular injection"
+        },
+        {
+          "key": "Half-Life",
+          "value": "Approximately 2–3 days"
+        },
+        {
+          "key": "Recommended For",
+          "value": "Advanced anabolic users"
+        },
+        {
+          "key": "Classification",
+          "value": "Anabolic Androgenic Steroid (AAS)"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:14.700Z"
+    },
+    {
+      "slug": "primobolan-methenolone-e-100mg-pharmaqo-labs-amps",
+      "url": "https://supremesteroids.co.uk/product/primobolan-methenolone-e-100mg-pharmaqo-labs-amps",
+      "title": "Primobolan Methenolone E 100mg Pharmaqo Labs [AMPS]",
+      "price_gbp": 6991,
+      "price_raw": "£69.90\n                                £67.90\n                                -3%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Methenolone-E-100mg-–-PharmaQo-Labs-Amps.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Methenolone-E-100mg-–-PharmaQo-Labs-Amps.webp"
+      ],
+      "source_id": "970",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Active substance: Methenolone Enanthate (Primobolan)10 Ampoules, each containing 1ml solution (100mg per 1 ml)Intramuscular Use onlyManufacturer: PharmaQo Labs",
+      "description_html": "<div class=\"woocommerce-product-details__short-description\">\n<p><strong>Active substance</strong>: Methenolone Enanthate (Primobolan)<br>10 Ampoules, each containing 1ml solution (100mg per 1 ml)<br>Intramuscular Use only<br><strong>Manufacturer</strong>: PharmaQo Labs</p>\n</div>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:16.045Z"
+    },
+    {
+      "slug": "testosterone-e-300mg-pharmaqo-labs-amps",
+      "url": "https://supremesteroids.co.uk/product/testosterone-e-300mg-pharmaqo-labs-amps",
+      "title": "Testosterone E 300mg – PharmaQo Labs [Amps]",
+      "price_gbp": 5900,
+      "price_raw": "£59.00",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Testosterone-E-300mg-–-PharmaQo-Labs.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Testosterone-E-300mg-–-PharmaQo-Labs.webp"
+      ],
+      "source_id": "935",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Active substance: Testosterone Enanthate",
+      "description_html": "<div class=\"woocommerce-product-details__short-description\">\n<p>Active substance: Testosterone Enanthate</p>\n<p>10 Ampoules, each containing 1ml solution (300mg per 1 ml)</p>\n<p>Intramuscular Use only</p>\n<p>Manufacturer: PharmaQo&nbsp;Labs</p>\n</div>\n<p><span class=\"wlr-product-message\">Purchase &amp; earn 98 points!</span></p>",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "testosterone-gel-5g-x14"
+      ],
+      "scraped_at": "2026-10-30T23:50:16.032Z"
+    },
+    {
+      "slug": "qomatropin-12mg-36iu-cartridge-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/qomatropin-12mg-36iu-cartridge-pharmaqo-labs",
+      "title": "Qomatropin 12mg 36iu Cartridge – Pharmaqo Labs",
+      "price_gbp": 9901,
+      "price_raw": "£99.00\n                                £78.90\n                                -20%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Qomatropin-12mg-36iu-Cartridge.webp",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/Qomatropin-12mg-36iu-Cartridge.webp"
+      ],
+      "source_id": "944",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "",
+      "description_html": "",
+      "specs": [],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:16.221Z"
+    },
+    {
+      "slug": "tb-500-pharmaqo-labs-10mg",
+      "url": "https://supremesteroids.co.uk/product/tb-500-pharmaqo-labs-10mg",
+      "title": "TB-500 – PharmaQo Labs [10mg]",
+      "price_gbp": 4890,
+      "price_raw": "£48.90\n                                £43.90\n                                -10%",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/TB-500 – PharmaQo Labs [10mg] (1).png",
+      "images": [
+        "https://supremestd.b-cdn.net/wp-content/uploads/TB-500 – PharmaQo Labs [10mg] (1).png"
+      ],
+      "source_id": "953",
+      "category_breadcrumb": ["Needles and Syringes"],
+      "short_description": "",
+      "description_html": "<div dir=\"auto\">1 VIAL X 10MG TB-500 (THYMOSIN BETA 4)</div>\n<div dir=\"auto\">Sterile, Non-Pyrogenic, Multi Dose Vial</div>",
+      "specs": [],
+      "related_product_slugs": [
+        "trenabolone-ace-pharmaqo-labs",
+        "intex-pharma-hcg-5000iu",
+        "nandrodec-300-pharmaqo-labs",
+        "intexpharma-retatrutide-prefilled-pen",
+        "npp-100-proper-labs",
+        "intex-pharma-human-growth-hormone-hgh-100iu-10-x-10ius-vials",
+        "tri-tren-pharmaqo-labs",
+        "intex-pharma-bacteriostatic-water-10ml"
+      ],
+      "scraped_at": "2026-10-30T23:50:15.919Z"
+    },
+    {
+      "slug": "sustanon-250-pharmaqo-labs-amps",
+      "url": "https://supremesteroids.co.uk/product/sustanon-250-pharmaqo-labs-amps",
+      "title": "Sustanon 250 – PharmaQo Labs [Amps]",
+      "price_gbp": 4490,
+      "price_raw": "£44.90",
+      "thumbnail": "https://supremestd.b-cdn.net/wp-content/uploads/Sus-5.webp",
+      "images": ["https://supremestd.b-cdn.net/wp-content/uploads/Sus-5.webp"],
+      "source_id": "996",
+      "category_breadcrumb": ["Sustanon"],
+      "short_description": "Active substance: Sustanon 250 – Blend10 Ampoules, each containing 1ml solution (250mg per 1 ml)Intramuscular Use onlyManufacturer: PharmaQo Labs",
+      "description_html": "<p>Active substance: Sustanon 250 – Blend<br>10 Ampoules, each containing 1ml solution (250mg per 1 ml)<br>Intramuscular Use only<br>Manufacturer: PharmaQo Labs</p>",
+      "specs": [],
+      "related_product_slugs": [
+        "trenabolone-ace-pharmaqo-labs",
+        "sustanon-250-pharmaqo-labs",
+        "nandrodec-300-pharmaqo-labs",
+        "npp-100-proper-labs",
+        "sustanon-250-beligas-pharmaceuticals",
+        "tri-tren-pharmaqo-labs",
+        "2ml-syringes-pack-of-10",
+        "3ml-syringes-pack-of-10"
+      ],
+      "scraped_at": "2026-10-30T23:50:16.184Z"
+    },
+    {
+      "slug": "primobolan175-pharmaqo-labs",
+      "url": "https://supremesteroids.co.uk/product/primobolan175-pharmaqo-labs",
+      "title": "Primobolan Depot 175 – Pharmaqo Labs",
+      "price_gbp": 8790,
+      "price_raw": "£87.90",
+      "thumbnail": "https://supremestd.b-cdn.net/files/b-primobolan-depot-175-3-1.webp",
+      "images": ["https://supremestd.b-cdn.net/files/b-primobolan-depot-175-3-1.webp"],
+      "source_id": "1145",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Vial = 10ml",
+      "description_html": "<table id=\"product-detail-table\" style=\"width: 39.7027%; border-collapse: collapse; border-width: 1.5px; border-spacing: 5px; height: 89px;\" border=\"1\">\n<tbody>\n<tr style=\"height: 88px;\">\n<td style=\"width: 64.5401%; border-width: 1.5px; padding: 15px;\">Methenolone Enanthate</td>\n<td style=\"width: 35.4599%; border-width: 1.5px; padding: 15px;\">175 Mg/ml</td>\n</tr>\n</tbody>\n</table>\n<p><br>Vial = 10ml</p>",
+      "specs": [
+        {
+          "key": "Methenolone Enanthate",
+          "value": "175 Mg/ml"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "testosterone-enanthate-300-proper-labs",
+        "testosterone-cypionate-200-proper-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs",
+        "nandrolone-decanoate-300-proper-labs"
+      ],
+      "scraped_at": "2026-10-30T23:50:17.402Z"
+    }
+  ]
+}

@@ -5,6 +5,18 @@ loadEnv(process.env.NODE_ENV || 'development', process.cwd())
 export default defineConfig({
   projectConfig: {
     databaseUrl: process.env.DATABASE_URL!,
+    databaseDriverOptions: {
+      connection: {
+        ssl: {
+          rejectUnauthorized: false,
+        },
+      },
+      pool: {
+        min: 0,
+        max: 5,
+        acquireTimeoutMillis: 30000,
+      },
+    },
     http: {
       storeCors: process.env.STORE_CORS || 'http://localhost:3000',
       adminCors: process.env.ADMIN_CORS || 'http://localhost:7001',
@@ -18,7 +30,15 @@ export default defineConfig({
   },
   modules: [
     {
-      resolve: '@medusajs/fulfillment-manual',
+      resolve: '@medusajs/medusa/fulfillment',
+      options: {
+        providers: [
+          {
+            resolve: '@medusajs/fulfillment-manual',
+            id: 'manual',
+          },
+        ],
+      },
     },
   ],
 })
