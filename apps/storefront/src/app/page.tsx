@@ -2,13 +2,12 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
-import { categories } from '@/lib/data'
-import { useCart } from '@/context/cart-context'
+import Image from 'next/image'
+import { categories, products, getProductsByCategory } from '@/lib/data'
+import ProductCard from '@/components/product-card'
 import { TubGraphic } from '@pharmaqo/ui'
 
 export default function HomePage() {
-  const { addItem } = useCart()
-
   // Calculator teaser state
   const [calcAge, setCalcAge] = useState<number>(28)
   const [calcWeight, setCalcWeight] = useState<number>(80)
@@ -39,52 +38,15 @@ export default function HomePage() {
   const [newsletterEmail, setNewsletterEmail] = useState('')
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false)
 
-  // 4 Featured Best Sellers
-  const bestSellers = [
-    {
-      id: 'prod_protein_01',
-      name: 'Whey Isolate 90',
-      note: '27 g protein per serving · Vanilla',
-      price: 3499,
-      perServing: '£1.16 per serving',
-      tubColor: '#2B3440',
-      categorySlug: 'protein',
-    },
-    {
-      id: 'prod_creatine_01',
-      name: 'Creatine Monohydrate Pure',
-      note: '5 g per serving · Creapure®',
-      price: 1499,
-      perServing: '£0.15 per serving',
-      tubColor: '#19C3A6',
-      categorySlug: 'creatine',
-    },
-    {
-      id: 'prod_vitamins_01',
-      name: 'Daily Multivitamin Elite',
-      note: '60 servings · 24 micronutrients',
-      price: 1899,
-      perServing: '£0.31 per serving',
-      tubColor: '#5B6470',
-      categorySlug: 'vitamins',
-    },
-    {
-      id: 'prod_recovery_01',
-      name: 'Hydro-Electrolyte Recovery',
-      note: '30 servings · Lemon Lime',
-      price: 2199,
-      perServing: '£0.73 per serving',
-      tubColor: '#3A4452',
-      categorySlug: 'recovery',
-    },
-  ]
+  // 4 Featured Pharmaqo Best Sellers
+  const bestSellers = products.filter((p) => Boolean(p.image)).slice(0, 4)
 
   const categoryTubs: Record<string, string> = {
-    protein: '#2B3440',
-    creatine: '#19C3A6',
-    vitamins: '#5B6470',
-    'pre-workout': '#0E1116',
-    recovery: '#3A4452',
+    'injectable-steroids': '#0B6B5B',
+    'oral-steroids': '#2B3440',
+    'bundle-deals': '#8A6D3B',
+    sarms: '#19C3A6',
+    'growth-hormone': '#3A4452',
   }
 
   const handleBatchSubmit = (e: React.FormEvent) => {
@@ -133,16 +95,36 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Hero Tub Graphic Trio illustration */}
+          {/* Hero Featured Product Showcase */}
           <div className="flex-1 min-w-[300px] flex justify-center">
-            <div className="w-full max-w-[520px] aspect-square rounded-3xl bg-[#1A2029] flex items-end justify-center gap-3 sm:gap-4 p-8 sm:p-10 border border-[#2B3440]">
-              <TubGraphic tubColor="#2B3440" size="lg" className="w-[30%] h-auto mb-2" />
-              <TubGraphic
-                tubColor="#19C3A6"
-                size="xl"
-                className="w-[40%] h-auto -mb-1 drop-shadow-xl"
-              />
-              <TubGraphic tubColor="#3A4452" size="lg" className="w-[30%] h-auto mb-2" />
+            <div className="w-full max-w-[520px] rounded-3xl bg-[#1A2029] grid grid-cols-3 items-end justify-center gap-3 sm:gap-4 p-6 sm:p-8 border border-[#2B3440]">
+              {bestSellers.slice(0, 3).map((item, idx) => (
+                <Link
+                  key={item.id}
+                  href={`/product/${item.handle}`}
+                  className={`group rounded-2xl bg-white/95 p-3 flex flex-col items-center gap-2 border border-white/10 hover:border-accent transition-all ${
+                    idx === 1 ? 'scale-105 shadow-2xl z-10' : 'opacity-95'
+                  }`}
+                >
+                  <div className="h-32 sm:h-40 w-full flex items-center justify-center overflow-hidden">
+                    {item.image ? (
+                      <Image
+                        src={item.image}
+                        alt={item.name}
+                        width={160}
+                        height={160}
+                        priority
+                        className="max-h-full max-w-full w-auto h-auto object-contain group-hover:scale-105 transition-transform"
+                      />
+                    ) : (
+                      <TubGraphic tubColor="#19C3A6" size="md" className="h-28" />
+                    )}
+                  </div>
+                  <span className="text-[11px] font-bold text-[#0E1116] text-center line-clamp-1">
+                    {item.name}
+                  </span>
+                </Link>
+              ))}
             </div>
           </div>
         </div>
@@ -256,27 +238,43 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
-          {categories.map((c) => (
-            <Link
-              key={c.slug}
-              href={`/category/${c.slug}`}
-              className="group bg-white border border-[#E3E1DA] rounded-xl p-5 flex flex-col gap-4 transition-all duration-200 hover:-translate-y-1 hover:shadow-md hover:border-accent"
-            >
-              <div className="bg-[#ECEAE4] rounded-lg h-40 flex items-center justify-center overflow-hidden">
-                <TubGraphic
-                  tubColor={categoryTubs[c.slug] || '#2B3440'}
-                  size="md"
-                  className="h-28 group-hover:scale-105 transition-transform"
-                />
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="font-display font-bold text-2xl uppercase tracking-[0.03em] text-[#0E1116]">
-                  {c.name}
-                </span>
-                <span className="text-xs text-[#5B6470] font-medium">4 products</span>
-              </div>
-            </Link>
-          ))}
+          {categories.map((c) => {
+            const repImg = getProductsByCategory(c.slug).find((p) => Boolean(p.image))?.image
+            return (
+              <Link
+                key={c.slug}
+                href={`/category/${c.slug}`}
+                className="group bg-white border border-[#E3E1DA] rounded-xl p-5 flex flex-col gap-4 transition-all duration-200 hover:-translate-y-1 hover:shadow-md hover:border-accent"
+              >
+                <div className="bg-[#ECEAE4] rounded-lg h-40 flex items-center justify-center overflow-hidden p-3">
+                  {repImg ? (
+                    <Image
+                      src={repImg}
+                      alt={c.name}
+                      width={160}
+                      height={140}
+                      loading="lazy"
+                      className="max-h-full max-w-full w-auto h-auto object-contain group-hover:scale-105 transition-transform"
+                    />
+                  ) : (
+                    <TubGraphic
+                      tubColor={categoryTubs[c.slug] || '#2B3440'}
+                      size="md"
+                      className="h-28 group-hover:scale-105 transition-transform"
+                    />
+                  )}
+                </div>
+                <div className="flex justify-between items-center gap-2">
+                  <span className="font-display font-bold text-xl sm:text-2xl uppercase tracking-[0.03em] text-[#0E1116] leading-tight">
+                    {c.name}
+                  </span>
+                  <span className="text-xs text-[#5B6470] font-medium shrink-0">
+                    {c.productCount} {c.productCount === 1 ? 'product' : 'products'}
+                  </span>
+                </div>
+              </Link>
+            )
+          })}
         </div>
       </section>
 
@@ -287,56 +285,7 @@ export default function HomePage() {
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {bestSellers.map((p) => (
-            <article
-              key={p.id}
-              className="bg-white border border-[#E3E1DA] rounded-xl p-4 flex flex-col gap-4 shadow-sm"
-            >
-              <Link
-                href={`/product/${p.id}`}
-                className="relative bg-[#ECEAE4] rounded-lg h-64 flex items-center justify-center overflow-hidden group"
-              >
-                <span className="absolute top-3 left-3 bg-[#0E1116] text-[#F6F5F1] text-xs font-semibold px-2.5 py-1 rounded-full z-10">
-                  Batch tested
-                </span>
-                <TubGraphic
-                  tubColor={p.tubColor}
-                  size="lg"
-                  className="h-44 group-hover:scale-105 transition-transform"
-                />
-              </Link>
-              <div className="flex flex-col gap-1">
-                <Link
-                  href={`/product/${p.id}`}
-                  className="font-semibold text-base text-[#0E1116] hover:text-accent transition-colors"
-                >
-                  {p.name}
-                </Link>
-                <span className="text-xs text-[#5B6470]">{p.note}</span>
-              </div>
-              <div className="flex justify-between items-center mt-auto pt-2 border-t border-[#F6F5F1]">
-                <div>
-                  <div className="text-lg font-bold text-[#0E1116]">
-                    £{(p.price / 100).toFixed(2)}
-                  </div>
-                  <div className="text-[11px] text-[#5B6470]">{p.perServing}</div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    addItem({
-                      id: p.id,
-                      name: p.name,
-                      price: p.price,
-                      tubColor: p.tubColor,
-                      variant: p.note.split('·')[1]?.trim() || 'Standard',
-                    })
-                  }
-                  className="inline-flex items-center justify-center h-10 px-5 bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover transition-all"
-                >
-                  Add
-                </button>
-              </div>
-            </article>
+            <ProductCard key={p.id} product={p} />
           ))}
         </div>
       </section>
