@@ -24,20 +24,26 @@ export default function Footer() {
             <span className="text-[#F6F5F1] font-semibold uppercase font-display tracking-wider text-xs">
               Shop
             </span>
-            <Link href="/category/protein" className="hover:text-accent transition-colors">
-              Protein
+            <Link href="/shop" className="hover:text-accent transition-colors">
+              All Products
             </Link>
-            <Link href="/category/creatine" className="hover:text-accent transition-colors">
-              Creatine
+            <Link
+              href="/wholesale"
+              className="text-accent font-semibold hover:underline transition-colors"
+            >
+              Wholesale &amp; Bulk Orders
             </Link>
-            <Link href="/category/vitamins" className="hover:text-accent transition-colors">
-              Vitamins
+            <Link
+              href="/category/injectable-steroids"
+              className="hover:text-accent transition-colors"
+            >
+              Injectable Steroids
             </Link>
-            <Link href="/category/pre-workout" className="hover:text-accent transition-colors">
-              Pre-Workout
+            <Link href="/category/oral-steroids" className="hover:text-accent transition-colors">
+              Oral Steroids
             </Link>
-            <Link href="/category/recovery" className="hover:text-accent transition-colors">
-              Recovery
+            <Link href="/category/bundle-deals" className="hover:text-accent transition-colors">
+              Bundle Deals
             </Link>
           </div>
 

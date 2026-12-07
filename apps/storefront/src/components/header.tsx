@@ -1,19 +1,68 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { brand } from '@/lib/brand'
 import { useCart } from '@/context/cart-context'
+import { trackWholesaleEvent } from '@/lib/analytics'
+
+const ANNOUNCEMENT_DISMISSED_KEY = 'pharmaqo_wholesale_announcement_dismissed_v1'
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false)
-  const { openCart, itemCount } = useCart()
+  const [bannerDismissed, setBannerDismissed] = useState(false)
+  const { openCart, itemCount, wholesaleConfig } = useCart()
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(ANNOUNCEMENT_DISMISSED_KEY) === '1') {
+        setBannerDismissed(true)
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [])
+
+  const handleDismissBanner = () => {
+    setBannerDismissed(true)
+    try {
+      window.localStorage.setItem(ANNOUNCEMENT_DISMISSED_KEY, '1')
+    } catch {
+      // Ignore
+    }
+  }
+
+  const maxDiscount = wholesaleConfig.tiers.reduce((m, t) => Math.max(m, t.discountPercent), 0)
 
   return (
     <div className="sticky top-0 z-40 w-full flex flex-col">
-      {/* Announcement bar */}
-      <div className="bg-[#0E1116] text-[#F6F5F1] text-xs font-medium text-center py-2 px-4 tracking-wide">
-        Free UK delivery over £40 · Every batch independently tested
+      {/* Announcement bar (fixed min-h prevents CLS) */}
+      <div className="bg-[#0E1116] text-[#F6F5F1] text-xs font-medium min-h-[36px] flex items-center justify-center px-10 relative tracking-wide">
+        {wholesaleConfig.enabled && !bannerDismissed ? (
+          <>
+            <Link
+              href="/wholesale"
+              onClick={() =>
+                trackWholesaleEvent('wholesale_nav_click', { location: 'announcement_bar' })
+              }
+              className="hover:text-accent transition-colors text-center"
+            >
+              Bulk orders? Save up to <strong className="text-accent">{maxDiscount}%</strong> from{' '}
+              {wholesaleConfig.moq}+ units —{' '}
+              <span className="underline">See wholesale pricing</span>
+            </Link>
+            <button
+              type="button"
+              onClick={handleDismissBanner}
+              aria-label="Dismiss bulk savings announcement"
+              className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[#9CA3AF] hover:text-white rounded"
+            >
+              ✕
+            </button>
+          </>
+        ) : (
+          <span>Free UK delivery over £40 · Every batch independently tested</span>
+        )}
       </div>
 
       {/* Main Header */}
@@ -30,26 +79,35 @@ export default function Header() {
           {/* Desktop Nav */}
           <nav
             aria-label="Main"
-            className="hidden md:flex items-center gap-7 text-[15px] font-medium text-[#0E1116] flex-grow flex-wrap"
+            className="hidden md:flex items-center gap-6 text-[15px] font-medium text-[#0E1116] flex-grow flex-wrap"
           >
-            <Link href="/category/protein" className="hover:text-accent transition-colors">
-              Protein
+            <Link href="/shop" className="hover:text-accent transition-colors">
+              Shop
             </Link>
-            <Link href="/category/creatine" className="hover:text-accent transition-colors">
-              Creatine
+            <Link
+              href="/category/injectable-steroids"
+              className="hover:text-accent transition-colors"
+            >
+              Injectables
             </Link>
-            <Link href="/category/vitamins" className="hover:text-accent transition-colors">
-              Vitamins
+            <Link href="/category/oral-steroids" className="hover:text-accent transition-colors">
+              Orals
             </Link>
-            <Link href="/category/pre-workout" className="hover:text-accent transition-colors">
-              Pre-Workout
+            <Link href="/category/sarms" className="hover:text-accent transition-colors">
+              SARMs
             </Link>
-            <Link href="/category/recovery" className="hover:text-accent transition-colors">
-              Recovery
+            <Link href="/category/bundle-deals" className="hover:text-accent transition-colors">
+              Bundles
             </Link>
-            <Link href="/calculators" className="hover:text-accent transition-colors">
-              Calculators
-            </Link>
+            {wholesaleConfig.enabled && (
+              <Link
+                href="/wholesale"
+                onClick={() => trackWholesaleEvent('wholesale_nav_click', { location: 'header' })}
+                className="inline-flex items-center px-3 py-1 rounded-full bg-[#E6F8F4] border border-[#19C3A6]/40 text-[#0B6B5B] font-semibold text-sm hover:bg-accent hover:text-[#0E1116] transition-colors"
+              >
+                Wholesale
+              </Link>
+            )}
             <Link href="/batch-results" className="hover:text-accent transition-colors">
               Batch results
             </Link>
@@ -58,10 +116,9 @@ export default function Header() {
           {/* Right Icon Actions */}
           <div className="flex items-center gap-1.5 shrink-0">
             {/* Search */}
-            <button
-              type="button"
-              aria-label="Search"
-              onClick={() => alert('Search: Type product or batch number')}
+            <Link
+              href="/shop"
+              aria-label="Search shop"
               className="w-11 h-11 flex items-center justify-center text-[#0E1116] hover:bg-paper rounded-full transition-colors"
             >
               <svg
@@ -77,12 +134,13 @@ export default function Header() {
                 <circle cx="11" cy="11" r="7" />
                 <path d="M20 20l-4-4" />
               </svg>
-            </button>
+            </Link>
 
             {/* Account — desktop only (mobile uses bottom nav) */}
             <Link
-              href="/account"
-              aria-label="Account"
+              href="/admin/wholesale"
+              aria-label="Wholesale Settings"
+              title="Wholesale Settings"
               className="hidden md:flex w-11 h-11 items-center justify-center text-[#0E1116] hover:bg-paper rounded-full transition-colors"
             >
               <svg
@@ -155,26 +213,70 @@ export default function Header() {
 
         {/* Mobile dropdown */}
         {mobileOpen && (
-          <nav className="md:hidden border-t border-[#E3E1DA] bg-white px-6 py-4 flex flex-col gap-3 font-display uppercase tracking-wider font-semibold text-sm">
-            <Link href="/category/protein" onClick={() => setMobileOpen(false)}>
-              Protein
+          <nav
+            aria-label="Mobile menu"
+            className="md:hidden border-t border-[#E3E1DA] bg-white px-6 py-4 flex flex-col gap-3 font-display uppercase tracking-wider font-semibold text-sm"
+          >
+            {wholesaleConfig.enabled && (
+              <Link
+                href="/wholesale"
+                onClick={() => {
+                  trackWholesaleEvent('wholesale_nav_click', { location: 'mobile_menu' })
+                  setMobileOpen(false)
+                }}
+                className="inline-flex items-center justify-between min-h-[44px] px-3 rounded-lg bg-[#E6F8F4] text-[#0B6B5B] border border-[#19C3A6]/40"
+              >
+                <span>Wholesale &amp; Bulk (Save up to {maxDiscount}%)</span>
+                <span>→</span>
+              </Link>
+            )}
+            <Link
+              href="/shop"
+              className="min-h-[40px] flex items-center"
+              onClick={() => setMobileOpen(false)}
+            >
+              Shop All Products
             </Link>
-            <Link href="/category/creatine" onClick={() => setMobileOpen(false)}>
-              Creatine
+            <Link
+              href="/category/injectable-steroids"
+              className="min-h-[40px] flex items-center"
+              onClick={() => setMobileOpen(false)}
+            >
+              Injectable Steroids
             </Link>
-            <Link href="/category/vitamins" onClick={() => setMobileOpen(false)}>
-              Vitamins
+            <Link
+              href="/category/oral-steroids"
+              className="min-h-[40px] flex items-center"
+              onClick={() => setMobileOpen(false)}
+            >
+              Oral Steroids
             </Link>
-            <Link href="/category/pre-workout" onClick={() => setMobileOpen(false)}>
-              Pre-Workout
+            <Link
+              href="/category/sarms"
+              className="min-h-[40px] flex items-center"
+              onClick={() => setMobileOpen(false)}
+            >
+              SARMs
             </Link>
-            <Link href="/category/recovery" onClick={() => setMobileOpen(false)}>
-              Recovery
+            <Link
+              href="/category/bundle-deals"
+              className="min-h-[40px] flex items-center"
+              onClick={() => setMobileOpen(false)}
+            >
+              Bundle Deals
             </Link>
-            <Link href="/calculators" onClick={() => setMobileOpen(false)}>
+            <Link
+              href="/calculators"
+              className="min-h-[40px] flex items-center"
+              onClick={() => setMobileOpen(false)}
+            >
               Calculators
             </Link>
-            <Link href="/batch-results" onClick={() => setMobileOpen(false)}>
+            <Link
+              href="/batch-results"
+              className="min-h-[40px] flex items-center"
+              onClick={() => setMobileOpen(false)}
+            >
               Batch results
             </Link>
           </nav>

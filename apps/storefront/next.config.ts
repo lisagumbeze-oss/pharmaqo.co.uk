@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: '*.pharmaqo.co.uk',
       },
+      {
+        protocol: 'https',
+        hostname: 'supremestd.b-cdn.net',
+      },
     ],
   },
   async rewrites() {

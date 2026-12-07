@@ -1,10 +1,21 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useCart } from '@/context/cart-context'
 import { TubGraphic, NutritionTable } from '@pharmaqo/ui'
+import { scaleMinorPriceByBps } from '@pharmaqo/calculators'
 import type { Product } from '@/lib/data'
+import {
+  formatWholesalePrice,
+  getProductLineTotal,
+  getProductNextTier,
+  getProductTiers,
+  isWholesaleProduct,
+  STOREFRONT_SIZES,
+} from '@/lib/wholesale'
+import { trackWholesaleEvent } from '@/lib/analytics'
 
 interface ProductViewProps {
   product: Product
@@ -12,25 +23,44 @@ interface ProductViewProps {
 }
 
 export default function ProductView({ product, related }: ProductViewProps) {
-  const { addItem } = useCart()
+  const { addItem, wholesaleConfig } = useCart()
 
-  const [selectedSizeIndex, setSelectedSizeIndex] = useState(0)
+  const [selectedSizeIndex, setSelectedSizeIndex] = useState(0) // 0 = Standard (1.0x)
   const [purchaseMode, setPurchaseMode] = useState<'onetime' | 'subscribe'>('onetime')
   const [quantity, setQuantity] = useState(1)
-  const [activeTab, setActiveTab] = useState<'desc' | 'nutrition' | 'usage' | 'reviews'>('desc')
+  const [activeImageIndex, setActiveImageIndex] = useState(0)
+  const [activeTab, setActiveTab] = useState<'desc' | 'specs' | 'nutrition' | 'usage' | 'reviews'>(
+    product.specs && product.specs.length > 0 ? 'specs' : 'desc',
+  )
   const [batchCodeInput, setBatchCodeInput] = useState('PQ-2401')
   const [batchVerified, setBatchVerified] = useState(true)
 
-  const sizes = [
-    { label: '500 g', multiplier: 0.6, servings: '16 servings' },
-    { label: '1 kg', multiplier: 1.0, servings: '33 servings' },
-    { label: '2.5 kg', multiplier: 2.2, servings: '83 servings' },
-  ] as const
+  const selectedSize = STOREFRONT_SIZES[selectedSizeIndex] ?? STOREFRONT_SIZES[0]
+  const sizeBaseMinor = scaleMinorPriceByBps(product.price, selectedSize.bps)
+  const effectiveBaseMinor =
+    purchaseMode === 'subscribe' ? scaleMinorPriceByBps(sizeBaseMinor, 8500) : sizeBaseMinor
 
-  const selectedSize = sizes[selectedSizeIndex] ?? sizes[1]
-  const basePricePence = Math.round(product.price * selectedSize.multiplier)
-  const subscribePricePence = Math.round(basePricePence * 0.85) // 15% discount
-  const finalPricePence = purchaseMode === 'subscribe' ? subscribePricePence : basePricePence
+  const productForPricing: Product = useMemo(
+    () => ({
+      ...product,
+      price: effectiveBaseMinor,
+    }),
+    [product, effectiveBaseMinor],
+  )
+
+  const eligible = isWholesaleProduct(productForPricing, wholesaleConfig)
+  const tiers = useMemo(
+    () => getProductTiers(productForPricing, wholesaleConfig),
+    [productForPricing, wholesaleConfig],
+  )
+  const lineResult = useMemo(
+    () => getProductLineTotal(productForPricing, quantity, wholesaleConfig),
+    [productForPricing, quantity, wholesaleConfig],
+  )
+  const nextTier = useMemo(
+    () => getProductNextTier(productForPricing, quantity, wholesaleConfig),
+    [productForPricing, quantity, wholesaleConfig],
+  )
 
   const tubColors: Record<string, string> = {
     protein: '#2B3440',
@@ -38,26 +68,59 @@ export default function ProductView({ product, related }: ProductViewProps) {
     vitamins: '#5B6470',
     'pre-workout': '#0E1116',
     recovery: '#3A4452',
+    'injectable-steroids': '#0B6B5B',
+    'oral-steroids': '#2B3440',
+    sarms: '#19C3A6',
+    'bundle-deals': '#8A6D3B',
   }
   const currentTubColor = tubColors[product.categorySlug] || '#2B3440'
 
+  const galleryImages =
+    product.images && product.images.length > 0
+      ? product.images
+      : product.image
+        ? [product.image]
+        : []
+  const mainImage = galleryImages[activeImageIndex] || product.image || ''
+
+  const handleQuantityChange = (nextVal: number) => {
+    const clean = Math.max(1, Math.floor(nextVal))
+    if (typeof product.stock === 'number' && product.stock > 0) {
+      setQuantity(Math.min(product.stock, clean))
+    } else {
+      setQuantity(clean)
+    }
+  }
+
   const handleAddToCart = () => {
+    if (!lineResult.stockValid) return
+    const variantLabel =
+      selectedSize.label === 'Standard' && purchaseMode === 'onetime'
+        ? 'Standard'
+        : `${selectedSize.label} · ${purchaseMode === 'subscribe' ? 'Subscribe & Save' : 'One-time'}`
+
     addItem({
       id: product.id,
       name: product.name,
-      variant: `${selectedSize.label} · ${purchaseMode === 'subscribe' ? 'Subscribe & Save' : 'One-time'}`,
-      price: finalPricePence,
+      variant: variantLabel,
+      price: lineResult.unitPriceMinor,
+      baseUnitPrice: effectiveBaseMinor,
       quantity,
       tubColor: currentTubColor,
+      image: product.image,
     })
   }
 
   return (
-    <div className="w-full bg-[#F6F5F1] flex flex-col">
+    <div className="w-full bg-[#F6F5F1] flex flex-col pb-20 md:pb-0">
       {/* ── Breadcrumb ─────────────────────────────────── */}
       <div className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 pt-6 pb-2 text-xs text-[#5B6470]">
         <Link href="/" className="hover:text-accent transition-colors">
           Home
+        </Link>
+        {' / '}
+        <Link href="/shop" className="hover:text-accent transition-colors">
+          Shop
         </Link>
         {' / '}
         <Link
@@ -73,16 +136,24 @@ export default function ProductView({ product, related }: ProductViewProps) {
       {/* ── Main Product Section ──────────────────────── */}
       <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 py-8 sm:py-12 flex flex-wrap gap-10 lg:gap-14 items-start">
         {/* Left: Gallery */}
-        <div className="flex-1 min-w-[320px] lg:min-w-[500px] flex flex-col gap-4">
-          <div className="relative bg-[#ECEAE4] rounded-2xl h-[420px] sm:h-[520px] flex items-center justify-center border border-[#E3E1DA] p-6">
+        <div className="flex-1 min-w-[280px] lg:min-w-[500px] flex flex-col gap-4">
+          <div className="relative bg-[#ECEAE4] rounded-2xl h-[380px] sm:h-[520px] flex items-center justify-center border border-[#E3E1DA] p-6">
             <span className="absolute top-5 left-5 bg-[#0E1116] text-[#F6F5F1] text-xs font-semibold px-3 py-1.5 rounded-full z-10">
               Lab tested
             </span>
-            {product.image ? (
-              <img
-                src={product.image}
+            {eligible && (
+              <span className="absolute top-5 right-5 bg-[#E6F8F4] text-[#0B6B5B] border border-[#19C3A6]/40 text-xs font-bold px-3 py-1.5 rounded-full z-10">
+                Wholesale eligible
+              </span>
+            )}
+            {mainImage ? (
+              <Image
+                src={mainImage}
                 alt={product.name}
-                className="max-h-full max-w-full object-contain"
+                width={440}
+                height={440}
+                priority
+                className="max-h-full max-w-full w-auto h-auto object-contain"
               />
             ) : (
               <TubGraphic tubColor={currentTubColor} size="xl" className="h-[320px] sm:h-[400px]" />
@@ -90,64 +161,61 @@ export default function ProductView({ product, related }: ProductViewProps) {
           </div>
 
           {/* Thumbnails */}
-          {product.images && product.images.length > 1 ? (
+          {galleryImages.length > 1 && (
             <div className="flex gap-3">
-              {product.images.map((img, idx) => (
-                <div
+              {galleryImages.map((img, idx) => (
+                <button
                   key={idx}
+                  type="button"
+                  onClick={() => setActiveImageIndex(idx)}
+                  aria-label={`View image ${idx + 1} of ${product.name}`}
                   className={`flex-1 h-20 sm:h-24 rounded-xl bg-[#ECEAE4] border flex items-center justify-center p-2 cursor-pointer transition-all ${
-                    idx === 0
+                    idx === activeImageIndex
                       ? 'border-2 border-accent shadow-sm'
                       : 'border-[#E3E1DA] hover:border-accent/50'
                   }`}
                 >
-                  <img src={img} alt="" className="max-h-full max-w-full object-contain" />
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="flex gap-3">
-              {[0, 1, 2, 3].map((idx) => (
-                <div
-                  key={idx}
-                  className={`flex-1 h-20 sm:h-24 rounded-xl bg-[#ECEAE4] border flex items-center justify-center cursor-pointer transition-all ${
-                    idx === 0
-                      ? 'border-2 border-accent shadow-sm'
-                      : 'border-[#E3E1DA] hover:border-accent/50'
-                  }`}
-                >
-                  {product.image ? (
-                    <img
-                      src={product.image}
-                      alt=""
-                      className="max-h-14 sm:max-h-16 object-contain"
-                    />
-                  ) : (
-                    <TubGraphic tubColor={currentTubColor} size="sm" className="h-14 sm:h-16" />
-                  )}
-                </div>
+                  <Image
+                    src={img}
+                    alt=""
+                    width={80}
+                    height={80}
+                    className="max-h-full max-w-full w-auto h-auto object-contain"
+                  />
+                </button>
               ))}
             </div>
           )}
         </div>
 
         {/* Right: Buy Box & Details */}
-        <div className="flex-1 min-w-[320px] max-w-[520px] flex flex-col gap-6">
+        <div className="flex-1 min-w-[280px] max-w-[540px] flex flex-col gap-5">
           <div className="flex flex-col gap-2">
             <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#0B6B5B]">
               {product.category}
             </span>
-            <h1 className="font-display font-bold text-4xl sm:text-6xl leading-[0.98] uppercase text-[#0E1116]">
+            <h1 className="font-display font-bold text-4xl sm:text-5xl leading-[0.98] uppercase text-[#0E1116]">
               {product.name}
             </h1>
-            <div className="flex items-center gap-2.5 text-xs text-[#5B6470] mt-1">
-              <span
-                className="text-[#0E1116] tracking-widest text-sm"
-                aria-label="5 out of 5 stars"
-              >
-                ★★★★★
+            <div className="flex items-center gap-3 text-xs text-[#5B6470] mt-1">
+              <span className="text-[#0E1116] font-bold text-xl">
+                {formatWholesalePrice(lineResult.unitPriceMinor, wholesaleConfig)}
               </span>
-              <span>4.9 · 142 reviews</span>
+              {lineResult.unitResult.isBulkApplied && (
+                <>
+                  <span className="line-through">
+                    {formatWholesalePrice(
+                      lineResult.unitResult.effectiveRetailUnitPriceMinor,
+                      wholesaleConfig,
+                    )}
+                  </span>
+                  <span className="rounded-full bg-[#E6F8F4] px-2.5 py-0.5 font-bold text-[#0B6B5B]">
+                    {lineResult.unitResult.tier.label} (−
+                    {lineResult.unitResult.effectiveDiscountPercent}%)
+                  </span>
+                </>
+              )}
+              <span className="text-[11px]">/ unit incl. VAT</span>
             </div>
           </div>
 
@@ -155,31 +223,165 @@ export default function ProductView({ product, related }: ProductViewProps) {
             {product.description}
           </p>
 
-          {/* Regulatory Badges */}
-          <div className="flex gap-2 flex-wrap">
-            <span className="bg-[#E6F8F4] text-[#0B6B5B] text-xs font-bold px-3 py-1.5 rounded-full">
-              Vegan
-            </span>
-            <span className="bg-[#E6F8F4] text-[#0B6B5B] text-xs font-bold px-3 py-1.5 rounded-full">
-              Gluten free
-            </span>
-            <span className="bg-[#E6F8F4] text-[#0B6B5B] text-xs font-bold px-3 py-1.5 rounded-full">
-              {product.tags.stimulant === 'stimulant-free'
-                ? 'Stimulant free'
-                : 'Contains Caffeine (21+)'}
-            </span>
-          </div>
+          {/* Wholesale Tier Table (Desktop semantic table + Mobile stacked cards) */}
+          {eligible && tiers.length > 1 && (
+            <div className="bg-white border border-[#E3E1DA] rounded-xl p-4 sm:p-5 shadow-sm flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <h2 className="font-display text-base font-bold uppercase tracking-wider text-[#0E1116]">
+                  Wholesale Quantity Tiers
+                </h2>
+                <span className="text-[11px] font-semibold text-[#0B6B5B]">
+                  MOQ for bulk: {wholesaleConfig.moq} units
+                </span>
+              </div>
 
-          {/* Size Selector */}
-          <div className="flex flex-col gap-2.5">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#0E1116]">Size</span>
-            <div className="flex gap-2.5">
-              {sizes.map((s, idx) => (
+              {/* Desktop / Tablet Table */}
+              <div className="hidden sm:block overflow-hidden rounded-lg border border-[#E3E1DA]">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-paper text-[#0E1116] font-display uppercase tracking-wider border-b border-[#E3E1DA]">
+                    <tr>
+                      <th scope="col" className="px-3 py-2.5">
+                        Tier
+                      </th>
+                      <th scope="col" className="px-3 py-2.5">
+                        Quantity
+                      </th>
+                      <th scope="col" className="px-3 py-2.5">
+                        Unit Price
+                      </th>
+                      <th scope="col" className="px-3 py-2.5 text-right">
+                        Savings
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E3E1DA]">
+                    {tiers.map((tier) => {
+                      const isActive = tier.id === lineResult.unitResult.tier.id
+                      return (
+                        <tr
+                          key={tier.id}
+                          onClick={() => handleQuantityChange(tier.minQty)}
+                          className={`cursor-pointer transition-colors ${
+                            isActive
+                              ? 'bg-[#E6F8F4] text-[#0E1116] font-semibold'
+                              : 'hover:bg-paper/60 text-[#3D4650]'
+                          }`}
+                        >
+                          <td className="px-3 py-2.5">
+                            <span className="inline-flex items-center gap-1.5">
+                              {isActive && (
+                                <span
+                                  className="inline-block h-2 w-2 rounded-full bg-[#0B6B5B]"
+                                  aria-hidden="true"
+                                />
+                              )}
+                              {tier.label}
+                            </span>
+                          </td>
+                          <td className="px-3 py-2.5">
+                            {tier.maxQty === null
+                              ? `${tier.minQty}+`
+                              : `${tier.minQty}–${tier.maxQty}`}
+                          </td>
+                          <td className="px-3 py-2.5 font-bold text-[#0E1116]">
+                            {formatWholesalePrice(tier.unitPriceMinor, wholesaleConfig)}
+                          </td>
+                          <td className="px-3 py-2.5 text-right font-bold text-[#0B6B5B]">
+                            {tier.effectiveDiscountPercent > 0
+                              ? `${tier.effectiveDiscountPercent}% off`
+                              : 'Standard'}
+                          </td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Mobile Stacked Cards (zero horizontal scroll from 320px) */}
+              <div className="grid grid-cols-2 gap-2 sm:hidden">
+                {tiers.map((tier) => {
+                  const isActive = tier.id === lineResult.unitResult.tier.id
+                  return (
+                    <button
+                      key={tier.id}
+                      type="button"
+                      onClick={() => handleQuantityChange(tier.minQty)}
+                      className={`min-h-[56px] rounded-lg border p-2.5 text-left transition-colors ${
+                        isActive
+                          ? 'border-2 border-accent bg-[#E6F8F4]'
+                          : 'border-[#E3E1DA] bg-paper/40'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between text-[11px] font-bold text-[#0E1116]">
+                        <span>{tier.label}</span>
+                        <span className="text-[#0B6B5B]">
+                          {tier.effectiveDiscountPercent > 0
+                            ? `-${tier.effectiveDiscountPercent}%`
+                            : 'Base'}
+                        </span>
+                      </div>
+                      <div className="text-[11px] text-[#5B6470]">
+                        {tier.maxQty === null ? `${tier.minQty}+` : `${tier.minQty}–${tier.maxQty}`}{' '}
+                        units
+                      </div>
+                      <div className="text-sm font-bold text-[#0E1116] mt-0.5">
+                        {formatWholesalePrice(tier.unitPriceMinor, wholesaleConfig)}
+                      </div>
+                    </button>
+                  )
+                })}
+              </div>
+
+              {/* Live Nudge + Quick Presets */}
+              <div
+                aria-live="polite"
+                className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs"
+              >
+                {nextTier ? (
+                  <p className="text-[#0B6B5B] font-semibold">
+                    Add {nextTier.unitsNeeded} more to unlock{' '}
+                    {nextTier.nextTier.effectiveDiscountPercent}% off (
+                    {formatWholesalePrice(nextTier.nextTier.unitPriceMinor, wholesaleConfig)} /
+                    unit)
+                  </p>
+                ) : (
+                  <p className="text-[#0B6B5B] font-semibold">
+                    ✓ Maximum {lineResult.unitResult.effectiveDiscountPercent}% bulk discount
+                    active!
+                  </p>
+                )}
+
+                <div className="flex items-center gap-1.5">
+                  {tiers
+                    .filter((t) => t.isBulkTier)
+                    .map((t) => (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => handleQuantityChange(t.minQty)}
+                        className="min-h-[36px] px-2.5 rounded border border-[#CFCDC5] bg-paper text-[11px] font-bold text-[#0E1116] hover:border-accent"
+                      >
+                        {t.minQty}+
+                      </button>
+                    ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Option / Pack Mode */}
+          <div className="flex flex-col gap-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0E1116]">
+              Pack Option
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {STOREFRONT_SIZES.map((s, idx) => (
                 <button
                   key={s.label}
                   type="button"
                   onClick={() => setSelectedSizeIndex(idx)}
-                  className={`flex-1 h-13 px-4 rounded-lg font-display text-sm font-bold uppercase transition-colors ${
+                  className={`min-h-[44px] px-4 rounded-lg font-display text-xs font-bold uppercase transition-colors ${
                     selectedSizeIndex === idx
                       ? 'border-2 border-[#0E1116] bg-white text-[#0E1116] shadow-sm'
                       : 'border border-[#CFCDC5] bg-transparent text-[#5B6470] hover:border-accent'
@@ -192,9 +394,9 @@ export default function ProductView({ product, related }: ProductViewProps) {
           </div>
 
           {/* One-time vs Subscribe & Save */}
-          <div className="bg-white border border-[#E3E1DA] rounded-xl p-5 flex flex-col gap-3.5 shadow-sm">
+          <div className="bg-white border border-[#E3E1DA] rounded-xl p-4 flex flex-col gap-3 shadow-sm">
             <label
-              className="flex items-center gap-3 cursor-pointer"
+              className="flex items-center gap-3 cursor-pointer min-h-[32px]"
               onClick={() => setPurchaseMode('onetime')}
             >
               <input
@@ -206,14 +408,14 @@ export default function ProductView({ product, related }: ProductViewProps) {
               />
               <span className="flex-1 text-sm font-medium text-[#0E1116]">One-time purchase</span>
               <span className="text-base font-bold text-[#0E1116]">
-                £{(basePricePence / 100).toFixed(2)}
+                {formatWholesalePrice(sizeBaseMinor, wholesaleConfig)}
               </span>
             </label>
 
             <div className="border-t border-[#E3E1DA]" />
 
             <label
-              className="flex items-center gap-3 cursor-pointer"
+              className="flex items-center gap-3 cursor-pointer min-h-[32px]"
               onClick={() => setPurchaseMode('subscribe')}
             >
               <input
@@ -228,26 +430,45 @@ export default function ProductView({ product, related }: ProductViewProps) {
                 <span className="block text-xs text-[#5B6470]">every 30 days, cancel any time</span>
               </span>
               <span className="text-base font-bold text-accent">
-                £{(subscribePricePence / 100).toFixed(2)}
+                {formatWholesalePrice(scaleMinorPriceByBps(sizeBaseMinor, 8500), wholesaleConfig)}
               </span>
             </label>
           </div>
 
+          {/* Stock Warning */}
+          {!lineResult.stockValid && lineResult.stockMessage && (
+            <div
+              role="alert"
+              className="rounded-lg border border-error/40 bg-error/10 px-4 py-2.5 text-xs font-semibold text-error"
+            >
+              {lineResult.stockMessage}
+            </div>
+          )}
+
           {/* Stepper + Add to Basket Button */}
-          <div className="flex gap-3">
+          <div className="flex gap-3 items-stretch">
             <div className="flex items-center border-[1.5px] border-[#0E1116] rounded-md h-14 bg-white">
               <button
                 type="button"
-                onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                onClick={() => handleQuantityChange(quantity - 1)}
                 className="w-12 h-full flex items-center justify-center text-lg font-bold text-ink hover:bg-paper"
                 aria-label="Decrease quantity"
               >
                 −
               </button>
-              <span className="w-8 text-center font-bold text-sm text-ink">{quantity}</span>
+              <input
+                type="number"
+                min={1}
+                step={1}
+                inputMode="numeric"
+                aria-label="Quantity"
+                value={quantity}
+                onChange={(e) => handleQuantityChange(Number.parseInt(e.target.value, 10) || 1)}
+                className="w-14 h-full text-center font-bold text-sm text-ink focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              />
               <button
                 type="button"
-                onClick={() => setQuantity(quantity + 1)}
+                onClick={() => handleQuantityChange(quantity + 1)}
                 className="w-12 h-full flex items-center justify-center text-lg font-bold text-ink hover:bg-paper"
                 aria-label="Increase quantity"
               >
@@ -258,10 +479,38 @@ export default function ProductView({ product, related }: ProductViewProps) {
             <button
               type="button"
               onClick={handleAddToCart}
-              className="flex-1 h-14 bg-accent text-[#0E1116] font-display font-bold text-base uppercase tracking-wider rounded-md hover:bg-accent-hover transition-all duration-150 shadow-sm"
+              disabled={!lineResult.stockValid}
+              className="flex-1 min-h-[56px] px-4 bg-accent text-[#0E1116] font-display font-bold text-base uppercase tracking-wider rounded-md hover:bg-accent-hover transition-all duration-150 shadow-sm disabled:opacity-50"
             >
-              Add to basket · £{((finalPricePence * quantity) / 100).toFixed(2)}
+              Add to basket · {formatWholesalePrice(lineResult.lineTotalMinor, wholesaleConfig)}
             </button>
+          </div>
+
+          {/* Live Line Summary + Custom 500+ Quote Link */}
+          <div
+            aria-live="polite"
+            className="flex flex-wrap items-center justify-between gap-2 text-xs"
+          >
+            {lineResult.savingsMinor > 0 ? (
+              <span className="font-bold text-[#0B6B5B]">
+                You save {formatWholesalePrice(lineResult.savingsMinor, wholesaleConfig)} (
+                {lineResult.unitResult.effectiveDiscountPercent}% bulk discount applied)
+              </span>
+            ) : (
+              <span className="text-[#5B6470]">Order 10+ units for automatic bulk savings</span>
+            )}
+            <Link
+              href={`/wholesale?product=${encodeURIComponent(product.handle)}#wholesale-inquiry`}
+              onClick={() =>
+                trackWholesaleEvent('wholesale_nav_click', {
+                  location: 'product_500_quote',
+                  productId: product.id,
+                })
+              }
+              className="font-semibold text-[#0E1116] underline hover:text-accent"
+            >
+              Request custom quote for 500+ units →
+            </Link>
           </div>
 
           {/* Guarantees */}
@@ -273,144 +522,117 @@ export default function ProductView({ product, related }: ProductViewProps) {
         </div>
       </section>
 
-      {/* ── Tabs & Nutrition Information Section ─────── */}
+      {/* ── Tabs & Product Specifications Section ─────── */}
       <section className="bg-white border-y border-[#E3E1DA]">
         <div className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 py-14 sm:py-16 flex flex-wrap gap-12 lg:gap-16">
           {/* Left Tabs */}
-          <div className="flex-1 min-w-[320px] lg:min-w-[500px] flex flex-col gap-6">
+          <div className="flex-1 min-w-[280px] lg:min-w-[500px] flex flex-col gap-6">
             <div className="flex gap-6 sm:gap-8 border-b border-[#E3E1DA] text-sm font-semibold flex-wrap">
-              {(['desc', 'nutrition', 'usage', 'reviews'] as const).map((tab) => (
+              {(
+                [
+                  { id: 'specs', label: 'Specifications' },
+                  { id: 'desc', label: 'Description' },
+                  { id: 'nutrition', label: 'Label Specs' },
+                  { id: 'usage', label: 'Handling' },
+                  { id: 'reviews', label: 'Batch QA' },
+                ] as const
+              ).map((tab) => (
                 <button
-                  key={tab}
+                  key={tab.id}
                   type="button"
-                  onClick={() => setActiveTab(tab)}
-                  className={`pb-3.5 transition-colors uppercase font-display tracking-wider ${
-                    activeTab === tab
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`pb-3.5 min-h-[44px] transition-colors uppercase font-display tracking-wider ${
+                    activeTab === tab.id
                       ? 'border-b-2 border-accent text-[#0E1116] font-bold'
                       : 'text-[#5B6470] hover:text-[#0E1116]'
                   }`}
                 >
-                  {tab === 'desc'
-                    ? 'Description'
-                    : tab === 'nutrition'
-                      ? 'Nutrition'
-                      : tab === 'usage'
-                        ? 'How to use'
-                        : 'Reviews (142)'}
+                  {tab.label}
                 </button>
               ))}
             </div>
 
-            {/* Tab content */}
+            {activeTab === 'specs' && (
+              <div className="border border-[#E3E1DA] rounded-xl overflow-hidden">
+                {product.specs && product.specs.length > 0 ? (
+                  <table className="w-full text-left text-sm">
+                    <tbody className="divide-y divide-[#E3E1DA]">
+                      {product.specs.map((spec, idx) => (
+                        <tr key={idx}>
+                          <th
+                            scope="row"
+                            className="bg-paper/60 px-4 py-3 font-semibold text-[#0E1116] w-1/3"
+                          >
+                            {spec.key}
+                          </th>
+                          <td className="px-4 py-3 text-[#3D4650] whitespace-pre-line">
+                            {spec.value}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ) : (
+                  <p className="p-4 text-sm text-[#5B6470]">{product.description}</p>
+                )}
+              </div>
+            )}
+
             {activeTab === 'desc' && (
               <div className="flex flex-col gap-4 text-sm sm:text-base leading-relaxed text-[#3D4650]">
-                <p>
-                  {product.description} Cross-flow microfiltered to preserve native protein
-                  fractions and maintain biological availability without denaturation.
-                </p>
-                <p>
-                  <strong className="text-[#0E1116]">Suggested use:</strong> Take 1 serving daily,
-                  as stated on the label. Do not exceed the stated serving.
-                </p>
-                <p className="text-xs text-[#5B6470] italic">
-                  Food supplements should not replace a varied, balanced diet and a healthy
-                  lifestyle. Keep out of reach of children.
+                <p>{product.description}</p>
+                <p className="text-xs text-[#5B6470]">
+                  Pharmaceutical-grade formulation from Pharmaqo Labs with independent batch
+                  verification.
                 </p>
               </div>
             )}
 
             {activeTab === 'nutrition' && (
               <NutritionTable
-                servingSize={product.servingSize}
+                servingSize={product.servingSize || 'Standard'}
                 nutrients={[
                   {
-                    name: 'Energy',
-                    perServing: '470 kJ / 112 kcal',
-                    per100g: '1567 kJ / 373 kcal',
+                    name: 'Active Compound',
+                    perServing: product.ingredients[0] || product.name,
+                    per100g: 'Verified',
                   },
-                  { name: 'Fat', perServing: '0.4 g', per100g: '1.3 g' },
-                  {
-                    name: 'of which saturates',
-                    perServing: '0.2 g',
-                    per100g: '0.7 g',
-                    indent: true,
-                  },
-                  { name: 'Carbohydrate', perServing: '0.6 g', per100g: '2.0 g' },
-                  { name: 'of which sugars', perServing: '0.4 g', per100g: '1.3 g', indent: true },
-                  { name: 'Protein (dry basis)', perServing: '27.0 g', per100g: '90.0 g' },
-                  { name: 'Salt', perServing: '0.15 g', per100g: '0.50 g' },
+                  { name: 'Batch Purity Assay', perServing: 'HPLC Tested', per100g: 'ISO 17025' },
                 ]}
                 ingredients={product.ingredients.join(', ')}
-                allergens={product.categorySlug === 'protein' ? ['Milk'] : []}
+                allergens={[]}
                 warnings={[
-                  'Do not exceed the recommended daily dose.',
-                  'Keep out of reach of young children.',
+                  'Verify serial code on official Pharmaqo Labs portal.',
+                  'Store in a cool, dry place away from direct light.',
                 ]}
               />
             )}
 
             {activeTab === 'usage' && (
               <div className="text-sm leading-relaxed text-[#3D4650] space-y-3">
+                <p>Format / Administration: {product.servingSize || 'See packaging insert'}.</p>
                 <p>
-                  Mix 1 scoop ({product.servingSize}) with 200–250 ml of cold water or your
-                  favourite beverage in a shaker.
-                </p>
-                <p>
-                  Consume immediately after workout, or first thing in the morning on non-training
-                  days.
+                  Dispatched in discreet, protective packaging with tracked UK &amp; EU courier
+                  options.
                 </p>
               </div>
             )}
 
             {activeTab === 'reviews' && (
               <div className="space-y-4 text-sm text-[#3D4650]">
-                <div className="border border-[#E3E1DA] rounded-xl p-4 bg-paper/40">
-                  <div className="flex justify-between items-center mb-1">
-                    <span className="font-bold text-ink">James M.</span>
-                    <span className="text-xs text-[#5B6470]">
-                      Verified UK Purchase · 12 Oct 2026
-                    </span>
-                  </div>
-                  <div className="text-amber-500 text-xs mb-2">★★★★★</div>
-                  <p className="text-xs leading-relaxed">
-                    Mixes instantly with zero clumping. Love that the batch certificate is publicly
-                    viewable on the site.
-                  </p>
-                </div>
+                <p className="text-xs text-[#5B6470]">
+                  Independent laboratory analysis records are published on our{' '}
+                  <Link href="/batch-results" className="text-[#0B6B5B] underline font-semibold">
+                    Batch Results page
+                  </Link>
+                  .
+                </p>
               </div>
             )}
           </div>
 
-          {/* Right: Inline Batch Lookup Widget */}
-          <div className="flex-1 min-w-[300px] max-w-[420px] flex flex-col gap-5">
-            <div className="border-[1.5px] border-[#0E1116] rounded-xl overflow-hidden shadow-sm">
-              <div className="bg-[#0E1116] text-[#F6F5F1] px-5 py-3 font-display font-bold text-lg uppercase tracking-wider">
-                Nutrition Information
-              </div>
-              <div className="flex justify-between px-5 py-2.5 text-xs text-[#5B6470] border-b border-[#E3E1DA]">
-                <span>Serving size: {product.servingSize}</span>
-                <span>Per serving</span>
-              </div>
-              <div className="divide-y divide-[#E3E1DA] text-sm">
-                <div className="flex justify-between px-5 py-2.5">
-                  <span>Protein</span>
-                  <span className="font-bold text-[#0E1116]">27 g</span>
-                </div>
-                <div className="flex justify-between px-5 py-2.5">
-                  <span>Carbohydrate</span>
-                  <span className="font-medium text-[#0E1116]">0.6 g</span>
-                </div>
-                <div className="flex justify-between px-5 py-2.5">
-                  <span>Fat</span>
-                  <span className="font-medium text-[#0E1116]">0.4 g</span>
-                </div>
-              </div>
-              <div className="p-4 text-xs text-[#5B6470] bg-paper/50">
-                Ingredients: {product.ingredients.slice(0, 3).join(', ')}...
-              </div>
-            </div>
-
-            {/* Check this batch card */}
+          {/* Right: Batch Lookup Widget */}
+          <div className="flex-1 min-w-[280px] max-w-[420px] flex flex-col gap-5">
             <div className="bg-[#F6F5F1] border border-[#E3E1DA] rounded-xl p-5 flex flex-col gap-3">
               <span className="font-bold text-sm text-[#0E1116]">Check this batch</span>
               <div className="flex gap-2">
@@ -418,7 +640,8 @@ export default function ProductView({ product, related }: ProductViewProps) {
                   type="text"
                   value={batchCodeInput}
                   onChange={(e) => setBatchCodeInput(e.target.value)}
-                  placeholder="Batch code on tub"
+                  placeholder="Batch code"
+                  aria-label="Batch code"
                   className="flex-1 h-12 border border-[#0E1116] rounded-md px-3 text-xs bg-white uppercase focus:outline-none focus:border-accent"
                 />
                 <button
@@ -431,7 +654,7 @@ export default function ProductView({ product, related }: ProductViewProps) {
               </div>
               {batchVerified && (
                 <div className="text-xs text-[#0B6B5B] font-semibold mt-1">
-                  ✓ Verified: ALS Life Sciences UK Report (Pass)
+                  ✓ Verified batch format ready
                 </div>
               )}
             </div>
@@ -439,56 +662,100 @@ export default function ProductView({ product, related }: ProductViewProps) {
         </div>
       </section>
 
-      {/* ── Often Bought Together / Related Products ── */}
-      <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 py-14 sm:py-20 flex flex-col gap-8">
-        <h2 className="font-display font-bold text-3xl sm:text-4xl uppercase tracking-[0.02em] text-[#0E1116]">
-          Often bought together
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {related.slice(0, 4).map((rel) => (
-            <article
-              key={rel.id}
-              className="bg-white border border-[#E3E1DA] rounded-xl p-4 flex flex-col gap-3.5 shadow-sm"
-            >
-              <Link
-                href={`/product/${rel.id}`}
-                className="bg-[#ECEAE4] rounded-lg h-48 flex items-center justify-center overflow-hidden group"
+      {/* ── Related Products ── */}
+      {related.length > 0 && (
+        <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 py-14 sm:py-20 flex flex-col gap-8">
+          <h2 className="font-display font-bold text-3xl sm:text-4xl uppercase tracking-[0.02em] text-[#0E1116]">
+            Related {product.category}
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {related.slice(0, 4).map((rel) => (
+              <article
+                key={rel.id}
+                className="bg-white border border-[#E3E1DA] rounded-xl p-4 flex flex-col gap-3.5 shadow-sm"
               >
-                <TubGraphic
-                  tubColor={tubColors[rel.categorySlug] || '#2B3440'}
-                  size="md"
-                  className="h-36 group-hover:scale-105 transition-transform"
-                />
-              </Link>
-              <Link
-                href={`/product/${rel.id}`}
-                className="font-semibold text-sm text-[#0E1116] hover:text-accent transition-colors"
-              >
-                {rel.name}
-              </Link>
-              <div className="flex justify-between items-center mt-auto pt-2 border-t border-[#F6F5F1]">
-                <span className="text-base font-bold text-[#0E1116]">
-                  £{(rel.price / 100).toFixed(2)}
-                </span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    addItem({
-                      id: rel.id,
-                      name: rel.name,
-                      price: rel.price,
-                      tubColor: tubColors[rel.categorySlug],
-                    })
-                  }
-                  className="inline-flex items-center justify-center h-10 px-4 bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover transition-colors"
+                <Link
+                  href={`/product/${rel.handle}`}
+                  className="bg-[#ECEAE4] rounded-lg h-48 flex items-center justify-center overflow-hidden group p-3"
                 >
-                  Add
-                </button>
-              </div>
-            </article>
-          ))}
+                  {rel.image ? (
+                    <Image
+                      src={rel.image}
+                      alt={rel.name}
+                      width={180}
+                      height={180}
+                      loading="lazy"
+                      className="max-h-full max-w-full w-auto h-auto object-contain group-hover:scale-105 transition-transform"
+                    />
+                  ) : (
+                    <TubGraphic
+                      tubColor={tubColors[rel.categorySlug] || '#2B3440'}
+                      size="md"
+                      className="h-36 group-hover:scale-105 transition-transform"
+                    />
+                  )}
+                </Link>
+                <Link
+                  href={`/product/${rel.handle}`}
+                  className="font-semibold text-sm text-[#0E1116] hover:text-accent transition-colors line-clamp-1"
+                >
+                  {rel.name}
+                </Link>
+                <div className="flex justify-between items-center mt-auto pt-2 border-t border-[#F6F5F1]">
+                  <span className="text-base font-bold text-[#0E1116]">
+                    {formatWholesalePrice(rel.price, wholesaleConfig)}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      addItem({
+                        id: rel.id,
+                        name: rel.name,
+                        price: rel.price,
+                        baseUnitPrice: rel.price,
+                        image: rel.image,
+                        tubColor: tubColors[rel.categorySlug],
+                        variant: 'Standard',
+                      })
+                    }
+                    className="inline-flex items-center justify-center min-h-[44px] px-4 bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover transition-colors"
+                  >
+                    Add
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* ── Sticky Mobile Add-to-Cart Bar (with live tier price) ── */}
+      <div className="md:hidden fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] inset-x-0 z-30 bg-white border-t border-[#E3E1DA] px-4 py-2.5 shadow-[0_-4px_16px_rgba(14,17,22,0.08)] flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <div className="text-xs font-bold text-[#0E1116] truncate">
+            {qtyLabel(quantity)} ·{' '}
+            {formatWholesalePrice(lineResult.unitPriceMinor, wholesaleConfig)}
+            /ea
+          </div>
+          <div className="text-[11px] text-[#0B6B5B] font-semibold truncate">
+            {lineResult.unitResult.isBulkApplied
+              ? `${lineResult.unitResult.tier.label} (−${lineResult.unitResult.effectiveDiscountPercent}%)`
+              : 'Add 10+ for 5–15% off'}
+          </div>
         </div>
-      </section>
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          disabled={!lineResult.stockValid}
+          className="min-h-[44px] px-5 bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover shrink-0"
+        >
+          Add · {formatWholesalePrice(lineResult.lineTotalMinor, wholesaleConfig)}
+        </button>
+      </div>
     </div>
   )
+}
+
+function qtyLabel(qty: number): string {
+  return qty === 1 ? '1 unit' : `${qty} units`
 }

@@ -1,0 +1,46 @@
+import { NextResponse } from 'next/server'
+import { createValidatedWholesaleOrderServer } from '@/lib/wholesale-server'
+
+interface OrderPayload {
+  customerEmail?: string
+  customerName?: string
+  addressLine1?: string
+  city?: string
+  postcode?: string
+  country?: string
+  deliveryMethod?: 'standard' | 'express'
+  items?: { productId: string; variant?: string; quantity: number }[]
+}
+
+export async function POST(req: Request) {
+  try {
+    const body = (await req.json()) as OrderPayload
+
+    if (!body.customerEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.customerEmail)) {
+      return NextResponse.json({ error: 'Valid customer email is required.' }, { status: 400 })
+    }
+    if (!body.customerName || body.customerName.trim().length < 2) {
+      return NextResponse.json({ error: 'Customer name is required.' }, { status: 400 })
+    }
+
+    const result = createValidatedWholesaleOrderServer({
+      customerEmail: body.customerEmail,
+      customerName: body.customerName,
+      addressLine1: body.addressLine1 || '',
+      city: body.city || '',
+      postcode: body.postcode || '',
+      country: body.country || 'GB',
+      deliveryMethod: body.deliveryMethod === 'express' ? 'express' : 'standard',
+      items: Array.isArray(body.items) ? body.items : [],
+    })
+
+    if (!result.ok) {
+      return NextResponse.json({ error: result.error }, { status: 400 })
+    }
+
+    return NextResponse.json({ order: result.order })
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Order validation failed'
+    return NextResponse.json({ error: message }, { status: 400 })
+  }
+}

@@ -1,18 +1,34 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import type { Product } from '@/lib/data'
-import { formatPrice } from '@/lib/brand'
 import { TubGraphic } from '@pharmaqo/ui'
 import { useCart } from '@/context/cart-context'
+import {
+  formatWholesalePrice,
+  getProductBestDiscount,
+  getProductFromPriceMinor,
+  getProductNextTier,
+  getProductUnitPrice,
+  isWholesaleProduct,
+} from '@/lib/wholesale'
 
 interface ProductCardProps {
   product: Product
+  showFromTierPrice?: boolean
 }
 
-export default function ProductCard({ product }: ProductCardProps) {
-  const { addItem } = useCart()
+export default function ProductCard({ product, showFromTierPrice = false }: ProductCardProps) {
+  const { addItem, wholesaleConfig } = useCart()
+  const [qty, setQty] = useState<number>(1)
+
+  const eligible = isWholesaleProduct(product, wholesaleConfig)
+  const bestDiscount = getProductBestDiscount(product, wholesaleConfig)
+  const lowestUnitMinor = getProductFromPriceMinor(product, wholesaleConfig)
+  const unitPricing = getProductUnitPrice(product, qty, wholesaleConfig)
+  const nextTier = getProductNextTier(product, qty, wholesaleConfig)
 
   const tubColors: Record<string, string> = {
     protein: '#2B3440',
@@ -27,8 +43,18 @@ export default function ProductCard({ product }: ProductCardProps) {
   }
   const tubColor = tubColors[product.categorySlug] || '#2B3440'
 
+  const handleQtyChange = (val: string) => {
+    const parsed = Number.parseInt(val, 10)
+    if (!Number.isFinite(parsed) || parsed < 1) {
+      setQty(1)
+      return
+    }
+    const maxAllowed = typeof product.stock === 'number' && product.stock > 0 ? product.stock : 9999
+    setQty(Math.min(maxAllowed, parsed))
+  }
+
   return (
-    <article className="bg-white border border-[#E3E1DA] rounded-xl p-4 flex flex-col gap-3.5 shadow-sm hover:border-accent transition-all duration-200">
+    <article className="bg-white border border-[#E3E1DA] rounded-xl p-4 flex flex-col gap-3 shadow-sm hover:border-accent transition-all duration-200">
       <Link
         href={`/product/${product.handle || product.id}`}
         className="relative bg-[#ECEAE4] rounded-lg h-56 sm:h-64 flex items-center justify-center overflow-hidden group p-3"
@@ -36,11 +62,19 @@ export default function ProductCard({ product }: ProductCardProps) {
         <span className="absolute top-3 left-3 bg-[#0E1116] text-[#F6F5F1] text-[11px] font-semibold px-2.5 py-0.5 rounded-full z-10">
           Lab tested
         </span>
+        {eligible && bestDiscount > 0 && (
+          <span className="absolute top-3 right-3 bg-[#E6F8F4] text-[#0B6B5B] border border-[#19C3A6]/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full z-10">
+            Buy {wholesaleConfig.moq}+ · Save {bestDiscount}%
+          </span>
+        )}
         {product.image ? (
-          <img
+          <Image
             src={product.image}
             alt={product.name}
-            className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200"
+            width={240}
+            height={240}
+            loading="lazy"
+            className="max-h-full max-w-full w-auto h-auto object-contain group-hover:scale-105 transition-transform duration-200"
           />
         ) : (
           <TubGraphic
@@ -63,10 +97,83 @@ export default function ProductCard({ product }: ProductCardProps) {
         </span>
       </div>
 
-      <div className="flex justify-between items-center mt-auto pt-2 border-t border-[#F6F5F1]">
-        <div>
-          <div className="text-lg font-bold text-[#0E1116]">{formatPrice(product.price)}</div>
-          <div className="text-[11px] text-[#5B6470]">incl. VAT</div>
+      {/* Pricing block */}
+      <div className="flex items-baseline justify-between gap-2 pt-2 border-t border-[#F6F5F1]">
+        <div aria-live="polite">
+          {showFromTierPrice && eligible && qty === 1 ? (
+            <>
+              <div className="text-lg font-bold text-[#0B6B5B]">
+                From {formatWholesalePrice(lowestUnitMinor, wholesaleConfig)}
+                <span className="text-[11px] font-normal text-[#5B6470] ml-1">/ unit</span>
+              </div>
+              <div className="text-[11px] text-[#5B6470]">
+                Retail {formatWholesalePrice(product.price, wholesaleConfig)} · incl. VAT
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-lg font-bold text-[#0E1116]">
+                  {formatWholesalePrice(unitPricing.unitPriceMinor, wholesaleConfig)}
+                </span>
+                {unitPricing.isBulkApplied && (
+                  <span className="text-xs text-[#5B6470] line-through">
+                    {formatWholesalePrice(
+                      unitPricing.effectiveRetailUnitPriceMinor,
+                      wholesaleConfig,
+                    )}
+                  </span>
+                )}
+              </div>
+              <div className="text-[11px] text-[#5B6470]">
+                {unitPricing.isBulkApplied ? (
+                  <span className="text-[#0B6B5B] font-semibold">
+                    {unitPricing.tier.label} (−{unitPricing.effectiveDiscountPercent}%)
+                  </span>
+                ) : (
+                  'incl. VAT'
+                )}
+              </div>
+            </>
+          )}
+        </div>
+
+        {eligible && nextTier && qty > 1 && (
+          <span className="text-[11px] font-medium text-[#0B6B5B] text-right">
+            +{nextTier.unitsNeeded} for {nextTier.nextTier.effectiveDiscountPercent}% off
+          </span>
+        )}
+      </div>
+
+      {/* Quick quantity stepper + Add CTA */}
+      <div className="flex items-center gap-2 mt-auto">
+        <div className="flex items-center border border-[#CFCDC5] rounded-md h-11 bg-white">
+          <button
+            type="button"
+            onClick={() => setQty((prev) => Math.max(1, prev - 1))}
+            aria-label={`Decrease quantity for ${product.name}`}
+            className="w-9 h-full flex items-center justify-center text-sm font-bold text-[#0E1116] hover:bg-paper"
+          >
+            −
+          </button>
+          <input
+            type="number"
+            min={1}
+            step={1}
+            inputMode="numeric"
+            aria-label={`Quantity for ${product.name}`}
+            value={qty}
+            onChange={(e) => handleQtyChange(e.target.value)}
+            className="w-11 h-full text-center text-xs font-bold text-[#0E1116] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          />
+          <button
+            type="button"
+            onClick={() => setQty((prev) => prev + 1)}
+            aria-label={`Increase quantity for ${product.name}`}
+            className="w-9 h-full flex items-center justify-center text-sm font-bold text-[#0E1116] hover:bg-paper"
+          >
+            +
+          </button>
         </div>
 
         <button
@@ -76,14 +183,17 @@ export default function ProductCard({ product }: ProductCardProps) {
             addItem({
               id: product.id,
               name: product.name,
-              price: product.price,
+              price: unitPricing.unitPriceMinor,
+              baseUnitPrice: product.price,
+              quantity: qty,
               tubColor,
+              image: product.image,
               variant: 'Standard',
             })
           }}
-          className="inline-flex items-center justify-center h-10 px-4 bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover transition-colors"
+          className="flex-1 inline-flex items-center justify-center h-11 px-3 bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover transition-colors"
         >
-          Add
+          Add{qty > 1 ? ` (${qty})` : ''}
         </button>
       </div>
     </article>

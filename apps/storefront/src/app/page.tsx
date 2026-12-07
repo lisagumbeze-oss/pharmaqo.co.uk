@@ -341,6 +341,38 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── 4b. Wholesale & Bulk Savings Section ─────── */}
+      <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 pb-16">
+        <div className="rounded-2xl bg-[#0E1116] text-[#F6F5F1] border border-[#2B3440] p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <div className="max-w-xl flex flex-col gap-3">
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
+              Bulk &amp; Wholesale Tiers
+            </span>
+            <h2 className="font-display font-bold text-3xl sm:text-5xl uppercase text-white">
+              Order in Bulk. Save Up to 15%.
+            </h2>
+            <p className="text-sm sm:text-base text-[#C9CDD2] leading-relaxed">
+              No trade application required. Enjoy instant quantity-tier discounts across Pharmaqo
+              Labs stock: 5% off at 10+ units, 10% off at 50+ units, and 15% off at 100+ units.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+            <Link
+              href="/wholesale"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover transition-colors"
+            >
+              Open Bulk Order Builder
+            </Link>
+            <Link
+              href="/wholesale#wholesale-inquiry"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 border border-[#F6F5F1] text-[#F6F5F1] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-white/10 transition-colors"
+            >
+              500+ Unit Quote
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ── 5. Interactive Calculator Teaser ──────────── */}
       <section className="bg-[#0E1116] text-[#F6F5F1]">
         <div className="max-w-[1280px] mx-auto px-6 sm:px-8 py-20 lg:py-24 flex flex-wrap gap-12 lg:gap-16 items-center">

@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { products, getProductByHandle, getProductsByCategory } from '@/lib/data'
+import { brand } from '@/lib/brand'
+import { getProductTiers, getStorefrontWholesaleConfig } from '@/lib/wholesale'
 import ProductView from '@/components/product-view'
+import JsonLd from '@/components/json-ld'
 
 interface ProductPageProps {
   params: Promise<{ handle: string }>
@@ -16,8 +19,16 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const product = getProductByHandle(handle) || products.find((p) => p.id === handle)
   if (!product) return {}
   return {
-    title: product.name,
-    description: product.description,
+    title: `${product.name} — Retail & Wholesale Bulk`,
+    description: `${product.description} Order single units or save up to 15% with wholesale bulk tier pricing.`,
+    alternates: {
+      canonical: `/product/${product.handle}`,
+    },
+    openGraph: {
+      title: `${product.name} | ${brand.name}`,
+      description: product.description,
+      images: product.image ? [{ url: product.image }] : undefined,
+    },
   }
 }
 
@@ -27,6 +38,82 @@ export default async function ProductPage({ params }: ProductPageProps) {
   if (!product) notFound()
 
   const related = getProductsByCategory(product.categorySlug).filter((p) => p.id !== product.id)
+  const config = getStorefrontWholesaleConfig()
+  const tiers = getProductTiers(product, config)
+  const lowPriceMinor = tiers.reduce((min, t) => Math.min(min, t.unitPriceMinor), product.price)
+  const highPriceMinor = product.price
+  const productUrl = `${brand.url}/product/${product.handle}`
 
-  return <ProductView product={product} related={related} />
+  const productSchema: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    description: product.description,
+    sku: product.handle,
+    image: product.images && product.images.length > 0 ? product.images : undefined,
+    brand: {
+      '@type': 'Brand',
+      name: `${brand.name} Labs`,
+    },
+    offers:
+      tiers.length > 1
+        ? {
+            '@type': 'AggregateOffer',
+            url: productUrl,
+            priceCurrency: config.currency,
+            lowPrice: (lowPriceMinor / 100).toFixed(2),
+            highPrice: (highPriceMinor / 100).toFixed(2),
+            offerCount: tiers.length,
+            availability:
+              product.stock === 0 ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+            offers: tiers.map((tier) => ({
+              '@type': 'Offer',
+              name: `${tier.label} (${tier.maxQty === null ? `${tier.minQty}+` : `${tier.minQty}-${tier.maxQty}`} units)`,
+              price: (tier.unitPriceMinor / 100).toFixed(2),
+              priceCurrency: config.currency,
+              url: productUrl,
+              availability:
+                product.stock === 0
+                  ? 'https://schema.org/OutOfStock'
+                  : 'https://schema.org/InStock',
+              eligibleQuantity: {
+                '@type': 'QuantitativeValue',
+                minValue: tier.minQty,
+                ...(tier.maxQty !== null ? { maxValue: tier.maxQty } : {}),
+              },
+            })),
+          }
+        : {
+            '@type': 'Offer',
+            url: productUrl,
+            priceCurrency: config.currency,
+            price: (product.price / 100).toFixed(2),
+            availability:
+              product.stock === 0 ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+          },
+  }
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: brand.url },
+      { '@type': 'ListItem', position: 2, name: 'Shop', item: `${brand.url}/shop` },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: product.category,
+        item: `${brand.url}/category/${product.categorySlug}`,
+      },
+      { '@type': 'ListItem', position: 4, name: product.name, item: productUrl },
+    ],
+  }
+
+  return (
+    <>
+      <JsonLd data={productSchema} />
+      <JsonLd data={breadcrumbSchema} />
+      <ProductView product={product} related={related} />
+    </>
+  )
 }

@@ -4,6 +4,7 @@
  */
 
 import catalogData from './pharmaqo_catalog.json'
+import type { WholesaleTierRule } from '@pharmaqo/calculators'
 
 export interface Product {
   id: string
@@ -12,6 +13,10 @@ export interface Product {
   category: string
   categorySlug: string
   price: number // pence
+  salePrice?: number | null
+  stock?: number | null
+  wholesaleOptOut?: boolean
+  wholesaleTiers?: WholesaleTierRule[]
   servingSize: string
   ingredients: string[]
   tags: {
