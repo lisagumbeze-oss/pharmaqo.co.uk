@@ -30,26 +30,26 @@ export default function Hero() {
 
   return (
     <section className="relative overflow-hidden bg-[#0E1116] text-[#F6F5F1] border-b border-[#2B3440]">
-      {/* Background Training Image (faded into dark hero) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 animate-fade-in">
+      {/* Background Training Image */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <Image
           src="/images/brand/gym-coaching.jpg"
           alt=""
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[center_20%] opacity-35"
+          className="object-cover object-[center_20%] opacity-60"
         />
       </div>
 
-      {/* Dark Overlay & Soft Edge Vignette */}
+      {/* Directional Protective Scrim (keeps background photo clearly visible while preserving text contrast) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0E1116]/95 via-[#0E1116]/80 to-[#0E1116]/75"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0E1116]/85 via-[#0E1116]/50 to-[#0E1116]/25"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0E1116]/70 via-transparent to-[#0E1116]"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E1116]/85 via-transparent to-[#0E1116]/20"
       />
 
       {/* Architectural ambient backdrop */}
@@ -138,8 +138,10 @@ export default function Hero() {
               <div className="text-xs text-[#9CA3AF]">Bulk Tier Off ({wholesaleConfig.moq}+)</div>
             </div>
             <div>
-              <div className="font-display font-bold text-2xl sm:text-3xl text-white">£40+</div>
-              <div className="text-xs text-[#9CA3AF]">Free UK Tracked</div>
+              <div className="font-display font-bold text-2xl sm:text-3xl text-white">
+                UK &amp; EU
+              </div>
+              <div className="text-xs text-[#9CA3AF]">Tracked Courier</div>
             </div>
           </div>
         </div>

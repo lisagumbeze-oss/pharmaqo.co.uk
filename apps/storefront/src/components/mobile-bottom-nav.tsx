@@ -16,7 +16,7 @@ export default function MobileBottomNav() {
 
   const homeActive = pathname === '/'
   const shopActive = isShopActive(pathname)
-  const accountActive = pathname.startsWith('/account')
+  const wholesaleActive = pathname.startsWith('/wholesale')
 
   return (
     <nav
@@ -109,10 +109,10 @@ export default function MobileBottomNav() {
         </button>
 
         <Link
-          href="/account"
-          aria-current={accountActive ? 'page' : undefined}
+          href="/wholesale"
+          aria-current={wholesaleActive ? 'page' : undefined}
           className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 transition-colors ${
-            accountActive ? 'text-accent' : 'text-muted'
+            wholesaleActive ? 'text-accent' : 'text-muted'
           }`}
         >
           <svg
@@ -123,13 +123,15 @@ export default function MobileBottomNav() {
             stroke="currentColor"
             strokeWidth="1.8"
             strokeLinecap="round"
+            strokeLinejoin="round"
             aria-hidden="true"
           >
-            <circle cx="12" cy="8" r="4" />
-            <path d="M4 21c1-4 4-6 8-6s7 2 8 6" />
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
           </svg>
           <span className="font-display text-[10px] font-semibold uppercase tracking-wider">
-            Account
+            Wholesale
           </span>
         </Link>
       </div>

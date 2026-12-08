@@ -72,7 +72,7 @@ export default function Footer() {
             <Link href="/shipping" className="hover:text-accent transition-colors">
               Shipping Info
             </Link>
-            <Link href="/returns" className="hover:text-accent transition-colors">
+            <Link href="/shipping" className="hover:text-accent transition-colors">
               30-Day Returns
             </Link>
             <Link href="/contact" className="hover:text-accent transition-colors">
@@ -125,11 +125,11 @@ export default function Footer() {
               <Link href="/privacy" className="hover:text-white transition-colors">
                 Privacy Policy
               </Link>
-              <Link href="/cookies" className="hover:text-white transition-colors">
+              <Link href="/privacy" className="hover:text-white transition-colors">
                 Cookie Policy
               </Link>
-              <Link href="/returns" className="hover:text-white transition-colors">
-                Returns & Refunds
+              <Link href="/shipping" className="hover:text-white transition-colors">
+                Returns &amp; Refunds
               </Link>
             </div>
           </div>

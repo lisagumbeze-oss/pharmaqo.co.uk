@@ -62,7 +62,7 @@ export default function Header() {
             </button>
           </>
         ) : (
-          <span>Free UK delivery over £40 · Every batch independently tested</span>
+          <span>Tracked UK &amp; EU delivery · Every batch independently lab tested</span>
         )}
       </div>
 
