@@ -68,6 +68,26 @@ export default function ShopCatalogClient({
         </div>
       )}
 
+      {/* Crypto 5% Off Notice */}
+      <div className="mt-4 rounded-xl border border-[#19C3A6]/40 bg-[#E6F8F4] px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm text-[#0E1116]">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0B6B5B] text-white font-display text-[11px] font-bold uppercase tracking-wider shrink-0">
+            5% Off Crypto
+          </span>
+          <span>
+            Pay with <strong className="font-bold">Cryptocurrency</strong> at checkout to get an
+            extra <strong className="text-[#0B6B5B]">5% off</strong> your order (Bank Transfer via
+            WhatsApp also available).
+          </span>
+        </div>
+        <Link
+          href="/checkout"
+          className="font-display text-xs font-bold uppercase tracking-wider text-[#0B6B5B] underline hover:text-[#0E1116] shrink-0"
+        >
+          Checkout →
+        </Link>
+      </div>
+
       {/* Filter & Toggle Controls */}
       <div className="mt-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         {/* Category chips */}

@@ -512,10 +512,31 @@ export default function ProductView({ product, related }: ProductViewProps) {
             </Link>
           </div>
 
+          {/* Crypto 5% Off Callout */}
+          <div className="rounded-lg border border-[#19C3A6]/40 bg-[#E6F8F4] px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs">
+            <div className="flex items-center gap-2 flex-wrap text-[#0E1116]">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#0B6B5B] text-white font-display text-[10px] font-bold uppercase tracking-wider shrink-0">
+                5% Off Crypto
+              </span>
+              <span>
+                Pay with <strong className="font-semibold">Cryptocurrency</strong> at checkout for{' '}
+                <strong className="text-[#0B6B5B]">
+                  {formatWholesalePrice(
+                    lineResult.lineTotalMinor - Math.round(lineResult.lineTotalMinor * 0.05),
+                    wholesaleConfig,
+                  )}
+                </strong>{' '}
+                (save 5%)
+              </span>
+            </div>
+          </div>
+
           {/* Guarantees */}
           <div className="flex flex-col gap-2 text-xs text-[#3D4650] border-t border-[#E3E1DA] pt-4">
-            <div>✓ Free UK delivery over £40 · Royal Mail and DPD tracked</div>
-            <div>✓ EU delivery available · duties and VAT shown at checkout</div>
+            <div>✓ Royal Mail Tracked 48 (£15) &amp; DPD Next Day (£30)</div>
+            <div>
+              ✓ EU delivery available · Bank Transfer &amp; Cryptocurrency (5% off) accepted
+            </div>
             <div>✓ 30-day returns on unopened products</div>
           </div>
         </div>

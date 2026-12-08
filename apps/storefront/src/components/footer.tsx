@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { brand } from '@/lib/brand'
 
 export default function Footer() {
@@ -10,9 +11,19 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8 sm:gap-12">
           {/* Brand info */}
           <div className="col-span-2 flex flex-col gap-3">
-            <span className="font-display font-bold text-3xl tracking-[0.04em] uppercase text-[#F6F5F1]">
-              {brand.name}
-            </span>
+            <Link
+              href="/"
+              aria-label={brand.name}
+              className="inline-flex items-center bg-white rounded-xl px-3.5 py-2 w-fit shadow-sm"
+            >
+              <Image
+                src="/images/logo.png"
+                alt={brand.name}
+                width={150}
+                height={50}
+                className="h-9 w-auto object-contain"
+              />
+            </Link>
             <p className="text-sm leading-relaxed max-w-sm text-[#A0A8B4]">
               {brand.tagline}. Sports nutrition, made in the UK, shipped across the UK and European
               Union. Every batch independently tested.

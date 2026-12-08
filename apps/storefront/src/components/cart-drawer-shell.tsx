@@ -283,8 +283,11 @@ export default function CartDrawerShell() {
             <span>Subtotal</span>
             <span>{formatWholesalePrice(subtotal, wholesaleConfig)}</span>
           </div>
-          <p className="mt-1 text-xs text-ink-muted">
-            Delivery, VAT, and EU duties calculated at checkout.
+          <p className="mt-1 text-xs text-[#0B6B5B] font-semibold">
+            Save 5% when paying with Cryptocurrency at checkout.
+          </p>
+          <p className="mt-0.5 text-xs text-ink-muted">
+            Delivery (Royal Mail £15 / DPD £30) calculated at checkout.
           </p>
 
           <div className="mt-4 flex flex-col gap-2">

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import { brand } from '@/lib/brand'
 import { categories, products } from '@/lib/data'
 import { getWholesalePricingConfigServer } from '@/lib/wholesale-server'
@@ -63,12 +64,12 @@ export default async function WholesalePage({
     {
       question: 'How are large UK and EU bulk orders shipped and what are lead times?',
       answer:
-        'In-stock UK wholesale orders placed before 2 pm ship same working day via Royal Mail Tracked 48 (free over £40) or DPD Next Day Priority (£5.99). Orders above 500 units or pallet loads receive bespoke dispatch schedules upon inquiry.',
+        'In-stock UK wholesale orders placed before 2 pm ship same working day via Royal Mail Tracked 48 (£15.00) or DPD Next Day Priority (£30.00). Orders above 500 units or pallet loads receive bespoke dispatch schedules upon inquiry.',
     },
     {
       question: 'Which payment methods are accepted for bulk orders?',
       answer:
-        'Wholesale orders use our standard encrypted checkout via Medusa.js and Stripe, supporting major credit/debit cards, Apple Pay, Google Pay, and SEPA.',
+        'Orders are settled via Bank Transfer (contact us via WhatsApp after placing your order for bank transfer details) or Cryptocurrency.',
     },
     {
       question: 'What is the return policy on bulk and wholesale orders?',
@@ -145,6 +146,16 @@ export default async function WholesalePage({
                 Ask about large orders
               </a>
             </div>
+          </div>
+
+          <div className="mt-10 overflow-hidden rounded-2xl border border-[#2B3440] bg-black shadow-2xl">
+            <Image
+              src="/images/brand/pharmaqo-training-collage.jpg"
+              alt="Pharmaqo training and gym partner showcase"
+              width={1024}
+              height={384}
+              className="w-full h-auto object-cover"
+            />
           </div>
         </div>
       </section>
@@ -235,8 +246,8 @@ export default async function WholesalePage({
               },
               {
                 step: '03',
-                title: 'Checkout As Usual',
-                desc: 'Add your bulk schedule straight into the basket and pay through standard encrypted Stripe checkout.',
+                title: 'Place Your Order',
+                desc: 'Add your bulk schedule straight into the basket and pay via Bank Transfer (WhatsApp details) or Cryptocurrency.',
               },
               {
                 step: '04',

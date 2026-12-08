@@ -109,8 +109,10 @@ export default function HomePage() {
               </svg>
             </span>
             <div>
-              <div className="font-semibold text-[15px] text-[#0E1116]">Free UK delivery</div>
-              <div className="text-xs text-[#5B6470]">On all orders over £40</div>
+              <div className="font-semibold text-[15px] text-[#0E1116]">
+                Tracked UK &amp; EU delivery
+              </div>
+              <div className="text-xs text-[#5B6470]">Royal Mail £15 · DPD Next Day £30</div>
             </div>
           </div>
 
@@ -131,8 +133,10 @@ export default function HomePage() {
               </svg>
             </span>
             <div>
-              <div className="font-semibold text-[15px] text-[#0E1116]">Secure payment</div>
-              <div className="text-xs text-[#5B6470]">Cards, Apple Pay, Google Pay, SEPA</div>
+              <div className="font-semibold text-[15px] text-[#0E1116]">Flexible payment</div>
+              <div className="text-xs text-[#5B6470]">
+                Bank Transfer (WhatsApp) &amp; Cryptocurrency
+              </div>
             </div>
           </div>
 

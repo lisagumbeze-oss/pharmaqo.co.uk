@@ -11,6 +11,7 @@ import {
 } from '@pharmaqo/config'
 import type { OrderLineTierSnapshot, WholesalePricingConfig } from '@pharmaqo/calculators'
 import { products, getProductByHandle } from './data'
+import { getShippingDetails } from './countries'
 import {
   getStorefrontWholesaleConfig,
   priceStorefrontCart,
@@ -51,10 +52,12 @@ export interface WholesaleOrderRecord {
   postcode: string
   country: string
   deliveryMethod: 'standard' | 'express'
+  paymentMethod: 'bank_transfer' | 'crypto'
   deliveryCostMinor: number
   vatMinor: number
   retailSubtotalMinor: number
   subtotalMinor: number
+  cryptoDiscountMinor: number
   savingsMinor: number
   totalMinor: number
   currency: string
@@ -308,6 +311,7 @@ export interface CreateServerOrderInput {
   postcode: string
   country: string
   deliveryMethod: 'standard' | 'express'
+  paymentMethod?: 'bank_transfer' | 'crypto'
   items: { productId: string; variant?: string; quantity: number }[]
 }
 
@@ -349,10 +353,16 @@ export function createValidatedWholesaleOrderServer(input: CreateServerOrderInpu
     }
   }
 
-  const isFreeStandard = priced.subtotalMinor >= 4000
-  const deliveryCostMinor = input.deliveryMethod === 'standard' ? (isFreeStandard ? 0 : 399) : 599
-  const vatMinor = Math.round((priced.subtotalMinor * 20) / 120)
-  const totalMinor = priced.subtotalMinor + deliveryCostMinor
+  const countryCode = sanitizePlainText(input.country, 10).toUpperCase() || 'GB'
+  const deliveryMethod = input.deliveryMethod === 'express' ? 'express' : 'standard'
+  const shippingDetails = getShippingDetails(countryCode)
+  const paymentMethod = input.paymentMethod === 'crypto' ? 'crypto' : 'bank_transfer'
+  const cryptoDiscountMinor =
+    paymentMethod === 'crypto' ? Math.round(priced.subtotalMinor * 0.05) : 0
+  const discountedSubtotalMinor = priced.subtotalMinor - cryptoDiscountMinor
+  const deliveryCostMinor = shippingDetails.methods[deliveryMethod].priceMinor
+  const vatMinor = Math.round((discountedSubtotalMinor * 20) / 120)
+  const totalMinor = discountedSubtotalMinor + deliveryCostMinor
 
   const reference = `PQ-ORD-${crypto.randomInt(10000, 99999)}`
   const order: WholesaleOrderRecord = {
@@ -363,12 +373,14 @@ export function createValidatedWholesaleOrderServer(input: CreateServerOrderInpu
     addressLine1: sanitizePlainText(input.addressLine1, 240),
     city: sanitizePlainText(input.city, 120),
     postcode: sanitizePlainText(input.postcode, 30).toUpperCase(),
-    country: sanitizePlainText(input.country, 10) || 'GB',
-    deliveryMethod: input.deliveryMethod === 'express' ? 'express' : 'standard',
+    country: countryCode,
+    deliveryMethod,
+    paymentMethod,
     deliveryCostMinor,
     vatMinor,
     retailSubtotalMinor: priced.retailSubtotalMinor,
     subtotalMinor: priced.subtotalMinor,
+    cryptoDiscountMinor,
     savingsMinor: priced.totalSavingsMinor,
     totalMinor,
     currency: priced.currency,

@@ -27,7 +27,9 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     openGraph: {
       title: `${product.name} | ${brand.name}`,
       description: product.description,
-      images: product.image ? [{ url: product.image }] : undefined,
+      images: product.image
+        ? [{ url: product.image }]
+        : [{ url: '/og-image.png', width: 1200, height: 630, alt: product.name }],
     },
   }
 }

@@ -6,7 +6,7 @@ import Image from 'next/image'
 import { useCart } from '@/context/cart-context'
 import { TubGraphic } from '@pharmaqo/ui'
 import { formatWholesalePrice } from '@/lib/wholesale'
-import { CHECKOUT_COUNTRIES } from '@/lib/countries'
+import { CHECKOUT_COUNTRIES, getShippingDetails } from '@/lib/countries'
 import type { WholesaleOrderRecord } from '@/lib/wholesale-server'
 
 export default function CheckoutPage() {
@@ -34,9 +34,11 @@ export default function CheckoutPage() {
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [confirmedOrder, setConfirmedOrder] = useState<WholesaleOrderRecord | null>(null)
 
+  const shippingDetails = getShippingDetails(country)
+  const selectedDelivery = shippingDetails.methods[deliveryMethod]
   const cryptoDiscountPence = paymentMethod === 'crypto' ? Math.round(subtotal * 0.05) : 0
   const discountedSubtotalPence = subtotal - cryptoDiscountPence
-  const deliveryCostPence = deliveryMethod === 'standard' ? 1500 : 3000
+  const deliveryCostPence = selectedDelivery.priceMinor
   const vatPence = Math.round((discountedSubtotalPence * 20) / 120)
   const totalPence = discountedSubtotalPence + deliveryCostPence
 
@@ -155,7 +157,14 @@ export default function CheckoutPage() {
               </span>
             </div>
             <div className="flex justify-between">
-              <span>Delivery</span>
+              <span>
+                Delivery (
+                {
+                  getShippingDetails(confirmedOrder.country).methods[confirmedOrder.deliveryMethod]
+                    .name
+                }
+                )
+              </span>
               <span className="font-bold text-[#0E1116]">
                 {formatWholesalePrice(confirmedOrder.deliveryCostMinor, wholesaleConfig)}
               </span>
@@ -336,7 +345,7 @@ export default function CheckoutPage() {
                       htmlFor="c-city"
                       className="block text-xs font-semibold text-[#0E1116] mb-1.5"
                     >
-                      Town / City
+                      {shippingDetails.cityLabel}
                     </label>
                     <input
                       id="c-city"
@@ -352,7 +361,7 @@ export default function CheckoutPage() {
                       htmlFor="c-postcode"
                       className="block text-xs font-semibold text-[#0E1116] mb-1.5"
                     >
-                      Postcode
+                      {shippingDetails.postalLabel}
                     </label>
                     <input
                       id="c-postcode"
@@ -360,7 +369,7 @@ export default function CheckoutPage() {
                       required
                       value={postcode}
                       onChange={(e) => setPostcode(e.target.value)}
-                      placeholder="e.g. SW1A 1AA"
+                      placeholder={shippingDetails.postalPlaceholder}
                       className="w-full h-12 border border-[#CFCDC5] rounded-md px-4 text-sm bg-white uppercase focus:outline-none focus:border-accent"
                     />
                   </div>
@@ -383,15 +392,25 @@ export default function CheckoutPage() {
                         </option>
                       ))}
                     </select>
+                    {shippingDetails.regionNote && (
+                      <p className="mt-2 rounded-lg border border-[#E3E1DA] bg-paper/60 px-3 py-2 text-xs text-[#3D4650]">
+                        {shippingDetails.regionNote}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>
 
               {/* Delivery Method */}
               <div className="bg-white border border-[#E3E1DA] rounded-xl p-6 sm:p-7 shadow-sm">
-                <h2 className="font-display font-bold text-lg uppercase tracking-wider text-[#0E1116] mb-4">
-                  3. Delivery Method
-                </h2>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <h2 className="font-display font-bold text-lg uppercase tracking-wider text-[#0E1116]">
+                    3. Delivery Method
+                  </h2>
+                  <span className="text-xs font-semibold text-[#0B6B5B]">
+                    {shippingDetails.label}
+                  </span>
+                </div>
                 <div className="space-y-3">
                   <label
                     className={`flex items-center justify-between p-4 rounded-lg border cursor-pointer transition-colors ${
@@ -411,13 +430,18 @@ export default function CheckoutPage() {
                       />
                       <div>
                         <span className="font-bold text-sm text-[#0E1116] block">
-                          Royal Mail Tracked 48
+                          {shippingDetails.methods.standard.name}
                         </span>
-                        <span className="text-xs text-[#5B6470]">2–3 business days</span>
+                        <span className="text-xs text-[#5B6470]">
+                          {shippingDetails.methods.standard.eta}
+                        </span>
                       </div>
                     </div>
                     <span className="font-bold text-sm text-[#0E1116]">
-                      {formatWholesalePrice(1500, wholesaleConfig)}
+                      {formatWholesalePrice(
+                        shippingDetails.methods.standard.priceMinor,
+                        wholesaleConfig,
+                      )}
                     </span>
                   </label>
 
@@ -439,13 +463,18 @@ export default function CheckoutPage() {
                       />
                       <div>
                         <span className="font-bold text-sm text-[#0E1116] block">
-                          DPD Next Day Priority
+                          {shippingDetails.methods.express.name}
                         </span>
-                        <span className="text-xs text-[#5B6470]">Next working day dispatch</span>
+                        <span className="text-xs text-[#5B6470]">
+                          {shippingDetails.methods.express.eta}
+                        </span>
                       </div>
                     </div>
                     <span className="font-bold text-sm text-[#0E1116]">
-                      {formatWholesalePrice(3000, wholesaleConfig)}
+                      {formatWholesalePrice(
+                        shippingDetails.methods.express.priceMinor,
+                        wholesaleConfig,
+                      )}
                     </span>
                   </label>
                 </div>
@@ -617,9 +646,7 @@ export default function CheckoutPage() {
                   </div>
                 )}
                 <div className="flex justify-between">
-                  <span>
-                    Delivery ({deliveryMethod === 'standard' ? 'Royal Mail 48' : 'DPD Next Day'})
-                  </span>
+                  <span>Delivery ({selectedDelivery.shortName})</span>
                   <span className="font-bold text-ink">
                     {formatWholesalePrice(deliveryCostPence, wholesaleConfig)}
                   </span>

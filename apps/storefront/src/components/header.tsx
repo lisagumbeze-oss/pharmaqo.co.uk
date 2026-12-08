@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { brand } from '@/lib/brand'
 import { useCart } from '@/context/cart-context'
@@ -69,11 +70,15 @@ export default function Header() {
       <header className="bg-white border-b border-[#E3E1DA]">
         <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-8 h-[76px] flex items-center justify-between gap-6 sm:gap-10">
           {/* Brand Logo */}
-          <Link
-            href="/"
-            className="font-display font-bold text-2xl sm:text-3xl tracking-[0.04em] uppercase text-[#0E1116] shrink-0"
-          >
-            {brand.name}
+          <Link href="/" aria-label={brand.name} className="shrink-0 flex items-center">
+            <Image
+              src="/images/logo.png"
+              alt={brand.name}
+              width={168}
+              height={56}
+              priority
+              className="h-9 sm:h-11 w-auto object-contain"
+            />
           </Link>
 
           {/* Desktop Nav */}
