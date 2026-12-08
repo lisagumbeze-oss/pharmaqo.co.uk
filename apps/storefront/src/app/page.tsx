@@ -163,7 +163,7 @@ export default function HomePage() {
       {/* ── 3. Shop by Category ───────────────────────── */}
       <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 py-16 sm:py-20 flex flex-col gap-9">
         <div className="flex justify-between items-end flex-wrap gap-4">
-          <h2 className="font-display font-bold text-4xl sm:text-5xl uppercase tracking-[0.02em] text-[#0E1116]">
+          <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-[0.02em] text-[#0E1116]">
             Shop by category
           </h2>
           <Link
@@ -174,7 +174,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
           {categories.map((c) => {
             const repImg = getProductsByCategory(c.slug).find((p) => Boolean(p.image))?.image
             return (
@@ -217,7 +217,7 @@ export default function HomePage() {
 
       {/* ── 4. Best Sellers ───────────────────────────── */}
       <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 pb-16 sm:pb-24 flex flex-col gap-9">
-        <h2 className="font-display font-bold text-4xl sm:text-5xl uppercase tracking-[0.02em] text-[#0E1116]">
+        <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-[0.02em] text-[#0E1116]">
           Best sellers
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -229,32 +229,43 @@ export default function HomePage() {
 
       {/* ── 4b. Wholesale & Bulk Savings Section ─────── */}
       <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 pb-16">
-        <div className="rounded-2xl bg-[#0E1116] text-[#F6F5F1] border border-[#2B3440] p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-          <div className="max-w-xl flex flex-col gap-3">
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
-              Bulk &amp; Wholesale Tiers
-            </span>
-            <h2 className="font-display font-bold text-3xl sm:text-5xl uppercase text-white">
-              Order in Bulk. Save Up to 15%.
-            </h2>
-            <p className="text-sm sm:text-base text-[#C9CDD2] leading-relaxed">
-              No trade application required. Enjoy instant quantity-tier discounts across Pharmaqo
-              Labs stock: 5% off at 10+ units, 10% off at 50+ units, and 15% off at 100+ units.
-            </p>
+        <div className="rounded-2xl bg-[#0E1116] text-[#F6F5F1] border border-[#2B3440] overflow-hidden">
+          <div className="relative w-full border-b border-[#2B3440] bg-black">
+            <Image
+              src="/images/brand/pharmaqo-training-collage.jpg"
+              alt="Pharmaqo athletes and strength training collage"
+              width={1024}
+              height={384}
+              className="w-full h-auto object-cover"
+            />
           </div>
-          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-            <Link
-              href="/wholesale"
-              className="inline-flex items-center justify-center min-h-[48px] px-6 bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover transition-colors"
-            >
-              Open Bulk Order Builder
-            </Link>
-            <Link
-              href="/wholesale#wholesale-inquiry"
-              className="inline-flex items-center justify-center min-h-[48px] px-6 border border-[#F6F5F1] text-[#F6F5F1] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-white/10 transition-colors"
-            >
-              500+ Unit Quote
-            </Link>
+          <div className="p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+            <div className="max-w-xl flex flex-col gap-3">
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
+                Bulk &amp; Wholesale Tiers
+              </span>
+              <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase text-white">
+                Order in Bulk. Save Up to 15%.
+              </h2>
+              <p className="text-sm sm:text-base text-[#C9CDD2] leading-relaxed">
+                No trade application required. Enjoy instant quantity-tier discounts across Pharmaqo
+                Labs stock: 5% off at 10+ units, 10% off at 50+ units, and 15% off at 100+ units.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+              <Link
+                href="/wholesale"
+                className="inline-flex items-center justify-center min-h-[48px] px-6 bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover transition-colors"
+              >
+                Open Bulk Order Builder
+              </Link>
+              <Link
+                href="/wholesale#wholesale-inquiry"
+                className="inline-flex items-center justify-center min-h-[48px] px-6 border border-[#F6F5F1] text-[#F6F5F1] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-white/10 transition-colors"
+              >
+                500+ Unit Quote
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -266,7 +277,7 @@ export default function HomePage() {
             <span className="text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-accent">
               Your plan in two minutes
             </span>
-            <h2 className="font-display font-bold text-4xl sm:text-6xl leading-[0.98] uppercase text-white">
+            <h2 className="font-display font-bold text-3xl sm:text-4xl leading-[0.98] uppercase text-white">
               Calculate your targets.
               <br />
               Get matched products.
@@ -363,10 +374,52 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── 5b. Athletes & Coaching Community ────────── */}
+      <section className="bg-white border-b border-[#E3E1DA]">
+        <div className="max-w-[1280px] mx-auto px-6 sm:px-8 py-16 sm:py-20 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
+          <div className="overflow-hidden rounded-2xl border border-[#E3E1DA] bg-[#ECEAE4] shadow-sm">
+            <Image
+              src="/images/brand/gym-coaching.jpg"
+              alt="Coach guiding an athlete during strength training"
+              width={1024}
+              height={682}
+              className="w-full h-auto object-cover"
+            />
+          </div>
+          <div className="flex flex-col gap-4">
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#0B6B5B]">
+              Trusted by Coaches &amp; Gym Partners
+            </span>
+            <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-[0.02em] text-[#0E1116]">
+              Built for Real Training Environments
+            </h2>
+            <p className="text-sm sm:text-base leading-relaxed text-[#3D4650]">
+              From individual athletes tracking every training block to coaching teams and
+              independent gyms stocking up in bulk, every Pharmaqo batch is formulated for
+              consistency and backed by transparent UK lab testing.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link
+                href="/about"
+                className="inline-flex items-center justify-center min-h-[48px] px-6 bg-[#0E1116] text-[#F6F5F1] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-black transition-colors"
+              >
+                About Our Standards
+              </Link>
+              <Link
+                href="/wholesale"
+                className="inline-flex items-center justify-center min-h-[48px] px-6 border border-[#0E1116] text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-paper transition-colors"
+              >
+                Gym &amp; Coach Bulk Pricing
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── 6. Check Your Batch ───────────────────────── */}
       <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 py-20 flex flex-wrap gap-12 lg:gap-16 items-center">
         <div className="flex-1 min-w-[320px] flex flex-col gap-5">
-          <h2 className="font-display font-bold text-4xl sm:text-5xl uppercase tracking-[0.02em] text-[#0E1116]">
+          <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-[0.02em] text-[#0E1116]">
             Check your batch
           </h2>
           <p className="text-base leading-relaxed text-[#5B6470] max-w-[480px]">
@@ -432,7 +485,7 @@ export default function HomePage() {
       <section className="bg-[#E6F8F4]">
         <div className="max-w-[1280px] mx-auto px-6 sm:px-8 py-16 flex flex-wrap gap-8 items-center justify-between">
           <div className="flex-1 min-w-[300px]">
-            <h2 className="font-display font-bold text-3xl sm:text-4xl uppercase text-[#0E1116] mb-2">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase text-[#0E1116] mb-2">
               Training and nutrition notes
             </h2>
             <p className="text-[#3D4650] text-base">
