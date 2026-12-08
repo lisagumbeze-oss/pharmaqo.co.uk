@@ -57,7 +57,7 @@ export default function Hero() {
             </span>
           </div>
 
-          <h1 className="font-display font-bold text-5xl sm:text-7xl lg:text-[84px] leading-[0.9] tracking-[0.01em] uppercase text-white">
+          <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl leading-[0.94] tracking-[0.01em] uppercase text-white">
             Pharmaceutical
             <span className="block text-accent">Precision.</span>
             <span className="block text-[#F6F5F1]">Lab Verified.</span>
