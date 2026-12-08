@@ -22,7 +22,7 @@ export default function BackToTop() {
   }, [])
 
   return (
-    <div className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] right-4 z-30 flex items-center gap-2.5 md:bottom-24 md:right-6">
+    <div className="fixed bottom-[calc(8.25rem+env(safe-area-inset-bottom))] left-4 z-30 flex items-center gap-2.5 md:bottom-6 md:left-6">
       <a
         href={`https://wa.me/${whatsappNumber}`}
         target="_blank"
