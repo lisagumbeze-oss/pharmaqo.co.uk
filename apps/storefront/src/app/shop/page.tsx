@@ -4,9 +4,9 @@ import { products, categories } from '@/lib/data'
 import ShopCatalogClient from '@/components/shop-catalog-client'
 
 export const metadata: Metadata = {
-  title: 'Shop All Supplements & Wholesale Bulk Tiers',
+  title: 'Shop Trusted PharmaQo Labs Steroids Online in the UK',
   description:
-    'Browse all 96 Pharmaqo Labs products across 10 categories with automatic wholesale tier discounts up to 15% from 10+ units.',
+    'If you want to boost your muscle growth and improve your overall appearance, then Pharmaqo supplements are the best option. Browse all 96 products with retail & wholesale tier pricing.',
 }
 
 export default function ShopPage() {
@@ -23,19 +23,25 @@ export default function ShopPage() {
         </nav>
 
         {/* Header */}
-        <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h1 className="font-display text-4xl font-bold uppercase tracking-tight text-ink sm:text-5xl">
-              All Products
+        <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-3xl">
+            <h1 className="font-display text-4xl font-bold tracking-tight normal-case text-ink sm:text-5xl">
+              Shop Trusted PharmaQo Labs Steroids Online in the UK
             </h1>
-            <p className="mt-2 text-sm text-ink-muted">
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#3D4650]">
+              If you want to boost your{' '}
+              <strong className="font-bold text-ink">muscle growth</strong> and improve your overall
+              appearance, then Pharmaqo supplements are the best option. These products help you to
+              achieve your desired fitness goals.
+            </p>
+            <p className="mt-2 text-xs text-ink-muted">
               {products.length} products across {categories.length} categories · Retail &amp; Bulk
               pricing
             </p>
           </div>
           <Link
             href="/wholesale"
-            className="text-xs font-semibold uppercase tracking-wider text-[#0B6B5B] underline hover:text-accent"
+            className="text-xs font-semibold uppercase tracking-wider text-[#0B6B5B] underline hover:text-accent shrink-0"
           >
             Open Bulk Order Builder →
           </Link>
