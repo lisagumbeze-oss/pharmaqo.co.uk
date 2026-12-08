@@ -30,10 +30,32 @@ export default function Hero() {
 
   return (
     <section className="relative overflow-hidden bg-[#0E1116] text-[#F6F5F1] border-b border-[#2B3440]">
+      {/* Background Training Image (faded into dark hero) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 animate-fade-in">
+        <Image
+          src="/images/brand/gym-coaching.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[center_20%] opacity-35"
+        />
+      </div>
+
+      {/* Dark Overlay & Soft Edge Vignette */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0E1116]/95 via-[#0E1116]/80 to-[#0E1116]/75"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0E1116]/70 via-transparent to-[#0E1116]"
+      />
+
       {/* Architectural ambient backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#19c3a61e_1px,transparent_1px)] [background-size:26px_26px] opacity-60"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#19c3a61e_1px,transparent_1px)] [background-size:26px_26px] opacity-40"
       />
       <div
         aria-hidden="true"
@@ -44,7 +66,7 @@ export default function Hero() {
         className="pointer-events-none absolute -bottom-32 right-0 h-[420px] w-[420px] rounded-full bg-[#0B6B5B]/25 blur-[120px]"
       />
 
-      <div className="relative max-w-[1280px] mx-auto px-6 sm:px-8 py-14 sm:py-20 lg:py-24 grid gap-12 lg:grid-cols-12 items-center">
+      <div className="relative z-10 max-w-[1280px] mx-auto px-6 sm:px-8 py-14 sm:py-20 lg:py-24 grid gap-12 lg:grid-cols-12 items-center">
         {/* ── Left Column: Editorial Typography & Dual CTAs ── */}
         <div className="lg:col-span-7 flex flex-col gap-6">
           <div className="inline-flex w-fit items-center gap-2.5 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 backdrop-blur-sm">
@@ -57,7 +79,7 @@ export default function Hero() {
             </span>
           </div>
 
-          <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl leading-[0.94] tracking-[0.01em] uppercase text-white">
+          <h1 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl leading-[0.96] tracking-[0.01em] uppercase text-white">
             Pharmaceutical
             <span className="block text-accent">Precision.</span>
             <span className="block text-[#F6F5F1]">Lab Verified.</span>
@@ -165,7 +187,7 @@ export default function Hero() {
                 <div>
                   <Link
                     href={`/product/${activeProduct.handle}`}
-                    className="font-display font-bold text-2xl uppercase tracking-wide text-white hover:text-accent transition-colors line-clamp-1"
+                    className="font-display font-bold text-lg sm:text-xl uppercase tracking-wide text-white hover:text-accent transition-colors line-clamp-1"
                   >
                     {activeProduct.name}
                   </Link>

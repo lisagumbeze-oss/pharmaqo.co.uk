@@ -163,7 +163,7 @@ export default function HomePage() {
       {/* ── 3. Shop by Category ───────────────────────── */}
       <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 py-16 sm:py-20 flex flex-col gap-9">
         <div className="flex justify-between items-end flex-wrap gap-4">
-          <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-[0.02em] text-[#0E1116]">
+          <h2 className="font-display font-bold text-xl sm:text-2xl uppercase tracking-[0.02em] text-[#0E1116]">
             Shop by category
           </h2>
           <Link
@@ -202,7 +202,7 @@ export default function HomePage() {
                   )}
                 </div>
                 <div className="flex justify-between items-center gap-2">
-                  <span className="font-display font-bold text-xl sm:text-2xl uppercase tracking-[0.03em] text-[#0E1116] leading-tight">
+                  <span className="font-display font-bold text-sm sm:text-base uppercase tracking-[0.03em] text-[#0E1116] leading-tight">
                     {c.name}
                   </span>
                   <span className="text-xs text-[#5B6470] font-medium shrink-0">
@@ -217,7 +217,7 @@ export default function HomePage() {
 
       {/* ── 4. Best Sellers ───────────────────────────── */}
       <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 pb-16 sm:pb-24 flex flex-col gap-9">
-        <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-[0.02em] text-[#0E1116]">
+        <h2 className="font-display font-bold text-xl sm:text-2xl uppercase tracking-[0.02em] text-[#0E1116]">
           Best sellers
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -244,7 +244,7 @@ export default function HomePage() {
               <span className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
                 Bulk &amp; Wholesale Tiers
               </span>
-              <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase text-white">
+              <h2 className="font-display font-bold text-xl sm:text-2xl uppercase text-white">
                 Order in Bulk. Save Up to 15%.
               </h2>
               <p className="text-sm sm:text-base text-[#C9CDD2] leading-relaxed">
@@ -277,7 +277,7 @@ export default function HomePage() {
             <span className="text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-accent">
               Your plan in two minutes
             </span>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl leading-[0.98] uppercase text-white">
+            <h2 className="font-display font-bold text-xl sm:text-2xl leading-[1.02] uppercase text-white">
               Calculate your targets.
               <br />
               Get matched products.
@@ -390,7 +390,7 @@ export default function HomePage() {
             <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#0B6B5B]">
               Trusted by Coaches &amp; Gym Partners
             </span>
-            <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-[0.02em] text-[#0E1116]">
+            <h2 className="font-display font-bold text-xl sm:text-2xl uppercase tracking-[0.02em] text-[#0E1116]">
               Built for Real Training Environments
             </h2>
             <p className="text-sm sm:text-base leading-relaxed text-[#3D4650]">
@@ -419,7 +419,7 @@ export default function HomePage() {
       {/* ── 6. Check Your Batch ───────────────────────── */}
       <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 py-20 flex flex-wrap gap-12 lg:gap-16 items-center">
         <div className="flex-1 min-w-[320px] flex flex-col gap-5">
-          <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-[0.02em] text-[#0E1116]">
+          <h2 className="font-display font-bold text-xl sm:text-2xl uppercase tracking-[0.02em] text-[#0E1116]">
             Check your batch
           </h2>
           <p className="text-base leading-relaxed text-[#5B6470] max-w-[480px]">
@@ -485,7 +485,7 @@ export default function HomePage() {
       <section className="bg-[#E6F8F4]">
         <div className="max-w-[1280px] mx-auto px-6 sm:px-8 py-16 flex flex-wrap gap-8 items-center justify-between">
           <div className="flex-1 min-w-[300px]">
-            <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase text-[#0E1116] mb-2">
+            <h2 className="font-display font-bold text-xl sm:text-2xl uppercase text-[#0E1116] mb-2">
               Training and nutrition notes
             </h2>
             <p className="text-[#3D4650] text-base">
