@@ -111,6 +111,146 @@ export default function ProductView({ product, related }: ProductViewProps) {
     })
   }
 
+  const wholesaleTiersCard =
+    eligible && tiers.length > 1 ? (
+      <div className="bg-white border border-[#E3E1DA] rounded-xl p-4 sm:p-5 shadow-sm flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <h2 className="font-display text-base font-bold uppercase tracking-wider text-[#0E1116]">
+            Wholesale Quantity Tiers
+          </h2>
+          <span className="text-[11px] font-semibold text-[#0B6B5B]">
+            MOQ for bulk: {wholesaleConfig.moq} units
+          </span>
+        </div>
+
+        {/* Desktop / Tablet Table */}
+        <div className="hidden sm:block overflow-hidden rounded-lg border border-[#E3E1DA]">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-paper text-[#0E1116] font-display uppercase tracking-wider border-b border-[#E3E1DA]">
+              <tr>
+                <th scope="col" className="px-3 py-2.5">
+                  Tier
+                </th>
+                <th scope="col" className="px-3 py-2.5">
+                  Quantity
+                </th>
+                <th scope="col" className="px-3 py-2.5">
+                  Unit Price
+                </th>
+                <th scope="col" className="px-3 py-2.5 text-right">
+                  Savings
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E3E1DA]">
+              {tiers.map((tier) => {
+                const isActive = tier.id === lineResult.unitResult.tier.id
+                return (
+                  <tr
+                    key={tier.id}
+                    onClick={() => handleQuantityChange(tier.minQty)}
+                    className={`cursor-pointer transition-colors ${
+                      isActive
+                        ? 'bg-[#E6F8F4] text-[#0E1116] font-semibold'
+                        : 'hover:bg-paper/60 text-[#3D4650]'
+                    }`}
+                  >
+                    <td className="px-3 py-2.5">
+                      <span className="inline-flex items-center gap-1.5">
+                        {isActive && (
+                          <span
+                            className="inline-block h-2 w-2 rounded-full bg-[#0B6B5B]"
+                            aria-hidden="true"
+                          />
+                        )}
+                        {tier.label}
+                      </span>
+                    </td>
+                    <td className="px-3 py-2.5">
+                      {tier.maxQty === null ? `${tier.minQty}+` : `${tier.minQty}–${tier.maxQty}`}
+                    </td>
+                    <td className="px-3 py-2.5 font-bold text-[#0E1116]">
+                      {formatWholesalePrice(tier.unitPriceMinor, wholesaleConfig)}
+                    </td>
+                    <td className="px-3 py-2.5 text-right font-bold text-[#0B6B5B]">
+                      {tier.effectiveDiscountPercent > 0
+                        ? `${tier.effectiveDiscountPercent}% off`
+                        : 'Standard'}
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Mobile Stacked Cards (zero horizontal scroll from 320px) */}
+        <div className="grid grid-cols-2 gap-2 sm:hidden">
+          {tiers.map((tier) => {
+            const isActive = tier.id === lineResult.unitResult.tier.id
+            return (
+              <button
+                key={tier.id}
+                type="button"
+                onClick={() => handleQuantityChange(tier.minQty)}
+                className={`min-h-[56px] rounded-lg border p-2.5 text-left transition-colors ${
+                  isActive ? 'border-2 border-accent bg-[#E6F8F4]' : 'border-[#E3E1DA] bg-paper/40'
+                }`}
+              >
+                <div className="flex items-center justify-between text-[11px] font-bold text-[#0E1116]">
+                  <span>{tier.label}</span>
+                  <span className="text-[#0B6B5B]">
+                    {tier.effectiveDiscountPercent > 0
+                      ? `-${tier.effectiveDiscountPercent}%`
+                      : 'Base'}
+                  </span>
+                </div>
+                <div className="text-[11px] text-[#5B6470]">
+                  {tier.maxQty === null ? `${tier.minQty}+` : `${tier.minQty}–${tier.maxQty}`} units
+                </div>
+                <div className="text-sm font-bold text-[#0E1116] mt-0.5">
+                  {formatWholesalePrice(tier.unitPriceMinor, wholesaleConfig)}
+                </div>
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Live Nudge + Quick Presets */}
+        <div
+          aria-live="polite"
+          className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs"
+        >
+          {nextTier ? (
+            <p className="text-[#0B6B5B] font-semibold">
+              Add {nextTier.unitsNeeded} more to unlock {nextTier.nextTier.effectiveDiscountPercent}
+              % off ({formatWholesalePrice(nextTier.nextTier.unitPriceMinor, wholesaleConfig)} /
+              unit)
+            </p>
+          ) : (
+            <p className="text-[#0B6B5B] font-semibold">
+              ✓ Maximum {lineResult.unitResult.effectiveDiscountPercent}% bulk discount active!
+            </p>
+          )}
+
+          <div className="flex items-center gap-1.5">
+            {tiers
+              .filter((t) => t.isBulkTier)
+              .map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => handleQuantityChange(t.minQty)}
+                  className="min-h-[36px] px-2.5 rounded border border-[#CFCDC5] bg-paper text-[11px] font-bold text-[#0E1116] hover:border-accent"
+                >
+                  {t.minQty}+
+                </button>
+              ))}
+          </div>
+        </div>
+      </div>
+    ) : null
+
   return (
     <div className="w-full bg-[#F6F5F1] flex flex-col pb-20 md:pb-0">
       {/* ── Breadcrumb ─────────────────────────────────── */}
@@ -134,9 +274,9 @@ export default function ProductView({ product, related }: ProductViewProps) {
       </div>
 
       {/* ── Main Product Section ──────────────────────── */}
-      <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 py-8 sm:py-12 flex flex-wrap gap-10 lg:gap-14 items-start">
-        {/* Left: Gallery */}
-        <div className="flex-1 min-w-[280px] lg:min-w-[500px] flex flex-col gap-4">
+      <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 py-8 sm:py-12 flex flex-col md:flex-row gap-10 lg:gap-14 items-start">
+        {/* Left: Gallery + Desktop Wholesale Tiers */}
+        <div className="w-full md:flex-1 min-w-0 lg:min-w-[500px] flex flex-col gap-4">
           <div className="relative bg-[#ECEAE4] rounded-2xl h-[380px] sm:h-[520px] flex items-center justify-center border border-[#E3E1DA] p-6">
             <span className="absolute top-5 left-5 bg-[#0E1116] text-[#F6F5F1] text-xs font-semibold px-3 py-1.5 rounded-full z-10">
               Lab tested
@@ -186,15 +326,18 @@ export default function ProductView({ product, related }: ProductViewProps) {
               ))}
             </div>
           )}
+
+          {/* Wholesale Tier Table (Desktop: under product image) */}
+          {wholesaleTiersCard && <div className="hidden md:block">{wholesaleTiersCard}</div>}
         </div>
 
         {/* Right: Buy Box & Details */}
-        <div className="flex-1 min-w-[280px] max-w-[540px] flex flex-col gap-5">
+        <div className="w-full md:flex-1 min-w-0 md:max-w-[540px] md:sticky md:top-32 flex flex-col gap-5">
           <div className="flex flex-col gap-2">
             <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#0B6B5B]">
               {product.category}
             </span>
-            <h1 className="font-display font-bold text-4xl sm:text-5xl leading-[0.98] uppercase text-[#0E1116]">
+            <h1 className="font-sans font-bold text-2xl sm:text-[32px] leading-[1.15] tracking-[-0.02em] normal-case text-[#0E1116]">
               {product.name}
             </h1>
             <div className="flex items-center gap-3 text-xs text-[#5B6470] mt-1">
@@ -223,152 +366,8 @@ export default function ProductView({ product, related }: ProductViewProps) {
             {product.description}
           </p>
 
-          {/* Wholesale Tier Table (Desktop semantic table + Mobile stacked cards) */}
-          {eligible && tiers.length > 1 && (
-            <div className="bg-white border border-[#E3E1DA] rounded-xl p-4 sm:p-5 shadow-sm flex flex-col gap-3">
-              <div className="flex items-center justify-between gap-2 flex-wrap">
-                <h2 className="font-display text-base font-bold uppercase tracking-wider text-[#0E1116]">
-                  Wholesale Quantity Tiers
-                </h2>
-                <span className="text-[11px] font-semibold text-[#0B6B5B]">
-                  MOQ for bulk: {wholesaleConfig.moq} units
-                </span>
-              </div>
-
-              {/* Desktop / Tablet Table */}
-              <div className="hidden sm:block overflow-hidden rounded-lg border border-[#E3E1DA]">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-paper text-[#0E1116] font-display uppercase tracking-wider border-b border-[#E3E1DA]">
-                    <tr>
-                      <th scope="col" className="px-3 py-2.5">
-                        Tier
-                      </th>
-                      <th scope="col" className="px-3 py-2.5">
-                        Quantity
-                      </th>
-                      <th scope="col" className="px-3 py-2.5">
-                        Unit Price
-                      </th>
-                      <th scope="col" className="px-3 py-2.5 text-right">
-                        Savings
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#E3E1DA]">
-                    {tiers.map((tier) => {
-                      const isActive = tier.id === lineResult.unitResult.tier.id
-                      return (
-                        <tr
-                          key={tier.id}
-                          onClick={() => handleQuantityChange(tier.minQty)}
-                          className={`cursor-pointer transition-colors ${
-                            isActive
-                              ? 'bg-[#E6F8F4] text-[#0E1116] font-semibold'
-                              : 'hover:bg-paper/60 text-[#3D4650]'
-                          }`}
-                        >
-                          <td className="px-3 py-2.5">
-                            <span className="inline-flex items-center gap-1.5">
-                              {isActive && (
-                                <span
-                                  className="inline-block h-2 w-2 rounded-full bg-[#0B6B5B]"
-                                  aria-hidden="true"
-                                />
-                              )}
-                              {tier.label}
-                            </span>
-                          </td>
-                          <td className="px-3 py-2.5">
-                            {tier.maxQty === null
-                              ? `${tier.minQty}+`
-                              : `${tier.minQty}–${tier.maxQty}`}
-                          </td>
-                          <td className="px-3 py-2.5 font-bold text-[#0E1116]">
-                            {formatWholesalePrice(tier.unitPriceMinor, wholesaleConfig)}
-                          </td>
-                          <td className="px-3 py-2.5 text-right font-bold text-[#0B6B5B]">
-                            {tier.effectiveDiscountPercent > 0
-                              ? `${tier.effectiveDiscountPercent}% off`
-                              : 'Standard'}
-                          </td>
-                        </tr>
-                      )
-                    })}
-                  </tbody>
-                </table>
-              </div>
-
-              {/* Mobile Stacked Cards (zero horizontal scroll from 320px) */}
-              <div className="grid grid-cols-2 gap-2 sm:hidden">
-                {tiers.map((tier) => {
-                  const isActive = tier.id === lineResult.unitResult.tier.id
-                  return (
-                    <button
-                      key={tier.id}
-                      type="button"
-                      onClick={() => handleQuantityChange(tier.minQty)}
-                      className={`min-h-[56px] rounded-lg border p-2.5 text-left transition-colors ${
-                        isActive
-                          ? 'border-2 border-accent bg-[#E6F8F4]'
-                          : 'border-[#E3E1DA] bg-paper/40'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between text-[11px] font-bold text-[#0E1116]">
-                        <span>{tier.label}</span>
-                        <span className="text-[#0B6B5B]">
-                          {tier.effectiveDiscountPercent > 0
-                            ? `-${tier.effectiveDiscountPercent}%`
-                            : 'Base'}
-                        </span>
-                      </div>
-                      <div className="text-[11px] text-[#5B6470]">
-                        {tier.maxQty === null ? `${tier.minQty}+` : `${tier.minQty}–${tier.maxQty}`}{' '}
-                        units
-                      </div>
-                      <div className="text-sm font-bold text-[#0E1116] mt-0.5">
-                        {formatWholesalePrice(tier.unitPriceMinor, wholesaleConfig)}
-                      </div>
-                    </button>
-                  )
-                })}
-              </div>
-
-              {/* Live Nudge + Quick Presets */}
-              <div
-                aria-live="polite"
-                className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs"
-              >
-                {nextTier ? (
-                  <p className="text-[#0B6B5B] font-semibold">
-                    Add {nextTier.unitsNeeded} more to unlock{' '}
-                    {nextTier.nextTier.effectiveDiscountPercent}% off (
-                    {formatWholesalePrice(nextTier.nextTier.unitPriceMinor, wholesaleConfig)} /
-                    unit)
-                  </p>
-                ) : (
-                  <p className="text-[#0B6B5B] font-semibold">
-                    ✓ Maximum {lineResult.unitResult.effectiveDiscountPercent}% bulk discount
-                    active!
-                  </p>
-                )}
-
-                <div className="flex items-center gap-1.5">
-                  {tiers
-                    .filter((t) => t.isBulkTier)
-                    .map((t) => (
-                      <button
-                        key={t.id}
-                        type="button"
-                        onClick={() => handleQuantityChange(t.minQty)}
-                        className="min-h-[36px] px-2.5 rounded border border-[#CFCDC5] bg-paper text-[11px] font-bold text-[#0E1116] hover:border-accent"
-                      >
-                        {t.minQty}+
-                      </button>
-                    ))}
-                </div>
-              </div>
-            </div>
-          )}
+          {/* Wholesale Tier Table (Mobile: in buy box) */}
+          {wholesaleTiersCard && <div className="md:hidden">{wholesaleTiersCard}</div>}
 
           {/* Option / Pack Mode */}
           <div className="flex flex-col gap-2">
