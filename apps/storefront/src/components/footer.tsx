@@ -74,8 +74,11 @@ export default function Footer() {
             <Link href="/calculators" className="hover:text-accent transition-colors">
               Calculators
             </Link>
+            <Link href="/lab-test" className="hover:text-accent transition-colors">
+              Lab Test Results
+            </Link>
             <Link href="/batch-results" className="hover:text-accent transition-colors">
-              Batch Results
+              Batch Lookup
             </Link>
             <Link href="/about" className="hover:text-accent transition-colors">
               About Our Lab

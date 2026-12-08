@@ -93,11 +93,11 @@ export default function Hero() {
             )}
 
             <Link
-              href="/batch-results"
+              href="/lab-test"
               className="inline-flex items-center gap-1.5 min-h-[44px] px-2 text-xs font-semibold uppercase tracking-wider text-[#9CA3AF] hover:text-accent transition-colors"
             >
               <ShieldCheck size={15} className="text-accent" />
-              Verify Batch
+              Lab Tests
             </Link>
           </div>
 

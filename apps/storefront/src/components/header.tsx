@@ -108,8 +108,8 @@ export default function Header() {
                 Wholesale
               </Link>
             )}
-            <Link href="/batch-results" className="hover:text-accent transition-colors">
-              Batch results
+            <Link href="/lab-test" className="hover:text-accent transition-colors">
+              Lab Test
             </Link>
           </nav>
 
@@ -273,11 +273,11 @@ export default function Header() {
               Calculators
             </Link>
             <Link
-              href="/batch-results"
+              href="/lab-test"
               className="min-h-[40px] flex items-center"
               onClick={() => setMobileOpen(false)}
             >
-              Batch results
+              Lab Test
             </Link>
           </nav>
         )}
