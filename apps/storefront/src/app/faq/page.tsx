@@ -3,6 +3,7 @@
 import React from 'react'
 import Link from 'next/link'
 import { Accordion } from '@pharmaqo/ui'
+import { brand } from '@/lib/brand'
 
 const faqItems = [
   {
@@ -33,7 +34,7 @@ const faqItems = [
     content: (
       <p className="text-sm text-[#3D4650] leading-relaxed">
         We offer a no-questions-asked 30-day return policy for unopened items in their original
-        sealed packaging. Contact support@pharmaqo.co.uk to generate a prepaid return label.
+        sealed packaging. Contact {brand.support.email} to generate a prepaid return label.
       </p>
     ),
   },

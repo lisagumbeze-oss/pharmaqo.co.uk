@@ -28,6 +28,12 @@ export default function Footer() {
               {brand.tagline}. Sports nutrition, made in the UK, shipped across the UK and European
               Union. Every batch independently tested.
             </p>
+            <a
+              href={`mailto:${brand.support.email}`}
+              className="text-sm font-medium text-accent hover:underline w-fit"
+            >
+              {brand.support.email}
+            </a>
           </div>
 
           {/* Shop */}

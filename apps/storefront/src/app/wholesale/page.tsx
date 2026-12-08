@@ -73,8 +73,7 @@ export default async function WholesalePage({
     },
     {
       question: 'What is the return policy on bulk and wholesale orders?',
-      answer:
-        'All unopened items in original sealed packaging are covered by our 30-day return guarantee. Contact hello@pharmaqo.co.uk with your order reference for return authorisation.',
+      answer: `All unopened items in original sealed packaging are covered by our 30-day return guarantee. Contact ${brand.support.email} with your order reference for return authorisation.`,
     },
   ]
 

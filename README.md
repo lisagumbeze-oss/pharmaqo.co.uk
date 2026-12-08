@@ -30,18 +30,18 @@ pharmaqo.co.uk/
 
 ## Design Tokens
 
-| Token     | Value       | Usage                        |
-| --------- | ----------- | ---------------------------- |
-| `ink`     | `#0E1116`   | Primary text, dark surfaces  |
-| `paper`   | `#F6F5F1`   | Page background              |
-| `surface` | `#FFFFFF`   | Cards                        |
-| `accent`  | `#19C3A6`   | CTAs, highlights, badges     |
-| `accent-hover` | `#12A88E` | Hover state for accent    |
-| `muted`   | `#5B6470`   | Secondary text               |
-| `border`  | `#E3E1DA`   | Borders, dividers            |
-| `success` | `#1F9D55`   | Positive states              |
-| `warning` | `#D98A00`   | Alerts, low stock            |
-| `error`   | `#D64545`   | Errors, stimulant badges     |
+| Token          | Value     | Usage                       |
+| -------------- | --------- | --------------------------- |
+| `ink`          | `#0E1116` | Primary text, dark surfaces |
+| `paper`        | `#F6F5F1` | Page background             |
+| `surface`      | `#FFFFFF` | Cards                       |
+| `accent`       | `#19C3A6` | CTAs, highlights, badges    |
+| `accent-hover` | `#12A88E` | Hover state for accent      |
+| `muted`        | `#5B6470` | Secondary text              |
+| `border`       | `#E3E1DA` | Borders, dividers           |
+| `success`      | `#1F9D55` | Positive states             |
+| `warning`      | `#D98A00` | Alerts, low stock           |
+| `error`        | `#D64545` | Errors, stimulant badges    |
 
 **Fonts:** Inter (body) · Barlow Condensed (headings, uppercase, +2% tracking)
 **Type scale:** 12 · 14 · 16 · 18 · 22 · 28 · 36 · 48 · 64 px
@@ -128,7 +128,7 @@ All brand identity lives in [`packages/config/src/brand.config.ts`](./packages/c
 export const brand = {
   name: 'Pharmaqo',
   tagline: 'Performance Fuel. Science Led.',
-  support: { email: 'hello@pharmaqo.co.uk' },
+  support: { email: 'info@pharmaqo.co.uk' },
   currency: 'GBP',
   colors: { ink: '#0E1116', paper: '#F6F5F1', accent: '#19C3A6', ... },
   // ...
@@ -160,21 +160,21 @@ All products are **legal, over-the-counter food supplements**:
 
 ## Scripts Reference
 
-| Command                 | Description                                     |
-| ----------------------- | ----------------------------------------------- |
-| `pnpm dev:storefront`   | Next.js dev server (port 3000)                  |
-| `pnpm dev:backend`      | Medusa dev server (port 9000)                   |
-| `pnpm dev:cms`          | Payload CMS dev (port 3001)                     |
-| `pnpm build`            | Build all workspaces                            |
-| `pnpm build:storefront` | Build Next.js for production                    |
-| `pnpm build:backend`    | Build Medusa for production                     |
-| `pnpm build:cms`        | Build Payload CMS                               |
-| `pnpm seed`             | Seed the Medusa database                        |
-| `pnpm test`             | Run calculator unit tests                       |
-| `pnpm test:coverage`    | Tests with coverage report                      |
-| `pnpm lint`             | Lint all workspaces                             |
-| `pnpm typecheck`        | Type-check all workspaces                       |
-| `pnpm format`           | Prettier format all files                       |
+| Command                 | Description                    |
+| ----------------------- | ------------------------------ |
+| `pnpm dev:storefront`   | Next.js dev server (port 3000) |
+| `pnpm dev:backend`      | Medusa dev server (port 9000)  |
+| `pnpm dev:cms`          | Payload CMS dev (port 3001)    |
+| `pnpm build`            | Build all workspaces           |
+| `pnpm build:storefront` | Build Next.js for production   |
+| `pnpm build:backend`    | Build Medusa for production    |
+| `pnpm build:cms`        | Build Payload CMS              |
+| `pnpm seed`             | Seed the Medusa database       |
+| `pnpm test`             | Run calculator unit tests      |
+| `pnpm test:coverage`    | Tests with coverage report     |
+| `pnpm lint`             | Lint all workspaces            |
+| `pnpm typecheck`        | Type-check all workspaces      |
+| `pnpm format`           | Prettier format all files      |
 
 ## CI/CD
 
@@ -187,18 +187,18 @@ GitHub Actions runs on every push/PR to `main`:
 
 ## Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Storefront | Next.js 15 (App Router), React 19, TypeScript strict, Tailwind CSS v4 |
-| Backend | Medusa.js v2, PostgreSQL, manual fulfillment |
-| CMS | Payload CMS v3, Lexical editor, PostgreSQL |
-| Design System | `@pharmaqo/ui` — tokens, components, clsx |
-| Calculators | `@pharmaqo/calculators` — Mifflin-St Jeor, serving calc |
-| Config | `@pharmaqo/config` — brand, tsconfigs, Prettier |
-| Tooling | pnpm workspaces, ESLint flat config, Prettier, Husky, lint-staged |
-| CI | GitHub Actions |
-| Fonts | Inter, Barlow Condensed (Google Fonts) |
-| Icons | Lucide React |
+| Layer         | Technology                                                            |
+| ------------- | --------------------------------------------------------------------- |
+| Storefront    | Next.js 15 (App Router), React 19, TypeScript strict, Tailwind CSS v4 |
+| Backend       | Medusa.js v2, PostgreSQL, manual fulfillment                          |
+| CMS           | Payload CMS v3, Lexical editor, PostgreSQL                            |
+| Design System | `@pharmaqo/ui` — tokens, components, clsx                             |
+| Calculators   | `@pharmaqo/calculators` — Mifflin-St Jeor, serving calc               |
+| Config        | `@pharmaqo/config` — brand, tsconfigs, Prettier                       |
+| Tooling       | pnpm workspaces, ESLint flat config, Prettier, Husky, lint-staged     |
+| CI            | GitHub Actions                                                        |
+| Fonts         | Inter, Barlow Condensed (Google Fonts)                                |
+| Icons         | Lucide React                                                          |
 
 ## License
 

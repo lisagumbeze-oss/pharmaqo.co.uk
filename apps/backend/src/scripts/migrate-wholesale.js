@@ -41,7 +41,7 @@ async function up(client) {
       tiers JSONB NOT NULL,
       category_rules JSONB NOT NULL DEFAULT '{}'::jsonb,
       product_overrides JSONB NOT NULL DEFAULT '{}'::jsonb,
-      notification_email TEXT NOT NULL DEFAULT 'hello@pharmaqo.co.uk',
+      notification_email TEXT NOT NULL DEFAULT 'info@pharmaqo.co.uk',
       whatsapp_number TEXT NOT NULL DEFAULT '',
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );

@@ -24,7 +24,7 @@ export const brand = {
 
   /** Support contact */
   support: {
-    email: 'hello@pharmaqo.co.uk',
+    email: 'info@pharmaqo.co.uk',
   },
 
   /** Social handles */
