@@ -4,6 +4,7 @@ import { createValidatedWholesaleOrderServer } from '@/lib/wholesale-server'
 interface OrderPayload {
   customerEmail?: string
   customerName?: string
+  customerPhone?: string
   addressLine1?: string
   city?: string
   postcode?: string
@@ -21,12 +22,16 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Valid customer email is required.' }, { status: 400 })
     }
     if (!body.customerName || body.customerName.trim().length < 2) {
-      return NextResponse.json({ error: 'Customer name is required.' }, { status: 400 })
+      return NextResponse.json({ error: 'Full name is required.' }, { status: 400 })
+    }
+    if (!body.customerPhone || body.customerPhone.trim().length < 6) {
+      return NextResponse.json({ error: 'Valid phone number is required.' }, { status: 400 })
     }
 
     const result = createValidatedWholesaleOrderServer({
       customerEmail: body.customerEmail,
       customerName: body.customerName,
+      customerPhone: body.customerPhone,
       addressLine1: body.addressLine1 || '',
       city: body.city || '',
       postcode: body.postcode || '',

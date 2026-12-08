@@ -24,8 +24,8 @@ export default function CheckoutPage() {
   const [deliveryMethod, setDeliveryMethod] = useState<'standard' | 'express'>('standard')
   const [paymentMethod, setPaymentMethod] = useState<'bank_transfer' | 'crypto'>('bank_transfer')
   const [customerEmail, setCustomerEmail] = useState('')
-  const [firstName, setFirstName] = useState('')
-  const [lastName, setLastName] = useState('')
+  const [fullName, setFullName] = useState('')
+  const [customerPhone, setCustomerPhone] = useState('')
   const [addressLine1, setAddressLine1] = useState('')
   const [city, setCity] = useState('')
   const [postcode, setPostcode] = useState('')
@@ -53,7 +53,8 @@ export default function CheckoutPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           customerEmail,
-          customerName: `${firstName} ${lastName}`.trim(),
+          customerName: fullName.trim(),
+          customerPhone: customerPhone.trim(),
           addressLine1,
           city,
           postcode,
@@ -284,33 +285,37 @@ export default function CheckoutPage() {
                   </div>
                   <div>
                     <label
-                      htmlFor="c-fname"
+                      htmlFor="c-fullname"
                       className="block text-xs font-semibold text-[#0E1116] mb-1.5"
                     >
-                      First Name
+                      Full Name
                     </label>
                     <input
-                      id="c-fname"
+                      id="c-fullname"
                       type="text"
                       required
-                      value={firstName}
-                      onChange={(e) => setFirstName(e.target.value)}
+                      autoComplete="name"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      placeholder="John Smith"
                       className="w-full h-12 border border-[#CFCDC5] rounded-md px-4 text-sm bg-white focus:outline-none focus:border-accent"
                     />
                   </div>
                   <div>
                     <label
-                      htmlFor="c-lname"
+                      htmlFor="c-phone"
                       className="block text-xs font-semibold text-[#0E1116] mb-1.5"
                     >
-                      Last Name
+                      Phone Number
                     </label>
                     <input
-                      id="c-lname"
-                      type="text"
+                      id="c-phone"
+                      type="tel"
                       required
-                      value={lastName}
-                      onChange={(e) => setLastName(e.target.value)}
+                      autoComplete="tel"
+                      value={customerPhone}
+                      onChange={(e) => setCustomerPhone(e.target.value)}
+                      placeholder="+44 7700 900123"
                       className="w-full h-12 border border-[#CFCDC5] rounded-md px-4 text-sm bg-white focus:outline-none focus:border-accent"
                     />
                   </div>

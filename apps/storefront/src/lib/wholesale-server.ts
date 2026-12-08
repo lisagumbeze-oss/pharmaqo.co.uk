@@ -47,6 +47,7 @@ export interface WholesaleOrderRecord {
   reference: string
   customerEmail: string
   customerName: string
+  customerPhone: string
   addressLine1: string
   city: string
   postcode: string
@@ -306,6 +307,7 @@ export function sanitizePlainText(value: unknown, maxLength = 500): string {
 export interface CreateServerOrderInput {
   customerEmail: string
   customerName: string
+  customerPhone?: string
   addressLine1: string
   city: string
   postcode: string
@@ -370,6 +372,7 @@ export function createValidatedWholesaleOrderServer(input: CreateServerOrderInpu
     reference,
     customerEmail: sanitizePlainText(input.customerEmail, 160),
     customerName: sanitizePlainText(input.customerName, 160),
+    customerPhone: sanitizePlainText(input.customerPhone || '', 40),
     addressLine1: sanitizePlainText(input.addressLine1, 240),
     city: sanitizePlainText(input.city, 120),
     postcode: sanitizePlainText(input.postcode, 30).toUpperCase(),
