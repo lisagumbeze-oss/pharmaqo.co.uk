@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
+import Script from 'next/script'
 import { brand } from '@/lib/brand'
 import Header from '@/components/header'
 import Footer from '@/components/footer'
 import MobileBottomNav from '@/components/mobile-bottom-nav'
-import MobileWholesaleShortcut from '@/components/mobile-wholesale-shortcut'
 import BackToTop from '@/components/back-to-top'
 import { CartProvider } from '@/context/cart-context'
 import CartDrawerShell from '@/components/cart-drawer-shell'
@@ -67,11 +67,29 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Header />
           <main className="flex-1 pb-20 md:pb-0">{children}</main>
           <Footer />
-          <MobileWholesaleShortcut />
           <MobileBottomNav />
           <BackToTop />
           <CartDrawerShell />
         </CartProvider>
+        {/* Smartsupp Live Chat script */}
+        <Script id="smartsupp-live-chat" strategy="afterInteractive">
+          {`
+            var _smartsupp = _smartsupp || {};
+            _smartsupp.key = '066c33c30d5a0cddcfb7a8750f96fe6b77709e72';
+            window.smartsupp||(function(d) {
+              var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
+              s=d.getElementsByTagName('script')[0];c=d.createElement('script');
+              c.type='text/javascript';c.charset='utf-8';c.async=true;
+              c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
+            })(document);
+          `}
+        </Script>
+        <noscript>
+          Powered by{' '}
+          <a href="https://www.smartsupp.com" target="_blank" rel="noopener noreferrer">
+            Smartsupp
+          </a>
+        </noscript>
       </body>
     </html>
   )
