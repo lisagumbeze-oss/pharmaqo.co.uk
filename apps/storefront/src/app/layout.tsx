@@ -76,6 +76,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {`
             var _smartsupp = _smartsupp || {};
             _smartsupp.key = '066c33c30d5a0cddcfb7a8750f96fe6b77709e72';
+            _smartsupp.orientation = 'right';
+            _smartsupp.offsetY = window.innerWidth < 768 ? 78 : 20;
             window.smartsupp||(function(d) {
               var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
               s=d.getElementsByTagName('script')[0];c=d.createElement('script');
