@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { categories, products, getProductsByCategory } from '@/lib/data'
 import ProductCard from '@/components/product-card'
+import Hero from '@/components/hero'
 import { TubGraphic } from '@pharmaqo/ui'
 
 export default function HomePage() {
@@ -63,72 +64,8 @@ export default function HomePage() {
 
   return (
     <div className="w-full bg-[#F6F5F1] flex flex-col">
-      {/* ── 1. Hero Section ────────────────────────────── */}
-      <section className="bg-[#0E1116] text-[#F6F5F1]">
-        <div className="max-w-[1280px] mx-auto px-6 sm:px-8 py-16 lg:py-24 flex flex-wrap gap-12 items-center">
-          <div className="flex-1 min-w-[320px] lg:min-w-[500px] flex flex-col gap-6">
-            <span className="text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-accent">
-              Sports nutrition · Made in the UK
-            </span>
-            <h1 className="font-display font-bold text-6xl sm:text-8xl lg:text-[100px] leading-[0.92] tracking-[0.01em] uppercase text-white">
-              Know exactly
-              <br />
-              what you take.
-            </h1>
-            <p className="text-base sm:text-lg leading-relaxed text-[#C9CDD2] max-w-[520px]">
-              Protein, creatine, vitamins and recovery formulas. Every batch tested, every result
-              public, every serving worked out for your goal.
-            </p>
-            <div className="flex flex-wrap gap-3.5 pt-2">
-              <Link
-                href="/shop"
-                className="inline-flex items-center justify-center h-14 px-8 bg-accent text-[#0E1116] font-semibold text-base rounded-md hover:bg-accent-hover transition-all duration-150"
-              >
-                Shop all products
-              </Link>
-              <Link
-                href="/calculators"
-                className="inline-flex items-center justify-center h-14 px-8 border-[1.5px] border-[#F6F5F1] text-[#F6F5F1] font-semibold text-base rounded-md hover:bg-white/10 transition-all duration-150"
-              >
-                Build my plan
-              </Link>
-            </div>
-          </div>
-
-          {/* Hero Featured Product Showcase */}
-          <div className="flex-1 min-w-[300px] flex justify-center">
-            <div className="w-full max-w-[520px] rounded-3xl bg-[#1A2029] grid grid-cols-3 items-end justify-center gap-3 sm:gap-4 p-6 sm:p-8 border border-[#2B3440]">
-              {bestSellers.slice(0, 3).map((item, idx) => (
-                <Link
-                  key={item.id}
-                  href={`/product/${item.handle}`}
-                  className={`group rounded-2xl bg-white/95 p-3 flex flex-col items-center gap-2 border border-white/10 hover:border-accent transition-all ${
-                    idx === 1 ? 'scale-105 shadow-2xl z-10' : 'opacity-95'
-                  }`}
-                >
-                  <div className="h-32 sm:h-40 w-full flex items-center justify-center overflow-hidden">
-                    {item.image ? (
-                      <Image
-                        src={item.image}
-                        alt={item.name}
-                        width={160}
-                        height={160}
-                        priority
-                        className="max-h-full max-w-full w-auto h-auto object-contain group-hover:scale-105 transition-transform"
-                      />
-                    ) : (
-                      <TubGraphic tubColor="#19C3A6" size="md" className="h-28" />
-                    )}
-                  </div>
-                  <span className="text-[11px] font-bold text-[#0E1116] text-center line-clamp-1">
-                    {item.name}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ── 1. Modern Hero Section ─────────────────────── */}
+      <Hero />
 
       {/* ── 2. Trust Bar ──────────────────────────────── */}
       <section className="bg-white border-b border-[#E3E1DA]">
