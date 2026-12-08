@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { useCart } from '@/context/cart-context'
 import { TubGraphic } from '@pharmaqo/ui'
 import { formatWholesalePrice } from '@/lib/wholesale'
+import { CHECKOUT_COUNTRIES } from '@/lib/countries'
 import type { WholesaleOrderRecord } from '@/lib/wholesale-server'
 
 export default function CheckoutPage() {
@@ -21,6 +22,7 @@ export default function CheckoutPage() {
   } = useCart()
 
   const [deliveryMethod, setDeliveryMethod] = useState<'standard' | 'express'>('standard')
+  const [paymentMethod, setPaymentMethod] = useState<'bank_transfer' | 'crypto'>('bank_transfer')
   const [customerEmail, setCustomerEmail] = useState('')
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
@@ -32,10 +34,11 @@ export default function CheckoutPage() {
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [confirmedOrder, setConfirmedOrder] = useState<WholesaleOrderRecord | null>(null)
 
-  const isFreeStandard = subtotal >= 4000
-  const deliveryCostPence = deliveryMethod === 'standard' ? (isFreeStandard ? 0 : 399) : 599
-  const vatPence = Math.round((subtotal * 20) / 120)
-  const totalPence = subtotal + deliveryCostPence
+  const cryptoDiscountPence = paymentMethod === 'crypto' ? Math.round(subtotal * 0.05) : 0
+  const discountedSubtotalPence = subtotal - cryptoDiscountPence
+  const deliveryCostPence = deliveryMethod === 'standard' ? 1500 : 3000
+  const vatPence = Math.round((discountedSubtotalPence * 20) / 120)
+  const totalPence = discountedSubtotalPence + deliveryCostPence
 
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -54,6 +57,7 @@ export default function CheckoutPage() {
           postcode,
           country,
           deliveryMethod,
+          paymentMethod,
           items: items.map((it) => ({
             productId: it.id,
             variant: it.variant || 'Standard',
@@ -136,18 +140,57 @@ export default function CheckoutPage() {
                 {formatWholesalePrice(confirmedOrder.subtotalMinor, wholesaleConfig)}
               </span>
             </div>
+            {confirmedOrder.cryptoDiscountMinor > 0 && (
+              <div className="flex justify-between text-[#0B6B5B] font-bold">
+                <span>Cryptocurrency Discount (5% off)</span>
+                <span>
+                  −{formatWholesalePrice(confirmedOrder.cryptoDiscountMinor, wholesaleConfig)}
+                </span>
+              </div>
+            )}
+            <div className="flex justify-between">
+              <span>Payment Method</span>
+              <span className="font-bold text-[#0E1116]">
+                {confirmedOrder.paymentMethod === 'crypto' ? 'Cryptocurrency' : 'Bank Transfer'}
+              </span>
+            </div>
             <div className="flex justify-between">
               <span>Delivery</span>
               <span className="font-bold text-[#0E1116]">
-                {confirmedOrder.deliveryCostMinor === 0
-                  ? 'Free'
-                  : formatWholesalePrice(confirmedOrder.deliveryCostMinor, wholesaleConfig)}
+                {formatWholesalePrice(confirmedOrder.deliveryCostMinor, wholesaleConfig)}
               </span>
             </div>
             <div className="flex justify-between text-base font-bold text-[#0E1116] pt-2 border-t border-[#E3E1DA]">
-              <span>Total Paid</span>
+              <span>Order Total</span>
               <span>{formatWholesalePrice(confirmedOrder.totalMinor, wholesaleConfig)}</span>
             </div>
+          </div>
+
+          <div className="rounded-xl border border-[#19C3A6]/40 bg-[#E6F8F4] p-4 text-xs text-[#0E1116] space-y-2">
+            <p className="font-bold uppercase tracking-wide text-[#0B6B5B]">
+              {confirmedOrder.paymentMethod === 'crypto'
+                ? 'Cryptocurrency Payment Instructions'
+                : 'Bank Transfer Instructions'}
+            </p>
+            <p className="leading-relaxed">
+              {confirmedOrder.paymentMethod === 'crypto'
+                ? `Kindly contact us via WhatsApp or email with order reference ${confirmedOrder.reference} to receive our cryptocurrency wallet details.`
+                : `KINDLY CONTACT US VIA WHATSAPP FOR BANK TRANSFER DETAILS AFTER PLACING YOUR ORDER. Quote reference ${confirmedOrder.reference}.`}
+            </p>
+            {wholesaleConfig.whatsappNumber && (
+              <a
+                href={`https://wa.me/${wholesaleConfig.whatsappNumber}?text=${encodeURIComponent(
+                  `Hello Pharmaqo, I just placed order ${confirmedOrder.reference} via ${
+                    confirmedOrder.paymentMethod === 'crypto' ? 'Cryptocurrency' : 'Bank Transfer'
+                  } (${formatWholesalePrice(confirmedOrder.totalMinor, wholesaleConfig)}). Please share payment details.`,
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-md bg-[#0E1116] text-[#F6F5F1] font-display font-bold text-xs uppercase tracking-wider hover:bg-black transition-colors"
+              >
+                Contact on WhatsApp →
+              </a>
+            )}
           </div>
         </div>
 
@@ -334,11 +377,11 @@ export default function CheckoutPage() {
                       onChange={(e) => setCountry(e.target.value)}
                       className="w-full h-12 border border-[#CFCDC5] rounded-md px-3 text-sm bg-white focus:outline-none focus:border-accent"
                     >
-                      <option value="GB">United Kingdom (Royal Mail / DPD)</option>
-                      <option value="IE">Ireland (DPD Europe)</option>
-                      <option value="FR">France</option>
-                      <option value="DE">Germany</option>
-                      <option value="NL">Netherlands</option>
+                      {CHECKOUT_COUNTRIES.map((c) => (
+                        <option key={c.code} value={c.code}>
+                          {c.name}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>
@@ -374,7 +417,7 @@ export default function CheckoutPage() {
                       </div>
                     </div>
                     <span className="font-bold text-sm text-[#0E1116]">
-                      {isFreeStandard ? 'Free' : '£3.99'}
+                      {formatWholesalePrice(1500, wholesaleConfig)}
                     </span>
                   </label>
 
@@ -401,67 +444,79 @@ export default function CheckoutPage() {
                         <span className="text-xs text-[#5B6470]">Next working day dispatch</span>
                       </div>
                     </div>
-                    <span className="font-bold text-sm text-[#0E1116]">£5.99</span>
+                    <span className="font-bold text-sm text-[#0E1116]">
+                      {formatWholesalePrice(3000, wholesaleConfig)}
+                    </span>
                   </label>
                 </div>
               </div>
 
-              {/* Payment Method Shell (existing flow preserved) */}
+              {/* 4. Payment Options */}
               <div className="bg-white border border-[#E3E1DA] rounded-xl p-6 sm:p-7 shadow-sm">
-                <h2 className="font-display font-bold text-lg uppercase tracking-wider text-[#0E1116] mb-3">
-                  4. Payment
+                <h2 className="font-display font-bold text-lg uppercase tracking-wider text-[#0E1116] mb-4">
+                  4. Payment options
                 </h2>
-                <p className="text-xs text-[#5B6470] mb-4">
-                  Encrypted and processed securely via Medusa.js backend + Stripe.
-                </p>
-                <div className="border border-[#CFCDC5] rounded-md p-4 bg-paper/30 space-y-3">
-                  <div>
-                    <label
-                      htmlFor="c-card"
-                      className="block text-xs font-semibold text-[#0E1116] mb-1"
-                    >
-                      Card Number
-                    </label>
-                    <input
-                      id="c-card"
-                      type="text"
-                      required
-                      placeholder="4242 •••• •••• 4242"
-                      className="w-full h-11 border border-[#CFCDC5] rounded-md px-3 text-sm bg-white font-mono"
-                    />
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label
-                        htmlFor="c-exp"
-                        className="block text-xs font-semibold text-[#0E1116] mb-1"
-                      >
-                        Expiry
-                      </label>
+                <div className="border border-[#E3E1DA] rounded-lg overflow-hidden divide-y divide-[#E3E1DA]">
+                  {/* Bank Transfer */}
+                  <label
+                    className={`block p-4 cursor-pointer transition-colors ${
+                      paymentMethod === 'bank_transfer'
+                        ? 'ring-1 ring-inset ring-[#0E1116] bg-paper/40'
+                        : 'bg-white hover:bg-paper/20'
+                    }`}
+                    onClick={() => setPaymentMethod('bank_transfer')}
+                  >
+                    <div className="flex items-center gap-3">
                       <input
-                        id="c-exp"
-                        type="text"
-                        required
-                        placeholder="MM / YY"
-                        className="w-full h-11 border border-[#CFCDC5] rounded-md px-3 text-sm bg-white"
+                        type="radio"
+                        name="payment-method"
+                        checked={paymentMethod === 'bank_transfer'}
+                        onChange={() => setPaymentMethod('bank_transfer')}
+                        className="h-4 w-4 accent-[#0E1116]"
                       />
+                      <span className="text-sm font-semibold uppercase tracking-wide text-[#0E1116]">
+                        BANK TRANSFER
+                      </span>
                     </div>
-                    <div>
-                      <label
-                        htmlFor="c-cvc"
-                        className="block text-xs font-semibold text-[#0E1116] mb-1"
-                      >
-                        CVC
-                      </label>
+                    {paymentMethod === 'bank_transfer' && (
+                      <p className="mt-3 pl-7 text-xs sm:text-sm uppercase leading-relaxed text-[#3D4650]">
+                        KINDLY CONTACT US VIA WHATSAPP FOR BANK TRANSFER DETAILS AFTER PLACING YOUR
+                        ORDER.
+                      </p>
+                    )}
+                  </label>
+
+                  {/* Cryptocurrency */}
+                  <label
+                    className={`block p-4 cursor-pointer transition-colors ${
+                      paymentMethod === 'crypto'
+                        ? 'ring-1 ring-inset ring-[#0E1116] bg-paper/40'
+                        : 'bg-white hover:bg-paper/20'
+                    }`}
+                    onClick={() => setPaymentMethod('crypto')}
+                  >
+                    <div className="flex items-center gap-3">
                       <input
-                        id="c-cvc"
-                        type="text"
-                        required
-                        placeholder="123"
-                        className="w-full h-11 border border-[#CFCDC5] rounded-md px-3 text-sm bg-white"
+                        type="radio"
+                        name="payment-method"
+                        checked={paymentMethod === 'crypto'}
+                        onChange={() => setPaymentMethod('crypto')}
+                        className="h-4 w-4 accent-[#0E1116]"
                       />
+                      <span className="text-sm font-semibold text-[#0E1116]">Cryptocurrency</span>
+                      <span className="rounded-full bg-[#E6F8F4] px-2.5 py-0.5 text-[11px] font-bold uppercase text-[#0B6B5B]">
+                        5% OFF
+                      </span>
                     </div>
-                  </div>
+                    {paymentMethod === 'crypto' && (
+                      <p className="mt-3 pl-7 text-xs sm:text-sm leading-relaxed text-[#3D4650]">
+                        Save <strong className="text-[#0B6B5B]">5%</strong> ( −
+                        {formatWholesalePrice(Math.round(subtotal * 0.05), wholesaleConfig)}) when
+                        you pay with Cryptocurrency (BTC, USDT, USDC). Wallet details will be shared
+                        via WhatsApp / email after placing your order.
+                      </p>
+                    )}
+                  </label>
                 </div>
               </div>
 
@@ -555,14 +610,18 @@ export default function CheckoutPage() {
                     {formatWholesalePrice(subtotal, wholesaleConfig)}
                   </span>
                 </div>
+                {cryptoDiscountPence > 0 && (
+                  <div className="flex justify-between text-[#0B6B5B] font-bold">
+                    <span>Cryptocurrency Discount (5% off)</span>
+                    <span>−{formatWholesalePrice(cryptoDiscountPence, wholesaleConfig)}</span>
+                  </div>
+                )}
                 <div className="flex justify-between">
                   <span>
                     Delivery ({deliveryMethod === 'standard' ? 'Royal Mail 48' : 'DPD Next Day'})
                   </span>
                   <span className="font-bold text-ink">
-                    {deliveryCostPence === 0
-                      ? 'Free'
-                      : formatWholesalePrice(deliveryCostPence, wholesaleConfig)}
+                    {formatWholesalePrice(deliveryCostPence, wholesaleConfig)}
                   </span>
                 </div>
                 <div className="flex justify-between">
