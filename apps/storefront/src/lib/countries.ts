@@ -3,169 +3,47 @@ export interface CountryOption {
   name: string
 }
 
-export type ShippingZone = 'uk' | 'europe' | 'international'
-
-export interface ShippingMethodOption {
-  id: 'standard' | 'express'
+export interface DeliveryMethodInfo {
   name: string
   shortName: string
   eta: string
   priceMinor: number
 }
 
-export interface ShippingZoneDetails {
-  zone: ShippingZone
+export interface ShippingRegionDetails {
+  zone: 'uk' | 'europe' | 'worldwide'
   label: string
   cityLabel: string
   postalLabel: string
   postalPlaceholder: string
-  regionNote: string
+  regionNote?: string
   methods: {
-    standard: ShippingMethodOption
-    express: ShippingMethodOption
+    standard: DeliveryMethodInfo
+    express: DeliveryMethodInfo
   }
 }
 
-const EUROPE_COUNTRY_CODES = new Set([
-  'AL',
-  'AD',
-  'AT',
-  'BY',
-  'BE',
-  'BA',
-  'BG',
-  'HR',
-  'CY',
-  'CZ',
-  'DK',
-  'EE',
-  'FI',
-  'FR',
-  'DE',
-  'GR',
-  'HU',
-  'IS',
-  'IE',
-  'IT',
-  'LV',
-  'LI',
-  'LT',
-  'LU',
-  'MT',
-  'MD',
-  'MC',
-  'ME',
-  'NL',
-  'MK',
-  'NO',
-  'PL',
-  'PT',
-  'RO',
-  'RU',
-  'SM',
-  'RS',
-  'SK',
-  'SI',
-  'ES',
-  'SE',
-  'CH',
-  'UA',
-  'VA',
-])
-
-export function getShippingZone(countryCode: string): ShippingZone {
-  const code = (countryCode || 'GB').toUpperCase()
-  if (code === 'GB') return 'uk'
-  if (EUROPE_COUNTRY_CODES.has(code)) return 'europe'
-  return 'international'
-}
-
-const SHIPPING_DETAILS_BY_ZONE: Record<ShippingZone, ShippingZoneDetails> = {
-  uk: {
-    zone: 'uk',
-    label: 'United Kingdom',
-    cityLabel: 'Town / City',
-    postalLabel: 'Postcode',
-    postalPlaceholder: 'e.g. SW1A 1AA',
-    regionNote: '',
-    methods: {
-      standard: {
-        id: 'standard',
-        name: 'Royal Mail Tracked 48',
-        shortName: 'Royal Mail 48',
-        eta: '2–3 business days',
-        priceMinor: 1500,
-      },
-      express: {
-        id: 'express',
-        name: 'DPD Next Day Priority',
-        shortName: 'DPD Next Day',
-        eta: 'Next working day dispatch',
-        priceMinor: 3000,
-      },
-    },
-  },
-  europe: {
-    zone: 'europe',
-    label: 'Europe',
-    cityLabel: 'City',
-    postalLabel: 'Postal Code',
-    postalPlaceholder: 'e.g. 75001 / 10115',
-    regionNote:
-      'European delivery: tracked road and air courier options with customs documentation included.',
-    methods: {
-      standard: {
-        id: 'standard',
-        name: 'DPD Europe Tracked Road',
-        shortName: 'DPD Europe',
-        eta: '4–6 business days · Tracked EU delivery',
-        priceMinor: 2500,
-      },
-      express: {
-        id: 'express',
-        name: 'DPD Europe Air Express',
-        shortName: 'DPD Air Express',
-        eta: '2–3 business days · Priority EU dispatch',
-        priceMinor: 4500,
-      },
-    },
-  },
-  international: {
-    zone: 'international',
-    label: 'Outside Europe (Worldwide)',
-    cityLabel: 'City / State / Province',
-    postalLabel: 'ZIP / Postal Code',
-    postalPlaceholder: 'e.g. 10001 / 2000',
-    regionNote:
-      'International delivery outside Europe: dispatched via tracked air courier. Local import duties or taxes may apply upon arrival.',
-    methods: {
-      standard: {
-        id: 'standard',
-        name: 'International Tracked Courier',
-        shortName: 'Intl Tracked',
-        eta: '7–12 business days · Worldwide tracked',
-        priceMinor: 3500,
-      },
-      express: {
-        id: 'express',
-        name: 'DHL Express Worldwide Priority',
-        shortName: 'DHL Express',
-        eta: '3–5 business days · Priority air freight',
-        priceMinor: 6000,
-      },
-    },
-  },
-}
-
-export function getShippingDetails(countryCode: string): ShippingZoneDetails {
-  return SHIPPING_DETAILS_BY_ZONE[getShippingZone(countryCode)]
-}
-
 /**
- * Complete ISO 3166-1 country list with United Kingdom fixed as the first choice.
+ * Priority shipping destinations:
+ * 1. United Kingdom
+ * 2. Top 5 European markets
+ * 3. United States & Canada
+ * Followed alphabetically by the remaining countries worldwide without duplicates.
  */
-export const CHECKOUT_COUNTRIES: CountryOption[] = [
+const PRIORITY_COUNTRIES: CountryOption[] = [
   { code: 'GB', name: 'United Kingdom (Royal Mail / DPD)' },
+  { code: 'DE', name: 'Germany' },
+  { code: 'FR', name: 'France' },
+  { code: 'NL', name: 'Netherlands' },
+  { code: 'ES', name: 'Spain' },
+  { code: 'IE', name: 'Ireland (DPD Europe)' },
+  { code: 'US', name: 'United States' },
+  { code: 'CA', name: 'Canada' },
+]
+
+const PRIORITY_CODES = new Set(PRIORITY_COUNTRIES.map((c) => c.code))
+
+const REMAINING_COUNTRIES: CountryOption[] = [
   { code: 'AF', name: 'Afghanistan' },
   { code: 'AL', name: 'Albania' },
   { code: 'DZ', name: 'Algeria' },
@@ -197,7 +75,6 @@ export const CHECKOUT_COUNTRIES: CountryOption[] = [
   { code: 'CV', name: 'Cabo Verde' },
   { code: 'KH', name: 'Cambodia' },
   { code: 'CM', name: 'Cameroon' },
-  { code: 'CA', name: 'Canada' },
   { code: 'CF', name: 'Central African Republic' },
   { code: 'TD', name: 'Chad' },
   { code: 'CL', name: 'Chile' },
@@ -226,11 +103,9 @@ export const CHECKOUT_COUNTRIES: CountryOption[] = [
   { code: 'ET', name: 'Ethiopia' },
   { code: 'FJ', name: 'Fiji' },
   { code: 'FI', name: 'Finland' },
-  { code: 'FR', name: 'France' },
   { code: 'GA', name: 'Gabon' },
   { code: 'GM', name: 'Gambia' },
   { code: 'GE', name: 'Georgia' },
-  { code: 'DE', name: 'Germany' },
   { code: 'GH', name: 'Ghana' },
   { code: 'GR', name: 'Greece' },
   { code: 'GD', name: 'Grenada' },
@@ -247,7 +122,6 @@ export const CHECKOUT_COUNTRIES: CountryOption[] = [
   { code: 'ID', name: 'Indonesia' },
   { code: 'IR', name: 'Iran' },
   { code: 'IQ', name: 'Iraq' },
-  { code: 'IE', name: 'Ireland (DPD Europe)' },
   { code: 'IL', name: 'Israel' },
   { code: 'IT', name: 'Italy' },
   { code: 'JM', name: 'Jamaica' },
@@ -290,7 +164,6 @@ export const CHECKOUT_COUNTRIES: CountryOption[] = [
   { code: 'NA', name: 'Namibia' },
   { code: 'NR', name: 'Nauru' },
   { code: 'NP', name: 'Nepal' },
-  { code: 'NL', name: 'Netherlands' },
   { code: 'NZ', name: 'New Zealand' },
   { code: 'NI', name: 'Nicaragua' },
   { code: 'NE', name: 'Niger' },
@@ -330,7 +203,6 @@ export const CHECKOUT_COUNTRIES: CountryOption[] = [
   { code: 'SO', name: 'Somalia' },
   { code: 'ZA', name: 'South Africa' },
   { code: 'SS', name: 'South Sudan' },
-  { code: 'ES', name: 'Spain' },
   { code: 'LK', name: 'Sri Lanka' },
   { code: 'SD', name: 'Sudan' },
   { code: 'SR', name: 'Suriname' },
@@ -352,7 +224,6 @@ export const CHECKOUT_COUNTRIES: CountryOption[] = [
   { code: 'UG', name: 'Uganda' },
   { code: 'UA', name: 'Ukraine' },
   { code: 'AE', name: 'United Arab Emirates' },
-  { code: 'US', name: 'United States' },
   { code: 'UY', name: 'Uruguay' },
   { code: 'UZ', name: 'Uzbekistan' },
   { code: 'VU', name: 'Vanuatu' },
@@ -362,4 +233,133 @@ export const CHECKOUT_COUNTRIES: CountryOption[] = [
   { code: 'YE', name: 'Yemen' },
   { code: 'ZM', name: 'Zambia' },
   { code: 'ZW', name: 'Zimbabwe' },
-]
+].filter((c) => !PRIORITY_CODES.has(c.code))
+
+export const CHECKOUT_COUNTRIES: CountryOption[] = [...PRIORITY_COUNTRIES, ...REMAINING_COUNTRIES]
+
+const EUROPEAN_CODES = new Set([
+  'IE',
+  'FR',
+  'DE',
+  'NL',
+  'ES',
+  'IT',
+  'BE',
+  'PT',
+  'AT',
+  'SE',
+  'DK',
+  'FI',
+  'NO',
+  'CH',
+  'PL',
+  'CZ',
+  'GR',
+  'HU',
+  'RO',
+  'BG',
+  'HR',
+  'SK',
+  'SI',
+  'LT',
+  'LV',
+  'EE',
+  'LU',
+  'MT',
+  'CY',
+  'IS',
+  'AD',
+  'MC',
+  'SM',
+  'VA',
+  'LI',
+  'AL',
+  'BA',
+  'BY',
+  'MD',
+  'ME',
+  'MK',
+  'RS',
+  'UA',
+])
+
+export function getShippingDetails(countryCode: string): ShippingRegionDetails {
+  const code = (countryCode || 'GB').toUpperCase()
+
+  if (code === 'GB') {
+    return {
+      zone: 'uk',
+      label: 'UK Domestic Fulfillment',
+      cityLabel: 'Town / City',
+      postalLabel: 'Postcode',
+      postalPlaceholder: 'e.g. SW1A 1AA',
+      methods: {
+        standard: {
+          name: 'Royal Mail Tracked 48',
+          shortName: 'Royal Mail 48',
+          eta: '2–3 business days',
+          priceMinor: 1500,
+        },
+        express: {
+          name: 'DPD Next Day Priority',
+          shortName: 'DPD Next Day',
+          eta: 'Next working day (order by 2pm)',
+          priceMinor: 3000,
+        },
+      },
+    }
+  }
+
+  if (EUROPEAN_CODES.has(code)) {
+    return {
+      zone: 'europe',
+      label: 'European Union & Europe Delivery',
+      cityLabel: 'Town / City',
+      postalLabel: 'Postcode / Postal Code',
+      postalPlaceholder: 'e.g. 75001',
+      regionNote: 'Includes EU/Europe tracked customs documentation via DPD Europe.',
+      methods: {
+        standard: {
+          name: 'DPD Europe Tracked Road',
+          shortName: 'DPD Europe',
+          eta: '4–6 business days',
+          priceMinor: 2500,
+        },
+        express: {
+          name: 'DPD Europe Air Express',
+          shortName: 'DPD Air Express',
+          eta: '2–3 business days',
+          priceMinor: 4500,
+        },
+      },
+    }
+  }
+
+  const postalLabel = code === 'US' ? 'ZIP Code' : 'Postal Code'
+  const postalPlaceholder =
+    code === 'US' ? 'e.g. 10001' : code === 'CA' ? 'e.g. M5V 2T6' : 'Postal code'
+
+  return {
+    zone: 'worldwide',
+    label: 'Worldwide Delivery',
+    cityLabel: 'City',
+    postalLabel,
+    postalPlaceholder,
+    regionNote:
+      'Dispatched via tracked international courier. Local import duties or taxes may apply upon arrival.',
+    methods: {
+      standard: {
+        name: 'International Tracked Courier',
+        shortName: 'Intl Tracked',
+        eta: '7–12 business days',
+        priceMinor: 3500,
+      },
+      express: {
+        name: 'DHL Express Worldwide Priority',
+        shortName: 'DHL Express',
+        eta: '3–5 business days',
+        priceMinor: 6000,
+      },
+    },
+  }
+}
