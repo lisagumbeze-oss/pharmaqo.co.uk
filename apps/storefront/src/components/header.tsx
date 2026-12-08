@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
+import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { brand } from '@/lib/brand'
 import { useCart } from '@/context/cart-context'
@@ -10,6 +11,7 @@ import { trackWholesaleEvent } from '@/lib/analytics'
 const ANNOUNCEMENT_DISMISSED_KEY = 'pharmaqo_wholesale_announcement_dismissed_v1'
 
 export default function Header() {
+  const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [bannerDismissed, setBannerDismissed] = useState(false)
   const { openCart, itemCount, wholesaleConfig } = useCart()
@@ -34,6 +36,9 @@ export default function Header() {
   }
 
   const maxDiscount = wholesaleConfig.tiers.reduce((m, t) => Math.max(m, t.discountPercent), 0)
+
+  const navLinkClass = (active: boolean) =>
+    `transition-colors ${active ? 'text-[#0B6B5B] font-semibold' : 'text-[#0E1116] hover:text-accent'}`
 
   return (
     <div className="sticky top-0 z-40 w-full flex flex-col">
@@ -81,40 +86,53 @@ export default function Header() {
             />
           </Link>
 
-          {/* Desktop Nav */}
+          {/* Desktop Nav — Core Important Pages */}
           <nav
             aria-label="Main"
-            className="hidden md:flex items-center gap-6 text-[15px] font-medium text-[#0E1116] flex-grow flex-wrap"
+            className="hidden md:flex items-center gap-6 text-[15px] font-medium flex-grow flex-wrap"
           >
-            <Link href="/shop" className="hover:text-accent transition-colors">
-              Shop
+            <Link href="/" className={navLinkClass(pathname === '/')}>
+              Home
             </Link>
             <Link
-              href="/category/injectable-steroids"
-              className="hover:text-accent transition-colors"
+              href="/shop"
+              className={navLinkClass(
+                pathname === '/shop' ||
+                  pathname.startsWith('/category/') ||
+                  pathname.startsWith('/product/'),
+              )}
             >
-              Injectables
-            </Link>
-            <Link href="/category/oral-steroids" className="hover:text-accent transition-colors">
-              Orals
-            </Link>
-            <Link href="/category/sarms" className="hover:text-accent transition-colors">
-              SARMs
-            </Link>
-            <Link href="/category/bundle-deals" className="hover:text-accent transition-colors">
-              Bundles
+              Shop
             </Link>
             {wholesaleConfig.enabled && (
               <Link
                 href="/wholesale"
                 onClick={() => trackWholesaleEvent('wholesale_nav_click', { location: 'header' })}
-                className="inline-flex items-center px-3 py-1 rounded-full bg-[#E6F8F4] border border-[#19C3A6]/40 text-[#0B6B5B] font-semibold text-sm hover:bg-accent hover:text-[#0E1116] transition-colors"
+                className={`inline-flex items-center px-3 py-1 rounded-full border font-semibold text-sm transition-colors ${
+                  pathname.startsWith('/wholesale')
+                    ? 'bg-accent text-[#0E1116] border-accent'
+                    : 'bg-[#E6F8F4] border-[#19C3A6]/40 text-[#0B6B5B] hover:bg-accent hover:text-[#0E1116]'
+                }`}
               >
                 Wholesale
               </Link>
             )}
-            <Link href="/lab-test" className="hover:text-accent transition-colors">
+            <Link
+              href="/lab-test"
+              className={navLinkClass(
+                pathname.startsWith('/lab-test') || pathname.startsWith('/batch-results'),
+              )}
+            >
               Lab Test
+            </Link>
+            <Link href="/shipping" className={navLinkClass(pathname === '/shipping')}>
+              Shipping
+            </Link>
+            <Link href="/about" className={navLinkClass(pathname === '/about')}>
+              About
+            </Link>
+            <Link href="/contact" className={navLinkClass(pathname === '/contact')}>
+              Contact
             </Link>
           </nav>
 
@@ -138,28 +156,6 @@ export default function Header() {
               >
                 <circle cx="11" cy="11" r="7" />
                 <path d="M20 20l-4-4" />
-              </svg>
-            </Link>
-
-            {/* Account — desktop only (mobile uses bottom nav) */}
-            <Link
-              href="/admin/wholesale"
-              aria-label="Wholesale Settings"
-              title="Wholesale Settings"
-              className="hidden md:flex w-11 h-11 items-center justify-center text-[#0E1116] hover:bg-paper rounded-full transition-colors"
-            >
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4 21c1-4 4-6 8-6s7 2 8 6" />
               </svg>
             </Link>
 
@@ -220,7 +216,7 @@ export default function Header() {
         {mobileOpen && (
           <nav
             aria-label="Mobile menu"
-            className="md:hidden border-t border-[#E3E1DA] bg-white px-6 py-4 flex flex-col gap-3 font-display uppercase tracking-wider font-semibold text-sm"
+            className="md:hidden border-t border-[#E3E1DA] bg-white px-6 py-4 flex flex-col gap-2.5 font-display uppercase tracking-wider font-semibold text-sm"
           >
             {wholesaleConfig.enabled && (
               <Link
@@ -237,52 +233,45 @@ export default function Header() {
             )}
             <Link
               href="/shop"
-              className="min-h-[40px] flex items-center"
+              className="min-h-[42px] flex items-center"
               onClick={() => setMobileOpen(false)}
             >
               Shop All Products
             </Link>
             <Link
-              href="/category/injectable-steroids"
-              className="min-h-[40px] flex items-center"
-              onClick={() => setMobileOpen(false)}
-            >
-              Injectable Steroids
-            </Link>
-            <Link
-              href="/category/oral-steroids"
-              className="min-h-[40px] flex items-center"
-              onClick={() => setMobileOpen(false)}
-            >
-              Oral Steroids
-            </Link>
-            <Link
-              href="/category/sarms"
-              className="min-h-[40px] flex items-center"
-              onClick={() => setMobileOpen(false)}
-            >
-              SARMs
-            </Link>
-            <Link
-              href="/category/bundle-deals"
-              className="min-h-[40px] flex items-center"
-              onClick={() => setMobileOpen(false)}
-            >
-              Bundle Deals
-            </Link>
-            <Link
-              href="/calculators"
-              className="min-h-[40px] flex items-center"
-              onClick={() => setMobileOpen(false)}
-            >
-              Calculators
-            </Link>
-            <Link
               href="/lab-test"
-              className="min-h-[40px] flex items-center"
+              className="min-h-[42px] flex items-center"
               onClick={() => setMobileOpen(false)}
             >
-              Lab Test
+              Lab Test Results
+            </Link>
+            <Link
+              href="/shipping"
+              className="min-h-[42px] flex items-center"
+              onClick={() => setMobileOpen(false)}
+            >
+              Shipping &amp; Delivery
+            </Link>
+            <Link
+              href="/about"
+              className="min-h-[42px] flex items-center"
+              onClick={() => setMobileOpen(false)}
+            >
+              About Pharmaqo
+            </Link>
+            <Link
+              href="/faq"
+              className="min-h-[42px] flex items-center"
+              onClick={() => setMobileOpen(false)}
+            >
+              FAQ
+            </Link>
+            <Link
+              href="/contact"
+              className="min-h-[42px] flex items-center"
+              onClick={() => setMobileOpen(false)}
+            >
+              Contact Support
             </Link>
           </nav>
         )}
