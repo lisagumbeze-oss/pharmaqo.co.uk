@@ -25,6 +25,8 @@ export const brand = {
   /** Support contact */
   support: {
     email: 'info@pharmaqo.co.uk',
+    phone: '+44 7447 412559',
+    whatsapp: '447447412559',
   },
 
   /** Social handles */

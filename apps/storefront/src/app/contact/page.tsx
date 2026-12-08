@@ -127,6 +127,17 @@ export default function ContactPage() {
               </a>
             </div>
             <div>
+              <span className="font-bold text-ink block">WhatsApp</span>
+              <a
+                href={`https://wa.me/${brand.support.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent underline"
+              >
+                {brand.support.phone}
+              </a>
+            </div>
+            <div>
               <span className="font-bold text-ink block">Registered Office</span>
               <span>71-75 Shelton Street, Covent Garden, London, WC2H 9JQ</span>
             </div>
