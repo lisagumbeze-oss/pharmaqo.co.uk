@@ -28,13 +28,11 @@ export default function CategoryCard({ category, index }: CategoryCardProps) {
           <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-ink">
             {category.name}
           </h3>
-          <div className="flex h-8 w-8 items-center justify-center rounded-full border border-border text-ink-muted transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-ink">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full border border-border text-ink-muted transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
             <ArrowUpRight size={14} />
           </div>
         </div>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-          {category.description}
-        </p>
+        <p className="mt-2 text-sm leading-relaxed text-ink-muted">{category.description}</p>
         <p className="mt-3 font-display text-xs font-semibold uppercase tracking-[0.15em] text-accent">
           {category.productCount} Products
         </p>

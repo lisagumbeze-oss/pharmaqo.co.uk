@@ -81,10 +81,10 @@ export default function HomePage() {
   const bestSellers = products.filter((p) => Boolean(p.image)).slice(0, 4)
 
   const categoryTubs: Record<string, string> = {
-    'injectable-steroids': '#0B6B5B',
+    'injectable-steroids': '#5D0261',
     'oral-steroids': '#2B3440',
     'bundle-deals': '#8A6D3B',
-    sarms: '#19C3A6',
+    sarms: '#690278',
     'growth-hormone': '#3A4452',
   }
 
@@ -109,13 +109,13 @@ export default function HomePage() {
       <section className="bg-white border-b border-[#E3E1DA]">
         <div className="max-w-[1280px] mx-auto px-6 sm:px-8 py-7 flex flex-wrap gap-6 sm:gap-12 justify-between">
           <div className="flex items-center gap-3.5 min-w-[220px] flex-1">
-            <span className="w-11 h-11 rounded-full bg-[#E6F8F4] flex items-center justify-center shrink-0">
+            <span className="w-11 h-11 rounded-full bg-[#F5EAF8] flex items-center justify-center shrink-0">
               <svg
                 width="22"
                 height="22"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#0E1116"
+                stroke="#5D0261"
                 strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -131,13 +131,13 @@ export default function HomePage() {
           </div>
 
           <div className="flex items-center gap-3.5 min-w-[220px] flex-1">
-            <span className="w-11 h-11 rounded-full bg-[#E6F8F4] flex items-center justify-center shrink-0">
+            <span className="w-11 h-11 rounded-full bg-[#F5EAF8] flex items-center justify-center shrink-0">
               <svg
                 width="22"
                 height="22"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#0E1116"
+                stroke="#5D0261"
                 strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -155,13 +155,13 @@ export default function HomePage() {
           </div>
 
           <div className="flex items-center gap-3.5 min-w-[220px] flex-1">
-            <span className="w-11 h-11 rounded-full bg-[#E6F8F4] flex items-center justify-center shrink-0">
+            <span className="w-11 h-11 rounded-full bg-[#F5EAF8] flex items-center justify-center shrink-0">
               <svg
                 width="22"
                 height="22"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#0E1116"
+                stroke="#5D0261"
                 strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -179,13 +179,13 @@ export default function HomePage() {
           </div>
 
           <div className="flex items-center gap-3.5 min-w-[220px] flex-1">
-            <span className="w-11 h-11 rounded-full bg-[#E6F8F4] flex items-center justify-center shrink-0">
+            <span className="w-11 h-11 rounded-full bg-[#F5EAF8] flex items-center justify-center shrink-0">
               <svg
                 width="22"
                 height="22"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#0E1116"
+                stroke="#5D0261"
                 strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -283,7 +283,7 @@ export default function HomePage() {
           </div>
           <div className="p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
             <div className="max-w-xl flex flex-col gap-3">
-              <span className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-accent-on-dark">
                 Bulk &amp; Wholesale Tiers
               </span>
               <h2 className="font-display font-bold text-xl sm:text-2xl uppercase text-white">
@@ -297,7 +297,7 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row gap-3 shrink-0">
               <Link
                 href="/wholesale"
-                className="inline-flex items-center justify-center min-h-[48px] px-6 bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover transition-colors"
+                className="inline-flex items-center justify-center min-h-[48px] px-6 bg-accent text-white font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-bright transition-colors"
               >
                 Open Bulk Order Builder
               </Link>
@@ -316,7 +316,7 @@ export default function HomePage() {
       <section className="bg-[#0E1116] text-[#F6F5F1]">
         <div className="max-w-[1280px] mx-auto px-6 sm:px-8 py-20 lg:py-24 flex flex-wrap gap-12 lg:gap-16 items-center">
           <div className="flex-1 min-w-[320px] flex flex-col gap-5">
-            <span className="text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-accent">
+            <span className="text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-accent-on-dark">
               Your plan in two minutes
             </span>
             <h2 className="font-display font-bold text-xl sm:text-2xl leading-[1.02] uppercase text-white">
@@ -331,7 +331,7 @@ export default function HomePage() {
             <div className="pt-2">
               <Link
                 href="/calculators"
-                className="inline-flex items-center justify-center h-14 px-8 bg-accent text-[#0E1116] font-semibold text-base rounded-md hover:bg-accent-hover transition-all"
+                className="inline-flex items-center justify-center h-14 px-8 bg-accent text-white font-semibold text-base rounded-md hover:bg-accent-bright transition-all"
               >
                 Start the calculator
               </Link>
@@ -349,7 +349,7 @@ export default function HomePage() {
                   type="number"
                   value={calcAge}
                   onChange={(e) => setCalcAge(Math.max(18, parseInt(e.target.value) || 18))}
-                  className="w-full h-12 rounded-md border border-[#3A4452] bg-[#0E1116] text-[#F6F5F1] px-3.5 text-base focus:border-accent focus:outline-none"
+                  className="w-full h-12 rounded-md border border-[#3A4452] bg-[#0E1116] text-[#F6F5F1] px-3.5 text-base focus:border-accent-on-dark focus:outline-none"
                 />
               </div>
               <div className="flex-1">
@@ -361,7 +361,7 @@ export default function HomePage() {
                   type="number"
                   value={calcWeight}
                   onChange={(e) => setCalcWeight(Math.max(40, parseInt(e.target.value) || 40))}
-                  className="w-full h-12 rounded-md border border-[#3A4452] bg-[#0E1116] text-[#F6F5F1] px-3.5 text-base focus:border-accent focus:outline-none"
+                  className="w-full h-12 rounded-md border border-[#3A4452] bg-[#0E1116] text-[#F6F5F1] px-3.5 text-base focus:border-accent-on-dark focus:outline-none"
                 />
               </div>
             </div>
@@ -376,8 +376,8 @@ export default function HomePage() {
                     onClick={() => setCalcGoal(g)}
                     className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors ${
                       calcGoal === g
-                        ? 'bg-accent text-[#0E1116]'
-                        : 'border border-[#3A4452] text-[#F6F5F1] hover:border-accent'
+                        ? 'bg-accent text-white border border-accent-on-dark/40'
+                        : 'border border-[#3A4452] text-[#F6F5F1] hover:border-accent-on-dark'
                     }`}
                   >
                     {g}
@@ -395,7 +395,7 @@ export default function HomePage() {
               </div>
               <div>
                 <div className="text-[11px] text-[#C9CDD2]">Protein</div>
-                <div className="font-display font-bold text-2xl sm:text-3xl text-accent">
+                <div className="font-display font-bold text-2xl sm:text-3xl text-accent-on-dark">
                   {proteinGrams} g
                 </div>
               </div>
@@ -429,7 +429,7 @@ export default function HomePage() {
             />
           </div>
           <div className="flex flex-col gap-4">
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#0B6B5B]">
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#5D0261]">
               Trusted by Coaches &amp; Gym Partners
             </span>
             <h2 className="font-display font-bold text-xl sm:text-2xl uppercase tracking-[0.02em] text-[#0E1116]">
@@ -494,7 +494,7 @@ export default function HomePage() {
             <span className="font-semibold text-base text-[#0E1116]">
               {activeBatch.product} · Batch {activeBatch.code}
             </span>
-            <span className="bg-[#E6F8F4] text-[#0B6B5B] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+            <span className="bg-[#F5EAF8] text-[#5D0261] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
               {activeBatch.status}
             </span>
           </div>
@@ -524,7 +524,7 @@ export default function HomePage() {
       </section>
 
       {/* ── 7. Newsletter ─────────────────────────────── */}
-      <section className="bg-[#E6F8F4]">
+      <section className="bg-[#F5EAF8] border-t border-[#5D0261]/15">
         <div className="max-w-[1280px] mx-auto px-6 sm:px-8 py-16 flex flex-wrap gap-8 items-center justify-between">
           <div className="flex-1 min-w-[300px]">
             <h2 className="font-display font-bold text-xl sm:text-2xl uppercase text-[#0E1116] mb-2">
@@ -568,7 +568,7 @@ export default function HomePage() {
               </button>
             </div>
             {newsletterStatusMessage && (
-              <p role="status" className="text-xs font-semibold text-[#0B6B5B]">
+              <p role="status" className="text-xs font-semibold text-[#5D0261]">
                 {newsletterStatusMessage}
               </p>
             )}

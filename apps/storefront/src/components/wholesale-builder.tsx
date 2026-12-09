@@ -258,7 +258,7 @@ export default function BulkOrderBuilder() {
                 Apply SKU Quantities
               </button>
               {csvMessage && (
-                <span className="text-xs font-semibold text-[#0B6B5B]">{csvMessage}</span>
+                <span className="text-xs font-semibold text-[#5D0261]">{csvMessage}</span>
               )}
             </div>
           </div>
@@ -300,7 +300,7 @@ export default function BulkOrderBuilder() {
                     return (
                       <tr
                         key={product.id}
-                        className={qty > 0 ? 'bg-[#E6F8F4]/40' : 'hover:bg-paper/40'}
+                        className={qty > 0 ? 'bg-[#F5EAF8]/50' : 'hover:bg-paper/40'}
                       >
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-3">
@@ -377,7 +377,7 @@ export default function BulkOrderBuilder() {
                         </td>
                         <td className="px-3 py-3">
                           {qty > 0 && line.unitResult.isBulkApplied ? (
-                            <span className="inline-flex px-2 py-0.5 rounded-full bg-[#E6F8F4] text-[#0B6B5B] font-bold">
+                            <span className="inline-flex px-2 py-0.5 rounded-full bg-[#F5EAF8] text-[#5D0261] font-bold">
                               {line.unitResult.tier.label} (−
                               {line.unitResult.effectiveDiscountPercent}%)
                             </span>
@@ -412,7 +412,7 @@ export default function BulkOrderBuilder() {
                 <div
                   key={product.id}
                   className={`bg-white border rounded-xl p-4 flex flex-col gap-3 ${
-                    qty > 0 ? 'border-accent bg-[#E6F8F4]/20' : 'border-[#E3E1DA]'
+                    qty > 0 ? 'border-accent bg-[#F5EAF8]/30' : 'border-[#E3E1DA]'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -471,7 +471,7 @@ export default function BulkOrderBuilder() {
                             {formatWholesalePrice(line.lineTotalMinor, wholesaleConfig)}
                           </div>
                           {line.unitResult.isBulkApplied && (
-                            <div className="text-[11px] font-semibold text-[#0B6B5B]">
+                            <div className="text-[11px] font-semibold text-[#5D0261]">
                               Save {line.unitResult.effectiveDiscountPercent}%
                             </div>
                           )}
@@ -511,7 +511,7 @@ export default function BulkOrderBuilder() {
                 {formatWholesalePrice(summary.retailTotalMinor, wholesaleConfig)}
               </span>
             </div>
-            <div className="flex justify-between text-[#0B6B5B] font-semibold">
+            <div className="flex justify-between text-[#5D0261] font-semibold">
               <span>Tier savings</span>
               <span>−{formatWholesalePrice(summary.savingsMinor, wholesaleConfig)}</span>
             </div>
@@ -530,13 +530,13 @@ export default function BulkOrderBuilder() {
             type="button"
             onClick={handleAddAllToCart}
             disabled={summary.selectedLines.length === 0}
-            className="w-full min-h-[52px] px-4 rounded-md bg-accent text-[#0E1116] font-display font-bold text-sm uppercase tracking-wider hover:bg-accent-hover transition-colors shadow-sm disabled:opacity-50"
+            className="w-full min-h-[52px] px-4 rounded-md bg-accent text-white font-display font-bold text-sm uppercase tracking-wider hover:bg-accent-hover transition-colors shadow-sm disabled:opacity-50"
           >
             Add all to cart ({summary.totalUnits} units)
           </button>
 
           {addedFeedback && (
-            <p className="text-xs font-semibold text-[#0B6B5B] bg-[#E6F8F4] rounded-md p-3">
+            <p className="text-xs font-semibold text-[#5D0261] bg-[#F5EAF8] rounded-md p-3">
               ✓ {addedFeedback}
             </p>
           )}

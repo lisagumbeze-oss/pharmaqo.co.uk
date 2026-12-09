@@ -77,7 +77,7 @@ export default function WholesaleInquiryForm({ initialProduct = '' }: { initialP
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
-          <span className="text-xs font-bold uppercase tracking-widest text-[#0B6B5B]">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#5D0261]">
             500+ Units &amp; Custom Trade Quotes
           </span>
           <h2 className="font-display font-bold text-3xl sm:text-4xl uppercase text-[#0E1116] mt-1">
@@ -104,9 +104,9 @@ export default function WholesaleInquiryForm({ initialProduct = '' }: { initialP
       {submittedId ? (
         <div
           role="status"
-          className="rounded-xl border border-[#19C3A6]/40 bg-[#E6F8F4] p-6 text-center flex flex-col items-center gap-2"
+          className="rounded-xl border border-[#5D0261]/30 bg-[#F5EAF8] p-6 text-center flex flex-col items-center gap-2"
         >
-          <span className="font-display text-2xl font-bold uppercase text-[#0B6B5B]">
+          <span className="font-display text-2xl font-bold uppercase text-[#5D0261]">
             ✓ Wholesale Inquiry Received
           </span>
           <p className="text-sm text-[#0E1116]">

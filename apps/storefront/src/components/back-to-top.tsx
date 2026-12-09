@@ -41,7 +41,7 @@ export default function BackToTop() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Back to top"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E3E1DA] bg-white text-ink shadow-md transition-colors hover:bg-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-accent"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E3E1DA] bg-white text-ink shadow-md transition-colors hover:bg-accent hover:text-white hover:border-accent focus-visible:outline-2 focus-visible:outline-accent"
         >
           <svg
             width="18"

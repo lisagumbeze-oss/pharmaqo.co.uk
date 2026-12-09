@@ -55,33 +55,33 @@ export default function Hero() {
       {/* Architectural ambient backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#19c3a61e_1px,transparent_1px)] [background-size:26px_26px] opacity-40"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#d98ce626_1px,transparent_1px)] [background-size:26px_26px] opacity-40"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-36 -left-32 h-[460px] w-[460px] rounded-full bg-accent/15 blur-[120px]"
+        className="pointer-events-none absolute -top-36 -left-32 h-[460px] w-[460px] rounded-full bg-[#690278]/35 blur-[120px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 right-0 h-[420px] w-[420px] rounded-full bg-[#0B6B5B]/25 blur-[120px]"
+        className="pointer-events-none absolute -bottom-32 right-0 h-[420px] w-[420px] rounded-full bg-[#5D0261]/35 blur-[120px]"
       />
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-6 sm:px-8 py-14 sm:py-20 lg:py-24 grid gap-12 lg:grid-cols-12 items-center">
         {/* ── Left Column: Editorial Typography & Dual CTAs ── */}
         <div className="lg:col-span-7 flex flex-col gap-6">
-          <div className="inline-flex w-fit items-center gap-2.5 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 backdrop-blur-sm">
+          <div className="inline-flex w-fit items-center gap-2.5 rounded-full border border-accent-on-dark/35 bg-[#690278]/30 px-4 py-1.5 backdrop-blur-sm">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-on-dark opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-on-dark" />
             </span>
-            <span className="font-display text-xs font-bold uppercase tracking-[0.16em] text-accent">
+            <span className="font-display text-xs font-bold uppercase tracking-[0.16em] text-accent-on-dark">
               Pharmaqo Labs UK · Direct Storefront
             </span>
           </div>
 
           <h1 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl leading-[0.96] tracking-[0.01em] uppercase text-white">
             Pharmaceutical
-            <span className="block text-accent">Precision.</span>
+            <span className="block text-accent-on-dark">Precision.</span>
             <span className="block text-[#F6F5F1]">Lab Verified.</span>
           </h1>
 
@@ -95,7 +95,7 @@ export default function Hero() {
           <div className="flex flex-wrap items-center gap-3.5 pt-1">
             <Link
               href="/shop"
-              className="group inline-flex items-center justify-center gap-2.5 min-h-[54px] px-7 bg-accent text-[#0E1116] font-display font-bold text-sm uppercase tracking-wider rounded-lg hover:bg-accent-hover transition-all shadow-[0_8px_24px_rgba(25,195,166,0.28)]"
+              className="group inline-flex items-center justify-center gap-2.5 min-h-[54px] px-7 bg-accent text-white font-display font-bold text-sm uppercase tracking-wider rounded-lg hover:bg-accent-bright transition-all shadow-[0_8px_24px_rgba(93,2,97,0.45)] border border-accent-on-dark/25"
             >
               Shop All Products
               <ArrowRight
@@ -107,18 +107,18 @@ export default function Hero() {
             {wholesaleConfig.enabled && (
               <Link
                 href="/wholesale"
-                className="inline-flex items-center justify-center gap-2 min-h-[54px] px-7 border border-[#3A4452] bg-white/5 text-[#F6F5F1] font-display font-bold text-sm uppercase tracking-wider rounded-lg hover:border-accent hover:bg-white/10 transition-all backdrop-blur-sm"
+                className="inline-flex items-center justify-center gap-2 min-h-[54px] px-7 border border-[#3A4452] bg-white/5 text-[#F6F5F1] font-display font-bold text-sm uppercase tracking-wider rounded-lg hover:border-accent-on-dark hover:bg-white/10 transition-all backdrop-blur-sm"
               >
-                <Layers size={16} className="text-accent" />
+                <Layers size={16} className="text-accent-on-dark" />
                 Wholesale Bulk (−{maxDiscount}%)
               </Link>
             )}
 
             <Link
               href="/lab-test"
-              className="inline-flex items-center gap-1.5 min-h-[44px] px-2 text-xs font-semibold uppercase tracking-wider text-[#9CA3AF] hover:text-accent transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-2 text-xs font-semibold uppercase tracking-wider text-[#9CA3AF] hover:text-accent-on-dark transition-colors"
             >
-              <ShieldCheck size={15} className="text-accent" />
+              <ShieldCheck size={15} className="text-accent-on-dark" />
               Lab Tests
             </Link>
           </div>
@@ -132,7 +132,7 @@ export default function Hero() {
               <div className="text-xs text-[#9CA3AF]">Pharmaqo SKUs</div>
             </div>
             <div>
-              <div className="font-display font-bold text-2xl sm:text-3xl text-accent">
+              <div className="font-display font-bold text-2xl sm:text-3xl text-accent-on-dark">
                 Up to {maxDiscount}%
               </div>
               <div className="text-xs text-[#9CA3AF]">Bulk Tier Off ({wholesaleConfig.moq}+)</div>
@@ -154,10 +154,10 @@ export default function Hero() {
               {/* Top Meta Badges */}
               <div className="flex items-center justify-between gap-2 mb-4">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0E1116] border border-[#2B3440] px-3 py-1 text-[11px] font-semibold text-[#F6F5F1]">
-                  <CheckCircle2 size={13} className="text-accent" />
+                  <CheckCircle2 size={13} className="text-accent-on-dark" />
                   {activeProduct.category}
                 </span>
-                <span className="rounded-full bg-accent/15 border border-accent/30 px-3 py-1 text-[11px] font-bold text-accent">
+                <span className="rounded-full bg-[#690278]/35 border border-accent-on-dark/35 px-3 py-1 text-[11px] font-bold text-accent-on-dark">
                   {wholesaleConfig.moq}+ Bulk:{' '}
                   {bulkSample
                     ? formatWholesalePrice(bulkSample.unitPriceMinor, wholesaleConfig)
@@ -180,7 +180,7 @@ export default function Hero() {
                     className="max-h-full max-w-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105"
                   />
                 ) : (
-                  <TubGraphic tubColor="#19C3A6" size="xl" className="h-48" />
+                  <TubGraphic tubColor="#5D0261" size="xl" className="h-48" />
                 )}
               </Link>
 
@@ -189,7 +189,7 @@ export default function Hero() {
                 <div>
                   <Link
                     href={`/product/${activeProduct.handle}`}
-                    className="font-display font-bold text-lg sm:text-xl uppercase tracking-wide text-white hover:text-accent transition-colors line-clamp-1"
+                    className="font-display font-bold text-lg sm:text-xl uppercase tracking-wide text-white hover:text-accent-on-dark transition-colors line-clamp-1"
                   >
                     {activeProduct.name}
                   </Link>
@@ -203,7 +203,7 @@ export default function Hero() {
                     <div className="text-xl font-bold text-white">
                       {formatWholesalePrice(activeProduct.price, wholesaleConfig)}
                     </div>
-                    <div className="text-[11px] text-accent font-medium">
+                    <div className="text-[11px] text-accent-on-dark font-medium">
                       From {formatWholesalePrice(lowestBulkMinor, wholesaleConfig)} at 100+
                     </div>
                   </div>
@@ -211,7 +211,7 @@ export default function Hero() {
                   <div className="flex items-center gap-2">
                     <Link
                       href={`/product/${activeProduct.handle}`}
-                      className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg border border-[#3A4452] text-xs font-display font-bold uppercase tracking-wider text-[#F6F5F1] hover:border-accent transition-colors"
+                      className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg border border-[#3A4452] text-xs font-display font-bold uppercase tracking-wider text-[#F6F5F1] hover:border-accent-on-dark transition-colors"
                     >
                       Specs
                     </Link>
@@ -227,7 +227,7 @@ export default function Hero() {
                           variant: 'Standard',
                         })
                       }
-                      className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider hover:bg-accent-hover transition-colors"
+                      className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-accent text-white font-display font-bold text-xs uppercase tracking-wider hover:bg-accent-bright transition-colors"
                     >
                       Add
                     </button>
@@ -250,7 +250,7 @@ export default function Hero() {
                     onClick={() => setActiveIndex(idx)}
                     className={`group rounded-xl p-2 flex flex-col items-center gap-1.5 border transition-all min-h-[76px] ${
                       isSelected
-                        ? 'border-accent bg-[#1A2029] shadow-[0_0_0_1px_#19C3A6]'
+                        ? 'border-accent-on-dark bg-[#1A2029] shadow-[0_0_0_1px_#D98CE6]'
                         : 'border-[#2B3440] bg-[#13171F] hover:border-[#5B6470]'
                     }`}
                   >

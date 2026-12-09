@@ -25,7 +25,7 @@ export function TubGraphic({
   size = 'md',
   className,
   showAccentStripe = true,
-  accentColor = '#19C3A6',
+  accentColor = '#5D0261',
   ...props
 }: TubGraphicProps) {
   return (
@@ -38,16 +38,23 @@ export function TubGraphic({
       {/* Tub body */}
       <rect x="14" y="22" width="92" height="112" rx="12" fill={tubColor} />
       {/* Black lid with subtle highlight */}
-      <rect x="10" y="8" width="100" height="22" rx="7" fill="#0E1116" stroke="#E3E1DA" strokeWidth="0.5" />
+      <rect
+        x="10"
+        y="8"
+        width="100"
+        height="22"
+        rx="7"
+        fill="#0E1116"
+        stroke="#E3E1DA"
+        strokeWidth="0.5"
+      />
       {/* Label white field */}
       <rect x="14" y="60" width="92" height="46" fill="#F6F5F1" />
       {/* Label text placeholders / branding bars */}
       <rect x="24" y="72" width="40" height="6" rx="3" fill="#0E1116" />
       <rect x="24" y="84" width="60" height="4" rx="2" fill="#5B6470" />
       {/* Label accent bar */}
-      {showAccentStripe && (
-        <rect x="14" y="106" width="92" height="6" fill={accentColor} />
-      )}
+      {showAccentStripe && <rect x="14" y="106" width="92" height="6" fill={accentColor} />}
     </svg>
   )
 }

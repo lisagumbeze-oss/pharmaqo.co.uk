@@ -46,10 +46,16 @@ export function NutritionTable({
       <table className="w-full text-sm" aria-label="Nutrition information">
         <thead>
           <tr className="border-b-2 border-ink">
-            <th className="px-4 py-2 text-left text-xs font-semibold text-muted" scope="col">Nutrient</th>
-            <th className="px-4 py-2 text-right text-xs font-semibold text-muted" scope="col">Per Serving</th>
+            <th className="px-4 py-2 text-left text-xs font-semibold text-muted" scope="col">
+              Nutrient
+            </th>
+            <th className="px-4 py-2 text-right text-xs font-semibold text-muted" scope="col">
+              Per Serving
+            </th>
             {hasPer100g && (
-              <th className="px-4 py-2 text-right text-xs font-semibold text-muted" scope="col">Per 100 g</th>
+              <th className="px-4 py-2 text-right text-xs font-semibold text-muted" scope="col">
+                Per 100 g
+              </th>
             )}
           </tr>
         </thead>
@@ -93,7 +99,9 @@ export function NutritionTable({
       {warnings && warnings.length > 0 && (
         <div className="border-t border-border bg-warning/5 px-4 py-3">
           {warnings.map((w, i) => (
-            <p key={i} className="text-xs text-warning">⚠ {w}</p>
+            <p key={i} className="text-xs text-warning">
+              ⚠ {w}
+            </p>
           ))}
         </div>
       )}
@@ -128,7 +136,9 @@ export function BatchLookup({ onSearch, result, loading, error, className }: Bat
   const [code, setCode] = React.useState('')
 
   return (
-    <div className={cn('rounded-[var(--radius-md)] border border-border bg-surface p-6', className)}>
+    <div
+      className={cn('rounded-[var(--radius-md)] border border-border bg-surface p-6', className)}
+    >
       <h3 className="font-display text-sm font-bold uppercase tracking-wider text-ink">
         Batch Test Lookup
       </h3>
@@ -153,21 +163,27 @@ export function BatchLookup({ onSearch, result, loading, error, className }: Bat
         <button
           type="submit"
           disabled={loading || !code.trim()}
-          className="min-h-[44px] rounded-[var(--radius-sm)] bg-accent px-4 py-2 font-display text-xs font-semibold uppercase tracking-wider text-ink transition-colors hover:bg-accent-hover disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-accent"
+          className="min-h-[44px] rounded-[var(--radius-sm)] bg-accent px-4 py-2 font-display text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-accent-hover disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-accent"
         >
           {loading ? 'Searching…' : 'Lookup'}
         </button>
       </form>
 
       {/* Error */}
-      {error && <p className="mt-3 text-xs text-error" role="alert">{error}</p>}
+      {error && (
+        <p className="mt-3 text-xs text-error" role="alert">
+          {error}
+        </p>
+      )}
 
       {/* Result card */}
       {result && (
         <div className="mt-4 rounded-[var(--radius-sm)] border border-border bg-paper p-4">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="font-display text-sm font-bold uppercase text-ink">{result.productName}</p>
+              <p className="font-display text-sm font-bold uppercase text-ink">
+                {result.productName}
+              </p>
               <p className="text-xs text-muted">Batch: {result.batchCode}</p>
             </div>
             <span className="font-display text-[10px] font-semibold uppercase tracking-wider text-success">
@@ -200,7 +216,14 @@ export function BatchLookup({ onSearch, result, loading, error, className }: Bat
               className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-accent underline underline-offset-2 hover:text-accent-hover"
             >
               View Full Report
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <path d="M7 7h10v10M7 17 17 7" />
               </svg>
             </a>

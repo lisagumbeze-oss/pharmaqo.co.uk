@@ -114,7 +114,7 @@ export default async function WholesalePage({
             aria-label="Breadcrumb"
             className="flex items-center gap-2 text-xs text-[#9CA3AF] mb-6"
           >
-            <Link href="/" className="hover:text-accent transition-colors">
+            <Link href="/" className="hover:text-accent-on-dark transition-colors">
               Home
             </Link>
             <span>/</span>
@@ -122,7 +122,7 @@ export default async function WholesalePage({
           </nav>
 
           <div className="max-w-3xl flex flex-col gap-5">
-            <span className="inline-flex w-fit items-center px-3 py-1 rounded-full bg-accent/15 border border-accent/40 text-accent font-display text-xs font-bold uppercase tracking-[0.14em]">
+            <span className="inline-flex w-fit items-center px-3 py-1 rounded-full bg-[#690278]/30 border border-accent-on-dark/40 text-accent-on-dark font-display text-xs font-bold uppercase tracking-[0.14em]">
               Direct UK Fulfillment · No Trade Gate Required
             </span>
             <h1 className="font-display font-bold text-5xl sm:text-7xl leading-[0.94] uppercase text-white">
@@ -136,7 +136,7 @@ export default async function WholesalePage({
             <div className="flex flex-wrap gap-3.5 pt-2">
               <a
                 href="#bulk-order-builder"
-                className="inline-flex items-center justify-center min-h-[48px] px-7 bg-accent text-[#0E1116] font-display font-bold text-sm uppercase tracking-wider rounded-md hover:bg-accent-hover transition-colors"
+                className="inline-flex items-center justify-center min-h-[48px] px-7 bg-accent text-white font-display font-bold text-sm uppercase tracking-wider rounded-md hover:bg-accent-bright transition-colors border border-accent-on-dark/25"
               >
                 Shop wholesale products
               </a>
@@ -165,7 +165,7 @@ export default async function WholesalePage({
       <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 py-14 sm:py-16 flex flex-col gap-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#0B6B5B]">
+            <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#5D0261]">
               Transparent Pricing Matrix
             </p>
             <h2 className="font-display font-bold text-3xl sm:text-5xl uppercase text-[#0E1116] mt-1">
@@ -201,7 +201,7 @@ export default async function WholesalePage({
                   <span
                     className={`px-3 py-1 rounded-full text-xs font-bold ${
                       tier.discountPercent > 0
-                        ? 'bg-[#E6F8F4] text-[#0B6B5B]'
+                        ? 'bg-[#F5EAF8] text-[#5D0261]'
                         : 'bg-[#E3E1DA] text-[#5B6470]'
                     }`}
                   >
@@ -275,7 +275,7 @@ export default async function WholesalePage({
       <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 py-14 sm:py-16 flex flex-col gap-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#0B6B5B]">
+            <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#5D0261]">
               Multi-SKU Quick Order Grid
             </p>
             <h2 className="font-display font-bold text-3xl sm:text-5xl uppercase text-[#0E1116] mt-1">
@@ -318,7 +318,7 @@ export default async function WholesalePage({
               pricing. Whether ordering injectables, orals, SARMs, peptides, growth hormone, PCT
               products, or curated bundle deals, every order ships with batch codes ready for
               independent verification on our{' '}
-              <Link href="/batch-results" className="text-[#0B6B5B] font-semibold underline">
+              <Link href="/batch-results" className="text-[#5D0261] font-semibold underline">
                 Batch Results portal
               </Link>
               . Orders exceeding 500 units or bespoke distribution schedules can submit an inquiry
@@ -332,21 +332,21 @@ export default async function WholesalePage({
             </h3>
             <ul className="space-y-3 text-xs text-[#3D4650]">
               <li className="flex gap-2">
-                <span className="font-bold text-[#0B6B5B]">✓</span>
+                <span className="font-bold text-[#5D0261]">✓</span>
                 <span>
                   <strong>Secure Payments:</strong> Existing Stripe &amp; Medusa encrypted payment
                   processing (Visa, Mastercard, Apple Pay, Google Pay, SEPA).
                 </span>
               </li>
               <li className="flex gap-2">
-                <span className="font-bold text-[#0B6B5B]">✓</span>
+                <span className="font-bold text-[#5D0261]">✓</span>
                 <span>
                   <strong>Tracked Delivery:</strong> Free Royal Mail Tracked 48 over £40 and DPD
                   Next Day Priority across the UK &amp; EU.
                 </span>
               </li>
               <li className="flex gap-2">
-                <span className="font-bold text-[#0B6B5B]">✓</span>
+                <span className="font-bold text-[#5D0261]">✓</span>
                 <span>
                   <strong>Returns Policy:</strong> 30-day unopened return window with full VAT
                   invoicing.{' '}
@@ -415,7 +415,7 @@ export default async function WholesalePage({
           <div className="flex flex-wrap gap-3">
             <a
               href="#bulk-order-builder"
-              className="inline-flex items-center justify-center min-h-[48px] px-6 bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 bg-accent text-white font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-bright border border-accent-on-dark/25"
             >
               Back to Order Builder
             </a>

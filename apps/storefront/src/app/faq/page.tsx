@@ -95,7 +95,7 @@ export default function FAQPage() {
           </div>
           <Link
             href="/contact"
-            className="inline-flex h-11 items-center px-5 bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover"
+            className="inline-flex h-11 items-center px-5 bg-accent text-white font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-bright"
           >
             Contact Team
           </Link>

@@ -61,7 +61,7 @@ const websiteSchema = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-GB">
-      <body className="flex min-h-screen flex-col bg-paper text-ink selection:bg-accent selection:text-ink">
+      <body className="flex min-h-screen flex-col bg-paper text-ink selection:bg-accent selection:text-white">
         <JsonLd data={orgSchema} />
         <JsonLd data={websiteSchema} />
         <CartProvider>

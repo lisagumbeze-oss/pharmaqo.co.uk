@@ -41,7 +41,7 @@ export default function ShopPage() {
           </div>
           <Link
             href="/wholesale"
-            className="text-xs font-semibold uppercase tracking-wider text-[#0B6B5B] underline hover:text-accent shrink-0"
+            className="text-xs font-semibold uppercase tracking-wider text-[#5D0261] underline hover:text-accent-hover shrink-0"
           >
             Open Bulk Order Builder →
           </Link>

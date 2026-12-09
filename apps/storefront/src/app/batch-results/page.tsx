@@ -126,7 +126,7 @@ export default function BatchResultsPage() {
       {/* ── Header ────────────────────────────────────── */}
       <section className="bg-[#0E1116] text-[#F6F5F1]">
         <div className="max-w-[1280px] mx-auto px-6 sm:px-8 py-12 sm:py-16 flex flex-col gap-3">
-          <span className="text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-accent">
+          <span className="text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-accent-on-dark">
             Quality Assurance & Verification
           </span>
           <h1 className="font-display font-bold text-5xl sm:text-7xl leading-[0.95] uppercase text-white">
@@ -185,7 +185,7 @@ export default function BatchResultsPage() {
                   Batch Code: <strong className="text-[#0E1116]">{activeReport.batchCode}</strong>
                 </p>
               </div>
-              <span className="bg-[#E6F8F4] text-[#0B6B5B] text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider">
+              <span className="bg-[#F5EAF8] text-[#5D0261] text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider">
                 ✓ {activeReport.status}
               </span>
             </div>
@@ -228,7 +228,7 @@ export default function BatchResultsPage() {
               <button
                 type="button"
                 onClick={() => handleDownloadCertificate(activeReport)}
-                className="inline-flex items-center gap-2 h-12 px-6 bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover transition-colors"
+                className="inline-flex items-center gap-2 h-12 px-6 bg-accent text-white font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover transition-colors"
               >
                 <svg
                   width="18"
@@ -281,7 +281,7 @@ export default function BatchResultsPage() {
                     <td className="px-6 py-4 font-medium text-ink">{r.productName}</td>
                     <td className="px-6 py-4 text-[#5B6470]">{r.testDate}</td>
                     <td className="px-6 py-4">
-                      <span className="bg-[#E6F8F4] text-[#0B6B5B] text-xs font-bold px-2.5 py-1 rounded-full uppercase">
+                      <span className="bg-[#F5EAF8] text-[#5D0261] text-xs font-bold px-2.5 py-1 rounded-full uppercase">
                         Passed
                       </span>
                     </td>
@@ -303,7 +303,7 @@ export default function BatchResultsPage() {
 
         {/* Testing Methodology Explainer */}
         <div className="bg-[#1A2029] text-[#F6F5F1] rounded-2xl p-8 flex flex-col gap-4 border border-[#2B3440]">
-          <h3 className="font-display font-bold text-2xl uppercase tracking-wider text-accent">
+          <h3 className="font-display font-bold text-2xl uppercase tracking-wider text-accent-on-dark">
             How Our Testing Works
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm text-[#C9CDD2]">

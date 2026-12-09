@@ -212,13 +212,13 @@ export default function LabTestPage() {
             <div className="mt-auto pt-3 flex flex-wrap gap-2">
               <Link
                 href="/shop"
-                className="inline-flex min-h-[42px] items-center px-4 rounded-md bg-accent text-[#0E1116] font-display text-xs font-bold uppercase tracking-wider hover:bg-accent-hover"
+                className="inline-flex min-h-[42px] items-center px-4 rounded-md bg-accent text-white font-display text-xs font-bold uppercase tracking-wider hover:bg-accent-bright"
               >
                 Shop Products
               </Link>
               <Link
                 href="/wholesale"
-                className="inline-flex min-h-[42px] items-center px-4 rounded-md border border-[#F6F5F1]/40 text-white font-display text-xs font-bold uppercase tracking-wider hover:border-accent"
+                className="inline-flex min-h-[42px] items-center px-4 rounded-md border border-[#F6F5F1]/40 text-white font-display text-xs font-bold uppercase tracking-wider hover:border-accent-on-dark hover:text-accent-on-dark"
               >
                 Wholesale
               </Link>

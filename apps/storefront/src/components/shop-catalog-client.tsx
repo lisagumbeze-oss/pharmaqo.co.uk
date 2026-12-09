@@ -48,20 +48,21 @@ export default function ShopCatalogClient({
     <>
       {/* Wholesale Banner Strip */}
       {wholesaleConfig.enabled && (
-        <div className="mt-6 rounded-xl border border-[#19C3A6]/40 bg-[#0E1116] text-[#F6F5F1] px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="mt-6 rounded-xl border border-accent-on-dark/40 bg-[#0E1116] text-[#F6F5F1] px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-accent text-[#0E1116] font-display text-[11px] font-bold uppercase tracking-wider shrink-0">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-accent text-white font-display text-[11px] font-bold uppercase tracking-wider shrink-0">
               Bulk Savings
             </span>
             <p className="text-sm text-[#F6F5F1]">
-              Buying in bulk? Save up to <strong className="text-accent">{maxDiscount}%</strong> on
-              orders from {wholesaleConfig.moq}+ units — instant automatic tier pricing.
+              Buying in bulk? Save up to{' '}
+              <strong className="text-accent-on-dark">{maxDiscount}%</strong> on orders from{' '}
+              {wholesaleConfig.moq}+ units — instant automatic tier pricing.
             </p>
           </div>
           <Link
             href="/wholesale"
             onClick={() => trackWholesaleEvent('wholesale_nav_click', { location: 'shop_banner' })}
-            className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-md bg-accent text-[#0E1116] font-display text-xs font-bold uppercase tracking-wider hover:bg-accent-hover transition-colors shrink-0"
+            className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-md bg-accent text-white font-display text-xs font-bold uppercase tracking-wider hover:bg-accent-bright transition-colors shrink-0"
           >
             See wholesale pricing
           </Link>
@@ -69,20 +70,20 @@ export default function ShopCatalogClient({
       )}
 
       {/* Crypto 5% Off Notice */}
-      <div className="mt-4 rounded-xl border border-[#19C3A6]/40 bg-[#E6F8F4] px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm text-[#0E1116]">
+      <div className="mt-4 rounded-xl border border-[#5D0261]/30 bg-[#F5EAF8] px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm text-[#0E1116]">
         <div className="flex items-center gap-2.5 flex-wrap">
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0B6B5B] text-white font-display text-[11px] font-bold uppercase tracking-wider shrink-0">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#5D0261] text-white font-display text-[11px] font-bold uppercase tracking-wider shrink-0">
             5% Off Crypto
           </span>
           <span>
             Pay with <strong className="font-bold">Cryptocurrency</strong> at checkout to get an
-            extra <strong className="text-[#0B6B5B]">5% off</strong> your order (Bank Transfer via
+            extra <strong className="text-[#5D0261]">5% off</strong> your order (Bank Transfer via
             WhatsApp also available).
           </span>
         </div>
         <Link
           href="/checkout"
-          className="font-display text-xs font-bold uppercase tracking-wider text-[#0B6B5B] underline hover:text-[#0E1116] shrink-0"
+          className="font-display text-xs font-bold uppercase tracking-wider text-[#5D0261] underline hover:text-[#0E1116] shrink-0"
         >
           Checkout →
         </Link>
@@ -138,13 +139,13 @@ export default function ShopCatalogClient({
             onClick={() => setBulkOnly((prev) => !prev)}
             className={`inline-flex items-center gap-2 min-h-[44px] px-4 rounded-md border font-display text-xs font-bold uppercase tracking-wider transition-colors ${
               bulkOnly
-                ? 'border-accent bg-[#E6F8F4] text-[#0B6B5B]'
+                ? 'border-accent bg-[#F5EAF8] text-[#5D0261]'
                 : 'border-[#CFCDC5] bg-white text-[#0E1116] hover:border-accent'
             }`}
           >
             <span
               className={`inline-block h-2.5 w-2.5 rounded-full ${
-                bulkOnly ? 'bg-[#0B6B5B]' : 'bg-[#CFCDC5]'
+                bulkOnly ? 'bg-[#5D0261]' : 'bg-[#CFCDC5]'
               }`}
             />
             Wholesale / Bulk

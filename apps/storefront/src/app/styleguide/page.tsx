@@ -65,8 +65,10 @@ export default function StyleguidePage() {
                 <span className="text-success font-bold">5.2 : 1 (AA Passed &gt; 4.5:1)</span>
               </div>
               <div className="p-3 bg-white rounded-lg border border-border">
-                <span className="font-bold text-accent block mb-1">Accent (#19C3A6)</span>
-                <span className="text-[#0E1116]">Used for buttons, badges & large text</span>
+                <span className="font-bold text-accent block mb-1">Logo Purple (#5D0261)</span>
+                <span className="text-[#0E1116]">
+                  12.6 : 1 on White / Crisp white text on buttons
+                </span>
               </div>
             </div>
           </div>

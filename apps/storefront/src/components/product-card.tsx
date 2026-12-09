@@ -32,13 +32,13 @@ export default function ProductCard({ product, showFromTierPrice = false }: Prod
 
   const tubColors: Record<string, string> = {
     protein: '#2B3440',
-    creatine: '#19C3A6',
+    creatine: '#5D0261',
     vitamins: '#5B6470',
     'pre-workout': '#0E1116',
     recovery: '#3A4452',
-    'injectable-steroids': '#0B6B5B',
+    'injectable-steroids': '#5D0261',
     'oral-steroids': '#2B3440',
-    sarms: '#19C3A6',
+    sarms: '#690278',
     'bundle-deals': '#8A6D3B',
   }
   const tubColor = tubColors[product.categorySlug] || '#2B3440'
@@ -63,7 +63,7 @@ export default function ProductCard({ product, showFromTierPrice = false }: Prod
           Lab tested
         </span>
         {eligible && bestDiscount > 0 && (
-          <span className="absolute top-3 right-3 bg-[#E6F8F4] text-[#0B6B5B] border border-[#19C3A6]/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full z-10">
+          <span className="absolute top-3 right-3 bg-[#F5EAF8] text-[#5D0261] border border-[#5D0261]/30 text-[11px] font-bold px-2.5 py-0.5 rounded-full z-10">
             Buy {wholesaleConfig.moq}+ · Save {bestDiscount}%
           </span>
         )}
@@ -102,7 +102,7 @@ export default function ProductCard({ product, showFromTierPrice = false }: Prod
         <div aria-live="polite">
           {showFromTierPrice && eligible && qty === 1 ? (
             <>
-              <div className="text-lg font-bold text-[#0B6B5B]">
+              <div className="text-lg font-bold text-[#5D0261]">
                 From {formatWholesalePrice(lowestUnitMinor, wholesaleConfig)}
                 <span className="text-[11px] font-normal text-[#5B6470] ml-1">/ unit</span>
               </div>
@@ -127,7 +127,7 @@ export default function ProductCard({ product, showFromTierPrice = false }: Prod
               </div>
               <div className="text-[11px] text-[#5B6470]">
                 {unitPricing.isBulkApplied ? (
-                  <span className="text-[#0B6B5B] font-semibold">
+                  <span className="text-[#5D0261] font-semibold">
                     {unitPricing.tier.label} (−{unitPricing.effectiveDiscountPercent}%)
                   </span>
                 ) : (
@@ -139,7 +139,7 @@ export default function ProductCard({ product, showFromTierPrice = false }: Prod
         </div>
 
         {eligible && nextTier && qty > 1 && (
-          <span className="text-[11px] font-medium text-[#0B6B5B] text-right">
+          <span className="text-[11px] font-medium text-[#5D0261] text-right">
             +{nextTier.unitsNeeded} for {nextTier.nextTier.effectiveDiscountPercent}% off
           </span>
         )}
@@ -191,7 +191,7 @@ export default function ProductCard({ product, showFromTierPrice = false }: Prod
               variant: 'Standard',
             })
           }}
-          className="flex-1 inline-flex items-center justify-center h-11 px-3 bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover transition-colors"
+          className="flex-1 inline-flex items-center justify-center h-11 px-3 bg-accent text-white font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover transition-colors"
         >
           Add{qty > 1 ? ` (${qty})` : ''}
         </button>

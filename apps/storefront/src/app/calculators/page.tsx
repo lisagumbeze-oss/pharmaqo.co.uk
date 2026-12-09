@@ -78,7 +78,7 @@ export default function CalculatorsPage() {
       serving: `${creatineServing.servingsPerDay} serving a day · 5 g per serving · ${creatineServing.daysPerTub} days per tub`,
       pricePence: 1499,
       costPerDay: `about £${(creatineServing.costPerDayPence / 100).toFixed(2)} a day`,
-      tubColor: '#19C3A6',
+      tubColor: '#5D0261',
       variant: '500 g · Creapure®',
     },
     {
@@ -116,7 +116,7 @@ export default function CalculatorsPage() {
       {/* ── Banner Header ─────────────────────────────── */}
       <section className="bg-[#0E1116] text-[#F6F5F1]">
         <div className="max-w-[1280px] mx-auto px-6 sm:px-8 py-12 sm:py-16 flex flex-col gap-3">
-          <span className="text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-accent">
+          <span className="text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-accent-on-dark">
             Macro and serving calculator
           </span>
           <h1 className="font-display font-bold text-5xl sm:text-7xl leading-[0.95] uppercase text-white">
@@ -234,7 +234,7 @@ export default function CalculatorsPage() {
 
           <button
             type="submit"
-            className="w-full h-14 bg-accent text-[#0E1116] font-display font-bold text-sm uppercase tracking-wider rounded-md hover:bg-accent-hover transition-colors"
+            className="w-full h-14 bg-accent text-white font-display font-bold text-sm uppercase tracking-wider rounded-md hover:bg-accent-hover transition-colors"
           >
             Update my plan
           </button>
@@ -316,7 +316,7 @@ export default function CalculatorsPage() {
                     <TubGraphic tubColor={p.tubColor} size="sm" className="h-16" />
                   </div>
                   <div className="flex-1 min-w-[200px] flex flex-col gap-1">
-                    <span className="text-[11px] font-bold tracking-[0.1em] uppercase text-[#0B6B5B]">
+                    <span className="text-[11px] font-bold tracking-[0.1em] uppercase text-[#5D0261]">
                       {p.why}
                     </span>
                     <Link
@@ -364,7 +364,7 @@ export default function CalculatorsPage() {
               <button
                 type="button"
                 onClick={handleAddWholePlan}
-                className="h-14 px-8 rounded-md bg-accent text-[#0E1116] font-display font-bold text-sm uppercase tracking-wider hover:bg-accent-hover transition-colors"
+                className="h-14 px-8 rounded-md bg-accent text-white font-display font-bold text-sm uppercase tracking-wider hover:bg-accent-bright transition-colors"
               >
                 Add whole plan to basket
               </button>

@@ -97,7 +97,7 @@ export default function CheckoutPage() {
   if (confirmedOrder) {
     return (
       <div className="max-w-[820px] mx-auto px-6 py-16 flex flex-col items-center gap-6">
-        <div className="w-16 h-16 rounded-full bg-[#E6F8F4] text-[#0B6B5B] flex items-center justify-center text-3xl font-bold">
+        <div className="w-16 h-16 rounded-full bg-[#F5EAF8] text-[#5D0261] flex items-center justify-center text-3xl font-bold">
           ✓
         </div>
         <h1 className="font-display font-bold text-4xl sm:text-5xl uppercase text-[#0E1116] text-center">
@@ -119,7 +119,7 @@ export default function CheckoutPage() {
               Verified Order &amp; Tier Savings Summary
             </h2>
             {confirmedOrder.savingsMinor > 0 && (
-              <span className="rounded-full bg-[#E6F8F4] px-3 py-1 text-xs font-bold text-[#0B6B5B]">
+              <span className="rounded-full bg-[#F5EAF8] px-3 py-1 text-xs font-bold text-[#5D0261]">
                 You saved {formatWholesalePrice(confirmedOrder.savingsMinor, wholesaleConfig)}
               </span>
             )}
@@ -147,7 +147,7 @@ export default function CheckoutPage() {
 
           <div className="border-t border-[#E3E1DA] pt-3 space-y-1.5 text-xs text-[#5B6470]">
             {confirmedOrder.savingsMinor > 0 && (
-              <div className="flex justify-between text-[#0B6B5B] font-bold">
+              <div className="flex justify-between text-[#5D0261] font-bold">
                 <span>Total Wholesale Savings</span>
                 <span>−{formatWholesalePrice(confirmedOrder.savingsMinor, wholesaleConfig)}</span>
               </div>
@@ -159,7 +159,7 @@ export default function CheckoutPage() {
               </span>
             </div>
             {confirmedOrder.cryptoDiscountMinor > 0 && (
-              <div className="flex justify-between text-[#0B6B5B] font-bold">
+              <div className="flex justify-between text-[#5D0261] font-bold">
                 <span>Cryptocurrency Discount (5% off)</span>
                 <span>
                   −{formatWholesalePrice(confirmedOrder.cryptoDiscountMinor, wholesaleConfig)}
@@ -191,8 +191,8 @@ export default function CheckoutPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#19C3A6]/40 bg-[#E6F8F4] p-4 text-xs text-[#0E1116] space-y-2">
-            <p className="font-bold uppercase tracking-wide text-[#0B6B5B]">
+          <div className="rounded-xl border border-[#5D0261]/30 bg-[#F5EAF8] p-4 text-xs text-[#0E1116] space-y-2">
+            <p className="font-bold uppercase tracking-wide text-[#5D0261]">
               {confirmedOrder.paymentMethod === 'crypto'
                 ? 'Cryptocurrency Payment Instructions'
                 : 'Bank Transfer Instructions'}
@@ -221,7 +221,7 @@ export default function CheckoutPage() {
 
         <Link
           href="/"
-          className="inline-flex min-h-[48px] px-8 bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover items-center"
+          className="inline-flex min-h-[48px] px-8 bg-accent text-white font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover items-center"
         >
           Return to Storefront
         </Link>
@@ -260,7 +260,7 @@ export default function CheckoutPage() {
             <div className="mt-5 flex justify-center gap-3">
               <Link
                 href="/shop"
-                className="inline-flex min-h-[44px] px-5 bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md items-center"
+                className="inline-flex min-h-[44px] px-5 bg-accent text-white font-display font-bold text-xs uppercase tracking-wider rounded-md items-center"
               >
                 Shop Products
               </Link>
@@ -427,7 +427,7 @@ export default function CheckoutPage() {
                   <h2 className="font-display font-bold text-lg uppercase tracking-wider text-[#0E1116]">
                     3. Delivery Method
                   </h2>
-                  <span className="text-xs font-semibold text-[#0B6B5B]">
+                  <span className="text-xs font-semibold text-[#5D0261]">
                     {shippingDetails.label}
                   </span>
                 </div>
@@ -553,13 +553,13 @@ export default function CheckoutPage() {
                         className="h-4 w-4 accent-[#0E1116]"
                       />
                       <span className="text-sm font-semibold text-[#0E1116]">Cryptocurrency</span>
-                      <span className="rounded-full bg-[#E6F8F4] px-2.5 py-0.5 text-[11px] font-bold uppercase text-[#0B6B5B]">
+                      <span className="rounded-full bg-[#F5EAF8] px-2.5 py-0.5 text-[11px] font-bold uppercase text-[#5D0261]">
                         5% OFF
                       </span>
                     </div>
                     {paymentMethod === 'crypto' && (
                       <p className="mt-3 pl-7 text-xs sm:text-sm leading-relaxed text-[#3D4650]">
-                        Save <strong className="text-[#0B6B5B]">5%</strong> ( −
+                        Save <strong className="text-[#5D0261]">5%</strong> ( −
                         {formatWholesalePrice(Math.round(subtotal * 0.05), wholesaleConfig)}) when
                         you pay with Cryptocurrency (BTC, USDT, USDC). Wallet details will be shared
                         via WhatsApp / email after placing your order.
@@ -581,7 +581,7 @@ export default function CheckoutPage() {
               <button
                 type="submit"
                 disabled={submitting || pricedCart.stockErrors.length > 0}
-                className="w-full h-14 bg-accent text-[#0E1116] font-display font-bold text-base uppercase tracking-wider rounded-md hover:bg-accent-hover transition-all shadow-md disabled:opacity-50"
+                className="w-full h-14 bg-accent text-white font-display font-bold text-base uppercase tracking-wider rounded-md hover:bg-accent-hover transition-all shadow-md disabled:opacity-50"
               >
                 {submitting
                   ? 'Validating tiers & placing order...'
@@ -647,7 +647,7 @@ export default function CheckoutPage() {
                         {formatWholesalePrice(retailSubtotal, wholesaleConfig)}
                       </span>
                     </div>
-                    <div className="flex justify-between text-[#0B6B5B] font-bold">
+                    <div className="flex justify-between text-[#5D0261] font-bold">
                       <span>Wholesale Tier Savings</span>
                       <span>−{formatWholesalePrice(totalSavings, wholesaleConfig)}</span>
                     </div>
@@ -660,7 +660,7 @@ export default function CheckoutPage() {
                   </span>
                 </div>
                 {cryptoDiscountPence > 0 && (
-                  <div className="flex justify-between text-[#0B6B5B] font-bold">
+                  <div className="flex justify-between text-[#5D0261] font-bold">
                     <span>Cryptocurrency Discount (5% off)</span>
                     <span>−{formatWholesalePrice(cryptoDiscountPence, wholesaleConfig)}</span>
                   </div>

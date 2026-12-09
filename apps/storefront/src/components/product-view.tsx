@@ -64,13 +64,13 @@ export default function ProductView({ product, related }: ProductViewProps) {
 
   const tubColors: Record<string, string> = {
     protein: '#2B3440',
-    creatine: '#19C3A6',
+    creatine: '#5D0261',
     vitamins: '#5B6470',
     'pre-workout': '#0E1116',
     recovery: '#3A4452',
-    'injectable-steroids': '#0B6B5B',
+    'injectable-steroids': '#5D0261',
     'oral-steroids': '#2B3440',
-    sarms: '#19C3A6',
+    sarms: '#690278',
     'bundle-deals': '#8A6D3B',
   }
   const currentTubColor = tubColors[product.categorySlug] || '#2B3440'
@@ -118,7 +118,7 @@ export default function ProductView({ product, related }: ProductViewProps) {
           <h2 className="font-display text-base font-bold uppercase tracking-wider text-[#0E1116]">
             Wholesale Quantity Tiers
           </h2>
-          <span className="text-[11px] font-semibold text-[#0B6B5B]">
+          <span className="text-[11px] font-semibold text-[#5D0261]">
             MOQ for bulk: {wholesaleConfig.moq} units
           </span>
         </div>
@@ -151,7 +151,7 @@ export default function ProductView({ product, related }: ProductViewProps) {
                     onClick={() => handleQuantityChange(tier.minQty)}
                     className={`cursor-pointer transition-colors ${
                       isActive
-                        ? 'bg-[#E6F8F4] text-[#0E1116] font-semibold'
+                        ? 'bg-[#F5EAF8] text-[#0E1116] font-semibold'
                         : 'hover:bg-paper/60 text-[#3D4650]'
                     }`}
                   >
@@ -159,7 +159,7 @@ export default function ProductView({ product, related }: ProductViewProps) {
                       <span className="inline-flex items-center gap-1.5">
                         {isActive && (
                           <span
-                            className="inline-block h-2 w-2 rounded-full bg-[#0B6B5B]"
+                            className="inline-block h-2 w-2 rounded-full bg-[#5D0261]"
                             aria-hidden="true"
                           />
                         )}
@@ -172,7 +172,7 @@ export default function ProductView({ product, related }: ProductViewProps) {
                     <td className="px-3 py-2.5 font-bold text-[#0E1116]">
                       {formatWholesalePrice(tier.unitPriceMinor, wholesaleConfig)}
                     </td>
-                    <td className="px-3 py-2.5 text-right font-bold text-[#0B6B5B]">
+                    <td className="px-3 py-2.5 text-right font-bold text-[#5D0261]">
                       {tier.effectiveDiscountPercent > 0
                         ? `${tier.effectiveDiscountPercent}% off`
                         : 'Standard'}
@@ -194,12 +194,12 @@ export default function ProductView({ product, related }: ProductViewProps) {
                 type="button"
                 onClick={() => handleQuantityChange(tier.minQty)}
                 className={`min-h-[56px] rounded-lg border p-2.5 text-left transition-colors ${
-                  isActive ? 'border-2 border-accent bg-[#E6F8F4]' : 'border-[#E3E1DA] bg-paper/40'
+                  isActive ? 'border-2 border-accent bg-[#F5EAF8]' : 'border-[#E3E1DA] bg-paper/40'
                 }`}
               >
                 <div className="flex items-center justify-between text-[11px] font-bold text-[#0E1116]">
                   <span>{tier.label}</span>
-                  <span className="text-[#0B6B5B]">
+                  <span className="text-[#5D0261]">
                     {tier.effectiveDiscountPercent > 0
                       ? `-${tier.effectiveDiscountPercent}%`
                       : 'Base'}
@@ -222,13 +222,13 @@ export default function ProductView({ product, related }: ProductViewProps) {
           className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs"
         >
           {nextTier ? (
-            <p className="text-[#0B6B5B] font-semibold">
+            <p className="text-[#5D0261] font-semibold">
               Add {nextTier.unitsNeeded} more to unlock {nextTier.nextTier.effectiveDiscountPercent}
               % off ({formatWholesalePrice(nextTier.nextTier.unitPriceMinor, wholesaleConfig)} /
               unit)
             </p>
           ) : (
-            <p className="text-[#0B6B5B] font-semibold">
+            <p className="text-[#5D0261] font-semibold">
               ✓ Maximum {lineResult.unitResult.effectiveDiscountPercent}% bulk discount active!
             </p>
           )}
@@ -282,7 +282,7 @@ export default function ProductView({ product, related }: ProductViewProps) {
               Lab tested
             </span>
             {eligible && (
-              <span className="absolute top-5 right-5 bg-[#E6F8F4] text-[#0B6B5B] border border-[#19C3A6]/40 text-xs font-bold px-3 py-1.5 rounded-full z-10">
+              <span className="absolute top-5 right-5 bg-[#F5EAF8] text-[#5D0261] border border-[#5D0261]/30 text-xs font-bold px-3 py-1.5 rounded-full z-10">
                 Wholesale eligible
               </span>
             )}
@@ -334,7 +334,7 @@ export default function ProductView({ product, related }: ProductViewProps) {
         {/* Right: Buy Box & Details */}
         <div className="w-full md:flex-1 min-w-0 md:max-w-[540px] md:sticky md:top-32 flex flex-col gap-5">
           <div className="flex flex-col gap-2">
-            <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#0B6B5B]">
+            <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#5D0261]">
               {product.category}
             </span>
             <h1 className="font-sans font-bold text-2xl sm:text-[32px] leading-[1.15] tracking-[-0.02em] normal-case text-[#0E1116]">
@@ -352,7 +352,7 @@ export default function ProductView({ product, related }: ProductViewProps) {
                       wholesaleConfig,
                     )}
                   </span>
-                  <span className="rounded-full bg-[#E6F8F4] px-2.5 py-0.5 font-bold text-[#0B6B5B]">
+                  <span className="rounded-full bg-[#F5EAF8] px-2.5 py-0.5 font-bold text-[#5D0261]">
                     {lineResult.unitResult.tier.label} (−
                     {lineResult.unitResult.effectiveDiscountPercent}%)
                   </span>
@@ -479,7 +479,7 @@ export default function ProductView({ product, related }: ProductViewProps) {
               type="button"
               onClick={handleAddToCart}
               disabled={!lineResult.stockValid}
-              className="flex-1 min-h-[56px] px-4 bg-accent text-[#0E1116] font-display font-bold text-base uppercase tracking-wider rounded-md hover:bg-accent-hover transition-all duration-150 shadow-sm disabled:opacity-50"
+              className="flex-1 min-h-[56px] px-4 bg-accent text-white font-display font-bold text-base uppercase tracking-wider rounded-md hover:bg-accent-hover transition-all duration-150 shadow-sm disabled:opacity-50"
             >
               Add to basket · {formatWholesalePrice(lineResult.lineTotalMinor, wholesaleConfig)}
             </button>
@@ -491,7 +491,7 @@ export default function ProductView({ product, related }: ProductViewProps) {
             className="flex flex-wrap items-center justify-between gap-2 text-xs"
           >
             {lineResult.savingsMinor > 0 ? (
-              <span className="font-bold text-[#0B6B5B]">
+              <span className="font-bold text-[#5D0261]">
                 You save {formatWholesalePrice(lineResult.savingsMinor, wholesaleConfig)} (
                 {lineResult.unitResult.effectiveDiscountPercent}% bulk discount applied)
               </span>
@@ -513,14 +513,14 @@ export default function ProductView({ product, related }: ProductViewProps) {
           </div>
 
           {/* Crypto 5% Off Callout */}
-          <div className="rounded-lg border border-[#19C3A6]/40 bg-[#E6F8F4] px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs">
+          <div className="rounded-lg border border-[#5D0261]/30 bg-[#F5EAF8] px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2 flex-wrap text-[#0E1116]">
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#0B6B5B] text-white font-display text-[10px] font-bold uppercase tracking-wider shrink-0">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#5D0261] text-white font-display text-[10px] font-bold uppercase tracking-wider shrink-0">
                 5% Off Crypto
               </span>
               <span>
                 Pay with <strong className="font-semibold">Cryptocurrency</strong> at checkout for{' '}
-                <strong className="text-[#0B6B5B]">
+                <strong className="text-[#5D0261]">
                   {formatWholesalePrice(
                     lineResult.lineTotalMinor - Math.round(lineResult.lineTotalMinor * 0.05),
                     wholesaleConfig,
@@ -642,7 +642,7 @@ export default function ProductView({ product, related }: ProductViewProps) {
               <div className="space-y-4 text-sm text-[#3D4650]">
                 <p className="text-xs text-[#5B6470]">
                   Independent laboratory analysis records are published on our{' '}
-                  <Link href="/batch-results" className="text-[#0B6B5B] underline font-semibold">
+                  <Link href="/batch-results" className="text-[#5D0261] underline font-semibold">
                     Batch Results page
                   </Link>
                   .
@@ -673,7 +673,7 @@ export default function ProductView({ product, related }: ProductViewProps) {
                 </button>
               </div>
               {batchVerified && (
-                <div className="text-xs text-[#0B6B5B] font-semibold mt-1">
+                <div className="text-xs text-[#5D0261] font-semibold mt-1">
                   ✓ Verified batch format ready
                 </div>
               )}
@@ -738,7 +738,7 @@ export default function ProductView({ product, related }: ProductViewProps) {
                         variant: 'Standard',
                       })
                     }
-                    className="inline-flex items-center justify-center min-h-[44px] px-4 bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover transition-colors"
+                    className="inline-flex items-center justify-center min-h-[44px] px-4 bg-accent text-white font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover transition-colors"
                   >
                     Add
                   </button>
@@ -757,7 +757,7 @@ export default function ProductView({ product, related }: ProductViewProps) {
             {formatWholesalePrice(lineResult.unitPriceMinor, wholesaleConfig)}
             /ea
           </div>
-          <div className="text-[11px] text-[#0B6B5B] font-semibold truncate">
+          <div className="text-[11px] text-[#5D0261] font-semibold truncate">
             {lineResult.unitResult.isBulkApplied
               ? `${lineResult.unitResult.tier.label} (−${lineResult.unitResult.effectiveDiscountPercent}%)`
               : 'Add 10+ for 5–15% off'}
@@ -767,7 +767,7 @@ export default function ProductView({ product, related }: ProductViewProps) {
           type="button"
           onClick={handleAddToCart}
           disabled={!lineResult.stockValid}
-          className="min-h-[44px] px-5 bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover shrink-0"
+          className="min-h-[44px] px-5 bg-accent text-white font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover shrink-0"
         >
           Add · {formatWholesalePrice(lineResult.lineTotalMinor, wholesaleConfig)}
         </button>

@@ -103,7 +103,7 @@ export default function LabTestGallery() {
                   loading="lazy"
                   className="max-h-full max-w-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-200"
                 />
-                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[#0E1116]/90 px-3 py-1 text-[11px] font-semibold text-white opacity-90 group-hover:bg-accent group-hover:text-[#0E1116] transition-colors">
+                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[#0E1116]/90 px-3 py-1 text-[11px] font-semibold text-white opacity-90 group-hover:bg-accent group-hover:text-white transition-colors">
                   <ZoomIn size={13} />
                   Inspect
                 </span>
@@ -112,7 +112,7 @@ export default function LabTestGallery() {
                 <span className="font-semibold text-sm text-[#0E1116] line-clamp-2">
                   {report.title}
                 </span>
-                <span className="rounded-full bg-[#E6F8F4] px-2.5 py-0.5 text-[11px] font-bold text-[#0B6B5B] shrink-0">
+                <span className="rounded-full bg-[#F5EAF8] px-2.5 py-0.5 text-[11px] font-bold text-[#5D0261] shrink-0">
                   Verified
                 </span>
               </div>

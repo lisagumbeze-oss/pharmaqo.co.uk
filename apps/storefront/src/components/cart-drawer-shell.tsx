@@ -76,7 +76,7 @@ export default function CartDrawerShell() {
         <div className="border-b border-border bg-paper px-6 py-3.5">
           <p className="text-xs font-medium text-ink">
             {isFreeDelivery ? (
-              <span className="font-semibold text-[#0B6B5B]">
+              <span className="font-semibold text-[#5D0261]">
                 ✓ You have unlocked Free UK Delivery!
               </span>
             ) : (
@@ -93,7 +93,7 @@ export default function CartDrawerShell() {
             />
           </div>
           {totalSavings > 0 && (
-            <p className="mt-2 text-xs font-bold text-[#0B6B5B]">
+            <p className="mt-2 text-xs font-bold text-[#5D0261]">
               Wholesale tier savings active: −{formatWholesalePrice(totalSavings, wholesaleConfig)}
             </p>
           )}
@@ -114,7 +114,7 @@ export default function CartDrawerShell() {
                 <Link
                   href="/shop"
                   onClick={closeCart}
-                  className="inline-flex h-11 items-center justify-center rounded-md bg-accent px-5 font-display text-xs font-bold uppercase tracking-wider text-ink hover:bg-accent-hover"
+                  className="inline-flex h-11 items-center justify-center rounded-md bg-accent px-5 font-display text-xs font-bold uppercase tracking-wider text-white hover:bg-accent-hover"
                 >
                   Shop all products
                 </Link>
@@ -170,7 +170,7 @@ export default function CartDrawerShell() {
                       <span>{formatWholesalePrice(item.price, wholesaleConfig)} / ea</span>
                       {item.variant && <span>· {item.variant}</span>}
                       {priced?.unitResult.isBulkApplied && (
-                        <span className="rounded-full bg-[#E6F8F4] px-2 py-0.5 font-bold text-[#0B6B5B]">
+                        <span className="rounded-full bg-[#F5EAF8] px-2 py-0.5 font-bold text-[#5D0261]">
                           {priced.unitResult.tier.label} (−
                           {priced.unitResult.effectiveDiscountPercent}
                           %)
@@ -179,7 +179,7 @@ export default function CartDrawerShell() {
                     </div>
 
                     {priced?.nextTier && (
-                      <p className="mt-1 text-[11px] font-medium text-[#0B6B5B]">
+                      <p className="mt-1 text-[11px] font-medium text-[#5D0261]">
                         Add {priced.nextTier.unitsNeeded} more to reach{' '}
                         {priced.nextTier.nextTier.label} (
                         {priced.nextTier.nextTier.effectiveDiscountPercent}% off)
@@ -241,7 +241,7 @@ export default function CartDrawerShell() {
                       className="max-h-full max-w-full w-auto h-auto object-contain"
                     />
                   ) : (
-                    <TubGraphic size="sm" tubColor="#0B6B5B" className="h-10" />
+                    <TubGraphic size="sm" tubColor="#5D0261" className="h-10" />
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -274,7 +274,7 @@ export default function CartDrawerShell() {
         {/* Footer */}
         <div className="border-t border-border bg-surface p-6 shadow-[0_-8px_24px_rgba(14,17,22,0.06)]">
           {totalSavings > 0 && (
-            <div className="flex justify-between text-xs font-bold text-[#0B6B5B] mb-1">
+            <div className="flex justify-between text-xs font-bold text-[#5D0261] mb-1">
               <span>Wholesale Savings</span>
               <span>−{formatWholesalePrice(totalSavings, wholesaleConfig)}</span>
             </div>
@@ -283,7 +283,7 @@ export default function CartDrawerShell() {
             <span>Subtotal</span>
             <span>{formatWholesalePrice(subtotal, wholesaleConfig)}</span>
           </div>
-          <p className="mt-1 text-xs text-[#0B6B5B] font-semibold">
+          <p className="mt-1 text-xs text-[#5D0261] font-semibold">
             Save 5% when paying with Cryptocurrency at checkout.
           </p>
           <p className="mt-0.5 text-xs text-ink-muted">
@@ -294,7 +294,7 @@ export default function CartDrawerShell() {
             <Link
               href="/checkout"
               onClick={closeCart}
-              className="flex h-12 w-full items-center justify-center rounded-md bg-accent font-display text-sm font-bold uppercase tracking-wider text-ink transition-all hover:bg-accent-hover hover:shadow-md"
+              className="flex h-12 w-full items-center justify-center rounded-md bg-accent font-display text-sm font-bold uppercase tracking-wider text-white transition-all hover:bg-accent-hover hover:shadow-md"
             >
               Checkout
             </Link>
@@ -309,7 +309,7 @@ export default function CartDrawerShell() {
               <Link
                 href="/wholesale"
                 onClick={closeCart}
-                className="flex h-10 items-center font-display text-xs font-semibold uppercase tracking-wider text-[#0B6B5B] underline hover:text-ink"
+                className="flex h-10 items-center font-display text-xs font-semibold uppercase tracking-wider text-[#5D0261] underline hover:text-ink"
               >
                 Bulk Order Builder
               </Link>

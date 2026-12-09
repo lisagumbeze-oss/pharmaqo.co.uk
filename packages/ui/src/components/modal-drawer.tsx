@@ -81,7 +81,14 @@ export function Modal({ open, onClose, title, children, size = 'md', className }
             aria-label="Close dialog"
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-full)] text-muted transition-colors hover:bg-error/10 hover:text-error focus-visible:outline-2 focus-visible:outline-accent"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <path d="M18 6 6 18M6 6l12 12" />
             </svg>
           </button>
@@ -182,7 +189,14 @@ export function CartDrawer({
             aria-label="Close cart"
             className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-full)] text-muted hover:bg-error/10 hover:text-error focus-visible:outline-2 focus-visible:outline-accent"
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <path d="M18 6 6 18M6 6l12 12" />
             </svg>
           </button>
@@ -245,10 +259,17 @@ export function CartDrawer({
           <button
             type="button"
             disabled={items.length === 0}
-            className="mt-4 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-accent px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-ink transition-colors hover:bg-accent-hover disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="mt-4 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-accent px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-accent-hover disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Checkout
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
           </button>

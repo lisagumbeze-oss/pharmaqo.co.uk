@@ -38,7 +38,7 @@ export default function Header() {
   const maxDiscount = wholesaleConfig.tiers.reduce((m, t) => Math.max(m, t.discountPercent), 0)
 
   const navLinkClass = (active: boolean) =>
-    `transition-colors ${active ? 'text-[#0B6B5B] font-semibold' : 'text-[#0E1116] hover:text-accent'}`
+    `transition-colors ${active ? 'text-[#5D0261] font-semibold' : 'text-[#0E1116] hover:text-accent'}`
 
   return (
     <div className="sticky top-0 z-40 w-full flex flex-col">
@@ -51,9 +51,10 @@ export default function Header() {
               onClick={() =>
                 trackWholesaleEvent('wholesale_nav_click', { location: 'announcement_bar' })
               }
-              className="hover:text-accent transition-colors text-center"
+              className="hover:text-accent-on-dark transition-colors text-center"
             >
-              Bulk orders? Save up to <strong className="text-accent">{maxDiscount}%</strong> from{' '}
+              Bulk orders? Save up to{' '}
+              <strong className="text-accent-on-dark">{maxDiscount}%</strong> from{' '}
               {wholesaleConfig.moq}+ units —{' '}
               <span className="underline">See wholesale pricing</span>
             </Link>
@@ -110,8 +111,8 @@ export default function Header() {
                 onClick={() => trackWholesaleEvent('wholesale_nav_click', { location: 'header' })}
                 className={`inline-flex items-center px-3 py-1 rounded-full border font-semibold text-sm transition-colors ${
                   pathname.startsWith('/wholesale')
-                    ? 'bg-accent text-[#0E1116] border-accent'
-                    : 'bg-[#E6F8F4] border-[#19C3A6]/40 text-[#0B6B5B] hover:bg-accent hover:text-[#0E1116]'
+                    ? 'bg-accent text-white border-accent'
+                    : 'bg-[#F5EAF8] border-[#5D0261]/30 text-[#5D0261] hover:bg-accent hover:text-white'
                 }`}
               >
                 Wholesale
@@ -181,7 +182,7 @@ export default function Header() {
                 <path d="M9 8a3 3 0 016 0" />
               </svg>
               {itemCount > 0 && (
-                <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-ink">
+                <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-white">
                   {itemCount}
                 </span>
               )}
@@ -225,7 +226,7 @@ export default function Header() {
                   trackWholesaleEvent('wholesale_nav_click', { location: 'mobile_menu' })
                   setMobileOpen(false)
                 }}
-                className="inline-flex items-center justify-between min-h-[44px] px-3 rounded-lg bg-[#E6F8F4] text-[#0B6B5B] border border-[#19C3A6]/40"
+                className="inline-flex items-center justify-between min-h-[44px] px-3 rounded-lg bg-[#F5EAF8] text-[#5D0261] border border-[#5D0261]/30"
               >
                 <span>Wholesale &amp; Bulk (Save up to {maxDiscount}%)</span>
                 <span>→</span>

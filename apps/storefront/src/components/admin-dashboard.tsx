@@ -372,7 +372,7 @@ export default function AdminDashboard({
       <div className="w-full bg-[#F6F5F1] py-16 sm:py-24 px-6">
         <div className="max-w-[440px] mx-auto bg-white border border-[#E3E1DA] rounded-2xl p-8 shadow-sm flex flex-col gap-6">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#0B6B5B]">
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#5D0261]">
               Pharmaqo Control Center
             </span>
             <h1 className="font-display font-bold text-3xl uppercase text-[#0E1116] mt-1">
@@ -457,7 +457,7 @@ export default function AdminDashboard({
         {/* Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#0B6B5B]">
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#5D0261]">
               Unified Store Operations
             </span>
             <h1 className="font-display font-bold text-3xl sm:text-4xl uppercase text-[#0E1116] mt-0.5">
@@ -474,7 +474,7 @@ export default function AdminDashboard({
               onClick={() => setShowNotifications((prev) => !prev)}
               className={`relative min-h-[40px] px-4 rounded-md border text-xs font-bold transition-colors flex items-center gap-2 ${
                 unreadNotifications.length > 0
-                  ? 'border-[#19C3A6] bg-[#E6F8F4] text-[#0B6B5B]'
+                  ? 'border-[#5D0261] bg-[#F5EAF8] text-[#5D0261]'
                   : 'border-[#CFCDC5] bg-white text-[#0E1116] hover:border-accent'
               }`}
             >
@@ -482,7 +482,7 @@ export default function AdminDashboard({
               <span
                 className={`inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold ${
                   unreadNotifications.length > 0
-                    ? 'bg-[#0B6B5B] text-white'
+                    ? 'bg-[#5D0261] text-white'
                     : 'bg-[#ECEAE4] text-[#5B6470]'
                 }`}
               >
@@ -524,10 +524,10 @@ export default function AdminDashboard({
 
         {/* Live Dashboard Notifications Feed */}
         {(unreadNotifications.length > 0 || showNotifications) && (
-          <div className="bg-white border border-[#19C3A6] rounded-2xl p-5 shadow-sm flex flex-col gap-3">
+          <div className="bg-white border border-[#5D0261] rounded-2xl p-5 shadow-sm flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#19C3A6]" />
+                <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#5D0261]" />
                 <h2 className="font-display font-bold text-lg uppercase text-[#0E1116]">
                   Dashboard Notifications ({unreadNotifications.length} unread)
                 </h2>
@@ -537,7 +537,7 @@ export default function AdminDashboard({
                   <button
                     type="button"
                     onClick={() => void handleMarkAllNotificationsRead()}
-                    className="px-3 py-1.5 rounded-md border border-[#0B6B5B] text-[11px] font-bold text-[#0B6B5B] hover:bg-[#E6F8F4]"
+                    className="px-3 py-1.5 rounded-md border border-[#5D0261] text-[11px] font-bold text-[#5D0261] hover:bg-[#F5EAF8]"
                   >
                     Mark all read
                   </button>
@@ -574,7 +574,7 @@ export default function AdminDashboard({
                           {n.type}
                         </span>
                         {!n.read && (
-                          <span className="rounded-full bg-[#E6F8F4] text-[#0B6B5B] px-2 py-0.5 text-[10px] font-bold uppercase">
+                          <span className="rounded-full bg-[#F5EAF8] text-[#5D0261] px-2 py-0.5 text-[10px] font-bold uppercase">
                             New
                           </span>
                         )}
@@ -588,7 +588,7 @@ export default function AdminDashboard({
                         <div className="flex flex-wrap gap-2 mt-1 text-[10px]">
                           <span
                             className={`font-semibold ${
-                              n.emailDelivery.customerSent ? 'text-[#0B6B5B]' : 'text-error'
+                              n.emailDelivery.customerSent ? 'text-[#5D0261]' : 'text-error'
                             }`}
                             title={n.emailDelivery.customerError}
                           >
@@ -598,7 +598,7 @@ export default function AdminDashboard({
                           </span>
                           <span
                             className={`font-semibold ${
-                              n.emailDelivery.adminSent ? 'text-[#0B6B5B]' : 'text-error'
+                              n.emailDelivery.adminSent ? 'text-[#5D0261]' : 'text-error'
                             }`}
                             title={n.emailDelivery.adminError}
                           >
@@ -641,7 +641,7 @@ export default function AdminDashboard({
             <div className="font-display font-bold text-3xl text-[#0E1116] mt-1">
               {orders.length}
             </div>
-            <span className="text-[11px] text-[#0B6B5B] font-semibold">
+            <span className="text-[11px] text-[#5D0261] font-semibold">
               {pendingOrdersCount} awaiting payment
             </span>
           </div>
@@ -657,7 +657,7 @@ export default function AdminDashboard({
             <div className="font-display font-bold text-3xl text-[#0E1116] mt-1">
               {inquiries.length}
             </div>
-            <span className="text-[11px] text-[#0B6B5B] font-semibold">
+            <span className="text-[11px] text-[#5D0261] font-semibold">
               {openInquiriesCount} open inquiries
             </span>
           </div>
@@ -666,7 +666,7 @@ export default function AdminDashboard({
             <div className="font-display font-bold text-3xl text-[#0E1116] mt-1">
               {contactMessages.length + subscribers.length}
             </div>
-            <span className="text-[11px] text-[#0B6B5B] font-semibold">
+            <span className="text-[11px] text-[#5D0261] font-semibold">
               {contactMessages.filter((m) => m.status === 'new').length} unread messages ·{' '}
               {subscribers.length} subscribers
             </span>
@@ -704,7 +704,7 @@ export default function AdminDashboard({
             >
               <span>{tab.label}</span>
               {tab.unread > 0 && (
-                <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#19C3A6] text-[#0E1116] text-[10px] font-bold">
+                <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#5D0261] text-white text-[10px] font-bold">
                   {tab.unread}
                 </span>
               )}
@@ -814,7 +814,7 @@ export default function AdminDashboard({
                           </div>
                         ))}
                         {ord.cryptoDiscountMinor > 0 && (
-                          <div className="flex justify-between text-[#0B6B5B] font-semibold pt-1 border-t border-[#E3E1DA]">
+                          <div className="flex justify-between text-[#5D0261] font-semibold pt-1 border-t border-[#E3E1DA]">
                             <span>Crypto 5% Discount</span>
                             <span>
                               −{formatWholesalePrice(ord.cryptoDiscountMinor, wholesaleConfig)}
@@ -856,7 +856,7 @@ export default function AdminDashboard({
                         <span className="font-bold text-[#0E1116]">
                           {inq.name} · {inq.email} {inq.phone ? `· ${inq.phone}` : ''}
                         </span>
-                        <div className="text-xs text-[#0B6B5B] font-semibold mt-0.5">
+                        <div className="text-xs text-[#5D0261] font-semibold mt-0.5">
                           {inq.estimatedQuantity} units
                           {inq.productInterest ? ` · ${inq.productInterest}` : ''}
                         </div>
@@ -919,7 +919,7 @@ export default function AdminDashboard({
                     <div key={msg.id} className="py-4 flex flex-col gap-2 text-sm">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <span className="font-mono text-xs font-bold text-[#0B6B5B] mr-2">
+                          <span className="font-mono text-xs font-bold text-[#5D0261] mr-2">
                             {msg.reference}
                           </span>
                           <span className="font-bold text-[#0E1116]">
@@ -1261,12 +1261,12 @@ export default function AdminDashboard({
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
               {saveMessage && (
-                <span className="text-xs font-semibold text-[#0B6B5B]">✓ {saveMessage}</span>
+                <span className="text-xs font-semibold text-[#5D0261]">✓ {saveMessage}</span>
               )}
               <button
                 type="submit"
                 disabled={savingSettings}
-                className="ml-auto min-h-[48px] px-7 rounded-md bg-accent text-[#0E1116] font-display text-xs font-bold uppercase tracking-wider hover:bg-accent-hover"
+                className="ml-auto min-h-[48px] px-7 rounded-md bg-accent text-white font-display text-xs font-bold uppercase tracking-wider hover:bg-accent-hover"
               >
                 {savingSettings ? 'Saving...' : 'Save Wholesale Settings'}
               </button>
@@ -1353,7 +1353,7 @@ export default function AdminDashboard({
                       <td className="px-4 py-2.5 font-bold">
                         {formatWholesalePrice(prod.price, wholesaleConfig)}
                       </td>
-                      <td className="px-4 py-2.5 text-[#0B6B5B] font-semibold">
+                      <td className="px-4 py-2.5 text-[#5D0261] font-semibold">
                         {formatWholesalePrice(
                           prod.price - Math.round(prod.price * 0.05),
                           wholesaleConfig,
@@ -1362,7 +1362,7 @@ export default function AdminDashboard({
                       <td className="px-4 py-2.5 text-right">
                         <Link
                           href={`/product/${prod.handle}`}
-                          className="text-[#0B6B5B] underline font-semibold hover:text-[#0E1116]"
+                          className="text-[#5D0261] underline font-semibold hover:text-[#0E1116]"
                         >
                           View
                         </Link>

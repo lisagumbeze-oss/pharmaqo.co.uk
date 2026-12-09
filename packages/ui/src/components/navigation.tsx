@@ -43,7 +43,14 @@ export function Toast({ message, variant = 'info', visible, onDismiss }: ToastPr
           className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[var(--radius-full)] hover:opacity-70 focus-visible:outline-2 focus-visible:outline-accent"
           aria-label="Dismiss"
         >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
         </button>
@@ -82,7 +89,15 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
                 <span className={isLast ? 'text-ink' : ''}>{item.label}</span>
               )}
               {!isLast && (
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
                   <path d="m9 18 6-6-6-6" />
                 </svg>
               )}
@@ -129,14 +144,24 @@ export function Pagination({ currentPage, totalPages, onPageChange, className }:
         aria-label="Previous page"
         className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] text-muted transition-colors hover:bg-accent-light hover:text-accent disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-accent"
       >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
           <path d="m15 18-6-6 6-6" />
         </svg>
       </button>
 
       {pages.map((page, i) =>
         page === 'ellipsis' ? (
-          <span key={`e-${i}`} className="flex h-10 w-10 items-center justify-center text-xs text-muted">
+          <span
+            key={`e-${i}`}
+            className="flex h-10 w-10 items-center justify-center text-xs text-muted"
+          >
             …
           </span>
         ) : (
@@ -148,7 +173,7 @@ export function Pagination({ currentPage, totalPages, onPageChange, className }:
             className={cn(
               'flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] font-display text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-accent',
               page === currentPage
-                ? 'bg-accent text-ink'
+                ? 'bg-accent text-white'
                 : 'text-muted hover:bg-accent-light hover:text-accent',
             )}
           >
@@ -164,7 +189,14 @@ export function Pagination({ currentPage, totalPages, onPageChange, className }:
         aria-label="Next page"
         className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] text-muted transition-colors hover:bg-accent-light hover:text-accent disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-accent"
       >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
           <path d="m9 18 6-6-6-6" />
         </svg>
       </button>
@@ -184,9 +216,18 @@ export interface ReviewStarsProps {
   className?: string
 }
 
-export function ReviewStars({ rating, maxRating = 5, count, size = 16, className }: ReviewStarsProps) {
+export function ReviewStars({
+  rating,
+  maxRating = 5,
+  count,
+  size = 16,
+  className,
+}: ReviewStarsProps) {
   return (
-    <div className={cn('flex items-center gap-1.5', className)} aria-label={`${rating} out of ${maxRating} stars`}>
+    <div
+      className={cn('flex items-center gap-1.5', className)}
+      aria-label={`${rating} out of ${maxRating} stars`}
+    >
       <div className="flex gap-0.5">
         {Array.from({ length: maxRating }).map((_, i) => {
           const fill = Math.min(1, Math.max(0, rating - i))
@@ -214,9 +255,7 @@ export function ReviewStars({ rating, maxRating = 5, count, size = 16, className
           )
         })}
       </div>
-      {count !== undefined && (
-        <span className="text-xs text-muted">({count})</span>
-      )}
+      {count !== undefined && <span className="text-xs text-muted">({count})</span>}
     </div>
   )
 }
@@ -243,8 +282,8 @@ export function CookieBanner({ visible, onAccept, onReject, onManage }: CookieBa
     >
       <div className="mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm leading-relaxed text-muted">
-          We use cookies to improve your experience. By continuing to browse, you agree to our use of
-          cookies.{' '}
+          We use cookies to improve your experience. By continuing to browse, you agree to our use
+          of cookies.{' '}
           {onManage && (
             <button
               type="button"
@@ -266,7 +305,7 @@ export function CookieBanner({ visible, onAccept, onReject, onManage }: CookieBa
           <button
             type="button"
             onClick={onAccept}
-            className="min-h-[44px] rounded-[var(--radius-sm)] bg-accent px-4 py-2 font-display text-xs font-semibold uppercase tracking-wider text-ink transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-accent"
+            className="min-h-[44px] rounded-[var(--radius-sm)] bg-accent px-4 py-2 font-display text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-accent"
           >
             Accept All
           </button>
@@ -293,7 +332,12 @@ export function AgeConfirmDialog({ open, onConfirm, onReject, productName }: Age
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4" role="dialog" aria-modal="true" aria-label="Age verification">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Age verification"
+    >
       <div className="w-full max-w-sm rounded-[var(--radius-md)] border border-border bg-surface p-6 text-center shadow-md">
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-[var(--radius-full)] border-2 border-warning bg-warning/10">
           <span className="font-display text-lg font-bold text-warning">21+</span>
@@ -318,7 +362,7 @@ export function AgeConfirmDialog({ open, onConfirm, onReject, productName }: Age
           <button
             type="button"
             onClick={onConfirm}
-            className="min-h-[44px] flex-1 rounded-[var(--radius-sm)] bg-accent px-4 py-3 font-display text-sm font-semibold uppercase tracking-wider text-ink transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-accent"
+            className="min-h-[44px] flex-1 rounded-[var(--radius-sm)] bg-accent px-4 py-3 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-accent"
           >
             I'm 21+
           </button>

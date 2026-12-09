@@ -54,7 +54,7 @@ export default function CartPage() {
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 href="/shop"
-                className="inline-flex h-12 px-6 bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover items-center"
+                className="inline-flex h-12 px-6 bg-accent text-white font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover items-center"
               >
                 Shop All Products
               </Link>
@@ -74,7 +74,7 @@ export default function CartPage() {
               <div className="border border-[#E3E1DA] bg-paper rounded-lg p-4 mb-6">
                 <p className="text-xs font-semibold text-[#0E1116]">
                   {isFreeDelivery ? (
-                    <span className="text-[#0B6B5B]">✓ You qualify for Free UK Delivery!</span>
+                    <span className="text-[#5D0261]">✓ You qualify for Free UK Delivery!</span>
                   ) : (
                     <>
                       You are {formatWholesalePrice(differencePence, wholesaleConfig)} away from
@@ -143,7 +143,7 @@ export default function CartPage() {
                               <span>{formatWholesalePrice(it.price, wholesaleConfig)} / unit</span>
                               {it.variant && <span>· {it.variant}</span>}
                               {priced?.unitResult.isBulkApplied && (
-                                <span className="rounded-full bg-[#E6F8F4] px-2.5 py-0.5 font-bold text-[#0B6B5B]">
+                                <span className="rounded-full bg-[#F5EAF8] px-2.5 py-0.5 font-bold text-[#5D0261]">
                                   {priced.unitResult.tier.label} (−
                                   {priced.unitResult.effectiveDiscountPercent}%)
                                 </span>
@@ -193,7 +193,7 @@ export default function CartPage() {
                               {formatWholesalePrice(lineTotal, wholesaleConfig)}
                             </span>
                             {priced && priced.savingsMinor > 0 && (
-                              <span className="text-[11px] font-semibold text-[#0B6B5B] block">
+                              <span className="text-[11px] font-semibold text-[#5D0261] block">
                                 Saved {formatWholesalePrice(priced.savingsMinor, wholesaleConfig)}
                               </span>
                             )}
@@ -213,9 +213,9 @@ export default function CartPage() {
                       {nextTier && (
                         <div
                           aria-live="polite"
-                          className="rounded-lg bg-[#E6F8F4]/60 border border-[#19C3A6]/30 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs"
+                          className="rounded-lg bg-[#F5EAF8]/70 border border-[#5D0261]/25 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs"
                         >
-                          <span className="text-[#0B6B5B] font-semibold">
+                          <span className="text-[#5D0261] font-semibold">
                             Add {nextTier.unitsNeeded} more to reach {nextTier.nextTier.label} (
                             {nextTier.nextTier.effectiveDiscountPercent}% off ·{' '}
                             {formatWholesalePrice(
@@ -249,7 +249,7 @@ export default function CartPage() {
                 </Link>
                 <Link
                   href="/wholesale"
-                  className="font-display font-semibold text-xs uppercase tracking-wider text-[#0B6B5B] underline hover:text-accent"
+                  className="font-display font-semibold text-xs uppercase tracking-wider text-[#5D0261] underline hover:text-accent"
                 >
                   Open Bulk Order Builder →
                 </Link>
@@ -270,7 +270,7 @@ export default function CartPage() {
                         {formatWholesalePrice(retailSubtotal, wholesaleConfig)}
                       </span>
                     </div>
-                    <div className="flex justify-between text-[#0B6B5B] font-bold">
+                    <div className="flex justify-between text-[#5D0261] font-bold">
                       <span>Wholesale Tier Savings</span>
                       <span>−{formatWholesalePrice(totalSavings, wholesaleConfig)}</span>
                     </div>
@@ -309,7 +309,7 @@ export default function CartPage() {
 
               <Link
                 href="/checkout"
-                className="w-full min-h-[48px] bg-accent text-[#0E1116] font-display font-bold text-sm uppercase tracking-wider rounded-md hover:bg-accent-hover flex items-center justify-center transition-colors shadow-md mt-2"
+                className="w-full min-h-[48px] bg-accent text-white font-display font-bold text-sm uppercase tracking-wider rounded-md hover:bg-accent-hover flex items-center justify-center transition-colors shadow-md mt-2"
               >
                 Proceed to Checkout
               </Link>

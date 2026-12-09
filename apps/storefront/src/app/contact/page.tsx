@@ -84,7 +84,7 @@ export default function ContactPage() {
         <div className="bg-white border border-[#E3E1DA] rounded-2xl p-7 sm:p-10 shadow-sm">
           {submitted ? (
             <div role="status" className="text-center py-10 flex flex-col items-center gap-4">
-              <span className="w-12 h-12 rounded-full bg-[#E6F8F4] text-[#0B6B5B] flex items-center justify-center text-2xl font-bold">
+              <span className="w-12 h-12 rounded-full bg-[#F5EAF8] text-[#5D0261] flex items-center justify-center text-2xl font-bold">
                 ✓
               </span>
               <h2 className="font-display font-bold text-2xl uppercase text-[#0E1116]">

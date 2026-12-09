@@ -69,10 +69,10 @@ function renderEmailLayout(options: LayoutOptions): string {
 
   const badgeStyles =
     options.badgeVariant === 'admin'
-      ? 'background-color:#1A2426;color:#19C3A6;border:1px solid #19C3A6;'
+      ? 'background-color:#240B2A;color:#D98CE6;border:1px solid #D98CE6;'
       : options.badgeVariant === 'warning'
         ? 'background-color:#FEF3C7;color:#92400E;border:1px solid #F59E0B;'
-        : 'background-color:#E6F8F4;color:#0B6B5B;border:1px solid #19C3A6;'
+        : 'background-color:#F5EAF8;color:#5D0261;border:1px solid #D98CE6;'
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -147,12 +147,12 @@ function renderEmailLayout(options: LayoutOptions): string {
                             ${escapeHtml(brand.legalName)}
                           </span>
                           <br />
-                          <span style="font-size:12px;color:${brand.colors.accent};">
+                          <span style="font-size:12px;color:${brand.colors.accentOnDark};">
                             ${escapeHtml(brand.tagline)}
                           </span>
                         </td>
                         <td align="right" valign="middle" style="font-size:12px;line-height:1.6;">
-                          <a href="mailto:${escapeHtml(brand.support.email)}" style="color:#19C3A6;text-decoration:none;font-weight:600;">${escapeHtml(brand.support.email)}</a>
+                          <a href="mailto:${escapeHtml(brand.support.email)}" style="color:#D98CE6;text-decoration:none;font-weight:600;">${escapeHtml(brand.support.email)}</a>
                           <br />
                           <a href="https://wa.me/${escapeHtml(brand.support.whatsapp)}" target="_blank" style="color:#C9CDD2;text-decoration:underline;">Chat on WhatsApp →</a>
                         </td>
@@ -213,7 +213,7 @@ function renderButton(
 ): string {
   const style =
     variant === 'accent'
-      ? `background-color:${brand.colors.accent};color:${brand.colors.ink};border:1px solid ${brand.colors.accent};`
+      ? `background-color:${brand.colors.accent};color:${brand.colors.accentForeground};border:1px solid ${brand.colors.accent};`
       : variant === 'dark'
         ? `background-color:${brand.colors.ink};color:#FFFFFF;border:1px solid ${brand.colors.ink};`
         : `background-color:#FFFFFF;color:${brand.colors.ink};border:1px solid ${brand.colors.ink};`
@@ -236,15 +236,15 @@ const ORDER_STATUS_META: Record<
     label: 'Payment Confirmed',
     description:
       'We have confirmed your payment and queued your order with our UK fulfillment team for packing.',
-    badgeBg: '#E6F8F4',
-    badgeText: '#0B6B5B',
+    badgeBg: '#F5EAF8',
+    badgeText: '#5D0261',
   },
   processing: {
     label: 'Processing & Packing',
     description:
       'Your items are being picked, batch-verified, and prepared in discreet tracked packaging.',
-    badgeBg: '#E6F8F4',
-    badgeText: '#0B6B5B',
+    badgeBg: '#F5EAF8',
+    badgeText: '#5D0261',
   },
   shipped: {
     label: 'Dispatched / Shipped',
@@ -279,7 +279,7 @@ function buildOrderLineItemsHtml(order: WholesaleOrderRecord, config: WholesaleC
             ${escapeHtml(line.variant)} &middot; ${line.quantity} &times; ${escapeHtml(formatWholesalePrice(line.unitPriceMinor, config))}
             ${
               line.tierSnapshot.effectiveDiscountPercent > 0
-                ? `<span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background-color:#E6F8F4;color:#0B6B5B;font-weight:700;font-size:10px;">${escapeHtml(line.tierSnapshot.tierLabel)} (-${line.tierSnapshot.effectiveDiscountPercent}%)</span>`
+                ? `<span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background-color:#F5EAF8;color:#5D0261;font-weight:700;font-size:10px;">${escapeHtml(line.tierSnapshot.tierLabel)} (-${line.tierSnapshot.effectiveDiscountPercent}%)</span>`
                 : ''
             }
           </div>
@@ -297,7 +297,7 @@ function buildOrderLineItemsHtml(order: WholesaleOrderRecord, config: WholesaleC
       <td style="padding:10px 12px;font-family:${DISPLAY_FONT_STACK};font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#FFFFFF;">
         Order Items (${totalUnits} units)
       </td>
-      <td align="right" style="padding:10px 12px;font-family:${DISPLAY_FONT_STACK};font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#19C3A6;">
+      <td align="right" style="padding:10px 12px;font-family:${DISPLAY_FONT_STACK};font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#D98CE6;">
         Line Total
       </td>
     </tr>
@@ -313,8 +313,8 @@ function buildOrderLineItemsHtml(order: WholesaleOrderRecord, config: WholesaleC
           <td align="right" style="padding:8px 0;font-size:12px;color:${brand.colors.muted};text-decoration:line-through;">${escapeHtml(formatWholesalePrice(order.retailSubtotalMinor, config))}</td>
         </tr>
         <tr>
-          <td style="padding:6px 0;font-size:12px;font-weight:700;color:#0B6B5B;">Wholesale Tier Savings</td>
-          <td align="right" style="padding:6px 0;font-size:12px;font-weight:700;color:#0B6B5B;">-${escapeHtml(formatWholesalePrice(order.savingsMinor, config))}</td>
+          <td style="padding:6px 0;font-size:12px;font-weight:700;color:#5D0261;">Wholesale Tier Savings</td>
+          <td align="right" style="padding:6px 0;font-size:12px;font-weight:700;color:#5D0261;">-${escapeHtml(formatWholesalePrice(order.savingsMinor, config))}</td>
         </tr>`
         : ''
     }
@@ -326,8 +326,8 @@ function buildOrderLineItemsHtml(order: WholesaleOrderRecord, config: WholesaleC
       order.cryptoDiscountMinor > 0
         ? `
         <tr>
-          <td style="padding:6px 0;font-size:12px;font-weight:700;color:#0B6B5B;">Cryptocurrency Discount (5% off)</td>
-          <td align="right" style="padding:6px 0;font-size:12px;font-weight:700;color:#0B6B5B;">-${escapeHtml(formatWholesalePrice(order.cryptoDiscountMinor, config))}</td>
+          <td style="padding:6px 0;font-size:12px;font-weight:700;color:#5D0261;">Cryptocurrency Discount (5% off)</td>
+          <td align="right" style="padding:6px 0;font-size:12px;font-weight:700;color:#5D0261;">-${escapeHtml(formatWholesalePrice(order.cryptoDiscountMinor, config))}</td>
         </tr>`
         : ''
     }
@@ -355,7 +355,7 @@ function buildOrderAddressHtml(order: WholesaleOrderRecord): string {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid ${brand.colors.border};border-radius:12px;margin-bottom:22px;">
     <tr>
       <td style="padding:14px 16px;">
-        <div style="font-family:${DISPLAY_FONT_STACK};font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#0B6B5B;margin-bottom:8px;">
+        <div style="font-family:${DISPLAY_FONT_STACK};font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#5D0261;margin-bottom:8px;">
           Customer &amp; Delivery Destination
         </div>
         <div style="font-size:13px;line-height:1.6;color:${brand.colors.ink};">
@@ -363,7 +363,7 @@ function buildOrderAddressHtml(order: WholesaleOrderRecord): string {
           ${escapeHtml(order.addressLine1)}<br />
           ${escapeHtml(order.city)}, ${escapeHtml(order.postcode)}<br />
           <strong>${escapeHtml(countryName)}</strong><br />
-          <span style="color:${brand.colors.muted};">Email:</span> <a href="mailto:${escapeHtml(order.customerEmail)}" style="color:#0B6B5B;text-decoration:none;font-weight:600;">${escapeHtml(order.customerEmail)}</a>
+          <span style="color:${brand.colors.muted};">Email:</span> <a href="mailto:${escapeHtml(order.customerEmail)}" style="color:#5D0261;text-decoration:none;font-weight:600;">${escapeHtml(order.customerEmail)}</a>
           ${order.customerPhone ? `<br /><span style="color:${brand.colors.muted};">Phone:</span> ${escapeHtml(order.customerPhone)}` : ''}
           <br /><span style="color:${brand.colors.muted};">Courier Estimate:</span> ${escapeHtml(delivery.name)} (${escapeHtml(delivery.eta)})
         </div>
@@ -416,10 +416,10 @@ export function buildOrderCustomerEmail(
     ])}
 
     <!-- Payment Instructions Box -->
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#E6F8F4;border:1px solid #19C3A6;border-left:4px solid #19C3A6;border-radius:10px;margin-bottom:22px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F5EAF8;border:1px solid #5D0261;border-left:4px solid #5D0261;border-radius:10px;margin-bottom:22px;">
       <tr>
         <td style="padding:16px 18px;">
-          <div style="font-family:${DISPLAY_FONT_STACK};font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#0B6B5B;margin-bottom:6px;">
+          <div style="font-family:${DISPLAY_FONT_STACK};font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#5D0261;margin-bottom:6px;">
             ${order.paymentMethod === 'crypto' ? 'Cryptocurrency Payment Instructions' : 'Bank Transfer Instructions'}
           </div>
           <p style="margin:0;font-size:13px;line-height:1.55;color:${brand.colors.ink};">
@@ -510,7 +510,7 @@ export function buildOrderAdminEmail(
       </td>
       <td width="33%" style="padding:12px;background-color:${brand.colors.paper};border-top:1px solid ${brand.colors.border};border-bottom:1px solid ${brand.colors.border};text-align:center;">
         <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:${brand.colors.muted};letter-spacing:0.06em;">Units</div>
-        <div style="font-family:${DISPLAY_FONT_STACK};font-size:22px;font-weight:700;color:#0B6B5B;margin-top:4px;">${totalUnits}</div>
+        <div style="font-family:${DISPLAY_FONT_STACK};font-size:22px;font-weight:700;color:#5D0261;margin-top:4px;">${totalUnits}</div>
       </td>
       <td width="34%" style="padding:12px;background-color:${brand.colors.paper};border:1px solid ${brand.colors.border};border-radius:0 10px 10px 0;text-align:center;">
         <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:${brand.colors.muted};letter-spacing:0.06em;">Payment</div>
@@ -669,7 +669,7 @@ export function buildWholesaleInquiryCustomerEmail(
     ])}
 
     <div style="background-color:${brand.colors.paper};border-left:4px solid ${brand.colors.accent};border-radius:8px;padding:14px 16px;margin-bottom:22px;">
-      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#0B6B5B;margin-bottom:4px;">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#5D0261;margin-bottom:4px;">
         Your Requirements
       </div>
       <p style="margin:0;font-size:13px;line-height:1.6;color:${brand.colors.ink};white-space:pre-wrap;">${escapeHtml(inquiry.message)}</p>
@@ -726,10 +726,10 @@ export function buildWholesaleInquiryAdminEmail(
   const siteUrl = getPublicSiteUrl()
 
   const bodyHtml = `
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#E6F8F4;border:1px solid #19C3A6;border-radius:12px;margin-bottom:20px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F5EAF8;border:1px solid #5D0261;border-radius:12px;margin-bottom:20px;">
       <tr>
         <td style="padding:16px 18px;">
-          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#0B6B5B;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#5D0261;">
             Estimated Order Volume
           </div>
           <div style="font-family:${DISPLAY_FONT_STACK};font-size:28px;font-weight:700;color:${brand.colors.ink};margin-top:2px;">
@@ -747,7 +747,7 @@ export function buildWholesaleInquiryAdminEmail(
       { label: 'Contact Name', valueHtml: escapeHtml(inquiry.name) },
       {
         label: 'Email',
-        valueHtml: `<a href="mailto:${escapeHtml(inquiry.email)}" style="color:#0B6B5B;text-decoration:none;">${escapeHtml(inquiry.email)}</a>`,
+        valueHtml: `<a href="mailto:${escapeHtml(inquiry.email)}" style="color:#5D0261;text-decoration:none;">${escapeHtml(inquiry.email)}</a>`,
       },
       { label: 'Phone', valueHtml: escapeHtml(inquiry.phone || 'Not provided') },
       {
@@ -831,7 +831,7 @@ export function buildContactCustomerEmail(record: ContactMessageRecord): Rendere
     ])}
 
     <div style="background-color:${brand.colors.paper};border-left:4px solid ${brand.colors.accent};border-radius:8px;padding:14px 16px;margin-bottom:22px;">
-      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#0B6B5B;margin-bottom:4px;">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#5D0261;margin-bottom:4px;">
         Your Message Copy
       </div>
       <p style="margin:0;font-size:13px;line-height:1.6;color:${brand.colors.ink};white-space:pre-wrap;">${escapeHtml(record.message)}</p>
@@ -893,7 +893,7 @@ export function buildContactAdminEmail(record: ContactMessageRecord): RenderedEm
       { label: 'Sender Name', valueHtml: escapeHtml(record.name) },
       {
         label: 'Sender Email',
-        valueHtml: `<a href="mailto:${escapeHtml(record.email)}" style="color:#0B6B5B;text-decoration:none;">${escapeHtml(record.email)}</a>`,
+        valueHtml: `<a href="mailto:${escapeHtml(record.email)}" style="color:#5D0261;text-decoration:none;">${escapeHtml(record.email)}</a>`,
       },
       { label: 'Subject / Batch Ref', valueHtml: escapeHtml(record.subject || 'General Enquiry') },
       { label: 'Received At', valueHtml: escapeHtml(formatUkDateTime(record.createdAt)) },
@@ -961,10 +961,10 @@ export function buildNewsletterCustomerEmail(
       We send concise updates covering independent UK batch lab certificates, formulation briefs, stock replenishment notices, and volume-tier releases. No spam — unsubscribe anytime by replying to this email.
     </p>
 
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#E6F8F4;border:1px solid #19C3A6;border-radius:12px;margin-bottom:22px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F5EAF8;border:1px solid #5D0261;border-radius:12px;margin-bottom:22px;">
       <tr>
         <td style="padding:18px;">
-          <div style="font-family:${DISPLAY_FONT_STACK};font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#0B6B5B;margin-bottom:8px;">
+          <div style="font-family:${DISPLAY_FONT_STACK};font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#5D0261;margin-bottom:8px;">
             Quick Storefront Access
           </div>
           <div style="font-size:13px;line-height:1.75;color:${brand.colors.ink};">
@@ -1025,7 +1025,7 @@ export function buildNewsletterAdminEmail(
     ${renderKeyValueCard([
       {
         label: 'Subscriber Email',
-        valueHtml: `<a href="mailto:${escapeHtml(subscriber.email)}" style="color:#0B6B5B;text-decoration:none;">${escapeHtml(subscriber.email)}</a>`,
+        valueHtml: `<a href="mailto:${escapeHtml(subscriber.email)}" style="color:#5D0261;text-decoration:none;">${escapeHtml(subscriber.email)}</a>`,
       },
       { label: 'Source', valueHtml: escapeHtml(subscriber.source || 'homepage') },
       { label: 'Total Subscribers', valueHtml: `${totalSubscribers}` },

@@ -16,7 +16,7 @@ type Story = StoryObj<typeof TubGraphic>
 
 export const CreatineTub: Story = {
   args: {
-    tubColor: '#19C3A6',
+    tubColor: '#5D0261',
     size: 'lg',
   },
 }
@@ -53,7 +53,7 @@ export const CategoryTubsLineup: StoryObj = {
   render: () => (
     <div className="flex items-end gap-6 bg-[#1A2029] p-8 rounded-2xl">
       <TubGraphic tubColor="#2B3440" size="md" />
-      <TubGraphic tubColor="#19C3A6" size="lg" />
+      <TubGraphic tubColor="#5D0261" size="lg" />
       <TubGraphic tubColor="#5B6470" size="md" />
       <TubGraphic tubColor="#0E1116" size="sm" />
       <TubGraphic tubColor="#3A4452" size="md" />

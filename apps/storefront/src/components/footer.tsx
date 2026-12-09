@@ -30,7 +30,7 @@ export default function Footer() {
             </p>
             <a
               href={`mailto:${brand.support.email}`}
-              className="text-sm font-medium text-accent hover:underline w-fit"
+              className="text-sm font-medium text-accent-on-dark hover:underline w-fit"
             >
               {brand.support.email}
             </a>
@@ -41,25 +41,31 @@ export default function Footer() {
             <span className="text-[#F6F5F1] font-semibold uppercase font-display tracking-wider text-xs">
               Shop
             </span>
-            <Link href="/shop" className="hover:text-accent transition-colors">
+            <Link href="/shop" className="hover:text-accent-on-dark transition-colors">
               All Products
             </Link>
             <Link
               href="/wholesale"
-              className="text-accent font-semibold hover:underline transition-colors"
+              className="text-accent-on-dark font-semibold hover:underline transition-colors"
             >
               Wholesale &amp; Bulk Orders
             </Link>
             <Link
               href="/category/injectable-steroids"
-              className="hover:text-accent transition-colors"
+              className="hover:text-accent-on-dark transition-colors"
             >
               Injectable Steroids
             </Link>
-            <Link href="/category/oral-steroids" className="hover:text-accent transition-colors">
+            <Link
+              href="/category/oral-steroids"
+              className="hover:text-accent-on-dark transition-colors"
+            >
               Oral Steroids
             </Link>
-            <Link href="/category/bundle-deals" className="hover:text-accent transition-colors">
+            <Link
+              href="/category/bundle-deals"
+              className="hover:text-accent-on-dark transition-colors"
+            >
               Bundle Deals
             </Link>
           </div>
@@ -69,16 +75,16 @@ export default function Footer() {
             <span className="text-[#F6F5F1] font-semibold uppercase font-display tracking-wider text-xs">
               Support
             </span>
-            <Link href="/shipping" className="hover:text-accent transition-colors">
+            <Link href="/shipping" className="hover:text-accent-on-dark transition-colors">
               Shipping Info
             </Link>
-            <Link href="/shipping" className="hover:text-accent transition-colors">
+            <Link href="/shipping" className="hover:text-accent-on-dark transition-colors">
               30-Day Returns
             </Link>
-            <Link href="/contact" className="hover:text-accent transition-colors">
+            <Link href="/contact" className="hover:text-accent-on-dark transition-colors">
               Contact Team
             </Link>
-            <Link href="/faq" className="hover:text-accent transition-colors">
+            <Link href="/faq" className="hover:text-accent-on-dark transition-colors">
               FAQ
             </Link>
           </div>
@@ -88,19 +94,19 @@ export default function Footer() {
             <span className="text-[#F6F5F1] font-semibold uppercase font-display tracking-wider text-xs">
               Learn
             </span>
-            <Link href="/calculators" className="hover:text-accent transition-colors">
+            <Link href="/calculators" className="hover:text-accent-on-dark transition-colors">
               Calculators
             </Link>
-            <Link href="/lab-test" className="hover:text-accent transition-colors">
+            <Link href="/lab-test" className="hover:text-accent-on-dark transition-colors">
               Lab Test Results
             </Link>
-            <Link href="/batch-results" className="hover:text-accent transition-colors">
+            <Link href="/batch-results" className="hover:text-accent-on-dark transition-colors">
               Batch Lookup
             </Link>
-            <Link href="/about" className="hover:text-accent transition-colors">
+            <Link href="/about" className="hover:text-accent-on-dark transition-colors">
               About Our Lab
             </Link>
-            <Link href="/privacy" className="hover:text-accent transition-colors">
+            <Link href="/privacy" className="hover:text-accent-on-dark transition-colors">
               Privacy & Terms
             </Link>
           </div>

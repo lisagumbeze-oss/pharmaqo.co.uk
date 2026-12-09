@@ -63,11 +63,18 @@ export function FilterPanel({
                   key={`${groupId}-${value}`}
                   type="button"
                   onClick={() => toggleValue(groupId, value, group?.type || 'checkbox')}
-                  className="inline-flex items-center gap-1.5 rounded-[var(--radius-full)] border border-accent bg-accent-light px-2.5 py-1 font-display text-[10px] font-semibold uppercase tracking-wider text-accent transition-colors hover:bg-accent hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
+                  className="inline-flex items-center gap-1.5 rounded-[var(--radius-full)] border border-accent bg-accent-light px-2.5 py-1 font-display text-[10px] font-semibold uppercase tracking-wider text-accent transition-colors hover:bg-accent hover:text-white focus-visible:outline-2 focus-visible:outline-accent"
                   aria-label={`Remove filter: ${option?.label || value}`}
                 >
                   {option?.label || value}
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <svg
+                    width="10"
+                    height="10"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                  >
                     <path d="M18 6 6 18M6 6l12 12" />
                   </svg>
                 </button>
@@ -92,7 +99,7 @@ export function FilterPanel({
             <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between font-display text-xs font-bold uppercase tracking-wider text-ink">
               <span>{group.label}</span>
               {active.length > 0 && (
-                <span className="flex h-5 w-5 items-center justify-center rounded-[var(--radius-full)] bg-accent text-[10px] font-bold text-ink">
+                <span className="flex h-5 w-5 items-center justify-center rounded-[var(--radius-full)] bg-accent text-[10px] font-bold text-white">
                   {active.length}
                 </span>
               )}
@@ -175,7 +182,10 @@ export function ProductCard({
       )}
     >
       {/* Image area */}
-      <Wrapper {...(href ? { href } : {})} className="relative block aspect-square overflow-hidden bg-paper">
+      <Wrapper
+        {...(href ? { href } : {})}
+        className="relative block aspect-square overflow-hidden bg-paper"
+      >
         {imageSrc ? (
           <img
             src={imageSrc}
@@ -185,7 +195,15 @@ export function ProductCard({
           />
         ) : (
           <div className="flex h-full items-center justify-center">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" className="text-border">
+            <svg
+              width="48"
+              height="48"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1"
+              className="text-border"
+            >
               <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
               <circle cx="9" cy="9" r="2" />
               <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
@@ -221,9 +239,16 @@ export function ProductCard({
               onQuickAdd()
             }}
             aria-label={`Quick add ${name} to cart`}
-            className="absolute bottom-2 right-2 flex h-10 w-10 items-center justify-center rounded-[var(--radius-full)] bg-accent text-ink opacity-0 shadow-sm transition-all duration-200 hover:bg-accent-hover group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-accent"
+            className="absolute bottom-2 right-2 flex h-10 w-10 items-center justify-center rounded-[var(--radius-full)] bg-accent text-white opacity-0 shadow-sm transition-all duration-200 hover:bg-accent-hover group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-accent"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <path d="M12 5v14M5 12h14" />
             </svg>
           </button>
@@ -259,21 +284,32 @@ export function ProductCard({
 
         {/* Name */}
         <h3 className="font-display text-sm font-bold uppercase tracking-tight text-ink line-clamp-2">
-          {href ? <a href={href} className="hover:text-accent">{name}</a> : name}
+          {href ? (
+            <a href={href} className="hover:text-accent">
+              {name}
+            </a>
+          ) : (
+            name
+          )}
         </h3>
 
         {/* Descriptor */}
-        {descriptor && (
-          <p className="text-xs text-muted line-clamp-1">{descriptor}</p>
-        )}
+        {descriptor && <p className="text-xs text-muted line-clamp-1">{descriptor}</p>}
 
         {/* Price */}
         <div className="mt-auto flex items-baseline gap-2 pt-2">
-          <span className={cn('font-display text-base font-bold', isDiscounted ? 'text-error' : 'text-ink')}>
+          <span
+            className={cn(
+              'font-display text-base font-bold',
+              isDiscounted ? 'text-error' : 'text-ink',
+            )}
+          >
             {fmtPrice(price, currency)}
           </span>
           {isDiscounted && (
-            <span className="text-xs text-muted line-through">{fmtPrice(originalPrice, currency)}</span>
+            <span className="text-xs text-muted line-through">
+              {fmtPrice(originalPrice, currency)}
+            </span>
           )}
         </div>
       </div>

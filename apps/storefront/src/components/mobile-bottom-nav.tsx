@@ -31,12 +31,12 @@ export default function MobileBottomNav() {
           href="/"
           aria-current={homeActive ? 'page' : undefined}
           className={`flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl transition-colors ${
-            homeActive ? 'text-[#0B6B5B]' : 'text-[#5B6470] hover:text-[#0E1116]'
+            homeActive ? 'text-[#5D0261]' : 'text-[#5B6470] hover:text-[#0E1116]'
           }`}
         >
           <span
             className={`flex h-7 w-11 items-center justify-center rounded-full transition-colors ${
-              homeActive ? 'bg-[#E6F8F4]' : ''
+              homeActive ? 'bg-[#F5EAF8]' : ''
             }`}
           >
             <Home size={19} strokeWidth={homeActive ? 2.2 : 1.8} aria-hidden="true" />
@@ -48,12 +48,12 @@ export default function MobileBottomNav() {
           href="/shop"
           aria-current={shopActive ? 'page' : undefined}
           className={`flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl transition-colors ${
-            shopActive ? 'text-[#0B6B5B]' : 'text-[#5B6470] hover:text-[#0E1116]'
+            shopActive ? 'text-[#5D0261]' : 'text-[#5B6470] hover:text-[#0E1116]'
           }`}
         >
           <span
             className={`flex h-7 w-11 items-center justify-center rounded-full transition-colors ${
-              shopActive ? 'bg-[#E6F8F4]' : ''
+              shopActive ? 'bg-[#F5EAF8]' : ''
             }`}
           >
             <ShoppingBag size={19} strokeWidth={shopActive ? 2.2 : 1.8} aria-hidden="true" />
@@ -69,14 +69,14 @@ export default function MobileBottomNav() {
               trackWholesaleEvent('wholesale_nav_click', { location: 'mobile_bottom_bar' })
             }
             className={`flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl transition-colors ${
-              wholesaleActive ? 'text-[#0B6B5B]' : 'text-[#0E1116]'
+              wholesaleActive ? 'text-[#5D0261]' : 'text-[#0E1116]'
             }`}
           >
             <span
               className={`flex h-7 w-11 items-center justify-center rounded-full transition-colors ${
                 wholesaleActive
-                  ? 'bg-accent text-[#0E1116]'
-                  : 'bg-[#E6F8F4] text-[#0B6B5B] border border-[#19C3A6]/40'
+                  ? 'bg-accent text-white'
+                  : 'bg-[#F5EAF8] text-[#5D0261] border border-[#5D0261]/30'
               }`}
             >
               <Layers size={18} strokeWidth={2.1} aria-hidden="true" />
@@ -103,12 +103,12 @@ export default function MobileBottomNav() {
           href="/lab-test"
           aria-current={labActive ? 'page' : undefined}
           className={`flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl transition-colors ${
-            labActive ? 'text-[#0B6B5B]' : 'text-[#5B6470] hover:text-[#0E1116]'
+            labActive ? 'text-[#5D0261]' : 'text-[#5B6470] hover:text-[#0E1116]'
           }`}
         >
           <span
             className={`flex h-7 w-11 items-center justify-center rounded-full transition-colors ${
-              labActive ? 'bg-[#E6F8F4]' : ''
+              labActive ? 'bg-[#F5EAF8]' : ''
             }`}
           >
             <FlaskConical size={19} strokeWidth={labActive ? 2.2 : 1.8} aria-hidden="true" />
@@ -127,7 +127,7 @@ export default function MobileBottomNav() {
           <span className="relative flex h-7 w-11 items-center justify-center rounded-full">
             <ShoppingCart size={19} strokeWidth={1.8} aria-hidden="true" />
             {itemCount > 0 && (
-              <span className="absolute right-0.5 -top-0.5 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-[#0E1116]">
+              <span className="absolute right-0.5 -top-0.5 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-white">
                 {itemCount}
               </span>
             )}
