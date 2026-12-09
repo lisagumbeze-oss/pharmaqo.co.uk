@@ -6,6 +6,7 @@ import Header from '@/components/header'
 import Footer from '@/components/footer'
 import MobileBottomNav from '@/components/mobile-bottom-nav'
 import BackToTop from '@/components/back-to-top'
+import ScrollToTopOnLoad from '@/components/scroll-to-top'
 import { CartProvider } from '@/context/cart-context'
 import CartDrawerShell from '@/components/cart-drawer-shell'
 import JsonLd from '@/components/json-ld'
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <JsonLd data={orgSchema} />
         <JsonLd data={websiteSchema} />
         <CartProvider>
+          <ScrollToTopOnLoad />
           <Header />
           <main className="flex-1 pb-20 md:pb-0">{children}</main>
           <Footer />
