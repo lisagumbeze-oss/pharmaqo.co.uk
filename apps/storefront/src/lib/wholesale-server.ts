@@ -17,6 +17,24 @@ import {
   priceStorefrontCart,
   resolveVariantBasePriceMinor,
 } from './wholesale'
+import {
+  getAdminNotificationEmail,
+  sendDualNotifications,
+  sendResendEmail,
+  type DualEmailDeliveryResult,
+  type EmailDeliveryResult,
+} from './email-service'
+import {
+  buildContactAdminEmail,
+  buildContactCustomerEmail,
+  buildNewsletterAdminEmail,
+  buildNewsletterCustomerEmail,
+  buildOrderAdminEmail,
+  buildOrderCustomerEmail,
+  buildOrderStatusCustomerEmail,
+  buildWholesaleInquiryAdminEmail,
+  buildWholesaleInquiryCustomerEmail,
+} from './email-templates'
 
 export interface WholesaleInquiryRecord {
   id: string
@@ -69,10 +87,31 @@ export interface WholesaleOrderRecord {
   createdAt: string
 }
 
+export interface ContactMessageRecord {
+  id: string
+  reference: string
+  name: string
+  email: string
+  subject: string
+  message: string
+  status: 'new' | 'replied' | 'closed'
+  createdAt: string
+}
+
+export interface NewsletterSubscriberRecord {
+  id: string
+  email: string
+  source: string
+  status: 'subscribed'
+  createdAt: string
+}
+
 interface WholesaleStoreData {
   settings: WholesaleConfig
   inquiries: WholesaleInquiryRecord[]
   orders: WholesaleOrderRecord[]
+  contactMessages: ContactMessageRecord[]
+  newsletterSubscribers: NewsletterSubscriberRecord[]
 }
 
 // Keep warm serverless / dev store cached in memory and mirrored to writable tmp/data path
@@ -108,6 +147,10 @@ function readStore(): WholesaleStoreData {
         },
         inquiries: Array.isArray(parsed.inquiries) ? parsed.inquiries : [],
         orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+        contactMessages: Array.isArray(parsed.contactMessages) ? parsed.contactMessages : [],
+        newsletterSubscribers: Array.isArray(parsed.newsletterSubscribers)
+          ? parsed.newsletterSubscribers
+          : [],
       }
       return memoryStore
     }
@@ -118,6 +161,8 @@ function readStore(): WholesaleStoreData {
     settings: { ...defaultWholesaleConfig },
     inquiries: [],
     orders: [],
+    contactMessages: [],
+    newsletterSubscribers: [],
   }
   return memoryStore
 }
@@ -232,73 +277,225 @@ export function createWholesaleInquiryServer(
   return record
 }
 
-function getResendFromAddress(): string {
-  const rawEmail = (process.env.RESEND_FROM_EMAIL || '').trim()
-  const fromName = (process.env.RESEND_FROM_NAME || 'Pharmaqo').trim()
-  if (!rawEmail) {
-    return `${fromName} <onboarding@resend.dev>`
-  }
-  if (rawEmail.includes('<') && rawEmail.includes('>')) {
-    return rawEmail
-  }
-  return fromName ? `${fromName} <${rawEmail}>` : rawEmail
-}
-
 export async function notifyOwnerOfInquiry(
   inquiry: WholesaleInquiryRecord,
   notifyEmail: string,
-): Promise<{ sent: boolean; channel: string }> {
-  const resendKey = process.env.RESEND_API_KEY
-  if (resendKey && notifyEmail) {
-    try {
-      const replyTo = (process.env.RESEND_REPLY_TO || inquiry.email || '').trim()
-      const res = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          from: getResendFromAddress(),
-          to: [notifyEmail],
-          ...(replyTo ? { reply_to: replyTo } : {}),
-          subject: `New Wholesale Inquiry (${inquiry.estimatedQuantity} units) — ${inquiry.name}`,
-          text: [
-            `New Wholesale Inquiry ID: ${inquiry.id}`,
-            `Name: ${inquiry.name}`,
-            `Email: ${inquiry.email}`,
-            `Phone: ${inquiry.phone}`,
-            `Product Interest: ${inquiry.productInterest}`,
-            `Estimated Quantity: ${inquiry.estimatedQuantity}`,
-            `Message: ${inquiry.message}`,
-          ].join('\n'),
-        }),
-      })
-      if (res.ok) {
-        return { sent: true, channel: 'resend' }
-      }
-    } catch {
-      // Fall through to webhook / log
+): Promise<DualEmailDeliveryResult> {
+  const settings = getWholesaleSettingsServer()
+  const adminEmail = getAdminNotificationEmail(notifyEmail || settings.notificationEmail)
+  const customerTemplate = buildWholesaleInquiryCustomerEmail(inquiry, settings)
+  const adminTemplate = buildWholesaleInquiryAdminEmail(inquiry)
+
+  return sendDualNotifications({
+    customer: {
+      to: inquiry.email,
+      replyTo: adminEmail,
+      subject: customerTemplate.subject,
+      html: customerTemplate.html,
+      text: customerTemplate.text,
+      tags: [{ name: 'category', value: 'wholesale_inquiry_customer' }],
+    },
+    admin: {
+      to: adminEmail,
+      replyTo: inquiry.email,
+      subject: adminTemplate.subject,
+      html: adminTemplate.html,
+      text: adminTemplate.text,
+      tags: [{ name: 'category', value: 'wholesale_inquiry_admin' }],
+    },
+    webhookEvent: {
+      type: 'wholesale_inquiry',
+      data: { notifyEmail: adminEmail, inquiry },
+    },
+  })
+}
+
+export async function notifyOrderParties(
+  order: WholesaleOrderRecord,
+): Promise<DualEmailDeliveryResult> {
+  const settings = getWholesaleSettingsServer()
+  const adminEmail = getAdminNotificationEmail(settings.notificationEmail)
+  const customerTemplate = buildOrderCustomerEmail(order, settings)
+  const adminTemplate = buildOrderAdminEmail(order, settings)
+
+  return sendDualNotifications({
+    customer: {
+      to: order.customerEmail,
+      replyTo: adminEmail,
+      subject: customerTemplate.subject,
+      html: customerTemplate.html,
+      text: customerTemplate.text,
+      tags: [{ name: 'category', value: 'order_confirmation_customer' }],
+    },
+    admin: {
+      to: adminEmail,
+      replyTo: order.customerEmail,
+      subject: adminTemplate.subject,
+      html: adminTemplate.html,
+      text: adminTemplate.text,
+      tags: [{ name: 'category', value: 'order_confirmation_admin' }],
+    },
+    webhookEvent: {
+      type: 'order_created',
+      data: { notifyEmail: adminEmail, order },
+    },
+  })
+}
+
+export async function notifyOrderStatusCustomer(
+  order: WholesaleOrderRecord,
+): Promise<EmailDeliveryResult> {
+  const settings = getWholesaleSettingsServer()
+  const adminEmail = getAdminNotificationEmail(settings.notificationEmail)
+  const template = buildOrderStatusCustomerEmail(order, settings)
+
+  return sendResendEmail({
+    to: order.customerEmail,
+    replyTo: adminEmail,
+    subject: template.subject,
+    html: template.html,
+    text: template.text,
+    tags: [{ name: 'category', value: 'order_status_update' }],
+  })
+}
+
+export function listContactMessagesServer(): ContactMessageRecord[] {
+  return readStore().contactMessages
+}
+
+export function createContactMessageServer(
+  input: Omit<ContactMessageRecord, 'id' | 'reference' | 'status' | 'createdAt'>,
+): ContactMessageRecord {
+  const store = readStore()
+  const record: ContactMessageRecord = {
+    id: `msg_${crypto.randomBytes(8).toString('hex')}`,
+    reference: `PQ-MSG-${crypto.randomInt(10000, 99999)}`,
+    ...input,
+    status: 'new',
+    createdAt: new Date().toISOString(),
+  }
+  writeStore({
+    ...store,
+    contactMessages: [record, ...store.contactMessages].slice(0, 500),
+  })
+  return record
+}
+
+export function updateContactMessageStatusServer(
+  id: string,
+  status: ContactMessageRecord['status'],
+): ContactMessageRecord | null {
+  const store = readStore()
+  const idx = store.contactMessages.findIndex((m) => m.id === id)
+  const existing = idx !== -1 ? store.contactMessages[idx] : undefined
+  if (!existing) return null
+  const updated: ContactMessageRecord = { ...existing, status }
+  const nextMessages = [...store.contactMessages]
+  nextMessages[idx] = updated
+  writeStore({ ...store, contactMessages: nextMessages })
+  return updated
+}
+
+export async function notifyContactParties(
+  record: ContactMessageRecord,
+): Promise<DualEmailDeliveryResult> {
+  const settings = getWholesaleSettingsServer()
+  const adminEmail = getAdminNotificationEmail(settings.notificationEmail)
+  const customerTemplate = buildContactCustomerEmail(record)
+  const adminTemplate = buildContactAdminEmail(record)
+
+  return sendDualNotifications({
+    customer: {
+      to: record.email,
+      replyTo: adminEmail,
+      subject: customerTemplate.subject,
+      html: customerTemplate.html,
+      text: customerTemplate.text,
+      tags: [{ name: 'category', value: 'contact_customer' }],
+    },
+    admin: {
+      to: adminEmail,
+      replyTo: record.email,
+      subject: adminTemplate.subject,
+      html: adminTemplate.html,
+      text: adminTemplate.text,
+      tags: [{ name: 'category', value: 'contact_admin' }],
+    },
+    webhookEvent: {
+      type: 'contact_message',
+      data: { notifyEmail: adminEmail, contactMessage: record },
+    },
+  })
+}
+
+export function listNewsletterSubscribersServer(): NewsletterSubscriberRecord[] {
+  return readStore().newsletterSubscribers
+}
+
+export function subscribeNewsletterServer(
+  email: string,
+  source = 'homepage',
+): { subscriber: NewsletterSubscriberRecord; alreadySubscribed: boolean; total: number } {
+  const store = readStore()
+  const normalized = email.trim().toLowerCase()
+  const existing = store.newsletterSubscribers.find((s) => s.email.toLowerCase() === normalized)
+  if (existing) {
+    return {
+      subscriber: existing,
+      alreadySubscribed: true,
+      total: store.newsletterSubscribers.length,
     }
   }
-
-  const webhookUrl = process.env.WHOLESALE_WEBHOOK_URL
-  if (webhookUrl) {
-    try {
-      const res = await fetch(webhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'wholesale_inquiry', notifyEmail, inquiry }),
-      })
-      if (res.ok) {
-        return { sent: true, channel: 'webhook' }
-      }
-    } catch {
-      // Ignore network errors
-    }
+  const record: NewsletterSubscriberRecord = {
+    id: `sub_${crypto.randomBytes(8).toString('hex')}`,
+    email: normalized,
+    source: sanitizePlainText(source, 60) || 'homepage',
+    status: 'subscribed',
+    createdAt: new Date().toISOString(),
   }
+  const nextSubscribers = [record, ...store.newsletterSubscribers].slice(0, 2000)
+  writeStore({
+    ...store,
+    newsletterSubscribers: nextSubscribers,
+  })
+  return {
+    subscriber: record,
+    alreadySubscribed: false,
+    total: nextSubscribers.length,
+  }
+}
 
-  return { sent: false, channel: 'stored' }
+export async function notifyNewsletterParties(
+  subscriber: NewsletterSubscriberRecord,
+  totalSubscribers: number,
+): Promise<DualEmailDeliveryResult> {
+  const settings = getWholesaleSettingsServer()
+  const adminEmail = getAdminNotificationEmail(settings.notificationEmail)
+  const customerTemplate = buildNewsletterCustomerEmail(subscriber)
+  const adminTemplate = buildNewsletterAdminEmail(subscriber, totalSubscribers)
+
+  return sendDualNotifications({
+    customer: {
+      to: subscriber.email,
+      replyTo: adminEmail,
+      subject: customerTemplate.subject,
+      html: customerTemplate.html,
+      text: customerTemplate.text,
+      tags: [{ name: 'category', value: 'newsletter_customer' }],
+    },
+    admin: {
+      to: adminEmail,
+      replyTo: subscriber.email,
+      subject: adminTemplate.subject,
+      html: adminTemplate.html,
+      text: adminTemplate.text,
+      tags: [{ name: 'category', value: 'newsletter_admin' }],
+    },
+    webhookEvent: {
+      type: 'newsletter_subscribed',
+      data: { notifyEmail: adminEmail, subscriber, totalSubscribers },
+    },
+  })
 }
 
 // Simple in-memory sliding-window rate limiter per IP for inquiry spam defense

@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useCart } from '@/context/cart-context'
@@ -33,6 +33,13 @@ export default function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [confirmedOrder, setConfirmedOrder] = useState<WholesaleOrderRecord | null>(null)
+  const [customerEmailSent, setCustomerEmailSent] = useState(false)
+
+  useEffect(() => {
+    if (confirmedOrder) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
+    }
+  }, [confirmedOrder])
 
   const shippingDetails = getShippingDetails(country)
   const selectedDelivery = shippingDetails.methods[deliveryMethod]
@@ -68,11 +75,16 @@ export default function CheckoutPage() {
           })),
         }),
       })
-      const data = (await res.json()) as { error?: string; order?: WholesaleOrderRecord }
+      const data = (await res.json()) as {
+        error?: string
+        order?: WholesaleOrderRecord
+        notified?: { customer?: { sent?: boolean } }
+      }
       if (!res.ok || !data.order) {
         setSubmitError(data.error || 'Unable to validate and place order.')
       } else {
         setConfirmedOrder(data.order)
+        setCustomerEmailSent(Boolean(data.notified?.customer?.sent))
         clearCart()
       }
     } catch {
@@ -93,8 +105,11 @@ export default function CheckoutPage() {
         </h1>
         <p className="text-base text-[#5B6470] max-w-md text-center">
           Order reference:{' '}
-          <strong className="text-ink font-mono">{confirmedOrder.reference}</strong>. Confirmation
-          has been prepared for <strong>{confirmedOrder.customerEmail}</strong>.
+          <strong className="text-ink font-mono">{confirmedOrder.reference}</strong>.{' '}
+          {customerEmailSent
+            ? 'A confirmation copy has been sent to '
+            : 'Confirmation has been prepared for '}
+          <strong>{confirmedOrder.customerEmail}</strong>.
         </p>
 
         {/* Server-Verified Savings Summary */}

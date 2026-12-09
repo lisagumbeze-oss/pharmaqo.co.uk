@@ -3,6 +3,8 @@ import { getAdminSession } from '@/lib/admin-auth'
 import {
   createValidatedWholesaleOrderServer,
   listOrdersServer,
+  notifyOrderParties,
+  notifyOrderStatusCustomer,
   updateOrderStatusServer,
   type OrderStatus,
 } from '@/lib/wholesale-server'
@@ -40,7 +42,8 @@ export async function PATCH(req: Request) {
     if (!updated) {
       return NextResponse.json({ error: 'Order not found.' }, { status: 404 })
     }
-    return NextResponse.json({ order: updated })
+    const notified = await notifyOrderStatusCustomer(updated)
+    return NextResponse.json({ order: updated, notified })
   } catch {
     return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 })
   }
@@ -72,14 +75,23 @@ export async function POST(req: Request) {
     if (!body.customerPhone || body.customerPhone.trim().length < 6) {
       return NextResponse.json({ error: 'Valid phone number is required.' }, { status: 400 })
     }
+    if (!body.addressLine1 || body.addressLine1.trim().length < 3) {
+      return NextResponse.json({ error: 'Delivery street address is required.' }, { status: 400 })
+    }
+    if (!body.city || body.city.trim().length < 2) {
+      return NextResponse.json({ error: 'Town or city is required.' }, { status: 400 })
+    }
+    if (!body.postcode || body.postcode.trim().length < 2) {
+      return NextResponse.json({ error: 'Postcode / postal code is required.' }, { status: 400 })
+    }
 
     const result = createValidatedWholesaleOrderServer({
       customerEmail: body.customerEmail,
       customerName: body.customerName,
       customerPhone: body.customerPhone,
-      addressLine1: body.addressLine1 || '',
-      city: body.city || '',
-      postcode: body.postcode || '',
+      addressLine1: body.addressLine1,
+      city: body.city,
+      postcode: body.postcode,
       country: body.country || 'GB',
       deliveryMethod: body.deliveryMethod === 'express' ? 'express' : 'standard',
       paymentMethod: body.paymentMethod === 'crypto' ? 'crypto' : 'bank_transfer',
@@ -90,7 +102,9 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: result.error }, { status: 400 })
     }
 
-    return NextResponse.json({ order: result.order })
+    const notified = await notifyOrderParties(result.order)
+
+    return NextResponse.json({ order: result.order, notified })
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Order validation failed'
     return NextResponse.json({ error: message }, { status: 400 })

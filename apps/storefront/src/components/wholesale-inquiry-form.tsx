@@ -18,6 +18,7 @@ export default function WholesaleInquiryForm({ initialProduct = '' }: { initialP
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [submittedId, setSubmittedId] = useState<string | null>(null)
+  const [customerEmailSent, setCustomerEmailSent] = useState(false)
 
   useEffect(() => {
     if (initialProduct) setProductInterest(initialProduct)
@@ -42,11 +43,16 @@ export default function WholesaleInquiryForm({ initialProduct = '' }: { initialP
           companyWebsite,
         }),
       })
-      const data = (await res.json()) as { error?: string; inquiry?: { id: string } }
+      const data = (await res.json()) as {
+        error?: string
+        inquiry?: { id: string }
+        notified?: { customer?: { sent?: boolean } }
+      }
       if (!res.ok) {
         setError(data.error || 'Failed to submit inquiry.')
       } else {
         setSubmittedId(data.inquiry?.id || 'submitted')
+        setCustomerEmailSent(Boolean(data.notified?.customer?.sent))
         trackWholesaleEvent('wholesale_inquiry_submit', {
           estimatedQuantity: Number.parseInt(estimatedQuantity, 10) || 500,
         })
@@ -104,8 +110,14 @@ export default function WholesaleInquiryForm({ initialProduct = '' }: { initialP
             ✓ Wholesale Inquiry Received
           </span>
           <p className="text-sm text-[#0E1116]">
-            Reference: <strong className="font-mono">{submittedId}</strong>. Our trade team will
-            reply to <strong>{email}</strong> with lead times and pricing.
+            Reference: <strong className="font-mono">{submittedId}</strong>.{' '}
+            {customerEmailSent
+              ? `A confirmation copy has been sent to `
+              : `Our trade team will reply to `}
+            <strong>{email}</strong>
+            {customerEmailSent
+              ? ' and our trade team will reply with lead times and pricing.'
+              : ' with lead times and pricing.'}
           </p>
           <button
             type="button"

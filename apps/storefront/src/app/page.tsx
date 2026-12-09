@@ -37,7 +37,33 @@ export default function HomePage() {
   })
 
   const [newsletterEmail, setNewsletterEmail] = useState('')
+  const [newsletterLoading, setNewsletterLoading] = useState(false)
+  const [newsletterError, setNewsletterError] = useState<string | null>(null)
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false)
+
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!newsletterEmail || newsletterLoading) return
+    setNewsletterError(null)
+    setNewsletterLoading(true)
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: newsletterEmail, source: 'homepage' }),
+      })
+      const data = (await res.json()) as { error?: string; ok?: boolean }
+      if (!res.ok || !data.ok) {
+        setNewsletterError(data.error || 'Could not subscribe. Please check your email.')
+      } else {
+        setNewsletterSubscribed(true)
+      }
+    } catch {
+      setNewsletterError('Network error. Please try again.')
+    } finally {
+      setNewsletterLoading(false)
+    }
+  }
 
   // 4 Featured Pharmaqo Best Sellers
   const bestSellers = products.filter((p) => Boolean(p.image)).slice(0, 4)
@@ -497,30 +523,48 @@ export default function HomePage() {
             </p>
           </div>
           <form
-            onSubmit={(e) => {
-              e.preventDefault()
-              if (newsletterEmail) setNewsletterSubscribed(true)
-            }}
-            className="flex gap-3 flex-1 min-w-[320px] max-w-[480px] flex-wrap"
+            onSubmit={handleNewsletterSubmit}
+            className="flex flex-col gap-2 flex-1 min-w-[320px] max-w-[480px]"
           >
-            <label htmlFor="nl" className="sr-only">
-              Email address
-            </label>
-            <input
-              id="nl"
-              type="email"
-              required
-              value={newsletterEmail}
-              onChange={(e) => setNewsletterEmail(e.target.value)}
-              placeholder="Email address"
-              className="flex-1 min-w-[220px] h-14 border border-[#0E1116] rounded-md px-4 text-base bg-white focus:outline-none focus:border-accent"
-            />
-            <button
-              type="submit"
-              className="h-14 px-7 bg-[#0E1116] text-[#F6F5F1] font-semibold text-base rounded-md hover:bg-black transition-colors"
-            >
-              {newsletterSubscribed ? 'Subscribed!' : 'Subscribe'}
-            </button>
+            <div className="flex gap-3 flex-wrap">
+              <label htmlFor="nl" className="sr-only">
+                Email address
+              </label>
+              <input
+                id="nl"
+                type="email"
+                required
+                value={newsletterEmail}
+                onChange={(e) => {
+                  setNewsletterEmail(e.target.value)
+                  if (newsletterSubscribed) setNewsletterSubscribed(false)
+                  if (newsletterError) setNewsletterError(null)
+                }}
+                placeholder="Email address"
+                className="flex-1 min-w-[220px] h-14 border border-[#0E1116] rounded-md px-4 text-base bg-white focus:outline-none focus:border-accent"
+              />
+              <button
+                type="submit"
+                disabled={newsletterLoading}
+                className="h-14 px-7 bg-[#0E1116] text-[#F6F5F1] font-semibold text-base rounded-md hover:bg-black transition-colors disabled:opacity-50"
+              >
+                {newsletterLoading
+                  ? 'Subscribing...'
+                  : newsletterSubscribed
+                    ? 'Subscribed!'
+                    : 'Subscribe'}
+              </button>
+            </div>
+            {newsletterSubscribed && (
+              <p role="status" className="text-xs font-semibold text-[#0B6B5B]">
+                ✓ Subscribed! Check {newsletterEmail} for your welcome confirmation.
+              </p>
+            )}
+            {newsletterError && (
+              <p role="alert" className="text-xs font-semibold text-error">
+                {newsletterError}
+              </p>
+            )}
           </form>
         </div>
       </section>

@@ -283,6 +283,12 @@ const EUROPEAN_CODES = new Set([
   'UA',
 ])
 
+export function getCountryName(countryCode: string): string {
+  const code = (countryCode || 'GB').trim().toUpperCase()
+  const match = CHECKOUT_COUNTRIES.find((c) => c.code === code)
+  return match ? match.name : code
+}
+
 export function getShippingDetails(countryCode: string): ShippingRegionDetails {
   const code = (countryCode || 'GB').toUpperCase()
 

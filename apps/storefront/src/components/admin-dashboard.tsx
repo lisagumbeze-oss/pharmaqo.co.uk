@@ -7,12 +7,14 @@ import type { WholesaleConfig, WholesaleTierRule } from '@pharmaqo/config'
 import { categories, products } from '@/lib/data'
 import { formatWholesalePrice } from '@/lib/wholesale'
 import type {
+  ContactMessageRecord,
+  NewsletterSubscriberRecord,
   OrderStatus,
   WholesaleInquiryRecord,
   WholesaleOrderRecord,
 } from '@/lib/wholesale-server'
 
-export type AdminTab = 'orders' | 'inquiries' | 'wholesale' | 'catalog'
+export type AdminTab = 'orders' | 'inquiries' | 'messages' | 'wholesale' | 'catalog'
 
 interface AdminDashboardProps {
   initialAuthenticated: boolean
@@ -32,6 +34,12 @@ const INQUIRY_STATUS_LABELS: Record<WholesaleInquiryRecord['status'], string> = 
   new: 'New',
   contacted: 'Contacted',
   quoted: 'Quoted',
+  closed: 'Closed',
+}
+
+const CONTACT_STATUS_LABELS: Record<ContactMessageRecord['status'], string> = {
+  new: 'New',
+  replied: 'Replied',
   closed: 'Closed',
 }
 
@@ -57,6 +65,8 @@ export default function AdminDashboard({
   const [loadingData, setLoadingData] = useState(false)
   const [orders, setOrders] = useState<WholesaleOrderRecord[]>([])
   const [inquiries, setInquiries] = useState<WholesaleInquiryRecord[]>([])
+  const [contactMessages, setContactMessages] = useState<ContactMessageRecord[]>([])
+  const [subscribers, setSubscribers] = useState<NewsletterSubscriberRecord[]>([])
   const [settings, setSettings] = useState<WholesaleConfig | null>(null)
 
   // Filters
@@ -74,9 +84,11 @@ export default function AdminDashboard({
   const loadDashboardData = useCallback(async () => {
     setLoadingData(true)
     try {
-      const [oRes, iRes, sRes] = await Promise.all([
+      const [oRes, iRes, cRes, nRes, sRes] = await Promise.all([
         fetch('/api/orders', { cache: 'no-store' }),
         fetch('/api/wholesale/inquiry', { cache: 'no-store' }),
+        fetch('/api/contact', { cache: 'no-store' }),
+        fetch('/api/newsletter', { cache: 'no-store' }),
         fetch('/api/wholesale/settings', { cache: 'no-store' }),
       ])
 
@@ -92,6 +104,14 @@ export default function AdminDashboard({
       if (iRes.ok) {
         const iData = (await iRes.json()) as { inquiries?: WholesaleInquiryRecord[] }
         setInquiries(iData.inquiries || [])
+      }
+      if (cRes.ok) {
+        const cData = (await cRes.json()) as { messages?: ContactMessageRecord[] }
+        setContactMessages(cData.messages || [])
+      }
+      if (nRes.ok) {
+        const nData = (await nRes.json()) as { subscribers?: NewsletterSubscriberRecord[] }
+        setSubscribers(nData.subscribers || [])
       }
       if (sRes.ok) {
         const sData = (await sRes.json()) as { settings: WholesaleConfig }
@@ -164,6 +184,18 @@ export default function AdminDashboard({
     if (res.ok) {
       const data = (await res.json()) as { inquiry: WholesaleInquiryRecord }
       setInquiries((prev) => prev.map((inq) => (inq.id === id ? data.inquiry : inq)))
+    }
+  }
+
+  const handleContactStatusChange = async (id: string, status: ContactMessageRecord['status']) => {
+    const res = await fetch('/api/contact', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, status }),
+    })
+    if (res.ok) {
+      const data = (await res.json()) as { message: ContactMessageRecord }
+      setContactMessages((prev) => prev.map((m) => (m.id === id ? data.message : m)))
     }
   }
 
@@ -435,6 +467,10 @@ export default function AdminDashboard({
             [
               { id: 'orders', label: `Orders (${orders.length})` },
               { id: 'inquiries', label: `Inquiries (${inquiries.length})` },
+              {
+                id: 'messages',
+                label: `Messages & List (${contactMessages.length + subscribers.length})`,
+              },
               { id: 'wholesale', label: 'Wholesale Settings' },
               { id: 'catalog', label: `Catalog & Lab QA (${products.length})` },
             ] as const
@@ -640,6 +676,102 @@ export default function AdminDashboard({
                 ))}
               </div>
             )}
+          </div>
+        )}
+
+        {/* ── TAB 2B: CONTACT MESSAGES & SUBSCRIBERS ────── */}
+        {activeTab === 'messages' && (
+          <div className="flex flex-col gap-6">
+            <div className="bg-white border border-[#E3E1DA] rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+              <h2 className="font-display font-bold text-xl uppercase text-[#0E1116]">
+                Customer Support Messages ({contactMessages.length})
+              </h2>
+
+              {contactMessages.length === 0 ? (
+                <p className="text-sm text-[#5B6470] py-6 text-center">
+                  No support messages received yet.
+                </p>
+              ) : (
+                <div className="divide-y divide-[#E3E1DA]">
+                  {contactMessages.map((msg) => (
+                    <div key={msg.id} className="py-4 flex flex-col gap-2 text-sm">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                          <span className="font-mono text-xs font-bold text-[#0B6B5B] mr-2">
+                            {msg.reference}
+                          </span>
+                          <span className="font-bold text-[#0E1116]">
+                            {msg.name} · {msg.email}
+                          </span>
+                          {msg.subject && (
+                            <div className="text-xs text-[#5B6470] mt-0.5">
+                              Subject: <strong className="text-[#0E1116]">{msg.subject}</strong>
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <a
+                            href={`mailto:${msg.email}?subject=${encodeURIComponent(`Re: ${msg.subject || 'Pharmaqo Support'} (${msg.reference})`)}`}
+                            className="px-3 py-1.5 rounded border border-[#CFCDC5] text-xs font-semibold hover:border-accent"
+                          >
+                            Reply
+                          </a>
+                          <select
+                            aria-label={`Message status for ${msg.reference}`}
+                            value={msg.status}
+                            onChange={(e) =>
+                              void handleContactStatusChange(
+                                msg.id,
+                                e.target.value as ContactMessageRecord['status'],
+                              )
+                            }
+                            className="h-8 rounded-md border border-[#0E1116] px-2 text-xs font-bold bg-white"
+                          >
+                            {Object.entries(CONTACT_STATUS_LABELS).map(([k, label]) => (
+                              <option key={k} value={k}>
+                                {label}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+                      <p className="text-xs text-[#3D4650] bg-paper/60 rounded-lg p-3 border border-[#E3E1DA] whitespace-pre-wrap">
+                        {msg.message}
+                      </p>
+                      <span className="text-[11px] text-[#5B6470]">
+                        {new Date(msg.createdAt).toLocaleString('en-GB')}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="bg-white border border-[#E3E1DA] rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+              <h2 className="font-display font-bold text-xl uppercase text-[#0E1116]">
+                Newsletter Subscribers ({subscribers.length})
+              </h2>
+              {subscribers.length === 0 ? (
+                <p className="text-sm text-[#5B6470] py-4 text-center">
+                  No newsletter subscribers yet.
+                </p>
+              ) : (
+                <div className="divide-y divide-[#E3E1DA] text-xs">
+                  {subscribers.map((sub) => (
+                    <div
+                      key={sub.id}
+                      className="py-2.5 flex flex-wrap items-center justify-between gap-2"
+                    >
+                      <span className="font-semibold text-[#0E1116]">{sub.email}</span>
+                      <span className="text-[#5B6470]">
+                        {sub.source} · {new Date(sub.createdAt).toLocaleString('en-GB')}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         )}
 
