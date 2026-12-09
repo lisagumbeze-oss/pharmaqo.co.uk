@@ -23,7 +23,7 @@ export async function GET() {
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
-  return NextResponse.json({ messages: listContactMessagesServer() })
+  return NextResponse.json({ messages: await listContactMessagesServer() })
 }
 
 export async function PATCH(req: Request) {
@@ -39,7 +39,7 @@ export async function PATCH(req: Request) {
         { status: 400 },
       )
     }
-    const updated = updateContactMessageStatusServer(body.id, body.status)
+    const updated = await updateContactMessageStatusServer(body.id, body.status)
     if (!updated) {
       return NextResponse.json({ error: 'Contact message not found.' }, { status: 404 })
     }
@@ -84,7 +84,7 @@ export async function POST(req: Request) {
       )
     }
 
-    const record = createContactMessageServer({
+    const record = await createContactMessageServer({
       name,
       email,
       subject,

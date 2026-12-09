@@ -19,7 +19,7 @@ export async function GET() {
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
-  return NextResponse.json({ subscribers: listNewsletterSubscribersServer() })
+  return NextResponse.json({ subscribers: await listNewsletterSubscribersServer() })
 }
 
 export async function POST(req: Request) {
@@ -45,7 +45,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 })
     }
 
-    const { subscriber, alreadySubscribed, total } = subscribeNewsletterServer(email, source)
+    const { subscriber, alreadySubscribed, total } = await subscribeNewsletterServer(email, source)
 
     const notified = alreadySubscribed ? null : await notifyNewsletterParties(subscriber, total)
 

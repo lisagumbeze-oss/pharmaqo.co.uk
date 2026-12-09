@@ -154,7 +154,7 @@ function renderEmailLayout(options: LayoutOptions): string {
                         <td align="right" valign="middle" style="font-size:12px;line-height:1.6;">
                           <a href="mailto:${escapeHtml(brand.support.email)}" style="color:#19C3A6;text-decoration:none;font-weight:600;">${escapeHtml(brand.support.email)}</a>
                           <br />
-                          <span style="color:#C9CDD2;">${escapeHtml(brand.support.phone)}</span>
+                          <a href="https://wa.me/${escapeHtml(brand.support.whatsapp)}" target="_blank" style="color:#C9CDD2;text-decoration:underline;">Chat on WhatsApp →</a>
                         </td>
                       </tr>
                     </table>
@@ -472,7 +472,7 @@ export function buildOrderCustomerEmail(
     `${order.addressLine1}, ${order.city}, ${order.postcode}, ${countryName}`,
     order.customerPhone ? `Phone: ${order.customerPhone}` : '',
     ``,
-    `Need help? Reply to ${brand.support.email} or WhatsApp ${brand.support.phone}.`,
+    `Need help? Reply to ${brand.support.email}${waHref ? ` or WhatsApp: ${waHref}` : '.'}`,
   ]
     .filter(Boolean)
     .join('\n')
@@ -619,7 +619,7 @@ export function buildOrderStatusCustomerEmail(
     `Order Total: ${totalFormatted}`,
     formatOrderLinesText(order, config),
     ``,
-    `Support: ${brand.support.email} | WhatsApp: ${brand.support.phone}`,
+    `Support: ${brand.support.email} | WhatsApp: https://wa.me/${brand.support.whatsapp}`,
   ].join('\n')
 
   return {

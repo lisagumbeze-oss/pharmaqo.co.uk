@@ -35,13 +35,15 @@ export const metadata: Metadata = {
   },
 }
 
+export const dynamic = 'force-dynamic'
+
 export default async function WholesalePage({
   searchParams,
 }: {
   searchParams: Promise<{ product?: string }>
 }) {
   const params = await searchParams
-  const config = getWholesalePricingConfigServer()
+  const config = await getWholesalePricingConfigServer()
   const maxDiscount = config.tiers.reduce((m, t) => Math.max(m, t.discountPercent), 0)
   const sampleProduct = products[0]
 

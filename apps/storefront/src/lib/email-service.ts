@@ -101,25 +101,32 @@ export async function sendResendEmail(payload: EmailSendPayload): Promise<EmailD
     const defaultReplyTo = sanitizeHeaderValue(process.env.RESEND_REPLY_TO || brand.support.email)
     const effectiveReplyTo = replyTo || defaultReplyTo
 
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${resendKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: getResendFromAddress(),
-        to: recipients,
-        ...(effectiveReplyTo ? { reply_to: effectiveReplyTo } : {}),
-        subject: sanitizeHeaderValue(payload.subject),
-        html: payload.html,
-        text: payload.text,
-        ...(payload.tags && payload.tags.length > 0 ? { tags: payload.tags } : {}),
-        ...(payload.attachments && payload.attachments.length > 0
-          ? { attachments: payload.attachments }
-          : {}),
-      }),
-    })
+    const sendOnce = async () =>
+      fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: getResendFromAddress(),
+          to: recipients,
+          ...(effectiveReplyTo ? { reply_to: effectiveReplyTo } : {}),
+          subject: sanitizeHeaderValue(payload.subject),
+          html: payload.html,
+          text: payload.text,
+          ...(payload.tags && payload.tags.length > 0 ? { tags: payload.tags } : {}),
+          ...(payload.attachments && payload.attachments.length > 0
+            ? { attachments: payload.attachments }
+            : {}),
+        }),
+      })
+
+    let res = await sendOnce()
+    if (res.status === 429) {
+      await new Promise((resolve) => setTimeout(resolve, 650))
+      res = await sendOnce()
+    }
 
     const responseText = await res.text()
     let parsed: { id?: string; message?: string } = {}

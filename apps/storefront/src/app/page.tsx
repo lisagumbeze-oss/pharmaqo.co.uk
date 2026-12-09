@@ -39,12 +39,13 @@ export default function HomePage() {
   const [newsletterEmail, setNewsletterEmail] = useState('')
   const [newsletterLoading, setNewsletterLoading] = useState(false)
   const [newsletterError, setNewsletterError] = useState<string | null>(null)
-  const [newsletterSubscribed, setNewsletterSubscribed] = useState(false)
+  const [newsletterStatusMessage, setNewsletterStatusMessage] = useState<string | null>(null)
 
   const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!newsletterEmail || newsletterLoading) return
     setNewsletterError(null)
+    setNewsletterStatusMessage(null)
     setNewsletterLoading(true)
     try {
       const res = await fetch('/api/newsletter', {
@@ -52,11 +53,22 @@ export default function HomePage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: newsletterEmail, source: 'homepage' }),
       })
-      const data = (await res.json()) as { error?: string; ok?: boolean }
+      const data = (await res.json()) as {
+        error?: string
+        ok?: boolean
+        alreadySubscribed?: boolean
+        notified?: { customer?: { sent?: boolean } } | null
+      }
       if (!res.ok || !data.ok) {
         setNewsletterError(data.error || 'Could not subscribe. Please check your email.')
+      } else if (data.alreadySubscribed) {
+        setNewsletterStatusMessage(`✓ ${newsletterEmail} is already subscribed to our updates.`)
+      } else if (data.notified?.customer?.sent) {
+        setNewsletterStatusMessage(
+          `✓ Subscribed! Check ${newsletterEmail} for your welcome confirmation.`,
+        )
       } else {
-        setNewsletterSubscribed(true)
+        setNewsletterStatusMessage(`✓ Subscribed with ${newsletterEmail}.`)
       }
     } catch {
       setNewsletterError('Network error. Please try again.')
@@ -537,7 +549,7 @@ export default function HomePage() {
                 value={newsletterEmail}
                 onChange={(e) => {
                   setNewsletterEmail(e.target.value)
-                  if (newsletterSubscribed) setNewsletterSubscribed(false)
+                  if (newsletterStatusMessage) setNewsletterStatusMessage(null)
                   if (newsletterError) setNewsletterError(null)
                 }}
                 placeholder="Email address"
@@ -550,14 +562,14 @@ export default function HomePage() {
               >
                 {newsletterLoading
                   ? 'Subscribing...'
-                  : newsletterSubscribed
+                  : newsletterStatusMessage
                     ? 'Subscribed!'
                     : 'Subscribe'}
               </button>
             </div>
-            {newsletterSubscribed && (
+            {newsletterStatusMessage && (
               <p role="status" className="text-xs font-semibold text-[#0B6B5B]">
-                ✓ Subscribed! Check {newsletterEmail} for your welcome confirmation.
+                {newsletterStatusMessage}
               </p>
             )}
             {newsletterError && (

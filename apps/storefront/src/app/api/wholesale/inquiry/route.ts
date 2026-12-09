@@ -29,7 +29,7 @@ export async function GET() {
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
-  const inquiries = listWholesaleInquiriesServer()
+  const inquiries = await listWholesaleInquiriesServer()
   return NextResponse.json({ inquiries })
 }
 
@@ -46,7 +46,7 @@ export async function PATCH(req: Request) {
         { status: 400 },
       )
     }
-    const updated = updateInquiryStatusServer(body.id, body.status)
+    const updated = await updateInquiryStatusServer(body.id, body.status)
     if (!updated) {
       return NextResponse.json({ error: 'Inquiry not found.' }, { status: 404 })
     }
@@ -96,7 +96,7 @@ export async function POST(req: Request) {
       )
     }
 
-    const record = createWholesaleInquiryServer({
+    const record = await createWholesaleInquiryServer({
       name,
       email,
       phone,
@@ -105,7 +105,7 @@ export async function POST(req: Request) {
       message,
     })
 
-    const settings = getWholesaleSettingsServer()
+    const settings = await getWholesaleSettingsServer()
     const notifyResult = await notifyOwnerOfInquiry(record, settings.notificationEmail)
 
     return NextResponse.json({

@@ -16,7 +16,9 @@ import {
   getStorefrontWholesaleConfig,
   priceStorefrontCart,
   resolveVariantBasePriceMinor,
+  formatWholesalePrice,
 } from './wholesale'
+import { ensureStoreTables, getPgPool } from './store-db'
 import {
   getAdminNotificationEmail,
   sendDualNotifications,
@@ -106,19 +108,49 @@ export interface NewsletterSubscriberRecord {
   createdAt: string
 }
 
+export type AdminNotificationType = 'order' | 'inquiry' | 'contact' | 'newsletter'
+
+export interface AdminNotificationRecord {
+  id: string
+  type: AdminNotificationType
+  title: string
+  summary: string
+  reference: string
+  targetTab: 'orders' | 'inquiries' | 'messages'
+  read: boolean
+  emailDelivery?: {
+    customerSent: boolean
+    adminSent: boolean
+    customerError?: string
+    adminError?: string
+  }
+  createdAt: string
+}
+
 interface WholesaleStoreData {
   settings: WholesaleConfig
   inquiries: WholesaleInquiryRecord[]
   orders: WholesaleOrderRecord[]
   contactMessages: ContactMessageRecord[]
   newsletterSubscribers: NewsletterSubscriberRecord[]
+  notifications: AdminNotificationRecord[]
 }
 
-// Keep warm serverless / dev store cached in memory and mirrored to writable tmp/data path
-let memoryStore: WholesaleStoreData | null = null
+function getDefaultStoreData(): WholesaleStoreData {
+  return {
+    settings: { ...defaultWholesaleConfig },
+    inquiries: [],
+    orders: [],
+    contactMessages: [],
+    newsletterSubscribers: [],
+    notifications: [],
+  }
+}
 
 function getStoreFilePath(): string {
-  const cwdCandidate = path.join(process.cwd(), '.data', 'wholesale-store.json')
+  const storefrontSubdir = path.join(process.cwd(), 'apps', 'storefront')
+  const baseDir = fs.existsSync(storefrontSubdir) ? storefrontSubdir : process.cwd()
+  const cwdCandidate = path.join(baseDir, '.data', 'wholesale-store.json')
   try {
     const dir = path.dirname(cwdCandidate)
     if (!fs.existsSync(dir)) {
@@ -130,13 +162,12 @@ function getStoreFilePath(): string {
   }
 }
 
-function readStore(): WholesaleStoreData {
-  if (memoryStore) return memoryStore
+function readFileStore(): WholesaleStoreData {
   try {
     const filePath = getStoreFilePath()
     if (fs.existsSync(filePath)) {
       const parsed = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as Partial<WholesaleStoreData>
-      memoryStore = {
+      return {
         settings: {
           ...defaultWholesaleConfig,
           ...(parsed.settings || {}),
@@ -151,43 +182,71 @@ function readStore(): WholesaleStoreData {
         newsletterSubscribers: Array.isArray(parsed.newsletterSubscribers)
           ? parsed.newsletterSubscribers
           : [],
+        notifications: Array.isArray(parsed.notifications) ? parsed.notifications : [],
       }
-      return memoryStore
     }
   } catch {
-    // Fallback to in-memory default
+    // Fallback to empty store
   }
-  memoryStore = {
-    settings: { ...defaultWholesaleConfig },
-    inquiries: [],
-    orders: [],
-    contactMessages: [],
-    newsletterSubscribers: [],
-  }
-  return memoryStore
+  return getDefaultStoreData()
 }
 
-function writeStore(next: WholesaleStoreData): void {
-  memoryStore = next
+function writeFileStore(next: WholesaleStoreData): void {
   try {
     const filePath = getStoreFilePath()
     fs.writeFileSync(filePath, JSON.stringify(next, null, 2), 'utf-8')
   } catch {
-    // Ignore read-only filesystem errors (memory cache remains active)
+    // Ignore read-only filesystem errors
   }
 }
 
-export function getWholesaleSettingsServer(): WholesaleConfig {
-  return readStore().settings
+async function withPg<T>(
+  fn: (pool: NonNullable<ReturnType<typeof getPgPool>>) => Promise<T>,
+  fallback: () => T | Promise<T>,
+): Promise<T> {
+  const pool = getPgPool()
+  if (!pool) return fallback()
+  try {
+    await ensureStoreTables(pool)
+    return await fn(pool)
+  } catch (err) {
+    console.error('[wholesale-server] Postgres error, falling back to file store:', err)
+    return fallback()
+  }
 }
 
-export function getWholesalePricingConfigServer(): WholesalePricingConfig {
-  const settings = getWholesaleSettingsServer()
+function normalizeSettings(raw?: Partial<WholesaleConfig> | null): WholesaleConfig {
+  return {
+    ...defaultWholesaleConfig,
+    ...(raw || {}),
+    tiers: raw?.tiers && raw.tiers.length > 0 ? raw.tiers : defaultWholesaleConfig.tiers,
+    categoryRules: raw?.categoryRules ?? defaultWholesaleConfig.categoryRules,
+    productOverrides: raw?.productOverrides ?? defaultWholesaleConfig.productOverrides,
+  }
+}
+
+export async function getWholesaleSettingsServer(): Promise<WholesaleConfig> {
+  return withPg(
+    async (pool) => {
+      const res = await pool.query<{ payload: WholesaleConfig }>(
+        `SELECT payload FROM storefront_settings WHERE id = 'default' LIMIT 1`,
+      )
+      return normalizeSettings(res.rows[0]?.payload)
+    },
+    () => readFileStore().settings,
+  )
+}
+
+export async function getWholesalePricingConfigServer(): Promise<WholesalePricingConfig> {
+  const settings = await getWholesaleSettingsServer()
   return getStorefrontWholesaleConfig(settings)
 }
 
-export function updateWholesaleSettingsServer(patch: Partial<WholesaleConfig>): WholesaleConfig {
-  const current = readStore()
+export async function updateWholesaleSettingsServer(
+  patch: Partial<WholesaleConfig>,
+): Promise<WholesaleConfig> {
+  const currentSettings = await getWholesaleSettingsServer()
+
   const sanitizedTiers: WholesaleTierRule[] = Array.isArray(patch.tiers)
     ? patch.tiers
         .filter((t) => t && Number.isFinite(t.minQty) && t.minQty >= 1)
@@ -205,88 +264,263 @@ export function updateWholesaleSettingsServer(patch: Partial<WholesaleConfig>): 
             : {}),
         }))
         .sort((a, b) => a.minQty - b.minQty)
-    : current.settings.tiers
+    : currentSettings.tiers
 
   const categoryRules: Record<string, WholesaleCategoryRule> =
     patch.categoryRules && typeof patch.categoryRules === 'object'
       ? patch.categoryRules
-      : current.settings.categoryRules
+      : currentSettings.categoryRules
 
   const productOverrides: Record<string, WholesaleProductOverride> =
     patch.productOverrides && typeof patch.productOverrides === 'object'
       ? patch.productOverrides
-      : current.settings.productOverrides
+      : currentSettings.productOverrides
 
   const nextSettings: WholesaleConfig = {
-    ...current.settings,
-    enabled: typeof patch.enabled === 'boolean' ? patch.enabled : current.settings.enabled,
+    ...currentSettings,
+    enabled: typeof patch.enabled === 'boolean' ? patch.enabled : currentSettings.enabled,
     moq:
       typeof patch.moq === 'number' && Number.isFinite(patch.moq) && patch.moq >= 1
         ? Math.floor(patch.moq)
-        : current.settings.moq,
+        : currentSettings.moq,
     stackWithSale:
       typeof patch.stackWithSale === 'boolean'
         ? patch.stackWithSale
-        : current.settings.stackWithSale,
+        : currentSettings.stackWithSale,
     stackWithCoupon:
       typeof patch.stackWithCoupon === 'boolean'
         ? patch.stackWithCoupon
-        : current.settings.stackWithCoupon,
+        : currentSettings.stackWithCoupon,
     countAcrossVariants:
       typeof patch.countAcrossVariants === 'boolean'
         ? patch.countAcrossVariants
-        : current.settings.countAcrossVariants,
-    tiers: sanitizedTiers.length > 0 ? sanitizedTiers : current.settings.tiers,
+        : currentSettings.countAcrossVariants,
+    tiers: sanitizedTiers.length > 0 ? sanitizedTiers : currentSettings.tiers,
     categoryRules,
     productOverrides,
     notificationEmail:
       typeof patch.notificationEmail === 'string' && patch.notificationEmail.trim()
         ? patch.notificationEmail.trim().slice(0, 160)
-        : current.settings.notificationEmail,
+        : currentSettings.notificationEmail,
     whatsappNumber:
       typeof patch.whatsappNumber === 'string'
         ? patch.whatsappNumber.replace(/[^\d]/g, '').slice(0, 20)
-        : current.settings.whatsappNumber,
+        : currentSettings.whatsappNumber,
   }
 
-  writeStore({
-    ...current,
-    settings: nextSettings,
-  })
-  return nextSettings
+  return withPg(
+    async (pool) => {
+      await pool.query(
+        `INSERT INTO storefront_settings (id, payload, updated_at)
+         VALUES ('default', $1::jsonb, NOW())
+         ON CONFLICT (id) DO UPDATE SET payload = EXCLUDED.payload, updated_at = NOW()`,
+        [JSON.stringify(nextSettings)],
+      )
+      return nextSettings
+    },
+    () => {
+      const store = readFileStore()
+      writeFileStore({ ...store, settings: nextSettings })
+      return nextSettings
+    },
+  )
 }
 
-export function listWholesaleInquiriesServer(): WholesaleInquiryRecord[] {
-  return readStore().inquiries
+export async function listWholesaleInquiriesServer(): Promise<WholesaleInquiryRecord[]> {
+  return withPg(
+    async (pool) => {
+      const res = await pool.query<{ payload: WholesaleInquiryRecord }>(
+        `SELECT payload FROM storefront_inquiries ORDER BY created_at DESC LIMIT 500`,
+      )
+      return res.rows.map((r) => r.payload)
+    },
+    () => readFileStore().inquiries,
+  )
 }
 
-export function createWholesaleInquiryServer(
+export async function createWholesaleInquiryServer(
   input: Omit<WholesaleInquiryRecord, 'id' | 'status' | 'createdAt'>,
-): WholesaleInquiryRecord {
-  const store = readStore()
+): Promise<WholesaleInquiryRecord> {
   const record: WholesaleInquiryRecord = {
     id: `inq_${crypto.randomBytes(8).toString('hex')}`,
     ...input,
     status: 'new',
     createdAt: new Date().toISOString(),
   }
-  writeStore({
-    ...store,
-    inquiries: [record, ...store.inquiries].slice(0, 500),
-  })
-  return record
+
+  return withPg(
+    async (pool) => {
+      await pool.query(
+        `INSERT INTO storefront_inquiries (id, status, created_at, payload)
+         VALUES ($1, $2, $3::timestamptz, $4::jsonb)`,
+        [record.id, record.status, record.createdAt, JSON.stringify(record)],
+      )
+      return record
+    },
+    () => {
+      const store = readFileStore()
+      writeFileStore({
+        ...store,
+        inquiries: [record, ...store.inquiries].slice(0, 500),
+      })
+      return record
+    },
+  )
+}
+
+export async function updateInquiryStatusServer(
+  id: string,
+  status: WholesaleInquiryRecord['status'],
+): Promise<WholesaleInquiryRecord | null> {
+  return withPg(
+    async (pool) => {
+      const existing = await pool.query<{ payload: WholesaleInquiryRecord }>(
+        `SELECT payload FROM storefront_inquiries WHERE id = $1 LIMIT 1`,
+        [id],
+      )
+      const current = existing.rows[0]?.payload
+      if (!current) return null
+      const updated: WholesaleInquiryRecord = { ...current, status }
+      await pool.query(
+        `UPDATE storefront_inquiries SET status = $2, payload = $3::jsonb WHERE id = $1`,
+        [id, status, JSON.stringify(updated)],
+      )
+      return updated
+    },
+    () => {
+      const store = readFileStore()
+      const idx = store.inquiries.findIndex((inq) => inq.id === id)
+      const existing = idx >= 0 ? store.inquiries[idx] : undefined
+      if (!existing) return null
+      const updated: WholesaleInquiryRecord = { ...existing, status }
+      const nextInquiries = [...store.inquiries]
+      nextInquiries[idx] = updated
+      writeFileStore({ ...store, inquiries: nextInquiries })
+      return updated
+    },
+  )
+}
+
+export async function listAdminNotificationsServer(): Promise<AdminNotificationRecord[]> {
+  return withPg(
+    async (pool) => {
+      const res = await pool.query<{ payload: AdminNotificationRecord }>(
+        `SELECT payload FROM storefront_admin_notifications ORDER BY created_at DESC LIMIT 200`,
+      )
+      return res.rows.map((r) => r.payload)
+    },
+    () => readFileStore().notifications,
+  )
+}
+
+export async function createAdminNotificationServer(
+  input: Omit<AdminNotificationRecord, 'id' | 'read' | 'createdAt'>,
+): Promise<AdminNotificationRecord> {
+  const record: AdminNotificationRecord = {
+    id: `ntf_${crypto.randomBytes(8).toString('hex')}`,
+    ...input,
+    read: false,
+    createdAt: new Date().toISOString(),
+  }
+
+  return withPg(
+    async (pool) => {
+      await pool.query(
+        `INSERT INTO storefront_admin_notifications (id, type, read, created_at, payload)
+         VALUES ($1, $2, FALSE, $3::timestamptz, $4::jsonb)`,
+        [record.id, record.type, record.createdAt, JSON.stringify(record)],
+      )
+      return record
+    },
+    () => {
+      const store = readFileStore()
+      writeFileStore({
+        ...store,
+        notifications: [record, ...store.notifications].slice(0, 200),
+      })
+      return record
+    },
+  )
+}
+
+export async function markAdminNotificationReadServer(
+  id: string,
+): Promise<AdminNotificationRecord | null> {
+  return withPg(
+    async (pool) => {
+      const existing = await pool.query<{ payload: AdminNotificationRecord }>(
+        `SELECT payload FROM storefront_admin_notifications WHERE id = $1 LIMIT 1`,
+        [id],
+      )
+      const current = existing.rows[0]?.payload
+      if (!current) return null
+      const updated: AdminNotificationRecord = { ...current, read: true }
+      await pool.query(
+        `UPDATE storefront_admin_notifications SET read = TRUE, payload = $2::jsonb WHERE id = $1`,
+        [id, JSON.stringify(updated)],
+      )
+      return updated
+    },
+    () => {
+      const store = readFileStore()
+      const idx = store.notifications.findIndex((n) => n.id === id)
+      const existing = idx >= 0 ? store.notifications[idx] : undefined
+      if (!existing) return null
+      const updated: AdminNotificationRecord = { ...existing, read: true }
+      const next = [...store.notifications]
+      next[idx] = updated
+      writeFileStore({ ...store, notifications: next })
+      return updated
+    },
+  )
+}
+
+export async function markAllAdminNotificationsReadServer(): Promise<number> {
+  return withPg(
+    async (pool) => {
+      const res = await pool.query(
+        `UPDATE storefront_admin_notifications
+         SET read = TRUE,
+             payload = jsonb_set(payload, '{read}', 'true'::jsonb)
+         WHERE read = FALSE`,
+      )
+      return res.rowCount ?? 0
+    },
+    () => {
+      const store = readFileStore()
+      let count = 0
+      const next = store.notifications.map((n) => {
+        if (!n.read) {
+          count += 1
+          return { ...n, read: true }
+        }
+        return n
+      })
+      writeFileStore({ ...store, notifications: next })
+      return count
+    },
+  )
+}
+
+function summarizeEmailDelivery(result: DualEmailDeliveryResult) {
+  return {
+    customerSent: result.customer.sent,
+    adminSent: result.admin.sent,
+    ...(result.customer.error ? { customerError: result.customer.error } : {}),
+    ...(result.admin.error ? { adminError: result.admin.error } : {}),
+  }
 }
 
 export async function notifyOwnerOfInquiry(
   inquiry: WholesaleInquiryRecord,
   notifyEmail: string,
 ): Promise<DualEmailDeliveryResult> {
-  const settings = getWholesaleSettingsServer()
+  const settings = await getWholesaleSettingsServer()
   const adminEmail = getAdminNotificationEmail(notifyEmail || settings.notificationEmail)
   const customerTemplate = buildWholesaleInquiryCustomerEmail(inquiry, settings)
   const adminTemplate = buildWholesaleInquiryAdminEmail(inquiry)
 
-  return sendDualNotifications({
+  const delivery = await sendDualNotifications({
     customer: {
       to: inquiry.email,
       replyTo: adminEmail,
@@ -308,17 +542,28 @@ export async function notifyOwnerOfInquiry(
       data: { notifyEmail: adminEmail, inquiry },
     },
   })
+
+  await createAdminNotificationServer({
+    type: 'inquiry',
+    title: `New Wholesale Inquiry · ${inquiry.estimatedQuantity} units`,
+    summary: `${inquiry.name} (${inquiry.email})${inquiry.productInterest ? ` · ${inquiry.productInterest}` : ''}`,
+    reference: inquiry.id,
+    targetTab: 'inquiries',
+    emailDelivery: summarizeEmailDelivery(delivery),
+  })
+
+  return delivery
 }
 
 export async function notifyOrderParties(
   order: WholesaleOrderRecord,
 ): Promise<DualEmailDeliveryResult> {
-  const settings = getWholesaleSettingsServer()
+  const settings = await getWholesaleSettingsServer()
   const adminEmail = getAdminNotificationEmail(settings.notificationEmail)
   const customerTemplate = buildOrderCustomerEmail(order, settings)
   const adminTemplate = buildOrderAdminEmail(order, settings)
 
-  return sendDualNotifications({
+  const delivery = await sendDualNotifications({
     customer: {
       to: order.customerEmail,
       replyTo: adminEmail,
@@ -340,12 +585,27 @@ export async function notifyOrderParties(
       data: { notifyEmail: adminEmail, order },
     },
   })
+
+  const pricingConfig = getStorefrontWholesaleConfig(settings)
+  const totalFormatted = formatWholesalePrice(order.totalMinor, pricingConfig)
+  const paymentLabel = order.paymentMethod === 'crypto' ? 'Crypto (-5%)' : 'Bank Transfer'
+
+  await createAdminNotificationServer({
+    type: 'order',
+    title: `New Order ${order.reference} · ${totalFormatted}`,
+    summary: `${order.customerName} (${order.customerEmail}) · ${paymentLabel}`,
+    reference: order.reference,
+    targetTab: 'orders',
+    emailDelivery: summarizeEmailDelivery(delivery),
+  })
+
+  return delivery
 }
 
 export async function notifyOrderStatusCustomer(
   order: WholesaleOrderRecord,
 ): Promise<EmailDeliveryResult> {
-  const settings = getWholesaleSettingsServer()
+  const settings = await getWholesaleSettingsServer()
   const adminEmail = getAdminNotificationEmail(settings.notificationEmail)
   const template = buildOrderStatusCustomerEmail(order, settings)
 
@@ -359,14 +619,21 @@ export async function notifyOrderStatusCustomer(
   })
 }
 
-export function listContactMessagesServer(): ContactMessageRecord[] {
-  return readStore().contactMessages
+export async function listContactMessagesServer(): Promise<ContactMessageRecord[]> {
+  return withPg(
+    async (pool) => {
+      const res = await pool.query<{ payload: ContactMessageRecord }>(
+        `SELECT payload FROM storefront_contact_messages ORDER BY created_at DESC LIMIT 500`,
+      )
+      return res.rows.map((r) => r.payload)
+    },
+    () => readFileStore().contactMessages,
+  )
 }
 
-export function createContactMessageServer(
+export async function createContactMessageServer(
   input: Omit<ContactMessageRecord, 'id' | 'reference' | 'status' | 'createdAt'>,
-): ContactMessageRecord {
-  const store = readStore()
+): Promise<ContactMessageRecord> {
   const record: ContactMessageRecord = {
     id: `msg_${crypto.randomBytes(8).toString('hex')}`,
     reference: `PQ-MSG-${crypto.randomInt(10000, 99999)}`,
@@ -374,37 +641,69 @@ export function createContactMessageServer(
     status: 'new',
     createdAt: new Date().toISOString(),
   }
-  writeStore({
-    ...store,
-    contactMessages: [record, ...store.contactMessages].slice(0, 500),
-  })
-  return record
+
+  return withPg(
+    async (pool) => {
+      await pool.query(
+        `INSERT INTO storefront_contact_messages (id, reference, status, created_at, payload)
+         VALUES ($1, $2, $3, $4::timestamptz, $5::jsonb)`,
+        [record.id, record.reference, record.status, record.createdAt, JSON.stringify(record)],
+      )
+      return record
+    },
+    () => {
+      const store = readFileStore()
+      writeFileStore({
+        ...store,
+        contactMessages: [record, ...store.contactMessages].slice(0, 500),
+      })
+      return record
+    },
+  )
 }
 
-export function updateContactMessageStatusServer(
+export async function updateContactMessageStatusServer(
   id: string,
   status: ContactMessageRecord['status'],
-): ContactMessageRecord | null {
-  const store = readStore()
-  const idx = store.contactMessages.findIndex((m) => m.id === id)
-  const existing = idx !== -1 ? store.contactMessages[idx] : undefined
-  if (!existing) return null
-  const updated: ContactMessageRecord = { ...existing, status }
-  const nextMessages = [...store.contactMessages]
-  nextMessages[idx] = updated
-  writeStore({ ...store, contactMessages: nextMessages })
-  return updated
+): Promise<ContactMessageRecord | null> {
+  return withPg(
+    async (pool) => {
+      const existing = await pool.query<{ payload: ContactMessageRecord }>(
+        `SELECT payload FROM storefront_contact_messages WHERE id = $1 LIMIT 1`,
+        [id],
+      )
+      const current = existing.rows[0]?.payload
+      if (!current) return null
+      const updated: ContactMessageRecord = { ...current, status }
+      await pool.query(
+        `UPDATE storefront_contact_messages SET status = $2, payload = $3::jsonb WHERE id = $1`,
+        [id, status, JSON.stringify(updated)],
+      )
+      return updated
+    },
+    () => {
+      const store = readFileStore()
+      const idx = store.contactMessages.findIndex((m) => m.id === id)
+      const existing = idx !== -1 ? store.contactMessages[idx] : undefined
+      if (!existing) return null
+      const updated: ContactMessageRecord = { ...existing, status }
+      const nextMessages = [...store.contactMessages]
+      nextMessages[idx] = updated
+      writeFileStore({ ...store, contactMessages: nextMessages })
+      return updated
+    },
+  )
 }
 
 export async function notifyContactParties(
   record: ContactMessageRecord,
 ): Promise<DualEmailDeliveryResult> {
-  const settings = getWholesaleSettingsServer()
+  const settings = await getWholesaleSettingsServer()
   const adminEmail = getAdminNotificationEmail(settings.notificationEmail)
   const customerTemplate = buildContactCustomerEmail(record)
   const adminTemplate = buildContactAdminEmail(record)
 
-  return sendDualNotifications({
+  const delivery = await sendDualNotifications({
     customer: {
       to: record.email,
       replyTo: adminEmail,
@@ -426,55 +725,118 @@ export async function notifyContactParties(
       data: { notifyEmail: adminEmail, contactMessage: record },
     },
   })
+
+  await createAdminNotificationServer({
+    type: 'contact',
+    title: `New Support Message ${record.reference}`,
+    summary: `${record.name} (${record.email})${record.subject ? ` · ${record.subject}` : ''}`,
+    reference: record.reference,
+    targetTab: 'messages',
+    emailDelivery: summarizeEmailDelivery(delivery),
+  })
+
+  return delivery
 }
 
-export function listNewsletterSubscribersServer(): NewsletterSubscriberRecord[] {
-  return readStore().newsletterSubscribers
+export async function listNewsletterSubscribersServer(): Promise<NewsletterSubscriberRecord[]> {
+  return withPg(
+    async (pool) => {
+      const res = await pool.query<{ payload: NewsletterSubscriberRecord }>(
+        `SELECT payload FROM storefront_newsletter_subscribers ORDER BY created_at DESC LIMIT 2000`,
+      )
+      return res.rows.map((r) => r.payload)
+    },
+    () => readFileStore().newsletterSubscribers,
+  )
 }
 
-export function subscribeNewsletterServer(
+export async function subscribeNewsletterServer(
   email: string,
   source = 'homepage',
-): { subscriber: NewsletterSubscriberRecord; alreadySubscribed: boolean; total: number } {
-  const store = readStore()
+): Promise<{ subscriber: NewsletterSubscriberRecord; alreadySubscribed: boolean; total: number }> {
   const normalized = email.trim().toLowerCase()
-  const existing = store.newsletterSubscribers.find((s) => s.email.toLowerCase() === normalized)
-  if (existing) {
-    return {
-      subscriber: existing,
-      alreadySubscribed: true,
-      total: store.newsletterSubscribers.length,
-    }
-  }
-  const record: NewsletterSubscriberRecord = {
-    id: `sub_${crypto.randomBytes(8).toString('hex')}`,
-    email: normalized,
-    source: sanitizePlainText(source, 60) || 'homepage',
-    status: 'subscribed',
-    createdAt: new Date().toISOString(),
-  }
-  const nextSubscribers = [record, ...store.newsletterSubscribers].slice(0, 2000)
-  writeStore({
-    ...store,
-    newsletterSubscribers: nextSubscribers,
-  })
-  return {
-    subscriber: record,
-    alreadySubscribed: false,
-    total: nextSubscribers.length,
-  }
+  const cleanSource = sanitizePlainText(source, 60) || 'homepage'
+
+  return withPg(
+    async (pool) => {
+      const existing = await pool.query<{ payload: NewsletterSubscriberRecord }>(
+        `SELECT payload FROM storefront_newsletter_subscribers WHERE email = $1 LIMIT 1`,
+        [normalized],
+      )
+      if (existing.rows[0]?.payload) {
+        const countRes = await pool.query<{ count: string }>(
+          `SELECT COUNT(*)::text AS count FROM storefront_newsletter_subscribers`,
+        )
+        return {
+          subscriber: existing.rows[0].payload,
+          alreadySubscribed: true,
+          total: Number.parseInt(countRes.rows[0]?.count || '1', 10) || 1,
+        }
+      }
+
+      const record: NewsletterSubscriberRecord = {
+        id: `sub_${crypto.randomBytes(8).toString('hex')}`,
+        email: normalized,
+        source: cleanSource,
+        status: 'subscribed',
+        createdAt: new Date().toISOString(),
+      }
+      await pool.query(
+        `INSERT INTO storefront_newsletter_subscribers (id, email, created_at, payload)
+         VALUES ($1, $2, $3::timestamptz, $4::jsonb)
+         ON CONFLICT (email) DO NOTHING`,
+        [record.id, record.email, record.createdAt, JSON.stringify(record)],
+      )
+      const countRes = await pool.query<{ count: string }>(
+        `SELECT COUNT(*)::text AS count FROM storefront_newsletter_subscribers`,
+      )
+      return {
+        subscriber: record,
+        alreadySubscribed: false,
+        total: Number.parseInt(countRes.rows[0]?.count || '1', 10) || 1,
+      }
+    },
+    () => {
+      const store = readFileStore()
+      const existing = store.newsletterSubscribers.find((s) => s.email.toLowerCase() === normalized)
+      if (existing) {
+        return {
+          subscriber: existing,
+          alreadySubscribed: true,
+          total: store.newsletterSubscribers.length,
+        }
+      }
+      const record: NewsletterSubscriberRecord = {
+        id: `sub_${crypto.randomBytes(8).toString('hex')}`,
+        email: normalized,
+        source: cleanSource,
+        status: 'subscribed',
+        createdAt: new Date().toISOString(),
+      }
+      const nextSubscribers = [record, ...store.newsletterSubscribers].slice(0, 2000)
+      writeFileStore({
+        ...store,
+        newsletterSubscribers: nextSubscribers,
+      })
+      return {
+        subscriber: record,
+        alreadySubscribed: false,
+        total: nextSubscribers.length,
+      }
+    },
+  )
 }
 
 export async function notifyNewsletterParties(
   subscriber: NewsletterSubscriberRecord,
   totalSubscribers: number,
 ): Promise<DualEmailDeliveryResult> {
-  const settings = getWholesaleSettingsServer()
+  const settings = await getWholesaleSettingsServer()
   const adminEmail = getAdminNotificationEmail(settings.notificationEmail)
   const customerTemplate = buildNewsletterCustomerEmail(subscriber)
   const adminTemplate = buildNewsletterAdminEmail(subscriber, totalSubscribers)
 
-  return sendDualNotifications({
+  const delivery = await sendDualNotifications({
     customer: {
       to: subscriber.email,
       replyTo: adminEmail,
@@ -496,6 +858,17 @@ export async function notifyNewsletterParties(
       data: { notifyEmail: adminEmail, subscriber, totalSubscribers },
     },
   })
+
+  await createAdminNotificationServer({
+    type: 'newsletter',
+    title: 'New Newsletter Subscriber',
+    summary: `${subscriber.email} (${subscriber.source})`,
+    reference: subscriber.email,
+    targetTab: 'messages',
+    emailDelivery: summarizeEmailDelivery(delivery),
+  })
+
+  return delivery
 }
 
 // Simple in-memory sliding-window rate limiter per IP for inquiry spam defense
@@ -531,7 +904,7 @@ export interface CreateServerOrderInput {
   items: { productId: string; variant?: string; quantity: number }[]
 }
 
-export function createValidatedWholesaleOrderServer(input: CreateServerOrderInput):
+export async function createValidatedWholesaleOrderServer(input: CreateServerOrderInput): Promise<
   | {
       ok: true
       order: WholesaleOrderRecord
@@ -539,12 +912,13 @@ export function createValidatedWholesaleOrderServer(input: CreateServerOrderInpu
   | {
       ok: false
       error: string
-    } {
+    }
+> {
   if (!Array.isArray(input.items) || input.items.length === 0) {
     return { ok: false, error: 'Basket is empty.' }
   }
 
-  const pricingConfig = getWholesalePricingConfigServer()
+  const pricingConfig = await getWholesalePricingConfigServer()
 
   const normalizedLines = input.items.map((item) => {
     const prod = getProductByHandle(item.productId) || products.find((p) => p.id === item.productId)
@@ -616,45 +990,67 @@ export function createValidatedWholesaleOrderServer(input: CreateServerOrderInpu
     createdAt: new Date().toISOString(),
   }
 
-  const store = readStore()
-  writeStore({
-    ...store,
-    orders: [order, ...store.orders].slice(0, 500),
-  })
+  await withPg(
+    async (pool) => {
+      await pool.query(
+        `INSERT INTO storefront_orders (id, reference, status, created_at, payload)
+         VALUES ($1, $2, $3, $4::timestamptz, $5::jsonb)`,
+        [order.id, order.reference, order.status, order.createdAt, JSON.stringify(order)],
+      )
+    },
+    () => {
+      const store = readFileStore()
+      writeFileStore({
+        ...store,
+        orders: [order, ...store.orders].slice(0, 500),
+      })
+    },
+  )
 
   return { ok: true, order }
 }
 
-export function listOrdersServer(): WholesaleOrderRecord[] {
-  return readStore().orders
+export async function listOrdersServer(): Promise<WholesaleOrderRecord[]> {
+  return withPg(
+    async (pool) => {
+      const res = await pool.query<{ payload: WholesaleOrderRecord }>(
+        `SELECT payload FROM storefront_orders ORDER BY created_at DESC LIMIT 500`,
+      )
+      return res.rows.map((r) => r.payload)
+    },
+    () => readFileStore().orders,
+  )
 }
 
-export function updateOrderStatusServer(
+export async function updateOrderStatusServer(
   id: string,
   status: OrderStatus,
-): WholesaleOrderRecord | null {
-  const store = readStore()
-  const idx = store.orders.findIndex((o) => o.id === id)
-  const existing = idx >= 0 ? store.orders[idx] : undefined
-  if (!existing) return null
-  const updated: WholesaleOrderRecord = { ...existing, status }
-  const nextOrders = [...store.orders]
-  nextOrders[idx] = updated
-  writeStore({ ...store, orders: nextOrders })
-  return updated
-}
-
-export function updateInquiryStatusServer(
-  id: string,
-  status: WholesaleInquiryRecord['status'],
-): WholesaleInquiryRecord | null {
-  const store = readStore()
-  const idx = store.inquiries.findIndex((inq) => inq.id === id)
-  const existing = idx >= 0 ? store.inquiries[idx] : undefined
-  if (!existing) return null
-  const updated: WholesaleInquiryRecord = { ...existing, status }
-  const nextInquiries = [...store.inquiries]
-  nextInquiries[idx] = updated
-  writeStore({ ...store, inquiries: nextInquiries })
-  return updated
+): Promise<WholesaleOrderRecord | null> {
+  return withPg(
+    async (pool) => {
+      const existing = await pool.query<{ payload: WholesaleOrderRecord }>(
+        `SELECT payload FROM storefront_orders WHERE id = $1 LIMIT 1`,
+        [id],
+      )
+      const current = existing.rows[0]?.payload
+      if (!current) return null
+      const updated: WholesaleOrderRecord = { ...current, status }
+      await pool.query(
+        `UPDATE storefront_orders SET status = $2, payload = $3::jsonb WHERE id = $1`,
+        [id, status, JSON.stringify(updated)],
+      )
+      return updated
+    },
+    () => {
+      const store = readFileStore()
+      const idx = store.orders.findIndex((o) => o.id === id)
+      const existing = idx >= 0 ? store.orders[idx] : undefined
+      if (!existing) return null
+      const updated: WholesaleOrderRecord = { ...existing, status }
+      const nextOrders = [...store.orders]
+      nextOrders[idx] = updated
+      writeFileStore({ ...store, orders: nextOrders })
+      return updated
+    },
+  )
 }

@@ -4,7 +4,7 @@ import { getWholesaleSettingsServer, updateWholesaleSettingsServer } from '@/lib
 
 export async function GET() {
   try {
-    const settings = getWholesaleSettingsServer()
+    const settings = await getWholesaleSettingsServer()
     return NextResponse.json({ settings })
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Failed to load wholesale settings'
@@ -19,7 +19,7 @@ export async function PUT(req: Request) {
   }
   try {
     const body = (await req.json()) as Record<string, unknown>
-    const updated = updateWholesaleSettingsServer(body)
+    const updated = await updateWholesaleSettingsServer(body)
     return NextResponse.json({ settings: updated })
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Failed to update wholesale settings'

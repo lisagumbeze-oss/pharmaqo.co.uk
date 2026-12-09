@@ -7,6 +7,7 @@ import type { WholesaleConfig, WholesaleTierRule } from '@pharmaqo/config'
 import { categories, products } from '@/lib/data'
 import { formatWholesalePrice } from '@/lib/wholesale'
 import type {
+  AdminNotificationRecord,
   ContactMessageRecord,
   NewsletterSubscriberRecord,
   OrderStatus,
@@ -63,10 +64,14 @@ export default function AdminDashboard({
   // Dashboard state
   const [activeTab, setActiveTab] = useState<AdminTab>(initialTab)
   const [loadingData, setLoadingData] = useState(false)
+  const [loadError, setLoadError] = useState<string | null>(null)
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null)
   const [orders, setOrders] = useState<WholesaleOrderRecord[]>([])
   const [inquiries, setInquiries] = useState<WholesaleInquiryRecord[]>([])
   const [contactMessages, setContactMessages] = useState<ContactMessageRecord[]>([])
   const [subscribers, setSubscribers] = useState<NewsletterSubscriberRecord[]>([])
+  const [notifications, setNotifications] = useState<AdminNotificationRecord[]>([])
+  const [showNotifications, setShowNotifications] = useState(false)
   const [settings, setSettings] = useState<WholesaleConfig | null>(null)
 
   // Filters
@@ -81,18 +86,26 @@ export default function AdminDashboard({
   const [overrideProductId, setOverrideProductId] = useState(products[0]?.id || '')
   const [overrideCategorySlug, setOverrideCategorySlug] = useState(categories[0]?.slug || '')
 
-  const loadDashboardData = useCallback(async () => {
-    setLoadingData(true)
+  const loadDashboardData = useCallback(async (silent = false) => {
+    if (!silent) setLoadingData(true)
+    setLoadError(null)
     try {
-      const [oRes, iRes, cRes, nRes, sRes] = await Promise.all([
+      const [oRes, iRes, cRes, nRes, notifRes, sRes] = await Promise.all([
         fetch('/api/orders', { cache: 'no-store' }),
         fetch('/api/wholesale/inquiry', { cache: 'no-store' }),
         fetch('/api/contact', { cache: 'no-store' }),
         fetch('/api/newsletter', { cache: 'no-store' }),
+        fetch('/api/admin/notifications', { cache: 'no-store' }),
         fetch('/api/wholesale/settings', { cache: 'no-store' }),
       ])
 
-      if (oRes.status === 401 || iRes.status === 401) {
+      if (
+        oRes.status === 401 ||
+        iRes.status === 401 ||
+        cRes.status === 401 ||
+        nRes.status === 401 ||
+        notifRes.status === 401
+      ) {
         setAuthenticated(false)
         return
       }
@@ -113,19 +126,35 @@ export default function AdminDashboard({
         const nData = (await nRes.json()) as { subscribers?: NewsletterSubscriberRecord[] }
         setSubscribers(nData.subscribers || [])
       }
+      if (notifRes.ok) {
+        const notifData = (await notifRes.json()) as {
+          notifications?: AdminNotificationRecord[]
+        }
+        setNotifications(notifData.notifications || [])
+      }
       if (sRes.ok) {
         const sData = (await sRes.json()) as { settings: WholesaleConfig }
         setSettings(sData.settings)
       }
+      setLastSyncedAt(new Date().toLocaleTimeString('en-GB'))
+    } catch {
+      if (!silent) {
+        setLoadError('Unable to refresh dashboard data. Check your network connection.')
+      }
     } finally {
-      setLoadingData(false)
+      if (!silent) setLoadingData(false)
     }
   }, [])
 
   useEffect(() => {
-    if (authenticated) {
-      void loadDashboardData()
-    }
+    if (!authenticated) return
+    void loadDashboardData()
+    const interval = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void loadDashboardData(true)
+      }
+    }, 15_000)
+    return () => clearInterval(interval)
   }, [authenticated, loadDashboardData])
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -158,6 +187,34 @@ export default function AdminDashboard({
     setAuthenticated(false)
     setOrders([])
     setInquiries([])
+    setContactMessages([])
+    setSubscribers([])
+    setNotifications([])
+  }
+
+  const handleMarkNotificationRead = async (id: string) => {
+    setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)))
+    await fetch('/api/admin/notifications', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id }),
+    })
+  }
+
+  const handleMarkAllNotificationsRead = async () => {
+    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))
+    await fetch('/api/admin/notifications', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ markAllRead: true }),
+    })
+  }
+
+  const handleOpenNotification = async (notif: AdminNotificationRecord) => {
+    setActiveTab(notif.targetTab)
+    if (!notif.read) {
+      await handleMarkNotificationRead(notif.id)
+    }
   }
 
   const handleOrderStatusChange = async (id: string, status: OrderStatus) => {
@@ -301,6 +358,14 @@ export default function AdminDashboard({
     () => inquiries.filter((i) => i.status === 'new' || i.status === 'contacted').length,
     [inquiries],
   )
+  const unreadNotifications = useMemo(() => notifications.filter((n) => !n.read), [notifications])
+  const unreadByTab = useMemo(() => {
+    const counts = { orders: 0, inquiries: 0, messages: 0 }
+    for (const n of unreadNotifications) {
+      counts[n.targetTab] += 1
+    }
+    return counts
+  }, [unreadNotifications])
 
   if (!authenticated) {
     return (
@@ -398,9 +463,32 @@ export default function AdminDashboard({
             <h1 className="font-display font-bold text-3xl sm:text-4xl uppercase text-[#0E1116] mt-0.5">
               Pharmaqo Admin Dashboard
             </h1>
-            <p className="text-xs text-[#5B6470] mt-1">Signed in as {adminEmail}</p>
+            <p className="text-xs text-[#5B6470] mt-1">
+              Signed in as {adminEmail}
+              {lastSyncedAt ? ` · Live synced ${lastSyncedAt}` : ''}
+            </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setShowNotifications((prev) => !prev)}
+              className={`relative min-h-[40px] px-4 rounded-md border text-xs font-bold transition-colors flex items-center gap-2 ${
+                unreadNotifications.length > 0
+                  ? 'border-[#19C3A6] bg-[#E6F8F4] text-[#0B6B5B]'
+                  : 'border-[#CFCDC5] bg-white text-[#0E1116] hover:border-accent'
+              }`}
+            >
+              <span>Notifications</span>
+              <span
+                className={`inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold ${
+                  unreadNotifications.length > 0
+                    ? 'bg-[#0B6B5B] text-white'
+                    : 'bg-[#ECEAE4] text-[#5B6470]'
+                }`}
+              >
+                {unreadNotifications.length}
+              </span>
+            </button>
             <button
               type="button"
               onClick={() => void loadDashboardData()}
@@ -424,6 +512,127 @@ export default function AdminDashboard({
             </button>
           </div>
         </div>
+
+        {loadError && (
+          <div
+            role="alert"
+            className="rounded-xl border border-error/40 bg-error/10 px-4 py-3 text-xs font-semibold text-error"
+          >
+            {loadError}
+          </div>
+        )}
+
+        {/* Live Dashboard Notifications Feed */}
+        {(unreadNotifications.length > 0 || showNotifications) && (
+          <div className="bg-white border border-[#19C3A6] rounded-2xl p-5 shadow-sm flex flex-col gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#19C3A6]" />
+                <h2 className="font-display font-bold text-lg uppercase text-[#0E1116]">
+                  Dashboard Notifications ({unreadNotifications.length} unread)
+                </h2>
+              </div>
+              <div className="flex items-center gap-2">
+                {unreadNotifications.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => void handleMarkAllNotificationsRead()}
+                    className="px-3 py-1.5 rounded-md border border-[#0B6B5B] text-[11px] font-bold text-[#0B6B5B] hover:bg-[#E6F8F4]"
+                  >
+                    Mark all read
+                  </button>
+                )}
+                {showNotifications && (
+                  <button
+                    type="button"
+                    onClick={() => setShowNotifications(false)}
+                    className="px-3 py-1.5 rounded-md border border-[#CFCDC5] text-[11px] font-bold text-[#5B6470] hover:text-[#0E1116]"
+                  >
+                    Collapse
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {notifications.length === 0 ? (
+              <p className="text-xs text-[#5B6470] py-2">
+                No notifications yet. New orders, bulk inquiries, contact messages, and newsletter
+                signups appear here automatically.
+              </p>
+            ) : (
+              <div className="divide-y divide-[#E3E1DA] max-h-72 overflow-y-auto">
+                {(showNotifications ? notifications : unreadNotifications).slice(0, 20).map((n) => (
+                  <div
+                    key={n.id}
+                    className={`py-3 flex flex-wrap items-center justify-between gap-3 ${
+                      n.read ? 'opacity-65' : ''
+                    }`}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-full bg-[#0E1116] text-[#F6F5F1] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+                          {n.type}
+                        </span>
+                        {!n.read && (
+                          <span className="rounded-full bg-[#E6F8F4] text-[#0B6B5B] px-2 py-0.5 text-[10px] font-bold uppercase">
+                            New
+                          </span>
+                        )}
+                        <span className="text-xs font-bold text-[#0E1116]">{n.title}</span>
+                        <span className="text-[11px] text-[#5B6470]">
+                          {new Date(n.createdAt).toLocaleString('en-GB')}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#5B6470] mt-0.5">{n.summary}</p>
+                      {n.emailDelivery && (
+                        <div className="flex flex-wrap gap-2 mt-1 text-[10px]">
+                          <span
+                            className={`font-semibold ${
+                              n.emailDelivery.customerSent ? 'text-[#0B6B5B]' : 'text-error'
+                            }`}
+                            title={n.emailDelivery.customerError}
+                          >
+                            {n.emailDelivery.customerSent
+                              ? '✓ Customer email sent'
+                              : `✕ Customer email: ${n.emailDelivery.customerError || 'not sent'}`}
+                          </span>
+                          <span
+                            className={`font-semibold ${
+                              n.emailDelivery.adminSent ? 'text-[#0B6B5B]' : 'text-error'
+                            }`}
+                            title={n.emailDelivery.adminError}
+                          >
+                            {n.emailDelivery.adminSent
+                              ? '✓ Admin email sent'
+                              : `✕ Admin email: ${n.emailDelivery.adminError || 'not sent'}`}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => void handleOpenNotification(n)}
+                        className="px-3 py-1.5 rounded-md bg-[#0E1116] text-[#F6F5F1] text-[11px] font-bold hover:bg-black"
+                      >
+                        Open
+                      </button>
+                      {!n.read && (
+                        <button
+                          type="button"
+                          onClick={() => void handleMarkNotificationRead(n.id)}
+                          className="px-2.5 py-1.5 rounded-md border border-[#CFCDC5] text-[11px] font-semibold text-[#5B6470] hover:text-[#0E1116]"
+                        >
+                          Dismiss
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* KPI Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -453,11 +662,14 @@ export default function AdminDashboard({
             </span>
           </div>
           <div className="bg-white border border-[#E3E1DA] rounded-xl p-5 shadow-sm">
-            <span className="text-xs font-semibold text-[#5B6470]">Active Catalog</span>
+            <span className="text-xs font-semibold text-[#5B6470]">Messages &amp; Subscribers</span>
             <div className="font-display font-bold text-3xl text-[#0E1116] mt-1">
-              {products.length} SKUs
+              {contactMessages.length + subscribers.length}
             </div>
-            <span className="text-[11px] text-[#5B6470]">{categories.length} categories</span>
+            <span className="text-[11px] text-[#0B6B5B] font-semibold">
+              {contactMessages.filter((m) => m.status === 'new').length} unread messages ·{' '}
+              {subscribers.length} subscribers
+            </span>
           </div>
         </div>
 
@@ -465,27 +677,37 @@ export default function AdminDashboard({
         <div className="flex flex-wrap gap-2 border-b border-[#E3E1DA] pb-3">
           {(
             [
-              { id: 'orders', label: `Orders (${orders.length})` },
-              { id: 'inquiries', label: `Inquiries (${inquiries.length})` },
+              { id: 'orders', label: `Orders (${orders.length})`, unread: unreadByTab.orders },
+              {
+                id: 'inquiries',
+                label: `Inquiries (${inquiries.length})`,
+                unread: unreadByTab.inquiries,
+              },
               {
                 id: 'messages',
                 label: `Messages & List (${contactMessages.length + subscribers.length})`,
+                unread: unreadByTab.messages,
               },
-              { id: 'wholesale', label: 'Wholesale Settings' },
-              { id: 'catalog', label: `Catalog & Lab QA (${products.length})` },
+              { id: 'wholesale', label: 'Wholesale Settings', unread: 0 },
+              { id: 'catalog', label: `Catalog & Lab QA (${products.length})`, unread: 0 },
             ] as const
           ).map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`min-h-[42px] px-4 rounded-lg font-display text-xs font-bold uppercase tracking-wider transition-colors ${
+              className={`min-h-[42px] px-4 rounded-lg font-display text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-2 ${
                 activeTab === tab.id
                   ? 'bg-[#0E1116] text-[#F6F5F1]'
                   : 'bg-white border border-[#E3E1DA] text-[#3D4650] hover:border-accent'
               }`}
             >
-              {tab.label}
+              <span>{tab.label}</span>
+              {tab.unread > 0 && (
+                <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#19C3A6] text-[#0E1116] text-[10px] font-bold">
+                  {tab.unread}
+                </span>
+              )}
             </button>
           ))}
         </div>

@@ -70,6 +70,50 @@ const verifiedReports: BatchReport[] = [
 export default function BatchResultsPage() {
   const [search, setSearch] = useState('')
   const [activeReport, setActiveReport] = useState<BatchReport | null>(verifiedReports[0] ?? null)
+  const [searchMessage, setSearchMessage] = useState<string | null>(null)
+
+  const handleVerifySubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    const q = search.toLowerCase().trim()
+    if (!q) {
+      setSearchMessage('Enter a batch code (e.g. PQ-2401) to verify.')
+      return
+    }
+    const match = verifiedReports.find((r) => r.batchCode.toLowerCase() === q)
+    if (match) {
+      setActiveReport(match)
+      setSearchMessage(null)
+    } else {
+      setSearchMessage(
+        `No batch report matched "${search.trim().toUpperCase()}". Showing matching table results below.`,
+      )
+    }
+  }
+
+  const handleDownloadCertificate = (report: BatchReport) => {
+    const content = [
+      `PHARMAQO LABS — CERTIFICATE OF ANALYSIS`,
+      `=======================================`,
+      `Batch Code: ${report.batchCode}`,
+      `Product: ${report.productName}`,
+      `Testing Laboratory: ${report.lab}`,
+      `Manufacture Date: ${report.manufactureDate}`,
+      `Test Release Date: ${report.testDate}`,
+      `Status: ${report.status.toUpperCase()}`,
+      `Assay / Purity: ${report.purity}`,
+      `Heavy Metals Screen: ${report.heavyMetals}`,
+      `Microbial Safety: ${report.microbial}`,
+    ].join('\n')
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `Pharmaqo-COA-${report.batchCode}.txt`
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+    URL.revokeObjectURL(url)
+  }
 
   const filtered = verifiedReports.filter(
     (r) =>
@@ -105,27 +149,25 @@ export default function BatchResultsPage() {
             Locate the 6-character code printed near the expiry date on the bottom or side of your
             tub (e.g. PQ-2401).
           </p>
-          <div className="flex gap-3 max-w-md">
+          <form onSubmit={handleVerifySubmit} className="flex gap-3 max-w-md">
             <input
               type="text"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value)
+                if (searchMessage) setSearchMessage(null)
+              }}
               placeholder="e.g. PQ-2401"
               className="flex-1 h-12 border border-[#0E1116] rounded-md px-4 text-base focus:outline-none focus:border-accent uppercase"
             />
             <button
-              type="button"
-              onClick={() => {
-                const match = verifiedReports.find(
-                  (r) => r.batchCode.toLowerCase() === search.toLowerCase().trim(),
-                )
-                if (match) setActiveReport(match)
-              }}
+              type="submit"
               className="h-12 px-6 bg-[#0E1116] text-[#F6F5F1] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-black transition-colors"
             >
               Verify
             </button>
-          </div>
+          </form>
+          {searchMessage && <p className="text-xs text-[#5B6470]">{searchMessage}</p>}
         </div>
 
         {/* Selected Batch Certificate Card */}
@@ -185,11 +227,7 @@ export default function BatchResultsPage() {
             <div className="flex justify-end pt-2">
               <button
                 type="button"
-                onClick={() =>
-                  alert(
-                    `Downloading Certificate of Analysis PDF for batch ${activeReport.batchCode}`,
-                  )
-                }
+                onClick={() => handleDownloadCertificate(activeReport)}
                 className="inline-flex items-center gap-2 h-12 px-6 bg-accent text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover transition-colors"
               >
                 <svg

@@ -22,7 +22,7 @@ export async function GET() {
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
-  return NextResponse.json({ orders: listOrdersServer() })
+  return NextResponse.json({ orders: await listOrdersServer() })
 }
 
 export async function PATCH(req: Request) {
@@ -38,7 +38,7 @@ export async function PATCH(req: Request) {
         { status: 400 },
       )
     }
-    const updated = updateOrderStatusServer(body.id, body.status)
+    const updated = await updateOrderStatusServer(body.id, body.status)
     if (!updated) {
       return NextResponse.json({ error: 'Order not found.' }, { status: 404 })
     }
@@ -85,7 +85,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Postcode / postal code is required.' }, { status: 400 })
     }
 
-    const result = createValidatedWholesaleOrderServer({
+    const result = await createValidatedWholesaleOrderServer({
       customerEmail: body.customerEmail,
       customerName: body.customerName,
       customerPhone: body.customerPhone,
