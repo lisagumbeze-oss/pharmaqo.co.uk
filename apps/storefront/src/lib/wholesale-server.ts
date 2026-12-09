@@ -229,6 +229,18 @@ export function createWholesaleInquiryServer(
   return record
 }
 
+function getResendFromAddress(): string {
+  const rawEmail = (process.env.RESEND_FROM_EMAIL || '').trim()
+  const fromName = (process.env.RESEND_FROM_NAME || 'Pharmaqo').trim()
+  if (!rawEmail) {
+    return `${fromName} <onboarding@resend.dev>`
+  }
+  if (rawEmail.includes('<') && rawEmail.includes('>')) {
+    return rawEmail
+  }
+  return fromName ? `${fromName} <${rawEmail}>` : rawEmail
+}
+
 export async function notifyOwnerOfInquiry(
   inquiry: WholesaleInquiryRecord,
   notifyEmail: string,
@@ -236,6 +248,7 @@ export async function notifyOwnerOfInquiry(
   const resendKey = process.env.RESEND_API_KEY
   if (resendKey && notifyEmail) {
     try {
+      const replyTo = (process.env.RESEND_REPLY_TO || inquiry.email || '').trim()
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
@@ -243,8 +256,9 @@ export async function notifyOwnerOfInquiry(
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: process.env.RESEND_FROM_EMAIL || 'Pharmaqo Wholesale <onboarding@resend.dev>',
+          from: getResendFromAddress(),
           to: [notifyEmail],
+          ...(replyTo ? { reply_to: replyTo } : {}),
           subject: `New Wholesale Inquiry (${inquiry.estimatedQuantity} units) — ${inquiry.name}`,
           text: [
             `New Wholesale Inquiry ID: ${inquiry.id}`,
