@@ -6,14 +6,23 @@ import {
   markAllAdminNotificationsReadServer,
 } from '@/lib/wholesale-server'
 
+export const dynamic = 'force-dynamic'
+
+const NO_STORE_HEADERS = { 'Cache-Control': 'no-store, no-cache, must-revalidate' }
+
 export async function GET() {
   const session = await getAdminSession()
   if (!session) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: NO_STORE_HEADERS })
   }
-  const notifications = await listAdminNotificationsServer()
-  const unreadCount = notifications.filter((n) => !n.read).length
-  return NextResponse.json({ notifications, unreadCount })
+  try {
+    const notifications = await listAdminNotificationsServer()
+    const unreadCount = notifications.filter((n) => !n.read).length
+    return NextResponse.json({ notifications, unreadCount }, { headers: NO_STORE_HEADERS })
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Failed to load notifications.'
+    return NextResponse.json({ error: message }, { status: 503, headers: NO_STORE_HEADERS })
+  }
 }
 
 export async function PATCH(req: Request) {

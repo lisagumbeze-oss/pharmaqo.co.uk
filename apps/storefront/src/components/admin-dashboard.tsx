@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useCart } from '@/context/cart-context'
 import type { WholesaleConfig, WholesaleTierRule } from '@pharmaqo/config'
@@ -73,7 +73,12 @@ export default function AdminDashboard({
   const [notifications, setNotifications] = useState<AdminNotificationRecord[]>([])
   const [showNotifications, setShowNotifications] = useState(true)
   const [notificationFilter, setNotificationFilter] = useState<'all' | 'unread'>('all')
+  const [storageStatus, setStorageStatus] = useState<{
+    mode: 'postgres' | 'file'
+    configured: boolean
+  } | null>(null)
   const [settings, setSettings] = useState<WholesaleConfig | null>(null)
+  const syncInFlightRef = useRef(false)
 
   // Filters
   const [orderSearch, setOrderSearch] = useState('')
@@ -88,61 +93,52 @@ export default function AdminDashboard({
   const [overrideCategorySlug, setOverrideCategorySlug] = useState(categories[0]?.slug || '')
 
   const loadDashboardData = useCallback(async (silent = false) => {
+    if (syncInFlightRef.current) return
+    syncInFlightRef.current = true
     if (!silent) setLoadingData(true)
-    setLoadError(null)
-    try {
-      const [oRes, iRes, cRes, nRes, notifRes, sRes] = await Promise.all([
-        fetch('/api/orders', { cache: 'no-store' }),
-        fetch('/api/wholesale/inquiry', { cache: 'no-store' }),
-        fetch('/api/contact', { cache: 'no-store' }),
-        fetch('/api/newsletter', { cache: 'no-store' }),
-        fetch('/api/admin/notifications', { cache: 'no-store' }),
-        fetch('/api/wholesale/settings', { cache: 'no-store' }),
-      ])
 
-      if (
-        oRes.status === 401 ||
-        iRes.status === 401 ||
-        cRes.status === 401 ||
-        nRes.status === 401 ||
-        notifRes.status === 401
-      ) {
+    try {
+      const res = await fetch('/api/admin/dashboard', { cache: 'no-store' })
+
+      if (res.status === 401) {
         setAuthenticated(false)
         return
       }
 
-      if (oRes.ok) {
-        const oData = (await oRes.json()) as { orders?: WholesaleOrderRecord[] }
-        setOrders(oData.orders || [])
+      const payload = (await res.json()) as {
+        error?: string
+        orders?: WholesaleOrderRecord[]
+        inquiries?: WholesaleInquiryRecord[]
+        contactMessages?: ContactMessageRecord[]
+        subscribers?: NewsletterSubscriberRecord[]
+        notifications?: AdminNotificationRecord[]
+        settings?: WholesaleConfig
+        storage?: { mode: 'postgres' | 'file'; configured: boolean }
       }
-      if (iRes.ok) {
-        const iData = (await iRes.json()) as { inquiries?: WholesaleInquiryRecord[] }
-        setInquiries(iData.inquiries || [])
+
+      if (!res.ok) {
+        // Keep existing loaded records visible instead of wiping the dashboard on transient errors
+        setLoadError(payload.error || `Unable to sync dashboard (HTTP ${res.status}).`)
+        return
       }
-      if (cRes.ok) {
-        const cData = (await cRes.json()) as { messages?: ContactMessageRecord[] }
-        setContactMessages(cData.messages || [])
+
+      setLoadError(null)
+      setOrders(Array.isArray(payload.orders) ? payload.orders : [])
+      setInquiries(Array.isArray(payload.inquiries) ? payload.inquiries : [])
+      setContactMessages(Array.isArray(payload.contactMessages) ? payload.contactMessages : [])
+      setSubscribers(Array.isArray(payload.subscribers) ? payload.subscribers : [])
+      setNotifications(Array.isArray(payload.notifications) ? payload.notifications : [])
+      if (payload.settings) {
+        setSettings(payload.settings)
       }
-      if (nRes.ok) {
-        const nData = (await nRes.json()) as { subscribers?: NewsletterSubscriberRecord[] }
-        setSubscribers(nData.subscribers || [])
-      }
-      if (notifRes.ok) {
-        const notifData = (await notifRes.json()) as {
-          notifications?: AdminNotificationRecord[]
-        }
-        setNotifications(notifData.notifications || [])
-      }
-      if (sRes.ok) {
-        const sData = (await sRes.json()) as { settings: WholesaleConfig }
-        setSettings(sData.settings)
+      if (payload.storage) {
+        setStorageStatus(payload.storage)
       }
       setLastSyncedAt(new Date().toLocaleTimeString('en-GB'))
     } catch {
-      if (!silent) {
-        setLoadError('Unable to refresh dashboard data. Check your network connection.')
-      }
+      setLoadError('Unable to refresh dashboard data. Check your network or database connection.')
     } finally {
+      syncInFlightRef.current = false
       if (!silent) setLoadingData(false)
     }
   }, [])
@@ -466,9 +462,24 @@ export default function AdminDashboard({
             <h1 className="font-display font-bold text-3xl sm:text-4xl uppercase text-[#0E1116] mt-0.5">
               Pharmaqo Admin Dashboard
             </h1>
-            <p className="text-xs text-[#5B6470] mt-1">
-              Signed in as {adminEmail}
-              {lastSyncedAt ? ` · Live synced ${lastSyncedAt}` : ''}
+            <p className="text-xs text-[#5B6470] mt-1 flex flex-wrap items-center gap-2">
+              <span>
+                Signed in as {adminEmail}
+                {lastSyncedAt ? ` · Live synced ${lastSyncedAt}` : ''}
+              </span>
+              {storageStatus && (
+                <span
+                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                    storageStatus.mode === 'postgres'
+                      ? 'bg-[#DCFCE7] text-[#166534]'
+                      : 'bg-[#FEF3C7] text-[#92400E]'
+                  }`}
+                >
+                  {storageStatus.mode === 'postgres'
+                    ? 'Postgres Connected'
+                    : 'Local File Store (Set DATABASE_URL)'}
+                </span>
+              )}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">

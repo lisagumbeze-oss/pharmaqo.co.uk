@@ -9,6 +9,10 @@ import {
   type OrderStatus,
 } from '@/lib/wholesale-server'
 
+export const dynamic = 'force-dynamic'
+
+const NO_STORE_HEADERS = { 'Cache-Control': 'no-store, no-cache, must-revalidate' }
+
 const VALID_ORDER_STATUSES = new Set<OrderStatus>([
   'pending_payment',
   'paid',
@@ -20,9 +24,15 @@ const VALID_ORDER_STATUSES = new Set<OrderStatus>([
 export async function GET() {
   const session = await getAdminSession()
   if (!session) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: NO_STORE_HEADERS })
   }
-  return NextResponse.json({ orders: await listOrdersServer() })
+  try {
+    const orders = await listOrdersServer()
+    return NextResponse.json({ orders }, { headers: NO_STORE_HEADERS })
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Failed to load orders.'
+    return NextResponse.json({ error: message }, { status: 503, headers: NO_STORE_HEADERS })
+  }
 }
 
 export async function PATCH(req: Request) {

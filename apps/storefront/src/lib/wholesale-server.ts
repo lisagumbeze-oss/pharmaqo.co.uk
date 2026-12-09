@@ -18,7 +18,12 @@ import {
   resolveVariantBasePriceMinor,
   formatWholesalePrice,
 } from './wholesale'
-import { ensureStoreTables, getPgPool } from './store-db'
+import {
+  ensureStoreTables,
+  getPgPool,
+  getStoreStorageStatus,
+  type StoreStorageStatus,
+} from './store-db'
 import {
   getAdminNotificationEmail,
   sendDualNotifications,
@@ -200,19 +205,106 @@ function writeFileStore(next: WholesaleStoreData): void {
   }
 }
 
+function isTransientPgError(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message.toLowerCase() : String(err).toLowerCase()
+  return (
+    msg.includes('timeout') ||
+    msg.includes('econnreset') ||
+    msg.includes('terminated unexpectedly') ||
+    msg.includes('connection ended') ||
+    msg.includes('57p01') ||
+    msg.includes('etimedout')
+  )
+}
+
 async function withPg<T>(
   fn: (pool: NonNullable<ReturnType<typeof getPgPool>>) => Promise<T>,
   fallback: () => T | Promise<T>,
 ): Promise<T> {
   const pool = getPgPool()
+  // Only use file fallback when Postgres is genuinely unconfigured
   if (!pool) return fallback()
-  try {
-    await ensureStoreTables(pool)
-    return await fn(pool)
-  } catch (err) {
-    console.error('[wholesale-server] Postgres error, falling back to file store:', err)
-    return fallback()
+
+  let lastError: unknown
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      await ensureStoreTables(pool)
+      return await fn(pool)
+    } catch (err) {
+      lastError = err
+      if (attempt === 0 && isTransientPgError(err)) {
+        await new Promise((r) => setTimeout(r, 350))
+        continue
+      }
+      break
+    }
   }
+
+  console.error('[wholesale-server] Postgres query failed:', lastError)
+  throw lastError instanceof Error
+    ? lastError
+    : new Error('Database connection error while accessing storefront data.')
+}
+
+export interface AdminDashboardSnapshot {
+  orders: WholesaleOrderRecord[]
+  inquiries: WholesaleInquiryRecord[]
+  contactMessages: ContactMessageRecord[]
+  subscribers: NewsletterSubscriberRecord[]
+  notifications: AdminNotificationRecord[]
+  settings: WholesaleConfig
+  storage: StoreStorageStatus
+}
+
+export async function loadAdminDashboardSnapshotServer(): Promise<AdminDashboardSnapshot> {
+  const storage = getStoreStorageStatus()
+  return withPg(
+    async (pool) => {
+      const [settingsRes, ordersRes, inquiriesRes, contactRes, subRes, notifRes] =
+        await Promise.all([
+          pool.query<{ payload: WholesaleConfig }>(
+            `SELECT payload FROM storefront_settings WHERE id = 'default' LIMIT 1`,
+          ),
+          pool.query<{ payload: WholesaleOrderRecord }>(
+            `SELECT payload FROM storefront_orders ORDER BY created_at DESC LIMIT 500`,
+          ),
+          pool.query<{ payload: WholesaleInquiryRecord }>(
+            `SELECT payload FROM storefront_inquiries ORDER BY created_at DESC LIMIT 500`,
+          ),
+          pool.query<{ payload: ContactMessageRecord }>(
+            `SELECT payload FROM storefront_contact_messages ORDER BY created_at DESC LIMIT 500`,
+          ),
+          pool.query<{ payload: NewsletterSubscriberRecord }>(
+            `SELECT payload FROM storefront_newsletter_subscribers ORDER BY created_at DESC LIMIT 2000`,
+          ),
+          pool.query<{ payload: AdminNotificationRecord }>(
+            `SELECT payload FROM storefront_admin_notifications ORDER BY created_at DESC LIMIT 200`,
+          ),
+        ])
+
+      return {
+        settings: normalizeSettings(settingsRes.rows[0]?.payload),
+        orders: ordersRes.rows.map((r) => r.payload),
+        inquiries: inquiriesRes.rows.map((r) => r.payload),
+        contactMessages: contactRes.rows.map((r) => r.payload),
+        subscribers: subRes.rows.map((r) => r.payload),
+        notifications: notifRes.rows.map((r) => r.payload),
+        storage,
+      }
+    },
+    () => {
+      const store = readFileStore()
+      return {
+        settings: store.settings,
+        orders: store.orders,
+        inquiries: store.inquiries,
+        contactMessages: store.contactMessages,
+        subscribers: store.newsletterSubscribers,
+        notifications: store.notifications,
+        storage,
+      }
+    },
+  )
 }
 
 function normalizeSettings(raw?: Partial<WholesaleConfig> | null): WholesaleConfig {

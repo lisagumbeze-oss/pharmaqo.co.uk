@@ -11,6 +11,10 @@ import {
   type WholesaleInquiryRecord,
 } from '@/lib/wholesale-server'
 
+export const dynamic = 'force-dynamic'
+
+const NO_STORE_HEADERS = { 'Cache-Control': 'no-store, no-cache, must-revalidate' }
+
 const VALID_INQUIRY_STATUSES = new Set<WholesaleInquiryRecord['status']>([
   'new',
   'contacted',
@@ -27,10 +31,15 @@ function getClientIp(req: Request): string {
 export async function GET() {
   const session = await getAdminSession()
   if (!session) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: NO_STORE_HEADERS })
   }
-  const inquiries = await listWholesaleInquiriesServer()
-  return NextResponse.json({ inquiries })
+  try {
+    const inquiries = await listWholesaleInquiriesServer()
+    return NextResponse.json({ inquiries }, { headers: NO_STORE_HEADERS })
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Failed to load inquiries.'
+    return NextResponse.json({ error: message }, { status: 503, headers: NO_STORE_HEADERS })
+  }
 }
 
 export async function PATCH(req: Request) {

@@ -10,6 +10,10 @@ import {
   type ContactMessageRecord,
 } from '@/lib/wholesale-server'
 
+export const dynamic = 'force-dynamic'
+
+const NO_STORE_HEADERS = { 'Cache-Control': 'no-store, no-cache, must-revalidate' }
+
 const VALID_CONTACT_STATUSES = new Set<ContactMessageRecord['status']>(['new', 'replied', 'closed'])
 
 function getClientIp(req: Request): string {
@@ -21,9 +25,17 @@ function getClientIp(req: Request): string {
 export async function GET() {
   const session = await getAdminSession()
   if (!session) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: NO_STORE_HEADERS })
   }
-  return NextResponse.json({ messages: await listContactMessagesServer() })
+  try {
+    return NextResponse.json(
+      { messages: await listContactMessagesServer() },
+      { headers: NO_STORE_HEADERS },
+    )
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Failed to load messages.'
+    return NextResponse.json({ error: message }, { status: 503, headers: NO_STORE_HEADERS })
+  }
 }
 
 export async function PATCH(req: Request) {

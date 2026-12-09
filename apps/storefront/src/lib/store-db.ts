@@ -7,6 +7,11 @@ declare global {
   var __pharmaqoPgSchemaReady: Promise<void> | undefined
 }
 
+export interface StoreStorageStatus {
+  mode: 'postgres' | 'file'
+  configured: boolean
+}
+
 function resolveDatabaseUrlFromEnvFiles(): string {
   const candidates = [
     path.join(process.cwd(), '.env.local'),
@@ -18,7 +23,9 @@ function resolveDatabaseUrlFromEnvFiles(): string {
     try {
       if (!fs.existsSync(filePath)) continue
       const content = fs.readFileSync(filePath, 'utf-8')
-      const match = content.match(/^(?:DATABASE_URL|POSTGRES_URL)\s*=\s*(.+)$/m)
+      const match = content.match(
+        /^(?:DATABASE_URL|POSTGRES_URL|DATABASE_URL_UNPOOLED|POSTGRES_URL_NON_POOLING)\s*=\s*(.+)$/m,
+      )
       if (match && match[1]) {
         const cleaned = match[1].trim().replace(/^["']|["']$/g, '')
         if (cleaned) return cleaned
@@ -35,10 +42,19 @@ export function getStoreDatabaseUrl(): string {
     process.env.DATABASE_URL ||
     process.env.POSTGRES_URL ||
     process.env.DATABASE_URL_UNPOOLED ||
+    process.env.POSTGRES_URL_NON_POOLING ||
     ''
   ).trim()
   if (direct) return direct
   return resolveDatabaseUrlFromEnvFiles()
+}
+
+export function getStoreStorageStatus(): StoreStorageStatus {
+  const configured = Boolean(getStoreDatabaseUrl())
+  return {
+    mode: configured ? 'postgres' : 'file',
+    configured,
+  }
 }
 
 export function getPgPool(): Pool | null {
@@ -46,12 +62,18 @@ export function getPgPool(): Pool | null {
   if (!connectionString) return null
 
   if (!globalThis.__pharmaqoPgPool) {
-    globalThis.__pharmaqoPgPool = new Pool({
+    const pool = new Pool({
       connectionString,
-      max: 5,
-      idleTimeoutMillis: 20_000,
-      connectionTimeoutMillis: 10_000,
+      max: 10,
+      idleTimeoutMillis: 30_000,
+      connectionTimeoutMillis: 25_000,
+      keepAlive: true,
     })
+    // Guard against unhandled idle client errors crashing or poisoning the pool
+    pool.on('error', (err) => {
+      console.error('[store-db] Idle pool error:', err.message)
+    })
+    globalThis.__pharmaqoPgPool = pool
   }
   return globalThis.__pharmaqoPgPool
 }
