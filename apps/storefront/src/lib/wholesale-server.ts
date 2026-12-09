@@ -42,9 +42,12 @@ export interface WholesaleOrderLineRecord {
   tierSnapshot: OrderLineTierSnapshot
 }
 
+export type OrderStatus = 'pending_payment' | 'paid' | 'processing' | 'shipped' | 'cancelled'
+
 export interface WholesaleOrderRecord {
   id: string
   reference: string
+  status?: OrderStatus
   customerEmail: string
   customerName: string
   customerPhone: string
@@ -384,6 +387,7 @@ export function createValidatedWholesaleOrderServer(input: CreateServerOrderInpu
   const order: WholesaleOrderRecord = {
     id: `ord_${crypto.randomBytes(8).toString('hex')}`,
     reference,
+    status: 'pending_payment',
     customerEmail: sanitizePlainText(input.customerEmail, 160),
     customerName: sanitizePlainText(input.customerName, 160),
     customerPhone: sanitizePlainText(input.customerPhone || '', 40),
@@ -422,4 +426,38 @@ export function createValidatedWholesaleOrderServer(input: CreateServerOrderInpu
   })
 
   return { ok: true, order }
+}
+
+export function listOrdersServer(): WholesaleOrderRecord[] {
+  return readStore().orders
+}
+
+export function updateOrderStatusServer(
+  id: string,
+  status: OrderStatus,
+): WholesaleOrderRecord | null {
+  const store = readStore()
+  const idx = store.orders.findIndex((o) => o.id === id)
+  const existing = idx >= 0 ? store.orders[idx] : undefined
+  if (!existing) return null
+  const updated: WholesaleOrderRecord = { ...existing, status }
+  const nextOrders = [...store.orders]
+  nextOrders[idx] = updated
+  writeStore({ ...store, orders: nextOrders })
+  return updated
+}
+
+export function updateInquiryStatusServer(
+  id: string,
+  status: WholesaleInquiryRecord['status'],
+): WholesaleInquiryRecord | null {
+  const store = readStore()
+  const idx = store.inquiries.findIndex((inq) => inq.id === id)
+  const existing = idx >= 0 ? store.inquiries[idx] : undefined
+  if (!existing) return null
+  const updated: WholesaleInquiryRecord = { ...existing, status }
+  const nextInquiries = [...store.inquiries]
+  nextInquiries[idx] = updated
+  writeStore({ ...store, inquiries: nextInquiries })
+  return updated
 }

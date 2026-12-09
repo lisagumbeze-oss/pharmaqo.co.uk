@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { getAdminSession } from '@/lib/admin-auth'
 import { getWholesaleSettingsServer, updateWholesaleSettingsServer } from '@/lib/wholesale-server'
 
 export async function GET() {
@@ -12,6 +13,10 @@ export async function GET() {
 }
 
 export async function PUT(req: Request) {
+  const session = await getAdminSession()
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
   try {
     const body = (await req.json()) as Record<string, unknown>
     const updated = updateWholesaleSettingsServer(body)

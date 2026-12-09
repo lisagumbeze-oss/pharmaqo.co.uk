@@ -1,0 +1,1026 @@
+'use client'
+
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import Link from 'next/link'
+import { useCart } from '@/context/cart-context'
+import type { WholesaleConfig, WholesaleTierRule } from '@pharmaqo/config'
+import { categories, products } from '@/lib/data'
+import { formatWholesalePrice } from '@/lib/wholesale'
+import type {
+  OrderStatus,
+  WholesaleInquiryRecord,
+  WholesaleOrderRecord,
+} from '@/lib/wholesale-server'
+
+export type AdminTab = 'orders' | 'inquiries' | 'wholesale' | 'catalog'
+
+interface AdminDashboardProps {
+  initialAuthenticated: boolean
+  initialEmail?: string
+  initialTab?: AdminTab
+}
+
+const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
+  pending_payment: 'Pending Payment',
+  paid: 'Paid',
+  processing: 'Processing',
+  shipped: 'Shipped',
+  cancelled: 'Cancelled',
+}
+
+const INQUIRY_STATUS_LABELS: Record<WholesaleInquiryRecord['status'], string> = {
+  new: 'New',
+  contacted: 'Contacted',
+  quoted: 'Quoted',
+  closed: 'Closed',
+}
+
+export default function AdminDashboard({
+  initialAuthenticated,
+  initialEmail = '',
+  initialTab = 'orders',
+}: AdminDashboardProps) {
+  const { refreshWholesaleConfig, wholesaleConfig } = useCart()
+
+  const [authenticated, setAuthenticated] = useState(initialAuthenticated)
+  const [adminEmail, setAdminEmail] = useState(initialEmail)
+
+  // Login form state
+  const [loginEmail, setLoginEmail] = useState(initialEmail || 'info@pharmaqo.co.uk')
+  const [loginPassword, setLoginPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
+  const [loginError, setLoginError] = useState<string | null>(null)
+  const [loggingIn, setLoggingIn] = useState(false)
+
+  // Dashboard state
+  const [activeTab, setActiveTab] = useState<AdminTab>(initialTab)
+  const [loadingData, setLoadingData] = useState(false)
+  const [orders, setOrders] = useState<WholesaleOrderRecord[]>([])
+  const [inquiries, setInquiries] = useState<WholesaleInquiryRecord[]>([])
+  const [settings, setSettings] = useState<WholesaleConfig | null>(null)
+
+  // Filters
+  const [orderSearch, setOrderSearch] = useState('')
+  const [orderStatusFilter, setOrderStatusFilter] = useState<'all' | OrderStatus>('all')
+  const [catalogSearch, setCatalogSearch] = useState('')
+  const [catalogCategory, setCatalogCategory] = useState('all')
+
+  // Wholesale settings editor helpers
+  const [savingSettings, setSavingSettings] = useState(false)
+  const [saveMessage, setSaveMessage] = useState<string | null>(null)
+  const [overrideProductId, setOverrideProductId] = useState(products[0]?.id || '')
+  const [overrideCategorySlug, setOverrideCategorySlug] = useState(categories[0]?.slug || '')
+
+  const loadDashboardData = useCallback(async () => {
+    setLoadingData(true)
+    try {
+      const [oRes, iRes, sRes] = await Promise.all([
+        fetch('/api/orders', { cache: 'no-store' }),
+        fetch('/api/wholesale/inquiry', { cache: 'no-store' }),
+        fetch('/api/wholesale/settings', { cache: 'no-store' }),
+      ])
+
+      if (oRes.status === 401 || iRes.status === 401) {
+        setAuthenticated(false)
+        return
+      }
+
+      if (oRes.ok) {
+        const oData = (await oRes.json()) as { orders?: WholesaleOrderRecord[] }
+        setOrders(oData.orders || [])
+      }
+      if (iRes.ok) {
+        const iData = (await iRes.json()) as { inquiries?: WholesaleInquiryRecord[] }
+        setInquiries(iData.inquiries || [])
+      }
+      if (sRes.ok) {
+        const sData = (await sRes.json()) as { settings: WholesaleConfig }
+        setSettings(sData.settings)
+      }
+    } finally {
+      setLoadingData(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (authenticated) {
+      void loadDashboardData()
+    }
+  }, [authenticated, loadDashboardData])
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setLoginError(null)
+    setLoggingIn(true)
+    try {
+      const res = await fetch('/api/admin/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: loginEmail, password: loginPassword }),
+      })
+      const data = (await res.json()) as { ok?: boolean; email?: string; error?: string }
+      if (!res.ok || !data.ok) {
+        setLoginError(data.error || 'Invalid credentials.')
+        return
+      }
+      setAdminEmail(data.email || loginEmail)
+      setLoginPassword('')
+      setAuthenticated(true)
+    } catch {
+      setLoginError('Network error while signing in.')
+    } finally {
+      setLoggingIn(false)
+    }
+  }
+
+  const handleLogout = async () => {
+    await fetch('/api/admin/auth', { method: 'DELETE' })
+    setAuthenticated(false)
+    setOrders([])
+    setInquiries([])
+  }
+
+  const handleOrderStatusChange = async (id: string, status: OrderStatus) => {
+    const res = await fetch('/api/orders', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, status }),
+    })
+    if (res.ok) {
+      const data = (await res.json()) as { order: WholesaleOrderRecord }
+      setOrders((prev) => prev.map((o) => (o.id === id ? data.order : o)))
+    }
+  }
+
+  const handleInquiryStatusChange = async (
+    id: string,
+    status: WholesaleInquiryRecord['status'],
+  ) => {
+    const res = await fetch('/api/wholesale/inquiry', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, status }),
+    })
+    if (res.ok) {
+      const data = (await res.json()) as { inquiry: WholesaleInquiryRecord }
+      setInquiries((prev) => prev.map((inq) => (inq.id === id ? data.inquiry : inq)))
+    }
+  }
+
+  const updateTier = (index: number, patch: Partial<WholesaleTierRule>) => {
+    if (!settings) return
+    const nextTiers = settings.tiers.map((t, i) => (i === index ? { ...t, ...patch } : t))
+    setSettings({ ...settings, tiers: nextTiers })
+  }
+
+  const handleSaveSettings = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!settings) return
+    setSavingSettings(true)
+    setSaveMessage(null)
+
+    try {
+      const res = await fetch('/api/wholesale/settings', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(settings),
+      })
+      if (res.status === 401) {
+        setAuthenticated(false)
+        return
+      }
+      if (res.ok) {
+        const data = (await res.json()) as { settings: WholesaleConfig }
+        setSettings(data.settings)
+        await refreshWholesaleConfig()
+        setSaveMessage('Settings saved and active across shop, product pages, and checkout.')
+      } else {
+        setSaveMessage('Failed to save wholesale settings.')
+      }
+    } catch {
+      setSaveMessage('Network error while saving settings.')
+    } finally {
+      setSavingSettings(false)
+    }
+  }
+
+  const toggleProductOptOut = (productId: string) => {
+    if (!settings || !productId) return
+    const existing = settings.productOverrides[productId]
+    const nextOptOut = !(existing?.optOut === true)
+    const nextOverrides = { ...settings.productOverrides }
+    if (!nextOptOut && !existing?.tiers) {
+      delete nextOverrides[productId]
+    } else {
+      nextOverrides[productId] = { ...existing, productId, optOut: nextOptOut }
+    }
+    setSettings({ ...settings, productOverrides: nextOverrides })
+  }
+
+  const toggleCategoryOptOut = (categorySlug: string) => {
+    if (!settings || !categorySlug) return
+    const existing = settings.categoryRules[categorySlug]
+    const nextOptOut = !(existing?.optOut === true)
+    const nextRules = { ...settings.categoryRules }
+    if (!nextOptOut && !existing?.tiers) {
+      delete nextRules[categorySlug]
+    } else {
+      nextRules[categorySlug] = { ...existing, categorySlug, optOut: nextOptOut }
+    }
+    setSettings({ ...settings, categoryRules: nextRules })
+  }
+
+  const filteredOrders = useMemo(() => {
+    const q = orderSearch.trim().toLowerCase()
+    return orders.filter((o) => {
+      const status = o.status || 'pending_payment'
+      if (orderStatusFilter !== 'all' && status !== orderStatusFilter) return false
+      if (!q) return true
+      return (
+        o.reference.toLowerCase().includes(q) ||
+        o.customerName.toLowerCase().includes(q) ||
+        o.customerEmail.toLowerCase().includes(q) ||
+        (o.customerPhone || '').toLowerCase().includes(q)
+      )
+    })
+  }, [orders, orderSearch, orderStatusFilter])
+
+  const filteredCatalog = useMemo(() => {
+    const q = catalogSearch.trim().toLowerCase()
+    return products.filter((p) => {
+      if (catalogCategory !== 'all' && p.categorySlug !== catalogCategory) return false
+      if (!q) return true
+      return p.name.toLowerCase().includes(q) || p.handle.toLowerCase().includes(q)
+    })
+  }, [catalogSearch, catalogCategory])
+
+  const totalRevenueMinor = useMemo(
+    () =>
+      orders
+        .filter((o) => o.status !== 'cancelled')
+        .reduce((sum, o) => sum + (o.totalMinor || 0), 0),
+    [orders],
+  )
+  const pendingOrdersCount = useMemo(
+    () => orders.filter((o) => (o.status || 'pending_payment') === 'pending_payment').length,
+    [orders],
+  )
+  const openInquiriesCount = useMemo(
+    () => inquiries.filter((i) => i.status === 'new' || i.status === 'contacted').length,
+    [inquiries],
+  )
+
+  if (!authenticated) {
+    return (
+      <div className="w-full bg-[#F6F5F1] py-16 sm:py-24 px-6">
+        <div className="max-w-[440px] mx-auto bg-white border border-[#E3E1DA] rounded-2xl p-8 shadow-sm flex flex-col gap-6">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#0B6B5B]">
+              Pharmaqo Control Center
+            </span>
+            <h1 className="font-display font-bold text-3xl uppercase text-[#0E1116] mt-1">
+              Admin Sign In
+            </h1>
+            <p className="text-xs text-[#5B6470] mt-1">
+              Sign in to manage orders, wholesale tiers, bulk inquiries, and catalog status.
+            </p>
+          </div>
+
+          <form onSubmit={handleLogin} className="flex flex-col gap-4">
+            <div>
+              <label
+                htmlFor="admin-email"
+                className="block text-xs font-semibold text-[#0E1116] mb-1.5"
+              >
+                Admin Email
+              </label>
+              <input
+                id="admin-email"
+                type="email"
+                required
+                autoComplete="username"
+                value={loginEmail}
+                onChange={(e) => setLoginEmail(e.target.value)}
+                className="w-full h-12 border border-[#CFCDC5] rounded-md px-3.5 text-sm bg-white focus:outline-none focus:border-accent"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="admin-password"
+                className="block text-xs font-semibold text-[#0E1116] mb-1.5"
+              >
+                Password
+              </label>
+              <div className="relative">
+                <input
+                  id="admin-password"
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  autoComplete="current-password"
+                  value={loginPassword}
+                  onChange={(e) => setLoginPassword(e.target.value)}
+                  className="w-full h-12 border border-[#CFCDC5] rounded-md pl-3.5 pr-16 text-sm bg-white focus:outline-none focus:border-accent"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xs font-semibold text-[#5B6470] hover:text-[#0E1116]"
+                >
+                  {showPassword ? 'Hide' : 'Show'}
+                </button>
+              </div>
+            </div>
+
+            {loginError && (
+              <div
+                role="alert"
+                className="rounded-lg border border-error/40 bg-error/10 px-3.5 py-2.5 text-xs font-semibold text-error"
+              >
+                {loginError}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={loggingIn}
+              className="h-12 bg-[#0E1116] text-[#F6F5F1] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-black transition-colors disabled:opacity-50"
+            >
+              {loggingIn ? 'Signing in...' : 'Sign In to Dashboard'}
+            </button>
+          </form>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="w-full bg-[#F6F5F1] py-8 sm:py-12">
+      <div className="max-w-[1280px] mx-auto px-6 sm:px-8 flex flex-col gap-6">
+        {/* Top Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#0B6B5B]">
+              Unified Store Operations
+            </span>
+            <h1 className="font-display font-bold text-3xl sm:text-4xl uppercase text-[#0E1116] mt-0.5">
+              Pharmaqo Admin Dashboard
+            </h1>
+            <p className="text-xs text-[#5B6470] mt-1">Signed in as {adminEmail}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => void loadDashboardData()}
+              disabled={loadingData}
+              className="min-h-[40px] px-4 rounded-md border border-[#CFCDC5] bg-white text-xs font-bold text-[#0E1116] hover:border-accent"
+            >
+              {loadingData ? 'Refreshing...' : 'Refresh'}
+            </button>
+            <Link
+              href="/shop"
+              className="inline-flex items-center min-h-[40px] px-4 rounded-md border border-[#CFCDC5] bg-white text-xs font-bold text-[#0E1116] hover:border-accent"
+            >
+              View Storefront
+            </Link>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="min-h-[40px] px-4 rounded-md bg-[#0E1116] text-[#F6F5F1] text-xs font-bold hover:bg-black"
+            >
+              Sign Out
+            </button>
+          </div>
+        </div>
+
+        {/* KPI Cards */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="bg-white border border-[#E3E1DA] rounded-xl p-5 shadow-sm">
+            <span className="text-xs font-semibold text-[#5B6470]">Total Orders</span>
+            <div className="font-display font-bold text-3xl text-[#0E1116] mt-1">
+              {orders.length}
+            </div>
+            <span className="text-[11px] text-[#0B6B5B] font-semibold">
+              {pendingOrdersCount} awaiting payment
+            </span>
+          </div>
+          <div className="bg-white border border-[#E3E1DA] rounded-xl p-5 shadow-sm">
+            <span className="text-xs font-semibold text-[#5B6470]">Order Volume</span>
+            <div className="font-display font-bold text-3xl text-[#0E1116] mt-1">
+              {formatWholesalePrice(totalRevenueMinor, wholesaleConfig)}
+            </div>
+            <span className="text-[11px] text-[#5B6470]">Excludes cancelled orders</span>
+          </div>
+          <div className="bg-white border border-[#E3E1DA] rounded-xl p-5 shadow-sm">
+            <span className="text-xs font-semibold text-[#5B6470]">Bulk Inquiries</span>
+            <div className="font-display font-bold text-3xl text-[#0E1116] mt-1">
+              {inquiries.length}
+            </div>
+            <span className="text-[11px] text-[#0B6B5B] font-semibold">
+              {openInquiriesCount} open inquiries
+            </span>
+          </div>
+          <div className="bg-white border border-[#E3E1DA] rounded-xl p-5 shadow-sm">
+            <span className="text-xs font-semibold text-[#5B6470]">Active Catalog</span>
+            <div className="font-display font-bold text-3xl text-[#0E1116] mt-1">
+              {products.length} SKUs
+            </div>
+            <span className="text-[11px] text-[#5B6470]">{categories.length} categories</span>
+          </div>
+        </div>
+
+        {/* Tabs */}
+        <div className="flex flex-wrap gap-2 border-b border-[#E3E1DA] pb-3">
+          {(
+            [
+              { id: 'orders', label: `Orders (${orders.length})` },
+              { id: 'inquiries', label: `Inquiries (${inquiries.length})` },
+              { id: 'wholesale', label: 'Wholesale Settings' },
+              { id: 'catalog', label: `Catalog & Lab QA (${products.length})` },
+            ] as const
+          ).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`min-h-[42px] px-4 rounded-lg font-display text-xs font-bold uppercase tracking-wider transition-colors ${
+                activeTab === tab.id
+                  ? 'bg-[#0E1116] text-[#F6F5F1]'
+                  : 'bg-white border border-[#E3E1DA] text-[#3D4650] hover:border-accent'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* ── TAB 1: ORDERS ──────────────────────────────── */}
+        {activeTab === 'orders' && (
+          <div className="bg-white border border-[#E3E1DA] rounded-2xl p-6 shadow-sm flex flex-col gap-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="font-display font-bold text-xl uppercase text-[#0E1116]">
+                Customer Orders
+              </h2>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <input
+                  type="search"
+                  value={orderSearch}
+                  onChange={(e) => setOrderSearch(e.target.value)}
+                  placeholder="Search ref, name, email, phone..."
+                  className="h-10 min-w-[220px] rounded-md border border-[#CFCDC5] px-3 text-xs bg-white focus:outline-none focus:border-accent"
+                />
+                <select
+                  value={orderStatusFilter}
+                  onChange={(e) => setOrderStatusFilter(e.target.value as 'all' | OrderStatus)}
+                  className="h-10 rounded-md border border-[#CFCDC5] px-3 text-xs bg-white focus:outline-none focus:border-accent"
+                >
+                  <option value="all">All statuses</option>
+                  {Object.entries(ORDER_STATUS_LABELS).map(([k, label]) => (
+                    <option key={k} value={k}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {filteredOrders.length === 0 ? (
+              <p className="text-sm text-[#5B6470] py-6 text-center">
+                No matching orders found yet.
+              </p>
+            ) : (
+              <div className="divide-y divide-[#E3E1DA]">
+                {filteredOrders.map((ord) => {
+                  const status = ord.status || 'pending_payment'
+                  return (
+                    <div key={ord.id} className="py-5 flex flex-col gap-3">
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-mono font-bold text-sm text-[#0E1116]">
+                              {ord.reference}
+                            </span>
+                            <span className="rounded-full bg-paper border border-[#E3E1DA] px-2.5 py-0.5 text-[11px] font-semibold text-[#0E1116]">
+                              {ord.paymentMethod === 'crypto'
+                                ? 'Cryptocurrency (5% off)'
+                                : 'Bank Transfer'}
+                            </span>
+                            <span className="rounded-full bg-paper border border-[#E3E1DA] px-2.5 py-0.5 text-[11px] font-semibold text-[#5B6470]">
+                              {ord.country} · {ord.deliveryMethod}
+                            </span>
+                          </div>
+                          <p className="text-xs text-[#3D4650] mt-1">
+                            <strong>{ord.customerName}</strong> · {ord.customerEmail}
+                            {ord.customerPhone ? ` · ${ord.customerPhone}` : ''}
+                          </p>
+                          <p className="text-xs text-[#5B6470]">
+                            {ord.addressLine1}, {ord.city}, {ord.postcode}, {ord.country}
+                          </p>
+                        </div>
+
+                        <div className="flex items-center gap-3">
+                          <div className="text-right">
+                            <div className="font-bold text-base text-[#0E1116]">
+                              {formatWholesalePrice(ord.totalMinor, wholesaleConfig)}
+                            </div>
+                            <div className="text-[11px] text-[#5B6470]">
+                              {new Date(ord.createdAt).toLocaleString('en-GB')}
+                            </div>
+                          </div>
+                          <select
+                            aria-label={`Order status for ${ord.reference}`}
+                            value={status}
+                            onChange={(e) =>
+                              void handleOrderStatusChange(ord.id, e.target.value as OrderStatus)
+                            }
+                            className="h-9 rounded-md border border-[#0E1116] px-2.5 text-xs font-bold bg-white"
+                          >
+                            {Object.entries(ORDER_STATUS_LABELS).map(([k, label]) => (
+                              <option key={k} value={k}>
+                                {label}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+
+                      <div className="rounded-lg bg-paper/70 border border-[#E3E1DA] p-3 text-xs space-y-1">
+                        {ord.lines.map((line, idx) => (
+                          <div key={idx} className="flex justify-between gap-4">
+                            <span>
+                              {line.quantity}× {line.productName} ({line.variant})
+                            </span>
+                            <span className="font-semibold">
+                              {formatWholesalePrice(line.lineTotalMinor, wholesaleConfig)}
+                            </span>
+                          </div>
+                        ))}
+                        {ord.cryptoDiscountMinor > 0 && (
+                          <div className="flex justify-between text-[#0B6B5B] font-semibold pt-1 border-t border-[#E3E1DA]">
+                            <span>Crypto 5% Discount</span>
+                            <span>
+                              −{formatWholesalePrice(ord.cryptoDiscountMinor, wholesaleConfig)}
+                            </span>
+                          </div>
+                        )}
+                        <div className="flex justify-between text-[#5B6470] pt-1 border-t border-[#E3E1DA]">
+                          <span>Shipping</span>
+                          <span>
+                            {formatWholesalePrice(ord.deliveryCostMinor, wholesaleConfig)}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ── TAB 2: INQUIRIES ───────────────────────────── */}
+        {activeTab === 'inquiries' && (
+          <div className="bg-white border border-[#E3E1DA] rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+            <h2 className="font-display font-bold text-xl uppercase text-[#0E1116]">
+              Submitted Bulk Inquiries ({inquiries.length})
+            </h2>
+
+            {inquiries.length === 0 ? (
+              <p className="text-sm text-[#5B6470] py-6 text-center">
+                No large-order inquiries submitted yet.
+              </p>
+            ) : (
+              <div className="divide-y divide-[#E3E1DA]">
+                {inquiries.map((inq) => (
+                  <div key={inq.id} className="py-4 flex flex-col gap-2 text-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <span className="font-bold text-[#0E1116]">
+                          {inq.name} · {inq.email} {inq.phone ? `· ${inq.phone}` : ''}
+                        </span>
+                        <div className="text-xs text-[#0B6B5B] font-semibold mt-0.5">
+                          {inq.estimatedQuantity} units
+                          {inq.productInterest ? ` · ${inq.productInterest}` : ''}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <a
+                          href={`mailto:${inq.email}?subject=${encodeURIComponent(`Re: Pharmaqo Wholesale Quote (${inq.estimatedQuantity} units)`)}`}
+                          className="px-3 py-1.5 rounded border border-[#CFCDC5] text-xs font-semibold hover:border-accent"
+                        >
+                          Email
+                        </a>
+                        <select
+                          aria-label={`Inquiry status for ${inq.name}`}
+                          value={inq.status}
+                          onChange={(e) =>
+                            void handleInquiryStatusChange(
+                              inq.id,
+                              e.target.value as WholesaleInquiryRecord['status'],
+                            )
+                          }
+                          className="h-8 rounded-md border border-[#0E1116] px-2 text-xs font-bold bg-white"
+                        >
+                          {Object.entries(INQUIRY_STATUS_LABELS).map(([k, label]) => (
+                            <option key={k} value={k}>
+                              {label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+                    <p className="text-xs text-[#3D4650] bg-paper/60 rounded-lg p-3 border border-[#E3E1DA]">
+                      {inq.message}
+                    </p>
+                    <span className="text-[11px] text-[#5B6470]">
+                      {new Date(inq.createdAt).toLocaleString('en-GB')}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ── TAB 3: WHOLESALE SETTINGS ──────────────────── */}
+        {activeTab === 'wholesale' && settings && (
+          <form
+            onSubmit={handleSaveSettings}
+            className="bg-white border border-[#E3E1DA] rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col gap-8"
+          >
+            {/* Global Controls */}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              <label className="flex items-center justify-between p-4 rounded-xl border border-[#E3E1DA] bg-paper/50 cursor-pointer">
+                <div>
+                  <span className="font-bold text-sm text-[#0E1116] block">
+                    Wholesale Pricing Enabled
+                  </span>
+                  <span className="text-xs text-[#5B6470]">Master switch across storefront</span>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={settings.enabled}
+                  onChange={(e) => setSettings({ ...settings, enabled: e.target.checked })}
+                  className="h-5 w-5 accent-accent"
+                />
+              </label>
+
+              <label className="flex items-center justify-between p-4 rounded-xl border border-[#E3E1DA] bg-paper/50 cursor-pointer">
+                <div>
+                  <span className="font-bold text-sm text-[#0E1116] block">
+                    Count Across Variants
+                  </span>
+                  <span className="text-xs text-[#5B6470]">Sum quantities across SKU packs</span>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={settings.countAcrossVariants}
+                  onChange={(e) =>
+                    setSettings({ ...settings, countAcrossVariants: e.target.checked })
+                  }
+                  className="h-5 w-5 accent-accent"
+                />
+              </label>
+
+              <label className="flex items-center justify-between p-4 rounded-xl border border-[#E3E1DA] bg-paper/50 cursor-pointer">
+                <div>
+                  <span className="font-bold text-sm text-[#0E1116] block">
+                    Stack With Sale Prices
+                  </span>
+                  <span className="text-xs text-[#5B6470]">
+                    Off = whichever price is lower (recommended)
+                  </span>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={settings.stackWithSale}
+                  onChange={(e) => setSettings({ ...settings, stackWithSale: e.target.checked })}
+                  className="h-5 w-5 accent-accent"
+                />
+              </label>
+
+              <div>
+                <label
+                  htmlFor="admin-moq"
+                  className="block text-xs font-semibold text-[#0E1116] mb-1.5"
+                >
+                  Minimum Order Quantity (MOQ)
+                </label>
+                <input
+                  id="admin-moq"
+                  type="number"
+                  min={1}
+                  value={settings.moq}
+                  onChange={(e) =>
+                    setSettings({
+                      ...settings,
+                      moq: Math.max(1, Number.parseInt(e.target.value, 10) || 10),
+                    })
+                  }
+                  className="w-full h-11 rounded-md border border-[#CFCDC5] px-3 text-sm"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="admin-email-notify"
+                  className="block text-xs font-semibold text-[#0E1116] mb-1.5"
+                >
+                  Inquiry Notification Email
+                </label>
+                <input
+                  id="admin-email-notify"
+                  type="email"
+                  value={settings.notificationEmail}
+                  onChange={(e) => setSettings({ ...settings, notificationEmail: e.target.value })}
+                  className="w-full h-11 rounded-md border border-[#CFCDC5] px-3 text-sm"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="admin-wa"
+                  className="block text-xs font-semibold text-[#0E1116] mb-1.5"
+                >
+                  WhatsApp Number (digits only)
+                </label>
+                <input
+                  id="admin-wa"
+                  type="text"
+                  placeholder="447447412559"
+                  value={settings.whatsappNumber}
+                  onChange={(e) => setSettings({ ...settings, whatsappNumber: e.target.value })}
+                  className="w-full h-11 rounded-md border border-[#CFCDC5] px-3 text-sm"
+                />
+              </div>
+            </div>
+
+            {/* Tiers Table */}
+            <div>
+              <h2 className="font-display font-bold text-xl uppercase text-[#0E1116] mb-3">
+                Quantity Tier Rules
+              </h2>
+              <div className="overflow-x-auto border border-[#E3E1DA] rounded-xl">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-paper text-[#0E1116] font-display uppercase tracking-wider border-b border-[#E3E1DA]">
+                    <tr>
+                      <th scope="col" className="px-4 py-3">
+                        Label
+                      </th>
+                      <th scope="col" className="px-4 py-3">
+                        Min Qty
+                      </th>
+                      <th scope="col" className="px-4 py-3">
+                        Max Qty (blank = ∞)
+                      </th>
+                      <th scope="col" className="px-4 py-3">
+                        Discount %
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E3E1DA]">
+                    {settings.tiers.map((tier, idx) => (
+                      <tr key={tier.id}>
+                        <td className="px-4 py-2.5">
+                          <input
+                            type="text"
+                            value={tier.label}
+                            onChange={(e) => updateTier(idx, { label: e.target.value })}
+                            className="h-9 w-full rounded border border-[#CFCDC5] px-2.5 text-xs"
+                          />
+                        </td>
+                        <td className="px-4 py-2.5">
+                          <input
+                            type="number"
+                            min={1}
+                            value={tier.minQty}
+                            onChange={(e) =>
+                              updateTier(idx, {
+                                minQty: Math.max(1, Number.parseInt(e.target.value, 10) || 1),
+                              })
+                            }
+                            className="h-9 w-24 rounded border border-[#CFCDC5] px-2.5 text-xs"
+                          />
+                        </td>
+                        <td className="px-4 py-2.5">
+                          <input
+                            type="number"
+                            min={1}
+                            placeholder="Unlimited"
+                            value={tier.maxQty ?? ''}
+                            onChange={(e) =>
+                              updateTier(idx, {
+                                maxQty:
+                                  e.target.value === ''
+                                    ? null
+                                    : Math.max(1, Number.parseInt(e.target.value, 10) || 1),
+                              })
+                            }
+                            className="h-9 w-28 rounded border border-[#CFCDC5] px-2.5 text-xs"
+                          />
+                        </td>
+                        <td className="px-4 py-2.5">
+                          <input
+                            type="number"
+                            min={0}
+                            max={90}
+                            value={tier.discountPercent}
+                            onChange={(e) =>
+                              updateTier(idx, {
+                                discountPercent: Math.max(
+                                  0,
+                                  Math.min(90, Number.parseInt(e.target.value, 10) || 0),
+                                ),
+                              })
+                            }
+                            className="h-9 w-24 rounded border border-[#CFCDC5] px-2.5 text-xs font-bold"
+                          />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Category & Product Opt-Outs */}
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="border border-[#E3E1DA] rounded-xl p-4 flex flex-col gap-3">
+                <h3 className="font-display font-bold text-base uppercase text-[#0E1116]">
+                  Category Wholesale Opt-Out
+                </h3>
+                <div className="flex gap-2">
+                  <select
+                    value={overrideCategorySlug}
+                    onChange={(e) => setOverrideCategorySlug(e.target.value)}
+                    className="flex-1 h-11 rounded-md border border-[#CFCDC5] px-3 text-xs bg-white"
+                  >
+                    {categories.map((c) => (
+                      <option key={c.slug} value={c.slug}>
+                        {c.name}{' '}
+                        {settings.categoryRules[c.slug]?.optOut ? '(Opted Out)' : '(Eligible)'}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    onClick={() => toggleCategoryOptOut(overrideCategorySlug)}
+                    className="h-11 px-4 rounded-md border border-[#0E1116] text-xs font-bold"
+                  >
+                    {settings.categoryRules[overrideCategorySlug]?.optOut
+                      ? 'Enable Wholesale'
+                      : 'Opt Out'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="border border-[#E3E1DA] rounded-xl p-4 flex flex-col gap-3">
+                <h3 className="font-display font-bold text-base uppercase text-[#0E1116]">
+                  Product Wholesale Opt-Out
+                </h3>
+                <div className="flex gap-2">
+                  <select
+                    value={overrideProductId}
+                    onChange={(e) => setOverrideProductId(e.target.value)}
+                    className="flex-1 h-11 rounded-md border border-[#CFCDC5] px-3 text-xs bg-white"
+                  >
+                    {products.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.name}{' '}
+                        {settings.productOverrides[p.id]?.optOut ? '(Opted Out)' : '(Eligible)'}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    onClick={() => toggleProductOptOut(overrideProductId)}
+                    className="h-11 px-4 rounded-md border border-[#0E1116] text-xs font-bold"
+                  >
+                    {settings.productOverrides[overrideProductId]?.optOut
+                      ? 'Enable Wholesale'
+                      : 'Opt Out'}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+              {saveMessage && (
+                <span className="text-xs font-semibold text-[#0B6B5B]">✓ {saveMessage}</span>
+              )}
+              <button
+                type="submit"
+                disabled={savingSettings}
+                className="ml-auto min-h-[48px] px-7 rounded-md bg-accent text-[#0E1116] font-display text-xs font-bold uppercase tracking-wider hover:bg-accent-hover"
+              >
+                {savingSettings ? 'Saving...' : 'Save Wholesale Settings'}
+              </button>
+            </div>
+          </form>
+        )}
+
+        {/* ── TAB 4: CATALOG & LAB QA ────────────────────── */}
+        {activeTab === 'catalog' && (
+          <div className="bg-white border border-[#E3E1DA] rounded-2xl p-6 shadow-sm flex flex-col gap-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="font-display font-bold text-xl uppercase text-[#0E1116]">
+                  Catalog &amp; Lab Verification
+                </h2>
+                <p className="text-xs text-[#5B6470]">
+                  All retail, wholesale, catalog, and batch QA links managed from one portal.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  href="/batch-results"
+                  className="px-3.5 py-2 rounded-md border border-[#E3E1DA] text-xs font-bold hover:border-accent"
+                >
+                  Batch QA Reports →
+                </Link>
+                <Link
+                  href="/lab-test"
+                  className="px-3.5 py-2 rounded-md border border-[#E3E1DA] text-xs font-bold hover:border-accent"
+                >
+                  Lab Tests →
+                </Link>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5">
+              <input
+                type="search"
+                value={catalogSearch}
+                onChange={(e) => setCatalogSearch(e.target.value)}
+                placeholder="Filter SKUs by name or handle..."
+                className="h-10 min-w-[220px] rounded-md border border-[#CFCDC5] px-3 text-xs bg-white focus:outline-none focus:border-accent"
+              />
+              <select
+                value={catalogCategory}
+                onChange={(e) => setCatalogCategory(e.target.value)}
+                className="h-10 rounded-md border border-[#CFCDC5] px-3 text-xs bg-white"
+              >
+                <option value="all">All categories ({categories.length})</option>
+                {categories.map((c) => (
+                  <option key={c.slug} value={c.slug}>
+                    {c.name} ({c.productCount})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="overflow-x-auto border border-[#E3E1DA] rounded-xl max-h-[520px]">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-paper text-[#0E1116] font-display uppercase tracking-wider border-b border-[#E3E1DA] sticky top-0">
+                  <tr>
+                    <th scope="col" className="px-4 py-3">
+                      Product
+                    </th>
+                    <th scope="col" className="px-4 py-3">
+                      Category
+                    </th>
+                    <th scope="col" className="px-4 py-3">
+                      Retail Price
+                    </th>
+                    <th scope="col" className="px-4 py-3">
+                      Crypto (5% Off)
+                    </th>
+                    <th scope="col" className="px-4 py-3 text-right">
+                      Link
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E3E1DA]">
+                  {filteredCatalog.map((prod) => (
+                    <tr key={prod.id} className="hover:bg-paper/40">
+                      <td className="px-4 py-2.5 font-semibold text-[#0E1116]">{prod.name}</td>
+                      <td className="px-4 py-2.5 text-[#5B6470]">{prod.category}</td>
+                      <td className="px-4 py-2.5 font-bold">
+                        {formatWholesalePrice(prod.price, wholesaleConfig)}
+                      </td>
+                      <td className="px-4 py-2.5 text-[#0B6B5B] font-semibold">
+                        {formatWholesalePrice(
+                          prod.price - Math.round(prod.price * 0.05),
+                          wholesaleConfig,
+                        )}
+                      </td>
+                      <td className="px-4 py-2.5 text-right">
+                        <Link
+                          href={`/product/${prod.handle}`}
+                          className="text-[#0B6B5B] underline font-semibold hover:text-[#0E1116]"
+                        >
+                          View
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}

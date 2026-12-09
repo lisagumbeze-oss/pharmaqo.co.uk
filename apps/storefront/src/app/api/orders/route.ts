@@ -1,5 +1,50 @@
 import { NextResponse } from 'next/server'
-import { createValidatedWholesaleOrderServer } from '@/lib/wholesale-server'
+import { getAdminSession } from '@/lib/admin-auth'
+import {
+  createValidatedWholesaleOrderServer,
+  listOrdersServer,
+  updateOrderStatusServer,
+  type OrderStatus,
+} from '@/lib/wholesale-server'
+
+const VALID_ORDER_STATUSES = new Set<OrderStatus>([
+  'pending_payment',
+  'paid',
+  'processing',
+  'shipped',
+  'cancelled',
+])
+
+export async function GET() {
+  const session = await getAdminSession()
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+  return NextResponse.json({ orders: listOrdersServer() })
+}
+
+export async function PATCH(req: Request) {
+  const session = await getAdminSession()
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+  try {
+    const body = (await req.json()) as { id?: string; status?: OrderStatus }
+    if (!body.id || !body.status || !VALID_ORDER_STATUSES.has(body.status)) {
+      return NextResponse.json(
+        { error: 'Valid order id and status are required.' },
+        { status: 400 },
+      )
+    }
+    const updated = updateOrderStatusServer(body.id, body.status)
+    if (!updated) {
+      return NextResponse.json({ error: 'Order not found.' }, { status: 404 })
+    }
+    return NextResponse.json({ order: updated })
+  } catch {
+    return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 })
+  }
+}
 
 interface OrderPayload {
   customerEmail?: string

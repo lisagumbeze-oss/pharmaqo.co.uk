@@ -27,8 +27,8 @@ export default function BackToTop() {
         href={`https://wa.me/${whatsappNumber}`}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Chat on WhatsApp (${brand.support.phone})`}
-        title={`Chat on WhatsApp (${brand.support.phone})`}
+        aria-label="Chat on WhatsApp"
+        title="Chat on WhatsApp"
         className="flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-md transition-transform hover:scale-105 hover:bg-[#20BD5A] focus-visible:outline-2 focus-visible:outline-accent"
       >
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

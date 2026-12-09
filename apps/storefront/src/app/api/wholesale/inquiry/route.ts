@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { getAdminSession } from '@/lib/admin-auth'
 import {
   checkInquiryRateLimit,
   createWholesaleInquiryServer,
@@ -6,7 +7,16 @@ import {
   listWholesaleInquiriesServer,
   notifyOwnerOfInquiry,
   sanitizePlainText,
+  updateInquiryStatusServer,
+  type WholesaleInquiryRecord,
 } from '@/lib/wholesale-server'
+
+const VALID_INQUIRY_STATUSES = new Set<WholesaleInquiryRecord['status']>([
+  'new',
+  'contacted',
+  'quoted',
+  'closed',
+])
 
 function getClientIp(req: Request): string {
   const fwd = req.headers.get('x-forwarded-for')
@@ -15,8 +25,35 @@ function getClientIp(req: Request): string {
 }
 
 export async function GET() {
+  const session = await getAdminSession()
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
   const inquiries = listWholesaleInquiriesServer()
   return NextResponse.json({ inquiries })
+}
+
+export async function PATCH(req: Request) {
+  const session = await getAdminSession()
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+  try {
+    const body = (await req.json()) as { id?: string; status?: WholesaleInquiryRecord['status'] }
+    if (!body.id || !body.status || !VALID_INQUIRY_STATUSES.has(body.status)) {
+      return NextResponse.json(
+        { error: 'Valid inquiry id and status are required.' },
+        { status: 400 },
+      )
+    }
+    const updated = updateInquiryStatusServer(body.id, body.status)
+    if (!updated) {
+      return NextResponse.json({ error: 'Inquiry not found.' }, { status: 404 })
+    }
+    return NextResponse.json({ inquiry: updated })
+  } catch {
+    return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 })
+  }
 }
 
 export async function POST(req: Request) {

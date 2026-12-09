@@ -26,6 +26,7 @@ export default defineConfig({
     },
   },
   admin: {
+    disable: true,
     backendUrl: 'http://localhost:9000',
   },
   modules: [
