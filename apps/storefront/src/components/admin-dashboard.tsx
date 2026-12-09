@@ -71,7 +71,8 @@ export default function AdminDashboard({
   const [contactMessages, setContactMessages] = useState<ContactMessageRecord[]>([])
   const [subscribers, setSubscribers] = useState<NewsletterSubscriberRecord[]>([])
   const [notifications, setNotifications] = useState<AdminNotificationRecord[]>([])
-  const [showNotifications, setShowNotifications] = useState(false)
+  const [showNotifications, setShowNotifications] = useState(true)
+  const [notificationFilter, setNotificationFilter] = useState<'all' | 'unread'>('all')
   const [settings, setSettings] = useState<WholesaleConfig | null>(null)
 
   // Filters
@@ -211,6 +212,8 @@ export default function AdminDashboard({
   }
 
   const handleOpenNotification = async (notif: AdminNotificationRecord) => {
+    setShowNotifications(true)
+    setNotificationFilter('all')
     setActiveTab(notif.targetTab)
     if (!notif.read) {
       await handleMarkNotificationRead(notif.id)
@@ -522,17 +525,44 @@ export default function AdminDashboard({
           </div>
         )}
 
-        {/* Live Dashboard Notifications Feed */}
-        {(unreadNotifications.length > 0 || showNotifications) && (
-          <div className="bg-white border border-[#5D0261] rounded-2xl p-5 shadow-sm flex flex-col gap-3">
+        {/* Live Dashboard Notifications Feed — always remains visible */}
+        {showNotifications && (
+          <div className="bg-white border border-[#5D0261]/40 rounded-2xl p-5 shadow-sm flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2.5 flex-wrap">
                 <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#5D0261]" />
                 <h2 className="font-display font-bold text-lg uppercase text-[#0E1116]">
-                  Dashboard Notifications ({unreadNotifications.length} unread)
+                  Dashboard Notifications ({notifications.length} total ·{' '}
+                  {unreadNotifications.length} unread)
                 </h2>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
+                {notifications.length > 0 && (
+                  <div className="inline-flex rounded-md border border-[#E3E1DA] overflow-hidden text-[11px] font-bold">
+                    <button
+                      type="button"
+                      onClick={() => setNotificationFilter('all')}
+                      className={`px-2.5 py-1 transition-colors ${
+                        notificationFilter === 'all'
+                          ? 'bg-[#5D0261] text-white'
+                          : 'bg-white text-[#5B6470] hover:text-[#0E1116]'
+                      }`}
+                    >
+                      All ({notifications.length})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setNotificationFilter('unread')}
+                      className={`px-2.5 py-1 transition-colors ${
+                        notificationFilter === 'unread'
+                          ? 'bg-[#5D0261] text-white'
+                          : 'bg-white text-[#5B6470] hover:text-[#0E1116]'
+                      }`}
+                    >
+                      Unread ({unreadNotifications.length})
+                    </button>
+                  </div>
+                )}
                 {unreadNotifications.length > 0 && (
                   <button
                     type="button"
@@ -542,93 +572,99 @@ export default function AdminDashboard({
                     Mark all read
                   </button>
                 )}
-                {showNotifications && (
-                  <button
-                    type="button"
-                    onClick={() => setShowNotifications(false)}
-                    className="px-3 py-1.5 rounded-md border border-[#CFCDC5] text-[11px] font-bold text-[#5B6470] hover:text-[#0E1116]"
-                  >
-                    Collapse
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() => setShowNotifications(false)}
+                  className="px-3 py-1.5 rounded-md border border-[#CFCDC5] text-[11px] font-bold text-[#5B6470] hover:text-[#0E1116]"
+                >
+                  Hide panel
+                </button>
               </div>
             </div>
 
-            {notifications.length === 0 ? (
+            {(notificationFilter === 'unread' ? unreadNotifications : notifications).length ===
+            0 ? (
               <p className="text-xs text-[#5B6470] py-2">
-                No notifications yet. New orders, bulk inquiries, contact messages, and newsletter
-                signups appear here automatically.
+                {notificationFilter === 'unread' && notifications.length > 0
+                  ? 'All notifications have been read. Switch to All above to review previous activity.'
+                  : 'No notifications yet. New orders, bulk inquiries, contact messages, and newsletter signups appear here automatically and stay in the dashboard.'}
               </p>
             ) : (
-              <div className="divide-y divide-[#E3E1DA] max-h-72 overflow-y-auto">
-                {(showNotifications ? notifications : unreadNotifications).slice(0, 20).map((n) => (
-                  <div
-                    key={n.id}
-                    className={`py-3 flex flex-wrap items-center justify-between gap-3 ${
-                      n.read ? 'opacity-65' : ''
-                    }`}
-                  >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-full bg-[#0E1116] text-[#F6F5F1] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
-                          {n.type}
-                        </span>
-                        {!n.read && (
-                          <span className="rounded-full bg-[#F5EAF8] text-[#5D0261] px-2 py-0.5 text-[10px] font-bold uppercase">
-                            New
+              <div className="divide-y divide-[#E3E1DA] max-h-80 overflow-y-auto">
+                {(notificationFilter === 'unread' ? unreadNotifications : notifications)
+                  .slice(0, 50)
+                  .map((n) => (
+                    <div
+                      key={n.id}
+                      className={`py-3 flex flex-wrap items-center justify-between gap-3 ${
+                        n.read ? 'opacity-90' : 'bg-[#F5EAF8]/30 px-2 rounded-lg'
+                      }`}
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="rounded-full bg-[#0E1116] text-[#F6F5F1] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+                            {n.type}
                           </span>
-                        )}
-                        <span className="text-xs font-bold text-[#0E1116]">{n.title}</span>
-                        <span className="text-[11px] text-[#5B6470]">
-                          {new Date(n.createdAt).toLocaleString('en-GB')}
-                        </span>
-                      </div>
-                      <p className="text-xs text-[#5B6470] mt-0.5">{n.summary}</p>
-                      {n.emailDelivery && (
-                        <div className="flex flex-wrap gap-2 mt-1 text-[10px]">
-                          <span
-                            className={`font-semibold ${
-                              n.emailDelivery.customerSent ? 'text-[#5D0261]' : 'text-error'
-                            }`}
-                            title={n.emailDelivery.customerError}
-                          >
-                            {n.emailDelivery.customerSent
-                              ? '✓ Customer email sent'
-                              : `✕ Customer email: ${n.emailDelivery.customerError || 'not sent'}`}
-                          </span>
-                          <span
-                            className={`font-semibold ${
-                              n.emailDelivery.adminSent ? 'text-[#5D0261]' : 'text-error'
-                            }`}
-                            title={n.emailDelivery.adminError}
-                          >
-                            {n.emailDelivery.adminSent
-                              ? '✓ Admin email sent'
-                              : `✕ Admin email: ${n.emailDelivery.adminError || 'not sent'}`}
+                          {!n.read ? (
+                            <span className="rounded-full bg-[#F5EAF8] text-[#5D0261] px-2 py-0.5 text-[10px] font-bold uppercase">
+                              New
+                            </span>
+                          ) : (
+                            <span className="rounded-full bg-[#ECEAE4] text-[#5B6470] px-2 py-0.5 text-[10px] font-bold uppercase">
+                              Read
+                            </span>
+                          )}
+                          <span className="text-xs font-bold text-[#0E1116]">{n.title}</span>
+                          <span className="text-[11px] text-[#5B6470]">
+                            {new Date(n.createdAt).toLocaleString('en-GB')}
                           </span>
                         </div>
-                      )}
-                    </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => void handleOpenNotification(n)}
-                        className="px-3 py-1.5 rounded-md bg-[#0E1116] text-[#F6F5F1] text-[11px] font-bold hover:bg-black"
-                      >
-                        Open
-                      </button>
-                      {!n.read && (
+                        <p className="text-xs text-[#5B6470] mt-0.5">{n.summary}</p>
+                        {n.emailDelivery && (
+                          <div className="flex flex-wrap gap-2 mt-1 text-[10px]">
+                            <span
+                              className={`font-semibold ${
+                                n.emailDelivery.customerSent ? 'text-[#5D0261]' : 'text-error'
+                              }`}
+                              title={n.emailDelivery.customerError}
+                            >
+                              {n.emailDelivery.customerSent
+                                ? '✓ Customer email sent'
+                                : `✕ Customer email: ${n.emailDelivery.customerError || 'not sent'}`}
+                            </span>
+                            <span
+                              className={`font-semibold ${
+                                n.emailDelivery.adminSent ? 'text-[#5D0261]' : 'text-error'
+                              }`}
+                              title={n.emailDelivery.adminError}
+                            >
+                              {n.emailDelivery.adminSent
+                                ? '✓ Admin email sent'
+                                : `✕ Admin email: ${n.emailDelivery.adminError || 'not sent'}`}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
                         <button
                           type="button"
-                          onClick={() => void handleMarkNotificationRead(n.id)}
-                          className="px-2.5 py-1.5 rounded-md border border-[#CFCDC5] text-[11px] font-semibold text-[#5B6470] hover:text-[#0E1116]"
+                          onClick={() => void handleOpenNotification(n)}
+                          className="px-3 py-1.5 rounded-md bg-[#5D0261] text-white text-[11px] font-bold hover:bg-[#47014A]"
                         >
-                          Dismiss
+                          Open
                         </button>
-                      )}
+                        {!n.read && (
+                          <button
+                            type="button"
+                            onClick={() => void handleMarkNotificationRead(n.id)}
+                            className="px-2.5 py-1.5 rounded-md border border-[#CFCDC5] text-[11px] font-semibold text-[#5B6470] hover:text-[#0E1116]"
+                          >
+                            Mark read
+                          </button>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
               </div>
             )}
           </div>
