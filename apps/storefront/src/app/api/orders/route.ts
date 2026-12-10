@@ -2,11 +2,13 @@ import { NextResponse } from 'next/server'
 import { getAdminSession } from '@/lib/admin-auth'
 import {
   createValidatedWholesaleOrderServer,
+  deleteOrderServer,
   listOrdersServer,
   notifyOrderParties,
   notifyOrderStatusCustomer,
-  updateOrderStatusServer,
+  updateOrderServer,
   type OrderStatus,
+  type UpdateOrderInput,
 } from '@/lib/wholesale-server'
 
 export const dynamic = 'force-dynamic'
@@ -41,21 +43,74 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
   try {
-    const body = (await req.json()) as { id?: string; status?: OrderStatus }
-    if (!body.id || !body.status || !VALID_ORDER_STATUSES.has(body.status)) {
-      return NextResponse.json(
-        { error: 'Valid order id and status are required.' },
-        { status: 400 },
-      )
+    const body = (await req.json()) as UpdateOrderInput & {
+      id?: string
+      notifyCustomer?: boolean
     }
-    const updated = await updateOrderStatusServer(body.id, body.status)
-    if (!updated) {
-      return NextResponse.json({ error: 'Order not found.' }, { status: 404 })
+    if (!body.id) {
+      return NextResponse.json({ error: 'Valid order id is required.' }, { status: 400 })
     }
-    const notified = await notifyOrderStatusCustomer(updated)
-    return NextResponse.json({ order: updated, notified })
+    if (body.status !== undefined && !VALID_ORDER_STATUSES.has(body.status)) {
+      return NextResponse.json({ error: 'Invalid order status.' }, { status: 400 })
+    }
+    if (
+      body.customerEmail !== undefined &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.customerEmail.trim())
+    ) {
+      return NextResponse.json({ error: 'Valid customer email is required.' }, { status: 400 })
+    }
+    if (body.customerName !== undefined && body.customerName.trim().length < 2) {
+      return NextResponse.json({ error: 'Customer name is required.' }, { status: 400 })
+    }
+
+    const result = await updateOrderServer(body.id, {
+      status: body.status,
+      customerName: body.customerName,
+      customerEmail: body.customerEmail,
+      customerPhone: body.customerPhone,
+      addressLine1: body.addressLine1,
+      city: body.city,
+      postcode: body.postcode,
+      country: body.country,
+      deliveryMethod: body.deliveryMethod,
+      paymentMethod: body.paymentMethod,
+      items: body.items,
+    })
+
+    if (!result.ok) {
+      return NextResponse.json({ error: result.error }, { status: result.notFound ? 404 : 400 })
+    }
+
+    const shouldNotify = body.notifyCustomer !== false && result.statusChanged
+    const notified = shouldNotify ? await notifyOrderStatusCustomer(result.order) : null
+    return NextResponse.json({ order: result.order, notified })
   } catch {
     return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 })
+  }
+}
+
+export async function DELETE(req: Request) {
+  const session = await getAdminSession()
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+  try {
+    const url = new URL(req.url)
+    let id = url.searchParams.get('id') || ''
+    if (!id) {
+      const body = (await req.json().catch(() => ({}))) as { id?: string }
+      id = body.id || ''
+    }
+    if (!id) {
+      return NextResponse.json({ error: 'Order id is required.' }, { status: 400 })
+    }
+    const deleted = await deleteOrderServer(id)
+    if (!deleted) {
+      return NextResponse.json({ error: 'Order not found.' }, { status: 404 })
+    }
+    return NextResponse.json({ deleted: true, id })
+  } catch {
+    return NextResponse.json({ error: 'Failed to delete order.' }, { status: 500 })
   }
 }
 

@@ -86,6 +86,26 @@ export default function AdminDashboard({
   const [catalogSearch, setCatalogSearch] = useState('')
   const [catalogCategory, setCatalogCategory] = useState('all')
 
+  // Order edit / delete state
+  const [editingOrderId, setEditingOrderId] = useState<string | null>(null)
+  const [orderDraft, setOrderDraft] = useState<{
+    status: OrderStatus
+    customerName: string
+    customerEmail: string
+    customerPhone: string
+    addressLine1: string
+    city: string
+    postcode: string
+    country: string
+    deliveryMethod: 'standard' | 'express'
+    paymentMethod: 'bank_transfer' | 'crypto'
+    items: { productId: string; productName: string; variant: string; quantity: number }[]
+  } | null>(null)
+  const [addOrderProductId, setAddOrderProductId] = useState(products[0]?.id || '')
+  const [orderActionBusy, setOrderActionBusy] = useState<string | null>(null)
+  const [orderActionError, setOrderActionError] = useState<string | null>(null)
+  const [confirmDeleteOrderId, setConfirmDeleteOrderId] = useState<string | null>(null)
+
   // Wholesale settings editor helpers
   const [savingSettings, setSavingSettings] = useState(false)
   const [saveMessage, setSaveMessage] = useState<string | null>(null)
@@ -225,6 +245,107 @@ export default function AdminDashboard({
     if (res.ok) {
       const data = (await res.json()) as { order: WholesaleOrderRecord }
       setOrders((prev) => prev.map((o) => (o.id === id ? data.order : o)))
+    }
+  }
+
+  const startEditOrder = (ord: WholesaleOrderRecord) => {
+    setConfirmDeleteOrderId(null)
+    setOrderActionError(null)
+    setEditingOrderId(ord.id)
+    setOrderDraft({
+      status: ord.status || 'pending_payment',
+      customerName: ord.customerName || '',
+      customerEmail: ord.customerEmail || '',
+      customerPhone: ord.customerPhone || '',
+      addressLine1: ord.addressLine1 || '',
+      city: ord.city || '',
+      postcode: ord.postcode || '',
+      country: ord.country || 'GB',
+      deliveryMethod: ord.deliveryMethod === 'express' ? 'express' : 'standard',
+      paymentMethod: ord.paymentMethod === 'crypto' ? 'crypto' : 'bank_transfer',
+      items: ord.lines.map((l) => ({
+        productId: l.productId,
+        productName: l.productName,
+        variant: l.variant || 'Standard',
+        quantity: l.quantity,
+      })),
+    })
+  }
+
+  const cancelEditOrder = () => {
+    setEditingOrderId(null)
+    setOrderDraft(null)
+    setOrderActionError(null)
+  }
+
+  const handleSaveOrderEdit = async () => {
+    if (!editingOrderId || !orderDraft) return
+    setOrderActionError(null)
+    if (orderDraft.items.length === 0) {
+      setOrderActionError('Order must contain at least one item.')
+      return
+    }
+    setOrderActionBusy(editingOrderId)
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: editingOrderId,
+          status: orderDraft.status,
+          customerName: orderDraft.customerName,
+          customerEmail: orderDraft.customerEmail,
+          customerPhone: orderDraft.customerPhone,
+          addressLine1: orderDraft.addressLine1,
+          city: orderDraft.city,
+          postcode: orderDraft.postcode,
+          country: orderDraft.country,
+          deliveryMethod: orderDraft.deliveryMethod,
+          paymentMethod: orderDraft.paymentMethod,
+          items: orderDraft.items.map((item) => ({
+            productId: item.productId,
+            variant: item.variant,
+            quantity: item.quantity,
+          })),
+        }),
+      })
+      const data = (await res.json()) as { order?: WholesaleOrderRecord; error?: string }
+      if (!res.ok || !data.order) {
+        setOrderActionError(data.error || 'Could not save order changes.')
+        return
+      }
+      setOrders((prev) => prev.map((o) => (o.id === editingOrderId ? data.order! : o)))
+      setEditingOrderId(null)
+      setOrderDraft(null)
+    } catch {
+      setOrderActionError('Network error while saving order.')
+    } finally {
+      setOrderActionBusy(null)
+    }
+  }
+
+  const handleDeleteOrder = async (id: string) => {
+    setOrderActionError(null)
+    setOrderActionBusy(id)
+    try {
+      const res = await fetch(`/api/orders?id=${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+      })
+      const data = (await res.json().catch(() => ({}))) as { deleted?: boolean; error?: string }
+      if (!res.ok || !data.deleted) {
+        setOrderActionError(data.error || 'Could not delete order.')
+        return
+      }
+      setOrders((prev) => prev.filter((o) => o.id !== id))
+      setConfirmDeleteOrderId(null)
+      if (editingOrderId === id) {
+        setEditingOrderId(null)
+        setOrderDraft(null)
+      }
+    } catch {
+      setOrderActionError('Network error while deleting order.')
+    } finally {
+      setOrderActionBusy(null)
     }
   }
 
@@ -823,7 +944,7 @@ export default function AdminDashboard({
                           </p>
                         </div>
 
-                        <div className="flex items-center gap-3">
+                        <div className="flex flex-wrap items-center gap-2.5">
                           <div className="text-right">
                             <div className="font-bold text-base text-[#0E1116]">
                               {formatWholesalePrice(ord.totalMinor, wholesaleConfig)}
@@ -846,35 +967,369 @@ export default function AdminDashboard({
                               </option>
                             ))}
                           </select>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              editingOrderId === ord.id ? cancelEditOrder() : startEditOrder(ord)
+                            }
+                            disabled={orderActionBusy === ord.id}
+                            className={`h-9 px-3 rounded-md border text-xs font-bold transition-colors ${
+                              editingOrderId === ord.id
+                                ? 'border-[#5D0261] bg-[#F5EAF8] text-[#5D0261]'
+                                : 'border-[#CFCDC5] bg-white text-[#0E1116] hover:border-accent hover:text-accent'
+                            }`}
+                          >
+                            {editingOrderId === ord.id ? 'Close' : 'Edit'}
+                          </button>
+                          {confirmDeleteOrderId === ord.id ? (
+                            <div className="flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => void handleDeleteOrder(ord.id)}
+                                disabled={orderActionBusy === ord.id}
+                                className="h-9 px-3 rounded-md bg-error text-white text-xs font-bold hover:opacity-90 disabled:opacity-50"
+                              >
+                                {orderActionBusy === ord.id ? 'Deleting...' : 'Confirm Delete'}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteOrderId(null)}
+                                disabled={orderActionBusy === ord.id}
+                                className="h-9 px-2.5 rounded-md border border-[#CFCDC5] bg-white text-xs font-semibold text-[#5B6470] hover:text-[#0E1116]"
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setConfirmDeleteOrderId(ord.id)
+                                setOrderActionError(null)
+                              }}
+                              disabled={orderActionBusy === ord.id}
+                              className="h-9 px-3 rounded-md border border-error/40 bg-white text-xs font-bold text-error hover:bg-error hover:text-white transition-colors"
+                            >
+                              Delete
+                            </button>
+                          )}
                         </div>
                       </div>
 
-                      <div className="rounded-lg bg-paper/70 border border-[#E3E1DA] p-3 text-xs space-y-1">
-                        {ord.lines.map((line, idx) => (
-                          <div key={idx} className="flex justify-between gap-4">
-                            <span>
-                              {line.quantity}× {line.productName} ({line.variant})
-                            </span>
-                            <span className="font-semibold">
-                              {formatWholesalePrice(line.lineTotalMinor, wholesaleConfig)}
-                            </span>
-                          </div>
-                        ))}
-                        {ord.cryptoDiscountMinor > 0 && (
-                          <div className="flex justify-between text-[#5D0261] font-semibold pt-1 border-t border-[#E3E1DA]">
-                            <span>Crypto 5% Discount</span>
-                            <span>
-                              −{formatWholesalePrice(ord.cryptoDiscountMinor, wholesaleConfig)}
-                            </span>
+                      {orderActionError &&
+                        (editingOrderId === ord.id || confirmDeleteOrderId === ord.id) && (
+                          <div
+                            role="alert"
+                            className="rounded-lg border border-error/40 bg-error/10 px-3.5 py-2 text-xs font-semibold text-error"
+                          >
+                            {orderActionError}
                           </div>
                         )}
-                        <div className="flex justify-between text-[#5B6470] pt-1 border-t border-[#E3E1DA]">
-                          <span>Shipping</span>
-                          <span>
-                            {formatWholesalePrice(ord.deliveryCostMinor, wholesaleConfig)}
-                          </span>
+
+                      {editingOrderId === ord.id && orderDraft ? (
+                        <div className="rounded-xl border border-[#5D0261]/40 bg-[#F5EAF8]/30 p-4 flex flex-col gap-4">
+                          <div className="flex items-center justify-between gap-2">
+                            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#5D0261]">
+                              Edit Order {ord.reference}
+                            </h3>
+                            <span className="text-[11px] text-[#5B6470]">
+                              Totals &amp; bulk tiers recalculate automatically on save
+                            </span>
+                          </div>
+
+                          <div className="grid sm:grid-cols-3 gap-3 text-xs">
+                            <label className="flex flex-col gap-1">
+                              <span className="font-semibold text-[#3D4650]">Customer Name</span>
+                              <input
+                                type="text"
+                                value={orderDraft.customerName}
+                                onChange={(e) =>
+                                  setOrderDraft({ ...orderDraft, customerName: e.target.value })
+                                }
+                                className="h-9 rounded-md border border-[#CFCDC5] bg-white px-2.5 text-xs"
+                              />
+                            </label>
+                            <label className="flex flex-col gap-1">
+                              <span className="font-semibold text-[#3D4650]">Email</span>
+                              <input
+                                type="email"
+                                value={orderDraft.customerEmail}
+                                onChange={(e) =>
+                                  setOrderDraft({ ...orderDraft, customerEmail: e.target.value })
+                                }
+                                className="h-9 rounded-md border border-[#CFCDC5] bg-white px-2.5 text-xs"
+                              />
+                            </label>
+                            <label className="flex flex-col gap-1">
+                              <span className="font-semibold text-[#3D4650]">Phone</span>
+                              <input
+                                type="text"
+                                value={orderDraft.customerPhone}
+                                onChange={(e) =>
+                                  setOrderDraft({ ...orderDraft, customerPhone: e.target.value })
+                                }
+                                className="h-9 rounded-md border border-[#CFCDC5] bg-white px-2.5 text-xs"
+                              />
+                            </label>
+                            <label className="flex flex-col gap-1 sm:col-span-2">
+                              <span className="font-semibold text-[#3D4650]">Address Line 1</span>
+                              <input
+                                type="text"
+                                value={orderDraft.addressLine1}
+                                onChange={(e) =>
+                                  setOrderDraft({ ...orderDraft, addressLine1: e.target.value })
+                                }
+                                className="h-9 rounded-md border border-[#CFCDC5] bg-white px-2.5 text-xs"
+                              />
+                            </label>
+                            <label className="flex flex-col gap-1">
+                              <span className="font-semibold text-[#3D4650]">City</span>
+                              <input
+                                type="text"
+                                value={orderDraft.city}
+                                onChange={(e) =>
+                                  setOrderDraft({ ...orderDraft, city: e.target.value })
+                                }
+                                className="h-9 rounded-md border border-[#CFCDC5] bg-white px-2.5 text-xs"
+                              />
+                            </label>
+                            <label className="flex flex-col gap-1">
+                              <span className="font-semibold text-[#3D4650]">Postcode</span>
+                              <input
+                                type="text"
+                                value={orderDraft.postcode}
+                                onChange={(e) =>
+                                  setOrderDraft({ ...orderDraft, postcode: e.target.value })
+                                }
+                                className="h-9 rounded-md border border-[#CFCDC5] bg-white px-2.5 text-xs"
+                              />
+                            </label>
+                            <label className="flex flex-col gap-1">
+                              <span className="font-semibold text-[#3D4650]">Country (ISO)</span>
+                              <input
+                                type="text"
+                                maxLength={4}
+                                value={orderDraft.country}
+                                onChange={(e) =>
+                                  setOrderDraft({
+                                    ...orderDraft,
+                                    country: e.target.value.toUpperCase(),
+                                  })
+                                }
+                                className="h-9 rounded-md border border-[#CFCDC5] bg-white px-2.5 text-xs uppercase"
+                              />
+                            </label>
+                            <label className="flex flex-col gap-1">
+                              <span className="font-semibold text-[#3D4650]">Delivery Method</span>
+                              <select
+                                value={orderDraft.deliveryMethod}
+                                onChange={(e) =>
+                                  setOrderDraft({
+                                    ...orderDraft,
+                                    deliveryMethod:
+                                      e.target.value === 'express' ? 'express' : 'standard',
+                                  })
+                                }
+                                className="h-9 rounded-md border border-[#CFCDC5] bg-white px-2.5 text-xs"
+                              >
+                                <option value="standard">Standard</option>
+                                <option value="express">Express</option>
+                              </select>
+                            </label>
+                            <label className="flex flex-col gap-1">
+                              <span className="font-semibold text-[#3D4650]">Payment Method</span>
+                              <select
+                                value={orderDraft.paymentMethod}
+                                onChange={(e) =>
+                                  setOrderDraft({
+                                    ...orderDraft,
+                                    paymentMethod:
+                                      e.target.value === 'crypto' ? 'crypto' : 'bank_transfer',
+                                  })
+                                }
+                                className="h-9 rounded-md border border-[#CFCDC5] bg-white px-2.5 text-xs"
+                              >
+                                <option value="bank_transfer">Bank Transfer</option>
+                                <option value="crypto">Cryptocurrency (5% off)</option>
+                              </select>
+                            </label>
+                            <label className="flex flex-col gap-1">
+                              <span className="font-semibold text-[#3D4650]">Order Status</span>
+                              <select
+                                value={orderDraft.status}
+                                onChange={(e) =>
+                                  setOrderDraft({
+                                    ...orderDraft,
+                                    status: e.target.value as OrderStatus,
+                                  })
+                                }
+                                className="h-9 rounded-md border border-[#CFCDC5] bg-white px-2.5 text-xs"
+                              >
+                                {Object.entries(ORDER_STATUS_LABELS).map(([k, label]) => (
+                                  <option key={k} value={k}>
+                                    {label}
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                          </div>
+
+                          {/* Editable Order Line Items */}
+                          <div className="flex flex-col gap-2">
+                            <span className="text-xs font-bold uppercase tracking-wider text-[#0E1116]">
+                              Line Items
+                            </span>
+                            <div className="rounded-lg border border-[#E3E1DA] bg-white divide-y divide-[#E3E1DA]">
+                              {orderDraft.items.map((item, itemIdx) => (
+                                <div
+                                  key={`${item.productId}-${itemIdx}`}
+                                  className="px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs"
+                                >
+                                  <span className="font-semibold text-[#0E1116]">
+                                    {item.productName}{' '}
+                                    <span className="text-[#5B6470] font-normal">
+                                      ({item.variant})
+                                    </span>
+                                  </span>
+                                  <div className="flex items-center gap-2">
+                                    <label className="flex items-center gap-1.5">
+                                      <span className="text-[#5B6470]">Qty</span>
+                                      <input
+                                        type="number"
+                                        min={1}
+                                        value={item.quantity}
+                                        onChange={(e) => {
+                                          const nextQty = Math.max(
+                                            1,
+                                            Number.parseInt(e.target.value, 10) || 1,
+                                          )
+                                          setOrderDraft({
+                                            ...orderDraft,
+                                            items: orderDraft.items.map((it, i) =>
+                                              i === itemIdx ? { ...it, quantity: nextQty } : it,
+                                            ),
+                                          })
+                                        }}
+                                        className="w-16 h-8 rounded border border-[#CFCDC5] px-2 text-center font-bold text-xs"
+                                      />
+                                    </label>
+                                    <button
+                                      type="button"
+                                      disabled={orderDraft.items.length <= 1}
+                                      onClick={() =>
+                                        setOrderDraft({
+                                          ...orderDraft,
+                                          items: orderDraft.items.filter((_, i) => i !== itemIdx),
+                                        })
+                                      }
+                                      className="h-8 px-2.5 rounded border border-error/40 text-[11px] font-bold text-error hover:bg-error hover:text-white disabled:opacity-40"
+                                    >
+                                      Remove
+                                    </button>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-2 pt-1">
+                              <select
+                                aria-label="Select product to add to order"
+                                value={addOrderProductId}
+                                onChange={(e) => setAddOrderProductId(e.target.value)}
+                                className="h-9 flex-1 min-w-[200px] rounded-md border border-[#CFCDC5] bg-white px-2.5 text-xs"
+                              >
+                                {products.map((p) => (
+                                  <option key={p.id} value={p.id}>
+                                    {p.name} ({formatWholesalePrice(p.price, wholesaleConfig)})
+                                  </option>
+                                ))}
+                              </select>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const prod = products.find((p) => p.id === addOrderProductId)
+                                  if (!prod) return
+                                  const existingIdx = orderDraft.items.findIndex(
+                                    (it) => it.productId === prod.id && it.variant === 'Standard',
+                                  )
+                                  if (existingIdx >= 0) {
+                                    setOrderDraft({
+                                      ...orderDraft,
+                                      items: orderDraft.items.map((it, i) =>
+                                        i === existingIdx
+                                          ? { ...it, quantity: it.quantity + 1 }
+                                          : it,
+                                      ),
+                                    })
+                                  } else {
+                                    setOrderDraft({
+                                      ...orderDraft,
+                                      items: [
+                                        ...orderDraft.items,
+                                        {
+                                          productId: prod.id,
+                                          productName: prod.name,
+                                          variant: 'Standard',
+                                          quantity: 1,
+                                        },
+                                      ],
+                                    })
+                                  }
+                                }}
+                                className="h-9 px-3 rounded-md border border-[#0E1116] bg-white text-xs font-bold text-[#0E1116] hover:bg-paper"
+                              >
+                                + Add Item
+                              </button>
+                            </div>
+                          </div>
+
+                          <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[#E3E1DA]">
+                            <button
+                              type="button"
+                              onClick={cancelEditOrder}
+                              disabled={orderActionBusy === ord.id}
+                              className="h-9 px-4 rounded-md border border-[#CFCDC5] bg-white text-xs font-bold text-[#3D4650] hover:text-[#0E1116]"
+                            >
+                              Cancel
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => void handleSaveOrderEdit()}
+                              disabled={orderActionBusy === ord.id}
+                              className="h-9 px-4 rounded-md bg-accent text-white font-display text-xs font-bold uppercase tracking-wider hover:bg-accent-hover disabled:opacity-50"
+                            >
+                              {orderActionBusy === ord.id ? 'Saving...' : 'Save Order Changes'}
+                            </button>
+                          </div>
                         </div>
-                      </div>
+                      ) : (
+                        <div className="rounded-lg bg-paper/70 border border-[#E3E1DA] p-3 text-xs space-y-1">
+                          {ord.lines.map((line, idx) => (
+                            <div key={idx} className="flex justify-between gap-4">
+                              <span>
+                                {line.quantity}× {line.productName} ({line.variant})
+                              </span>
+                              <span className="font-semibold">
+                                {formatWholesalePrice(line.lineTotalMinor, wholesaleConfig)}
+                              </span>
+                            </div>
+                          ))}
+                          {ord.cryptoDiscountMinor > 0 && (
+                            <div className="flex justify-between text-[#5D0261] font-semibold pt-1 border-t border-[#E3E1DA]">
+                              <span>Crypto 5% Discount</span>
+                              <span>
+                                −{formatWholesalePrice(ord.cryptoDiscountMinor, wholesaleConfig)}
+                              </span>
+                            </div>
+                          )}
+                          <div className="flex justify-between text-[#5B6470] pt-1 border-t border-[#E3E1DA]">
+                            <span>Shipping</span>
+                            <span>
+                              {formatWholesalePrice(ord.deliveryCostMinor, wholesaleConfig)}
+                            </span>
+                          </div>
+                        </div>
+                      )}
                     </div>
                   )
                 })}

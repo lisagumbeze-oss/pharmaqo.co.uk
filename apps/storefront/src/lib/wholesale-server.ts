@@ -1114,35 +1114,225 @@ export async function listOrdersServer(): Promise<WholesaleOrderRecord[]> {
   )
 }
 
-export async function updateOrderStatusServer(
+export interface UpdateOrderInput {
+  status?: OrderStatus
+  customerEmail?: string
+  customerName?: string
+  customerPhone?: string
+  addressLine1?: string
+  city?: string
+  postcode?: string
+  country?: string
+  deliveryMethod?: 'standard' | 'express'
+  paymentMethod?: 'bank_transfer' | 'crypto'
+  items?: { productId: string; variant?: string; quantity: number }[]
+}
+
+export async function updateOrderServer(
   id: string,
-  status: OrderStatus,
-): Promise<WholesaleOrderRecord | null> {
-  return withPg(
+  patch: UpdateOrderInput,
+): Promise<
+  | { ok: true; order: WholesaleOrderRecord; statusChanged: boolean }
+  | { ok: false; error: string; notFound?: boolean }
+> {
+  const existingOrder = await withPg(
     async (pool) => {
-      const existing = await pool.query<{ payload: WholesaleOrderRecord }>(
+      const res = await pool.query<{ payload: WholesaleOrderRecord }>(
         `SELECT payload FROM storefront_orders WHERE id = $1 LIMIT 1`,
         [id],
       )
-      const current = existing.rows[0]?.payload
-      if (!current) return null
-      const updated: WholesaleOrderRecord = { ...current, status }
+      return res.rows[0]?.payload || null
+    },
+    () => readFileStore().orders.find((o) => o.id === id) || null,
+  )
+
+  if (!existingOrder) {
+    return { ok: false, error: 'Order not found.', notFound: true }
+  }
+
+  const nextStatus: OrderStatus = patch.status || existingOrder.status || 'pending_payment'
+  const statusChanged = nextStatus !== (existingOrder.status || 'pending_payment')
+
+  const nextCustomerEmail =
+    patch.customerEmail !== undefined
+      ? sanitizePlainText(patch.customerEmail, 160)
+      : existingOrder.customerEmail
+  const nextCustomerName =
+    patch.customerName !== undefined
+      ? sanitizePlainText(patch.customerName, 160)
+      : existingOrder.customerName
+  const nextCustomerPhone =
+    patch.customerPhone !== undefined
+      ? sanitizePlainText(patch.customerPhone, 40)
+      : existingOrder.customerPhone
+  const nextAddressLine1 =
+    patch.addressLine1 !== undefined
+      ? sanitizePlainText(patch.addressLine1, 240)
+      : existingOrder.addressLine1
+  const nextCity =
+    patch.city !== undefined ? sanitizePlainText(patch.city, 120) : existingOrder.city
+  const nextPostcode =
+    patch.postcode !== undefined
+      ? sanitizePlainText(patch.postcode, 30).toUpperCase()
+      : existingOrder.postcode
+  const nextCountry =
+    patch.country !== undefined
+      ? sanitizePlainText(patch.country, 10).toUpperCase() || existingOrder.country || 'GB'
+      : existingOrder.country || 'GB'
+  const nextDeliveryMethod: 'standard' | 'express' =
+    patch.deliveryMethod !== undefined
+      ? patch.deliveryMethod === 'express'
+        ? 'express'
+        : 'standard'
+      : existingOrder.deliveryMethod
+  const nextPaymentMethod: 'bank_transfer' | 'crypto' =
+    patch.paymentMethod !== undefined
+      ? patch.paymentMethod === 'crypto'
+        ? 'crypto'
+        : 'bank_transfer'
+      : existingOrder.paymentMethod
+
+  const needsRecalc =
+    patch.items !== undefined ||
+    patch.country !== undefined ||
+    patch.deliveryMethod !== undefined ||
+    patch.paymentMethod !== undefined
+
+  let updated: WholesaleOrderRecord
+
+  if (needsRecalc) {
+    const sourceItems =
+      patch.items !== undefined
+        ? patch.items
+        : existingOrder.lines.map((l) => ({
+            productId: l.productId,
+            variant: l.variant,
+            quantity: l.quantity,
+          }))
+
+    if (!Array.isArray(sourceItems) || sourceItems.length === 0) {
+      return { ok: false, error: 'Order must contain at least one line item.' }
+    }
+
+    const pricingConfig = await getWholesalePricingConfigServer()
+    let normalizedLines
+    try {
+      normalizedLines = sourceItems.map((item) => {
+        const prod =
+          getProductByHandle(item.productId) || products.find((p) => p.id === item.productId)
+        if (!prod) {
+          throw new Error(`Unknown product: ${item.productId}`)
+        }
+        const variantPriceMinor = resolveVariantBasePriceMinor(prod, item.variant)
+        return {
+          productId: prod.id,
+          variantKey: item.variant || 'Standard',
+          quantity: Math.max(1, Math.floor(Number(item.quantity) || 1)),
+          variantPriceMinor,
+        }
+      })
+    } catch (err: unknown) {
+      return { ok: false, error: err instanceof Error ? err.message : 'Invalid line item.' }
+    }
+
+    const priced = priceStorefrontCart(normalizedLines, pricingConfig)
+    const shippingDetails = getShippingDetails(nextCountry)
+    const cryptoDiscountMinor =
+      nextPaymentMethod === 'crypto' ? Math.round(priced.subtotalMinor * 0.05) : 0
+    const discountedSubtotalMinor = priced.subtotalMinor - cryptoDiscountMinor
+    const deliveryCostMinor = shippingDetails.methods[nextDeliveryMethod].priceMinor
+    const vatMinor = Math.round((discountedSubtotalMinor * 20) / 120)
+    const totalMinor = discountedSubtotalMinor + deliveryCostMinor
+
+    updated = {
+      ...existingOrder,
+      status: nextStatus,
+      customerEmail: nextCustomerEmail,
+      customerName: nextCustomerName,
+      customerPhone: nextCustomerPhone,
+      addressLine1: nextAddressLine1,
+      city: nextCity,
+      postcode: nextPostcode,
+      country: nextCountry,
+      deliveryMethod: nextDeliveryMethod,
+      paymentMethod: nextPaymentMethod,
+      deliveryCostMinor,
+      vatMinor,
+      retailSubtotalMinor: priced.retailSubtotalMinor,
+      subtotalMinor: priced.subtotalMinor,
+      cryptoDiscountMinor,
+      savingsMinor: priced.totalSavingsMinor,
+      totalMinor,
+      currency: priced.currency,
+      lines: priced.lines.map((line) => ({
+        productId: line.productId,
+        productName: line.productName,
+        variant: line.variantKey,
+        quantity: line.quantity,
+        unitPriceMinor: line.unitPriceMinor,
+        regularUnitPriceMinor: line.unitResult.regularUnitPriceMinor,
+        lineTotalMinor: line.lineTotalMinor,
+        savingsMinor: line.savingsMinor,
+        tierSnapshot: line.snapshot,
+      })),
+    }
+  } else {
+    updated = {
+      ...existingOrder,
+      status: nextStatus,
+      customerEmail: nextCustomerEmail,
+      customerName: nextCustomerName,
+      customerPhone: nextCustomerPhone,
+      addressLine1: nextAddressLine1,
+      city: nextCity,
+      postcode: nextPostcode,
+      country: nextCountry,
+      deliveryMethod: nextDeliveryMethod,
+      paymentMethod: nextPaymentMethod,
+    }
+  }
+
+  await withPg(
+    async (pool) => {
       await pool.query(
         `UPDATE storefront_orders SET status = $2, payload = $3::jsonb WHERE id = $1`,
-        [id, status, JSON.stringify(updated)],
+        [id, nextStatus, JSON.stringify(updated)],
       )
-      return updated
     },
     () => {
       const store = readFileStore()
       const idx = store.orders.findIndex((o) => o.id === id)
-      const existing = idx >= 0 ? store.orders[idx] : undefined
-      if (!existing) return null
-      const updated: WholesaleOrderRecord = { ...existing, status }
-      const nextOrders = [...store.orders]
-      nextOrders[idx] = updated
-      writeFileStore({ ...store, orders: nextOrders })
-      return updated
+      if (idx >= 0) {
+        const nextOrders = [...store.orders]
+        nextOrders[idx] = updated
+        writeFileStore({ ...store, orders: nextOrders })
+      }
     },
   )
+
+  return { ok: true, order: updated, statusChanged }
+}
+
+export async function deleteOrderServer(id: string): Promise<boolean> {
+  return withPg(
+    async (pool) => {
+      const res = await pool.query(`DELETE FROM storefront_orders WHERE id = $1`, [id])
+      return (res.rowCount ?? 0) > 0
+    },
+    () => {
+      const store = readFileStore()
+      const nextOrders = store.orders.filter((o) => o.id !== id)
+      if (nextOrders.length === store.orders.length) return false
+      writeFileStore({ ...store, orders: nextOrders })
+      return true
+    },
+  )
+}
+
+export async function updateOrderStatusServer(
+  id: string,
+  status: OrderStatus,
+): Promise<WholesaleOrderRecord | null> {
+  const result = await updateOrderServer(id, { status })
+  return result.ok ? result.order : null
 }
