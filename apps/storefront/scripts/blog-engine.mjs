@@ -318,9 +318,18 @@ function runPlan() {
 }
 
 // ── PHASE 4: IMAGE PIPELINE (AI + BRANDED SVG / CATALOG FALLBACK) ──────────
+function escapeXmlAttr(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;')
+}
+
 function generateFallbackSvg(title, subtitle, accentHex = '#5D0261', width = 1200, height = 630) {
   // Clean architectural graphic with zero embedded body text issues
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${String(title).replace(/"/g, '')}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXmlAttr(title)}">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0E1116"/>
