@@ -9,6 +9,7 @@ import {
   buildWebPageSchema,
 } from '@/lib/seo'
 import JsonLd from '@/components/json-ld'
+import FaqSection from '@/components/faq-section'
 import InternalLinkHub from '@/components/internal-link-hub'
 
 const ABOUT_TITLE = 'About Pharmaqo — UK Formulation Standards & Lab Testing'
@@ -120,6 +121,9 @@ export default function AboutPage() {
         </div>
       </div>
       <div className="mt-12">
+        <FaqSection path="/about" />
+      </div>
+      <div>
         <InternalLinkHub path="/about" />
       </div>
     </div>

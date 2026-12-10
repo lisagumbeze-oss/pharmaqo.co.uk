@@ -1,0 +1,122 @@
+{
+  "updatedAt": "2026-12-10T06:00:00Z",
+  "brand": {
+    "name": "Pharmaqo",
+    "brandLine": "Pharmaqo Labs",
+    "legalName": "Pharmaqo Supplements Ltd",
+    "domain": "pharmaqo.co.uk",
+    "url": "https://pharmaqo.co.uk",
+    "about": "UK-based Pharmaqo Labs storefront supplying lab-tested formulations across 10 categories with public batch verification, retail and automatic wholesale bulk pricing, and tracked UK, EU and worldwide delivery.",
+    "location": "71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom",
+    "contact": {
+      "email": "info@pharmaqo.co.uk",
+      "phone": "+44 7447 412559",
+      "whatsapp": "447447412559",
+      "responseTime": "Within 24 business hours via email or direct WhatsApp support"
+    },
+    "currency": "GBP",
+    "locale": "en-GB"
+  },
+  "shipping": {
+    "areas": ["United Kingdom", "European Union & Europe", "Worldwide (outside Europe)"],
+    "cutoffTime": "2:00 pm UK time (same working day dispatch for in-stock UK orders)",
+    "carriers": [
+      {
+        "region": "UK",
+        "service": "Royal Mail Tracked 48",
+        "deliveryTime": "2–3 business days",
+        "cost": "£15.00"
+      },
+      {
+        "region": "UK",
+        "service": "DPD Next Day Priority",
+        "deliveryTime": "Next working day (when ordered before 2 pm)",
+        "cost": "£30.00"
+      },
+      {
+        "region": "Europe / EU",
+        "service": "DPD Europe Tracked Road",
+        "deliveryTime": "4–6 business days (customs clearance documentation included)",
+        "cost": "£25.00"
+      },
+      {
+        "region": "Europe / EU",
+        "service": "DPD Europe Air Express",
+        "deliveryTime": "2–3 business days (customs clearance documentation included)",
+        "cost": "£45.00"
+      },
+      {
+        "region": "Worldwide",
+        "service": "International Tracked Courier",
+        "deliveryTime": "7–12 business days (local import duties or taxes may apply)",
+        "cost": "£35.00"
+      },
+      {
+        "region": "Worldwide",
+        "service": "DHL Express Worldwide Priority",
+        "deliveryTime": "3–5 business days (local import duties or taxes may apply)",
+        "cost": "£60.00"
+      }
+    ],
+    "deliveryTime": "2–3 business days (UK Royal Mail Tracked 48) or next working day (UK DPD Priority ordered before 2 pm); 2–6 business days across Europe; 3–12 business days worldwide",
+    "cost": "From £15.00 in the UK, £25.00 in Europe, and £35.00 worldwide",
+    "policyUrl": "/shipping"
+  },
+  "payments": {
+    "methods": [
+      {
+        "name": "Cryptocurrency (BTC, USDT, USDC)",
+        "discount": "Automatic 5% checkout discount",
+        "notes": "Instant 5% savings applied at checkout when selecting Cryptocurrency."
+      },
+      {
+        "name": "Bank Transfer",
+        "discount": null,
+        "notes": "Place your order and contact support via WhatsApp for bank transfer payment details."
+      }
+    ],
+    "summary": "Bank Transfer (details provided via WhatsApp after checkout) and Cryptocurrency (BTC, USDT, USDC with an automatic 5% checkout discount)."
+  },
+  "returns": {
+    "window": "30 days from receipt",
+    "condition": "Unopened items in original sealed packaging with safety induction seal intact",
+    "process": "Contact info@pharmaqo.co.uk with your order reference to arrange return authorisation and a prepaid return label for a full refund.",
+    "policyUrl": "/shipping"
+  },
+  "labTesting": {
+    "standard": "Independent third-party UKAS ISO 17025 laboratory testing",
+    "protocols": [
+      "Chemical purity testing (absence of contaminants)",
+      "Active ingredient potency testing against label claim",
+      "Stability testing across shelf life",
+      "Microbiological safety screening"
+    ],
+    "verificationProcess": "Enter the 6-character batch code printed beside the expiry date (for example PQ-2401) on the Batch Results page (/batch-results) or review published certificates on the Lab Test Results page (/lab-test).",
+    "labTestUrl": "/lab-test",
+    "batchResultsUrl": "/batch-results"
+  },
+  "wholesale": {
+    "enabled": true,
+    "publicPricing": "No trade login or manual approval required; bulk tier pricing applies automatically on product pages, in the shop, and in the Bulk Order Builder (/wholesale).",
+    "minOrder": "10 units per product for the first automatic bulk tier",
+    "tiers": [
+      { "label": "Retail", "range": "1–9 units", "discountPercent": 0 },
+      { "label": "Bulk 1", "range": "10–49 units", "discountPercent": 5 },
+      { "label": "Bulk 2", "range": "50–99 units", "discountPercent": 10 },
+      { "label": "Bulk 3", "range": "100+ units", "discountPercent": 15 }
+    ],
+    "saleStacking": "Bulk tier discounts do not stack on top of sale prices by default; the pricing engine automatically applies whichever unit price is lower.",
+    "customQuoteThreshold": "500+ units or pallet loads via the wholesale inquiry form on /wholesale",
+    "url": "/wholesale"
+  },
+  "compliance": {
+    "disclaimer": "All product information on pharmaqo.co.uk is provided for informational and reference purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional before starting or modifying any regimen.",
+    "ageRequirement": "Purchasers must meet applicable age requirements (21+ verification applies to high-potency stimulant formulas)."
+  },
+  "catalog": {
+    "totalProducts": 96,
+    "totalCategories": 10,
+    "sourceFile": "src/lib/pharmaqo_catalog.json",
+    "note": "Per-product verified facts (name, category, GBP retail price, automatic bulk tier prices, and verified catalog specs such as active ingredient, form, packaging, dosage, administration, half-life, and storage where present) are loaded directly from src/lib/pharmaqo_catalog.json during questions:build."
+  }
+}

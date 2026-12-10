@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { products, categories } from '@/lib/data'
 import { buildBreadcrumbSchema, buildCollectionSchema, buildPageMetadata } from '@/lib/seo'
 import ShopCatalogClient from '@/components/shop-catalog-client'
+import FaqSection from '@/components/faq-section'
 import InternalLinkHub from '@/components/internal-link-hub'
 import JsonLd from '@/components/json-ld'
 
@@ -74,6 +75,9 @@ export default function ShopPage() {
         <ShopCatalogClient initialProducts={products} categories={categories} />
       </div>
       <div className="mt-12">
+        <FaqSection path="/shop" />
+      </div>
+      <div>
         <InternalLinkHub path="/shop" />
       </div>
     </div>

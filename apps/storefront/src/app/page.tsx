@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { categories, products, getProductsByCategory } from '@/lib/data'
 import ProductCard from '@/components/product-card'
 import Hero from '@/components/hero'
+import FaqSection from '@/components/faq-section'
 import InternalLinkHub from '@/components/internal-link-hub'
 import { TubGraphic } from '@pharmaqo/ui'
 
@@ -581,6 +582,7 @@ export default function HomePage() {
           </form>
         </div>
       </section>
+      <FaqSection path="/" />
       <InternalLinkHub path="/" heading="Explore Pharmaqo Labs UK & References" />
     </div>
   )

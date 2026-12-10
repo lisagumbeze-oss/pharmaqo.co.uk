@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import Link from 'next/link'
 import { brand } from '@/lib/brand'
+import FaqSection from '@/components/faq-section'
 
 interface ContactSubmissionResult {
   reference: string
@@ -236,6 +237,9 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
+      </div>
+      <div className="mt-12">
+        <FaqSection path="/contact" />
       </div>
     </div>
   )
