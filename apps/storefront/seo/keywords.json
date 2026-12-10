@@ -1,7 +1,31 @@
 {
   "mode": "provided",
-  "updatedAt": "2026-12-10T05:30:00Z",
-  "notes": "Single source of truth for internal anchor linking on pharmaqo.co.uk. Populated from provided UK/IE/PK SEMrush organic position exports plus storefront category and core hub targets. Edit this file and run `pnpm --filter storefront links:build` to regenerate seo/link-plan.json.",
+  "updatedAt": "2026-12-10T06:00:00Z",
+  "notes": "Single source of truth for internal anchor linking on pharmaqo.co.uk. Populated from provided UK/IE/PK SEMrush organic position exports and US broad-match keyword export plus storefront category and core hub targets. Edit this file and run `pnpm --filter storefront links:build` to regenerate seo/link-plan.json.",
+  "excludedUnrelatedTerms": [
+    {
+      "keyword": "pharmaq",
+      "reason": "Separate brand (Zoetis PHARMAQ fish health); excluded to prevent irrelevant traffic."
+    },
+    {
+      "keyword": "zoetis pharmaq",
+      "reason": "Separate company (Zoetis PHARMAQ); excluded."
+    }
+  ],
+  "offsiteCommunitySignals": [
+    {
+      "keyword": "pharmaqo labs reddit",
+      "volumeUS": 320,
+      "difficulty": 25,
+      "note": "Off-site community search; address via genuine lab transparency and verifiable batch reports."
+    },
+    {
+      "keyword": "pharmaqo reddit",
+      "volumeUS": 140,
+      "difficulty": 25,
+      "note": "Off-site community search; address via transparent product specs and lab verification."
+    }
+  ],
   "contentGaps": [
     {
       "keyword": "crea pure",
@@ -15,13 +39,13 @@
   "keywords": [
     {
       "keyword": "Pharmaqo",
-      "variants": ["Pharmaqo Labs UK", "Pharmaqo UK", "Pharmaqo Labs storefront"],
+      "variants": ["Pharmaqo Labs", "Pharmaqo Labs UK", "Pharmaqo UK", "Pharmaqo Labs storefront"],
       "priority": 1,
       "intent": "navigational",
       "target": "/",
       "pages": [],
       "source": "provided",
-      "notes": "UK 720/mo KD 7, PK 140/mo — primary brand term mapped exclusively to homepage to eliminate product cannibalization."
+      "notes": "US 2,900/mo KD 24 + 'pharmaqo labs' 1,300/mo KD 15 (AI Overview), UK 720/mo KD 7, PK 140/mo — primary brand terms mapped exclusively to homepage."
     },
     {
       "keyword": "Proviron",
@@ -188,16 +212,17 @@
     {
       "keyword": "Pharmaqo lab test results",
       "variants": [
+        "Pharmaqo Labs review",
+        "is Pharmaqo legit",
         "independent lab test reports",
-        "third-party lab certificates",
-        "verified lab testing"
+        "third-party lab certificates"
       ],
       "priority": 1,
       "intent": "informational",
       "target": "/lab-test",
       "pages": [],
       "source": "provided",
-      "notes": "Core trust and E-E-A-T lab verification hub."
+      "notes": "Targets US 'pharmaqo labs review' (320/mo KD 4), 'pharmaqo reviews' (210/mo KD 5), 'pharmaqo labs reviews' (170/mo KD 4), and 'is pharmaqo legit' (90/mo KD 4) via factual third-party lab verification."
     },
     {
       "keyword": "batch results lookup",

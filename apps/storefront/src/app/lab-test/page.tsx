@@ -1,25 +1,44 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { brand } from '@/lib/brand'
+import {
+  LAST_UPDATED_ISO,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildPageMetadata,
+  buildWebPageSchema,
+} from '@/lib/seo'
 import LabTestGallery from '@/components/lab-test-gallery'
 import InternalLinkHub from '@/components/internal-link-hub'
 import JsonLd from '@/components/json-ld'
 
-export const metadata: Metadata = {
-  title: 'Lab Test — Pharmaqo Labs Test Results',
-  description:
-    'At Pharmaqo Labs, we are committed to maintaining the highest standards of quality and safety in our steroid products. Review all independent purity, potency, stability, and microbial lab test results.',
-  alternates: {
-    canonical: '/lab-test',
+const LAB_TITLE = 'Pharmaqo Labs Test Results — Quality Review & Lab Verification'
+const LAB_DESC =
+  'Verify Pharmaqo Labs authenticity and quality with published third-party lab test results covering purity, potency, stability, and microbial safety across UK-stocked batches.'
+
+export const metadata: Metadata = buildPageMetadata({
+  title: LAB_TITLE,
+  description: LAB_DESC,
+  path: '/lab-test',
+})
+
+const labFaqEntries = [
+  {
+    question: 'Is Pharmaqo Labs legit and independently lab tested?',
+    answer:
+      'Yes. Pharmaqo Supplements Ltd (registered in England and Wales, 71-75 Shelton Street, London, WC2H 9JQ) publishes independent third-party laboratory test certificates on this page covering active compound potency, purity, stability, and microbial screening so buyers can verify batch quality before ordering.',
   },
-  openGraph: {
-    title: `Lab Test — Pharmaqo Labs Test Results | ${brand.name}`,
-    description:
-      'Review independent laboratory test reports for Pharmaqo Labs injectables, orals, and PCT formulations.',
-    url: `${brand.url}/lab-test`,
-    type: 'website',
+  {
+    question: 'How can I review Pharmaqo Labs quality before buying?',
+    answer:
+      'Inspect the published lab test certificates in the gallery above for individual injectables, orals, SARMs, and PCT products, or enter your 6-character tub batch code on our Batch Results page to review the Certificate of Analysis.',
   },
-}
+  {
+    question: 'What do Pharmaqo Labs third-party laboratory tests measure?',
+    answer:
+      'Independent testing covers four protocols: chemical purity (absence of contaminants), active ingredient potency against label claim, stability over shelf life, and microbiological safety.',
+  },
+]
 
 const testingProtocols = [
   {
@@ -68,18 +87,23 @@ const essentialPoints = [
 ]
 
 export default function LabTestPage() {
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: brand.url },
-      { '@type': 'ListItem', position: 2, name: 'Lab Test', item: `${brand.url}/lab-test` },
-    ],
-  }
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Lab Test Results', path: '/lab-test' },
+  ])
+  const webPageSchema = buildWebPageSchema({
+    type: 'WebPage',
+    name: LAB_TITLE,
+    description: LAB_DESC,
+    path: '/lab-test',
+  })
+  const faqSchema = buildFaqSchema(labFaqEntries)
 
   return (
     <div className="w-full bg-[#F6F5F1] flex flex-col">
       <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={webPageSchema} />
+      <JsonLd data={faqSchema} />
 
       {/* ── Hero Header ──────────────────────────────── */}
       <section className="bg-[#0E1116] text-[#F6F5F1] border-b border-[#2B3440]">
@@ -224,6 +248,37 @@ export default function LabTestPage() {
                 Wholesale
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Authenticity & Quality Verification FAQ (GEO / PAA) ── */}
+      <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 pb-14">
+        <div className="rounded-2xl border border-[#E3E1DA] bg-white p-6 sm:p-8 shadow-sm flex flex-col gap-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#0B6B5B]">
+                Authenticity &amp; Quality Review
+              </span>
+              <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase text-[#0E1116] mt-1">
+                Is Pharmaqo Labs Legit? Verification FAQ
+              </h2>
+            </div>
+            <span className="text-xs text-[#5B6470]">Last updated: {LAST_UPDATED_ISO}</span>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {labFaqEntries.map((item) => (
+              <div
+                key={item.question}
+                className="rounded-xl border border-[#E3E1DA] bg-paper/50 p-5 flex flex-col gap-2"
+              >
+                <h3 className="font-display font-bold text-base uppercase text-[#0E1116]">
+                  {item.question}
+                </h3>
+                <p className="text-xs sm:text-sm leading-relaxed text-[#3D4650]">{item.answer}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
