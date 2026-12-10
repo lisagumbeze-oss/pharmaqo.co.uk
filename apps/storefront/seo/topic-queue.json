@@ -2,7 +2,7 @@
   "version": 1,
   "mode": "provided",
   "keywordsHash": "785e2ec9cfae7859",
-  "updatedAt": "2026-12-10T21:15:10.951Z",
+  "updatedAt": "2026-12-10T21:53:55.095Z",
   "topics": [
     {
       "id": "topic_pharmaqo_commercial",
@@ -21,8 +21,8 @@
       "targetPage": "/",
       "priority": 1,
       "status": "published",
-      "publishAt": "2026-12-14",
-      "week": 1,
+      "publishAt": "2026-12-10",
+      "week": 0,
       "url": "/blog/pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing",
       "publishedAt": "2026-12-10T21:15:10.945Z",
       "wordCount": 1026,
@@ -46,7 +46,7 @@
       "targetPage": "/",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2026-12-16",
+      "publishAt": "2026-12-14",
       "week": 1,
       "url": null
     },
@@ -67,7 +67,7 @@
       "targetPage": "/",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2026-12-18",
+      "publishAt": "2026-12-16",
       "week": 1,
       "url": null
     },
@@ -88,8 +88,8 @@
       "targetPage": "/product/proviron-pharmaqo-labs-50tab-25mg",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2026-12-21",
-      "week": 2,
+      "publishAt": "2026-12-18",
+      "week": 1,
       "url": null
     },
     {
@@ -109,7 +109,7 @@
       "targetPage": "/product/proviron-pharmaqo-labs-50tab-25mg",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2026-12-23",
+      "publishAt": "2026-12-21",
       "week": 2,
       "url": null
     },
@@ -130,7 +130,7 @@
       "targetPage": "/product/proviron-pharmaqo-labs-50tab-25mg",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2026-12-25",
+      "publishAt": "2026-12-23",
       "week": 2,
       "url": null
     },
@@ -151,8 +151,8 @@
       "targetPage": "/product/hcg-5000iu-pharmaqo-labs",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2026-12-28",
-      "week": 3,
+      "publishAt": "2026-12-25",
+      "week": 2,
       "url": null
     },
     {
@@ -172,7 +172,7 @@
       "targetPage": "/product/hcg-5000iu-pharmaqo-labs",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2026-12-30",
+      "publishAt": "2026-12-28",
       "week": 3,
       "url": null
     },
@@ -193,7 +193,7 @@
       "targetPage": "/product/hcg-5000iu-pharmaqo-labs",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-01-01",
+      "publishAt": "2026-12-30",
       "week": 3,
       "url": null
     },
@@ -218,8 +218,8 @@
       "targetPage": "/product/clenbuterol-pharmaqo-labs",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-01-04",
-      "week": 4,
+      "publishAt": "2027-01-01",
+      "week": 3,
       "url": null
     },
     {
@@ -243,7 +243,7 @@
       "targetPage": "/product/clenbuterol-pharmaqo-labs",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-01-06",
+      "publishAt": "2027-01-04",
       "week": 4,
       "url": null
     },
@@ -268,7 +268,7 @@
       "targetPage": "/product/clenbuterol-pharmaqo-labs",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-01-08",
+      "publishAt": "2027-01-06",
       "week": 4,
       "url": null
     },
@@ -293,8 +293,8 @@
       "targetPage": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-01-11",
-      "week": 5,
+      "publishAt": "2027-01-08",
+      "week": 4,
       "url": null
     },
     {
@@ -318,7 +318,7 @@
       "targetPage": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-01-13",
+      "publishAt": "2027-01-11",
       "week": 5,
       "url": null
     },
@@ -343,7 +343,7 @@
       "targetPage": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-01-15",
+      "publishAt": "2027-01-13",
       "week": 5,
       "url": null
     },
@@ -364,8 +364,8 @@
       "targetPage": "/product/tri-ester-test-400-pharmaqo-labs",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-01-18",
-      "week": 6,
+      "publishAt": "2027-01-15",
+      "week": 5,
       "url": null
     },
     {
@@ -385,7 +385,7 @@
       "targetPage": "/product/tri-ester-test-400-pharmaqo-labs",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-01-20",
+      "publishAt": "2027-01-18",
       "week": 6,
       "url": null
     },
@@ -406,7 +406,7 @@
       "targetPage": "/product/tri-ester-test-400-pharmaqo-labs",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-01-22",
+      "publishAt": "2027-01-20",
       "week": 6,
       "url": null
     },
@@ -427,8 +427,8 @@
       "targetPage": "/product/anavar-10mg-pharmaqo-labs",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-01-25",
-      "week": 7,
+      "publishAt": "2027-01-22",
+      "week": 6,
       "url": null
     },
     {
@@ -448,7 +448,7 @@
       "targetPage": "/product/anavar-10mg-pharmaqo-labs",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-01-27",
+      "publishAt": "2027-01-25",
       "week": 7,
       "url": null
     },
@@ -469,7 +469,7 @@
       "targetPage": "/product/anavar-10mg-pharmaqo-labs",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-01-29",
+      "publishAt": "2027-01-27",
       "week": 7,
       "url": null
     },
@@ -490,8 +490,8 @@
       "targetPage": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-02-01",
-      "week": 8,
+      "publishAt": "2027-01-29",
+      "week": 7,
       "url": null
     },
     {
@@ -511,7 +511,7 @@
       "targetPage": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-02-03",
+      "publishAt": "2027-02-01",
       "week": 8,
       "url": null
     },
@@ -532,7 +532,7 @@
       "targetPage": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-02-05",
+      "publishAt": "2027-02-03",
       "week": 8,
       "url": null
     },
@@ -553,8 +553,8 @@
       "targetPage": "/category/pct",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-02-08",
-      "week": 9,
+      "publishAt": "2027-02-05",
+      "week": 8,
       "url": null
     },
     {
@@ -574,7 +574,7 @@
       "targetPage": "/category/pct",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-02-10",
+      "publishAt": "2027-02-08",
       "week": 9,
       "url": null
     },
@@ -595,7 +595,7 @@
       "targetPage": "/category/pct",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-02-12",
+      "publishAt": "2027-02-10",
       "week": 9,
       "url": null
     },
@@ -620,8 +620,8 @@
       "targetPage": "/shop",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-02-15",
-      "week": 10,
+      "publishAt": "2027-02-12",
+      "week": 9,
       "url": null
     },
     {
@@ -645,7 +645,7 @@
       "targetPage": "/shop",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-02-17",
+      "publishAt": "2027-02-15",
       "week": 10,
       "url": null
     },
@@ -670,7 +670,7 @@
       "targetPage": "/shop",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-02-19",
+      "publishAt": "2027-02-17",
       "week": 10,
       "url": null
     },
@@ -695,8 +695,8 @@
       "targetPage": "/wholesale",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-02-22",
-      "week": 11,
+      "publishAt": "2027-02-19",
+      "week": 10,
       "url": null
     },
     {
@@ -720,7 +720,7 @@
       "targetPage": "/wholesale",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-02-24",
+      "publishAt": "2027-02-22",
       "week": 11,
       "url": null
     },
@@ -745,7 +745,7 @@
       "targetPage": "/wholesale",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-02-26",
+      "publishAt": "2027-02-24",
       "week": 11,
       "url": null
     },
@@ -770,8 +770,8 @@
       "targetPage": "/lab-test",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-03-01",
-      "week": 12,
+      "publishAt": "2027-02-26",
+      "week": 11,
       "url": null
     },
     {
@@ -795,7 +795,7 @@
       "targetPage": "/lab-test",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-03-03",
+      "publishAt": "2027-03-01",
       "week": 12,
       "url": null
     },
@@ -820,7 +820,7 @@
       "targetPage": "/lab-test",
       "priority": 1,
       "status": "scheduled",
-      "publishAt": "2027-03-05",
+      "publishAt": "2027-03-03",
       "week": 12,
       "url": null
     },
@@ -841,8 +841,8 @@
       "targetPage": "/product/anavar-50mg-pharmaqo-labs",
       "priority": 2,
       "status": "scheduled",
-      "publishAt": "2027-03-08",
-      "week": 13,
+      "publishAt": "2027-03-05",
+      "week": 12,
       "url": null
     },
     {
@@ -862,7 +862,7 @@
       "targetPage": "/product/anavar-50mg-pharmaqo-labs",
       "priority": 2,
       "status": "scheduled",
-      "publishAt": "2027-03-10",
+      "publishAt": "2027-03-08",
       "week": 13,
       "url": null
     },
@@ -883,7 +883,7 @@
       "targetPage": "/product/anavar-50mg-pharmaqo-labs",
       "priority": 2,
       "status": "scheduled",
-      "publishAt": "2027-03-12",
+      "publishAt": "2027-03-10",
       "week": 13,
       "url": null
     },
@@ -904,8 +904,8 @@
       "targetPage": "/product/primobolan-depot-pharmaqo-labs",
       "priority": 2,
       "status": "scheduled",
-      "publishAt": "2027-03-15",
-      "week": 14,
+      "publishAt": "2027-03-12",
+      "week": 13,
       "url": null
     },
     {
@@ -925,7 +925,7 @@
       "targetPage": "/product/primobolan-depot-pharmaqo-labs",
       "priority": 2,
       "status": "scheduled",
-      "publishAt": "2027-03-17",
+      "publishAt": "2027-03-15",
       "week": 14,
       "url": null
     },
@@ -946,7 +946,7 @@
       "targetPage": "/product/primobolan-depot-pharmaqo-labs",
       "priority": 2,
       "status": "scheduled",
-      "publishAt": "2027-03-19",
+      "publishAt": "2027-03-17",
       "week": 14,
       "url": null
     },
@@ -971,8 +971,8 @@
       "targetPage": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
       "priority": 2,
       "status": "scheduled",
-      "publishAt": "2027-03-22",
-      "week": 15,
+      "publishAt": "2027-03-19",
+      "week": 14,
       "url": null
     },
     {
@@ -996,7 +996,7 @@
       "targetPage": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
       "priority": 2,
       "status": "scheduled",
-      "publishAt": "2027-03-24",
+      "publishAt": "2027-03-22",
       "week": 15,
       "url": null
     },
@@ -1021,7 +1021,7 @@
       "targetPage": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
       "priority": 2,
       "status": "scheduled",
-      "publishAt": "2027-03-26",
+      "publishAt": "2027-03-24",
       "week": 15,
       "url": null
     },
@@ -1046,8 +1046,8 @@
       "targetPage": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
       "priority": 2,
       "status": "scheduled",
-      "publishAt": "2027-03-29",
-      "week": 16,
+      "publishAt": "2027-03-26",
+      "week": 15,
       "url": null
     },
     {
@@ -1071,7 +1071,7 @@
       "targetPage": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
       "priority": 2,
       "status": "scheduled",
-      "publishAt": "2027-03-31",
+      "publishAt": "2027-03-29",
       "week": 16,
       "url": null
     },
@@ -1096,7 +1096,7 @@
       "targetPage": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
       "priority": 2,
       "status": "scheduled",
-      "publishAt": "2027-04-02",
+      "publishAt": "2027-03-31",
       "week": 16,
       "url": null
     }

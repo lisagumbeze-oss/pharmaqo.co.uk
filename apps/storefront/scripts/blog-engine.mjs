@@ -273,21 +273,27 @@ function runPlan() {
     }
   }
 
-  // Assign Mon/Wed/Fri schedule slots for unpublished topics
-  const slots = computePublishSlots(ordered.length)
-  ordered.forEach((topic, idx) => {
-    if (!topic.publishAt) {
-      topic.publishAt = slots[idx].date
-      topic.week = slots[idx].week
-    }
-    // Refresh check for older published posts
-    if (topic.status === 'published' && topic.publishedAt) {
-      const ageMonths =
-        (Date.now() - new Date(topic.publishedAt).getTime()) / (1000 * 60 * 60 * 24 * 30)
-      if (ageMonths >= (config.refreshAfterMonths || 9)) {
-        topic.status = 'needs-refresh'
+  // Assign Mon/Wed/Fri schedule slots starting 2026-12-14 for unpublished topics only
+  const unpublished = ordered.filter((t) => t.status !== 'published')
+  const slots = computePublishSlots(unpublished.length, new Date('2026-12-14T09:00:00Z'))
+  let slotCursor = 0
+  ordered.forEach((topic) => {
+    if (topic.status === 'published') {
+      if (!topic.publishAt) {
+        topic.publishAt = (topic.publishedAt || new Date().toISOString()).slice(0, 10)
       }
+      if (topic.publishedAt) {
+        const ageMonths =
+          (Date.now() - new Date(topic.publishedAt).getTime()) / (1000 * 60 * 60 * 24 * 30)
+        if (ageMonths >= (config.refreshAfterMonths || 9)) {
+          topic.status = 'needs-refresh'
+        }
+      }
+      return
     }
+    topic.publishAt = slots[slotCursor].date
+    topic.week = slots[slotCursor].week
+    slotCursor += 1
   })
 
   if (existingQueue.keywordsHash !== keywordsHash) {
@@ -578,7 +584,7 @@ function buildGroundedDraft(topic, facts, keywordsData, outboundData, catalog, i
       url: '/about',
     },
     aiAssistedDisclosure: true,
-    datePublished: topic.publishAt || today,
+    datePublished: today,
     dateModified: today,
     wordCount,
     readingTimeMinutes,
