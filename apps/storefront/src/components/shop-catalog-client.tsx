@@ -2,11 +2,21 @@
 
 import React, { useMemo, useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import type { Category, Product } from '@/lib/data'
 import ProductCard from './product-card'
 import { useCart } from '@/context/cart-context'
 import { isWholesaleProduct } from '@/lib/wholesale'
 import { trackWholesaleEvent } from '@/lib/analytics'
+
+type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'name-asc' | 'name-desc'
+
+function getEffectivePrice(product: Product): number {
+  if (product.salePrice != null && product.salePrice > 0 && product.salePrice < product.price) {
+    return product.salePrice
+  }
+  return product.price
+}
 
 interface ShopCatalogClientProps {
   initialProducts: Product[]
@@ -19,9 +29,11 @@ export default function ShopCatalogClient({
   categories,
   activeCategorySlug,
 }: ShopCatalogClientProps) {
+  const router = useRouter()
   const { wholesaleConfig } = useCart()
   const [bulkOnly, setBulkOnly] = useState(false)
   const [search, setSearch] = useState('')
+  const [sortBy, setSortBy] = useState<SortOption>('featured')
 
   const maxDiscount = useMemo(() => {
     return wholesaleConfig.tiers.reduce((m, t) => Math.max(m, t.discountPercent), 0)
@@ -29,7 +41,7 @@ export default function ShopCatalogClient({
 
   const filteredProducts = useMemo(() => {
     const q = search.trim().toLowerCase()
-    return initialProducts.filter((p) => {
+    const filtered = initialProducts.filter((p) => {
       if (bulkOnly && !isWholesaleProduct(p, wholesaleConfig)) {
         return false
       }
@@ -42,7 +54,24 @@ export default function ShopCatalogClient({
       }
       return true
     })
-  }, [initialProducts, bulkOnly, search, wholesaleConfig])
+
+    if (sortBy === 'featured') return filtered
+
+    return [...filtered].sort((a, b) => {
+      switch (sortBy) {
+        case 'price-asc':
+          return getEffectivePrice(a) - getEffectivePrice(b)
+        case 'price-desc':
+          return getEffectivePrice(b) - getEffectivePrice(a)
+        case 'name-asc':
+          return a.name.localeCompare(b.name)
+        case 'name-desc':
+          return b.name.localeCompare(a.name)
+        default:
+          return 0
+      }
+    })
+  }, [initialProducts, bulkOnly, search, sortBy, wholesaleConfig])
 
   return (
     <>
@@ -90,36 +119,100 @@ export default function ShopCatalogClient({
       </div>
 
       {/* Filter & Toggle Controls */}
-      <div className="mt-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        {/* Category chips */}
-        <div className="flex flex-wrap gap-2">
-          <Link
-            href="/shop"
-            className={`inline-flex items-center min-h-[38px] px-3 py-1 font-display text-[11px] font-semibold uppercase tracking-wider transition-all border ${
-              !activeCategorySlug
-                ? 'badge border-accent bg-accent/10 text-accent'
-                : 'text-ink-muted border-border hover:border-accent hover:text-accent'
-            }`}
-          >
-            All
-          </Link>
-          {categories.map((cat) => (
-            <Link
-              key={cat.slug}
-              href={`/category/${cat.slug}`}
-              className={`inline-flex items-center min-h-[38px] px-3 py-1 font-display text-[11px] font-semibold uppercase tracking-wider transition-all border ${
-                activeCategorySlug === cat.slug
-                  ? 'badge border-accent bg-accent/10 text-accent'
-                  : 'text-ink-muted border-border hover:border-accent hover:text-accent'
-              }`}
+      <div className="mt-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        {/* Category & Sort dropdowns */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 lg:shrink-0">
+          {/* Category dropdown */}
+          <div className="flex items-center gap-2">
+            <label
+              htmlFor="shop-category-select"
+              className="font-display text-xs font-bold uppercase tracking-wider text-ink-muted shrink-0"
             >
-              {cat.name}
-            </Link>
-          ))}
+              Category
+            </label>
+            <div className="relative flex-1 sm:flex-initial">
+              <select
+                id="shop-category-select"
+                value={activeCategorySlug ?? ''}
+                onChange={(e) => {
+                  const slug = e.target.value
+                  router.push(slug ? `/category/${slug}` : '/shop')
+                }}
+                className={`h-11 w-full sm:w-[195px] xl:w-[220px] truncate appearance-none rounded-md border pl-3 pr-9 font-display text-xs font-bold uppercase tracking-wider transition-colors focus:border-accent focus:outline-none cursor-pointer ${
+                  activeCategorySlug
+                    ? 'border-accent bg-[#F5EAF8] text-[#5D0261]'
+                    : 'border-[#CFCDC5] bg-white text-[#0E1116] hover:border-accent'
+                }`}
+              >
+                <option value="">All Categories</option>
+                {categories.map((cat) => (
+                  <option key={cat.slug} value={cat.slug}>
+                    {cat.name} ({cat.productCount})
+                  </option>
+                ))}
+              </select>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                fill="none"
+                className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
+              >
+                <path
+                  d="M5.5 7.75L10 12.25L14.5 7.75"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+
+          {/* Sort by dropdown */}
+          <div className="flex items-center gap-2">
+            <label
+              htmlFor="shop-sort-select"
+              className="font-display text-xs font-bold uppercase tracking-wider text-ink-muted shrink-0"
+            >
+              Sort by
+            </label>
+            <div className="relative flex-1 sm:flex-initial">
+              <select
+                id="shop-sort-select"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as SortOption)}
+                className={`h-11 w-full sm:w-[170px] xl:w-[190px] truncate appearance-none rounded-md border pl-3 pr-9 font-display text-xs font-bold uppercase tracking-wider transition-colors focus:border-accent focus:outline-none cursor-pointer ${
+                  sortBy !== 'featured'
+                    ? 'border-accent bg-[#F5EAF8] text-[#5D0261]'
+                    : 'border-[#CFCDC5] bg-white text-[#0E1116] hover:border-accent'
+                }`}
+              >
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A–Z</option>
+                <option value="name-desc">Name: Z–A</option>
+              </select>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                fill="none"
+                className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
+              >
+                <path
+                  d="M5.5 7.75L10 12.25L14.5 7.75"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
         </div>
 
         {/* Search + Wholesale / Bulk toggle */}
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-nowrap items-center gap-3 min-w-0 lg:flex-1 lg:justify-end">
           <label htmlFor="shop-search" className="sr-only">
             Filter products
           </label>
@@ -129,7 +222,7 @@ export default function ShopCatalogClient({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search products or compound..."
-            className="h-11 min-w-[210px] rounded-md border border-[#CFCDC5] bg-white px-3.5 text-sm text-[#0E1116] focus:border-accent focus:outline-none"
+            className="h-11 min-w-0 flex-1 lg:flex-initial lg:w-[200px] xl:w-[240px] rounded-md border border-[#CFCDC5] bg-white px-3.5 text-sm text-[#0E1116] focus:border-accent focus:outline-none"
           />
 
           <button
@@ -137,7 +230,7 @@ export default function ShopCatalogClient({
             role="switch"
             aria-checked={bulkOnly}
             onClick={() => setBulkOnly((prev) => !prev)}
-            className={`inline-flex items-center gap-2 min-h-[44px] px-4 rounded-md border font-display text-xs font-bold uppercase tracking-wider transition-colors ${
+            className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 min-h-[44px] px-4 rounded-md border font-display text-xs font-bold uppercase tracking-wider transition-colors ${
               bulkOnly
                 ? 'border-accent bg-[#F5EAF8] text-[#5D0261]'
                 : 'border-[#CFCDC5] bg-white text-[#0E1116] hover:border-accent'
