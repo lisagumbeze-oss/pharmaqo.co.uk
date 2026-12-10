@@ -442,7 +442,7 @@ function buildStaticPageFaqs(pageType, readyQuestions, facts) {
         links = [{ label: 'Explore the Shop', href: '/shop' }]
         break
       case 'q-0031':
-        answer = `${facts.brand.domain} is operated by ${facts.brand.legalName}, registered at ${facts.brand.location}. You can reach our support team at ${facts.brand.contact.email} or via WhatsApp on ${facts.brand.contact.phone}.`
+        answer = `${facts.brand.domain} is operated by ${facts.brand.legalName}, registered at ${facts.brand.location}. You can reach our support team at ${facts.brand.contact.email} or via our WhatsApp chat button.`
         links = [{ label: 'Contact Support', href: '/contact' }]
         break
       case 'q-0032':
@@ -450,7 +450,7 @@ function buildStaticPageFaqs(pageType, readyQuestions, facts) {
         links = [{ label: 'View Lab Test Results', href: '/lab-test' }]
         break
       case 'q-0033':
-        answer = `Contact ${facts.brand.name} support via our online contact form, by email at ${facts.brand.contact.email}, or directly on WhatsApp (${facts.brand.contact.phone}). Our UK support team responds within 24 business hours.`
+        answer = `Contact ${facts.brand.name} support via our online contact form, by email at ${facts.brand.contact.email}, or via our on-site WhatsApp chat link. Our UK support team responds within 24 business hours.`
         links = [{ label: 'Contact Page', href: '/contact' }]
         break
       case 'q-0034':
@@ -469,10 +469,10 @@ function buildStaticPageFaqs(pageType, readyQuestions, facts) {
         answer = `UK parcels ship with Royal Mail Tracked 48 and DPD Next Day Priority. European orders ship via DPD Europe Tracked Road and DPD Europe Air Express, while worldwide orders use International Tracked Courier and DHL Express.`
         break
       case 'q-0039':
-        answer = `Our UK support team responds to email (${facts.brand.contact.email}) and contact form submissions within 24 business hours, and you can also message us directly on WhatsApp (${facts.brand.contact.phone}) for fast order or bank transfer assistance.`
+        answer = `Our UK support team responds to email (${facts.brand.contact.email}) and contact form submissions within 24 business hours, and you can also message us directly via our WhatsApp chat button for fast order or bank transfer assistance.`
         break
       case 'q-0040':
-        answer = `Yes. After placing your order on ${facts.brand.domain}, message our support team on WhatsApp (${facts.brand.contact.phone}) with your order reference to receive Bank Transfer payment details, or ask product questions directly from any product page.`
+        answer = `Yes. After placing your order on ${facts.brand.domain}, message our support team via our WhatsApp chat button with your order reference to receive Bank Transfer payment details, or ask product questions directly from any product page.`
         break
       case 'q-0041':
         answer = `For bulk orders of 500+ units or pallet loads, visit our Wholesale page and submit the wholesale inquiry form with your target SKUs and quantities, or message our team via WhatsApp for bespoke dispatch scheduling.`

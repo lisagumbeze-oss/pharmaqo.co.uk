@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T05:03:24.719Z",
-  "inputHash": "477dcaf02c44f378",
+  "generatedAt": "2026-12-10T09:02:07.673Z",
+  "inputHash": "ed53c44ddee41837",
   "stats": {
     "bankTotal": 52,
     "bankReady": 42,
@@ -251,7 +251,7 @@
           "id": "q-0031",
           "type": "who",
           "question": "Who operates Pharmaqo and where is the company registered?",
-          "answer": "pharmaqo.co.uk is operated by Pharmaqo Supplements Ltd, registered at 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom. You can reach our support team at info@pharmaqo.co.uk or via WhatsApp on +44 7447 412559.",
+          "answer": "pharmaqo.co.uk is operated by Pharmaqo Supplements Ltd, registered at 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom. You can reach our support team at info@pharmaqo.co.uk or via our WhatsApp chat button.",
           "answerSource": "facts.brand",
           "links": [
             {
@@ -277,7 +277,7 @@
           "id": "q-0033",
           "type": "where",
           "question": "Where can I contact Pharmaqo support for product or order help?",
-          "answer": "Contact Pharmaqo support via our online contact form, by email at info@pharmaqo.co.uk, or directly on WhatsApp (+44 7447 412559). Our UK support team responds within 24 business hours.",
+          "answer": "Contact Pharmaqo support via our online contact form, by email at info@pharmaqo.co.uk, or via our on-site WhatsApp chat link. Our UK support team responds within 24 business hours.",
           "answerSource": "facts.brand.contact",
           "links": [
             {
@@ -323,7 +323,7 @@
           "id": "q-0033",
           "type": "where",
           "question": "Where can I contact Pharmaqo support for product or order help?",
-          "answer": "Contact Pharmaqo support via our online contact form, by email at info@pharmaqo.co.uk, or directly on WhatsApp (+44 7447 412559). Our UK support team responds within 24 business hours.",
+          "answer": "Contact Pharmaqo support via our online contact form, by email at info@pharmaqo.co.uk, or via our on-site WhatsApp chat link. Our UK support team responds within 24 business hours.",
           "answerSource": "facts.brand.contact",
           "links": [
             {
@@ -336,14 +336,14 @@
           "id": "q-0039",
           "type": "how",
           "question": "How fast does Pharmaqo customer support reply to inquiries?",
-          "answer": "Our UK support team responds to email (info@pharmaqo.co.uk) and contact form submissions within 24 business hours, and you can also message us directly on WhatsApp (+44 7447 412559) for fast order or bank transfer assistance.",
+          "answer": "Our UK support team responds to email (info@pharmaqo.co.uk) and contact form submissions within 24 business hours, and you can also message us directly via our WhatsApp chat button for fast order or bank transfer assistance.",
           "answerSource": "facts.brand.contact"
         },
         {
           "id": "q-0040",
           "type": "can",
           "question": "Can I place an order or request bank transfer details via WhatsApp?",
-          "answer": "Yes. After placing your order on pharmaqo.co.uk, message our support team on WhatsApp (+44 7447 412559) with your order reference to receive Bank Transfer payment details, or ask product questions directly from any product page.",
+          "answer": "Yes. After placing your order on pharmaqo.co.uk, message our support team via our WhatsApp chat button with your order reference to receive Bank Transfer payment details, or ask product questions directly from any product page.",
           "answerSource": "facts.payments + facts.brand.contact"
         },
         {
