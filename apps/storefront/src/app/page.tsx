@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { categories, products, getProductsByCategory } from '@/lib/data'
 import ProductCard from '@/components/product-card'
 import Hero from '@/components/hero'
+import QuickAnswer from '@/components/quick-answer'
 import FaqSection from '@/components/faq-section'
 import InternalLinkHub from '@/components/internal-link-hub'
 import { TubGraphic } from '@pharmaqo/ui'
@@ -106,6 +107,7 @@ export default function HomePage() {
     <div className="w-full bg-[#F6F5F1] flex flex-col">
       {/* ── 1. Modern Hero Section ─────────────────────── */}
       <Hero />
+      <QuickAnswer path="/" includeSchema={false} />
 
       {/* ── 2. Trust Bar ──────────────────────────────── */}
       <section className="bg-white border-b border-[#E3E1DA]">

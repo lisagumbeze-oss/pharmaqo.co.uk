@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { products, categories } from '@/lib/data'
 import { buildBreadcrumbSchema, buildCollectionSchema, buildPageMetadata } from '@/lib/seo'
 import ShopCatalogClient from '@/components/shop-catalog-client'
+import QuickAnswer from '@/components/quick-answer'
 import FaqSection from '@/components/faq-section'
 import InternalLinkHub from '@/components/internal-link-hub'
 import JsonLd from '@/components/json-ld'
@@ -70,6 +71,10 @@ export default function ShopPage() {
           >
             Open Bulk Order Builder →
           </Link>
+        </div>
+
+        <div className="mt-6">
+          <QuickAnswer path="/shop" contained={false} includeSchema={false} />
         </div>
 
         <ShopCatalogClient initialProducts={products} categories={categories} />

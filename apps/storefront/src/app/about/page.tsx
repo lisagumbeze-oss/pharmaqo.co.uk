@@ -9,6 +9,7 @@ import {
   buildWebPageSchema,
 } from '@/lib/seo'
 import JsonLd from '@/components/json-ld'
+import QuickAnswer from '@/components/quick-answer'
 import FaqSection from '@/components/faq-section'
 import InternalLinkHub from '@/components/internal-link-hub'
 
@@ -55,6 +56,8 @@ export default function AboutPage() {
             Built On Radical Transparency
           </h1>
         </div>
+
+        <QuickAnswer path="/about" contained={false} includeSchema={false} />
 
         <div className="overflow-hidden rounded-2xl border border-[#E3E1DA] bg-[#ECEAE4] shadow-sm">
           <Image

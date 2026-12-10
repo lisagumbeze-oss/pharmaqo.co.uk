@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --port 3000",
-    "prebuild": "node scripts/build-links.mjs && node scripts/build-questions.mjs",
+    "prebuild": "node scripts/build-links.mjs && node scripts/build-questions.mjs && node scripts/build-quick-answers.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -12,7 +12,9 @@
     "links:build": "node scripts/build-links.mjs",
     "links:check": "node scripts/check-links.mjs",
     "questions:build": "node scripts/build-questions.mjs",
-    "questions:check": "node scripts/check-questions.mjs"
+    "questions:check": "node scripts/check-questions.mjs",
+    "quickanswers:build": "node scripts/build-quick-answers.mjs",
+    "quickanswers:check": "node scripts/check-quick-answers.mjs"
   },
   "dependencies": {
     "@pharmaqo/calculators": "workspace:*",

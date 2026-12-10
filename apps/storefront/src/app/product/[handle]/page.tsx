@@ -5,6 +5,7 @@ import { brand } from '@/lib/brand'
 import { ORG_ID, PRODUCT_SEO_OVERRIDES, buildBreadcrumbSchema, buildPageMetadata } from '@/lib/seo'
 import { getProductTiers, getStorefrontWholesaleConfig } from '@/lib/wholesale'
 import ProductView from '@/components/product-view'
+import QuickAnswer from '@/components/quick-answer'
 import QuestionBlock from '@/components/question-block'
 import FaqSection from '@/components/faq-section'
 import InternalLinkHub from '@/components/internal-link-hub'
@@ -126,6 +127,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <JsonLd data={productSchema} />
       <JsonLd data={breadcrumbSchema} />
       <ProductView product={product} related={related} />
+      <QuickAnswer path={`/product/${product.handle}`} includeSchema={false} />
       <QuestionBlock path={`/product/${product.handle}`} />
       <FaqSection path={`/product/${product.handle}`} />
       <InternalLinkHub path={`/product/${product.handle}`} />

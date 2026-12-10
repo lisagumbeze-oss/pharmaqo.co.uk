@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { categories, getProductsByCategory, getCategoryBySlug } from '@/lib/data'
 import { buildBreadcrumbSchema, buildCollectionSchema, buildPageMetadata } from '@/lib/seo'
 import ShopCatalogClient from '@/components/shop-catalog-client'
+import QuickAnswer from '@/components/quick-answer'
 import FaqSection from '@/components/faq-section'
 import InternalLinkHub from '@/components/internal-link-hub'
 import JsonLd from '@/components/json-ld'
@@ -89,6 +90,14 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           >
             Wholesale tier pricing →
           </Link>
+        </div>
+
+        <div className="mt-6">
+          <QuickAnswer
+            path={`/category/${category.slug}`}
+            contained={false}
+            includeSchema={false}
+          />
         </div>
 
         <ShopCatalogClient

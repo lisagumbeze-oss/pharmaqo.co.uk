@@ -9,7 +9,9 @@ import JsonLd from '@/components/json-ld'
 import WholesaleBuilderShell from '@/components/wholesale-builder-shell'
 import WholesaleInquiryForm from '@/components/wholesale-inquiry-form'
 import { WholesalePageTracker } from '@/components/wholesale-page-tracker'
+import QuickAnswer from '@/components/quick-answer'
 import InternalLinkHub from '@/components/internal-link-hub'
+import { getPageQuickAnswer } from '@/lib/quick-answer'
 
 const ogImageUrl = products.find((p) => Boolean(p.image))?.image
 
@@ -80,10 +82,18 @@ export default async function WholesalePage({
     },
   ]
 
+  const wholesaleQuickAnswer = getPageQuickAnswer('/wholesale')
+  const mergedFaqItems = [
+    ...(wholesaleQuickAnswer && wholesaleQuickAnswer.question && wholesaleQuickAnswer.answer
+      ? [{ question: wholesaleQuickAnswer.question, answer: wholesaleQuickAnswer.answer }]
+      : []),
+    ...faqItems,
+  ]
+
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faqItems.map((item) => ({
+    mainEntity: mergedFaqItems.map((item) => ({
       '@type': 'Question',
       name: item.question,
       acceptedAnswer: {
@@ -161,6 +171,8 @@ export default async function WholesalePage({
           </div>
         </div>
       </section>
+
+      <QuickAnswer path="/wholesale" includeSchema={false} />
 
       {/* ── 2. Tier Pricing Table (from pricing engine) ── */}
       <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 py-14 sm:py-16 flex flex-col gap-8">

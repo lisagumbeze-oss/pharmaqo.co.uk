@@ -7,6 +7,7 @@ import {
   buildWebPageSchema,
 } from '@/lib/seo'
 import JsonLd from '@/components/json-ld'
+import QuickAnswer from '@/components/quick-answer'
 import FaqSection from '@/components/faq-section'
 import InternalLinkHub from '@/components/internal-link-hub'
 
@@ -53,6 +54,8 @@ export default function ShippingPage() {
             Shipping & 30-Day Returns
           </h1>
         </div>
+
+        <QuickAnswer path="/shipping" contained={false} includeSchema={false} />
 
         <div className="bg-white border border-[#E3E1DA] rounded-2xl p-8 sm:p-10 flex flex-col gap-6 text-sm text-[#3D4650] leading-relaxed shadow-sm">
           <p className="rounded-xl border border-[#E3E1DA] bg-paper/60 p-4 text-xs sm:text-sm text-[#0E1116]">

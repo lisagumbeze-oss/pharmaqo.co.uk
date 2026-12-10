@@ -9,8 +9,10 @@ import {
   buildWebPageSchema,
 } from '@/lib/seo'
 import LabTestGallery from '@/components/lab-test-gallery'
+import QuickAnswer from '@/components/quick-answer'
 import InternalLinkHub from '@/components/internal-link-hub'
 import JsonLd from '@/components/json-ld'
+import { getPageQuickAnswer } from '@/lib/quick-answer'
 
 const LAB_TITLE = 'Pharmaqo Labs Test Results — Quality Review & Lab Verification'
 const LAB_DESC =
@@ -97,7 +99,13 @@ export default function LabTestPage() {
     description: LAB_DESC,
     path: '/lab-test',
   })
-  const faqSchema = buildFaqSchema(labFaqEntries)
+  const labQuickAnswer = getPageQuickAnswer('/lab-test')
+  const faqSchema = buildFaqSchema([
+    ...(labQuickAnswer && labQuickAnswer.question && labQuickAnswer.answer
+      ? [{ question: labQuickAnswer.question, answer: labQuickAnswer.answer }]
+      : []),
+    ...labFaqEntries,
+  ])
 
   return (
     <div className="w-full bg-[#F6F5F1] flex flex-col">
@@ -133,6 +141,8 @@ export default function LabTestPage() {
           </p>
         </div>
       </section>
+
+      <QuickAnswer path="/lab-test" includeSchema={false} />
 
       {/* ── Published Lab Test Certificates Gallery ──── */}
       <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 py-14 flex flex-col gap-8">

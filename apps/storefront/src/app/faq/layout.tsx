@@ -7,7 +7,9 @@ import {
   buildWebPageSchema,
 } from '@/lib/seo'
 import JsonLd from '@/components/json-ld'
+import QuickAnswer from '@/components/quick-answer'
 import InternalLinkHub from '@/components/internal-link-hub'
+import { getPageQuickAnswer } from '@/lib/quick-answer'
 
 const FAQ_TITLE = 'Frequently Asked Questions — Shipping, Lab Reports & Payment'
 const FAQ_DESC =
@@ -52,6 +54,23 @@ const faqSchema = buildFaqSchema([
 ])
 
 export default function FaqLayout({ children }: { children: ReactNode }) {
+  const faqQuickAnswer = getPageQuickAnswer('/faq')
+  const mergedMainEntity = [
+    ...(faqQuickAnswer && faqQuickAnswer.question && faqQuickAnswer.answer
+      ? [
+          {
+            '@type': 'Question',
+            name: faqQuickAnswer.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faqQuickAnswer.answer,
+            },
+          },
+        ]
+      : []),
+    ...((faqSchema.mainEntity as unknown[]) || []),
+  ]
+
   return (
     <>
       <JsonLd
@@ -68,9 +87,10 @@ export default function FaqLayout({ children }: { children: ReactNode }) {
             description: FAQ_DESC,
             path: '/faq',
           }),
-          mainEntity: faqSchema.mainEntity,
+          mainEntity: mergedMainEntity,
         }}
       />
+      <QuickAnswer path="/faq" includeSchema={false} />
       {children}
       <InternalLinkHub path="/faq" />
     </>

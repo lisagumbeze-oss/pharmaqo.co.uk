@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { buildBreadcrumbSchema, buildPageMetadata, buildWebPageSchema } from '@/lib/seo'
 import JsonLd from '@/components/json-ld'
+import QuickAnswer from '@/components/quick-answer'
 import InternalLinkHub from '@/components/internal-link-hub'
 
 const BATCH_TITLE = 'Independent Batch Reports & Certificate of Analysis Lookup'
@@ -30,6 +31,7 @@ export default function BatchResultsLayout({ children }: { children: ReactNode }
           path: '/batch-results',
         })}
       />
+      <QuickAnswer path="/batch-results" includeSchema />
       {children}
       <InternalLinkHub path="/batch-results" />
     </>

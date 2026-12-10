@@ -1,6 +1,7 @@
 import React from 'react'
 import Link from 'next/link'
 import { getPageQuestionPlan } from '@/lib/question-plan'
+import { getPageQuickAnswer } from '@/lib/quick-answer'
 import { buildFaqSchema } from '@/lib/seo'
 import JsonLd from '@/components/json-ld'
 
@@ -23,9 +24,18 @@ export default function FaqSection({
   if (!plan || plan.faqs.length === 0) return null
 
   const sectionHeading = heading || plan.heading
-  const faqSchema = includeSchema
-    ? buildFaqSchema(plan.faqs.map((f) => ({ question: f.question, answer: f.answer })))
-    : null
+  const quickAnswer = getPageQuickAnswer(path)
+  const mergedFaqEntries = [
+    ...(quickAnswer && quickAnswer.question && quickAnswer.answer
+      ? [{ question: quickAnswer.question, answer: quickAnswer.answer }]
+      : []),
+    ...plan.faqs
+      .filter(
+        (f) => !quickAnswer || f.question.toLowerCase() !== quickAnswer.question?.toLowerCase(),
+      )
+      .map((f) => ({ question: f.question, answer: f.answer })),
+  ]
+  const faqSchema = includeSchema ? buildFaqSchema(mergedFaqEntries) : null
 
   return (
     <section
