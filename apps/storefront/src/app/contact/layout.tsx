@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { buildBreadcrumbSchema, buildPageMetadata, buildWebPageSchema } from '@/lib/seo'
 import JsonLd from '@/components/json-ld'
+import InternalLinkHub from '@/components/internal-link-hub'
 
 const CONTACT_TITLE = 'Contact UK Support — Order, Batch & Wholesale Help'
 const CONTACT_DESC =
@@ -30,6 +31,7 @@ export default function ContactLayout({ children }: { children: ReactNode }) {
         })}
       />
       {children}
+      <InternalLinkHub path="/contact" />
     </>
   )
 }

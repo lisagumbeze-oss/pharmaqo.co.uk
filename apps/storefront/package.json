@@ -4,10 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev --port 3000",
+    "prebuild": "node scripts/build-links.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "links:build": "node scripts/build-links.mjs",
+    "links:check": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@pharmaqo/calculators": "workspace:*",

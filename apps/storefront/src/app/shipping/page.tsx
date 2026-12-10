@@ -7,6 +7,7 @@ import {
   buildWebPageSchema,
 } from '@/lib/seo'
 import JsonLd from '@/components/json-ld'
+import InternalLinkHub from '@/components/internal-link-hub'
 
 const SHIPPING_TITLE = 'UK, EU & Worldwide Shipping Rates and 30-Day Returns'
 const SHIPPING_DESC =
@@ -127,6 +128,9 @@ export default function ShippingPage() {
             </p>
           </div>
         </div>
+      </div>
+      <div className="mt-12">
+        <InternalLinkHub path="/shipping" />
       </div>
     </div>
   )

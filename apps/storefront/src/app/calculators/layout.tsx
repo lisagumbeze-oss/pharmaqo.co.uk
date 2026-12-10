@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { buildBreadcrumbSchema, buildPageMetadata, buildWebPageSchema } from '@/lib/seo'
 import JsonLd from '@/components/json-ld'
+import InternalLinkHub from '@/components/internal-link-hub'
 
 const CALC_TITLE = 'Macro, Calorie & Supplement Serving Calculators'
 const CALC_DESC =
@@ -30,6 +31,7 @@ export default function CalculatorsLayout({ children }: { children: ReactNode })
         })}
       />
       {children}
+      <InternalLinkHub path="/calculators" />
     </>
   )
 }

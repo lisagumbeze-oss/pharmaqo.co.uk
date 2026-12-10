@@ -1,0 +1,153 @@
+{
+  "updatedAt": "2026-12-10T05:32:00Z",
+  "policy": "Every indexable content page receives 2 to 3 contextual outbound links to vetted, authoritative, non-competitor HTTPS sources using descriptive non-keyword anchor text.",
+  "sources": [
+    {
+      "id": "pubchem",
+      "domain": "pubchem.ncbi.nlm.nih.gov",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/",
+      "anchors": [
+        "NIH PubChem chemical compound database",
+        "National Library of Medicine PubChem reference",
+        "PubChem molecular and safety profiles"
+      ],
+      "topics": ["product", "category", "lab", "science", "home"],
+      "lastVerified": "2026-12-10",
+      "status": 200
+    },
+    {
+      "id": "pubmed",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/",
+      "anchors": [
+        "peer-reviewed studies indexed on PubMed",
+        "NIH PubMed biomedical literature archive",
+        "published clinical research on PubMed"
+      ],
+      "topics": ["product", "category", "lab", "science", "about", "calculators"],
+      "lastVerified": "2026-12-10",
+      "status": 200
+    },
+    {
+      "id": "gov-uk-food-supplements",
+      "domain": "www.gov.uk",
+      "url": "https://www.gov.uk/government/publications/food-supplements-guidance-for-businesses",
+      "anchors": [
+        "UK Government food supplements compliance guidance",
+        "Department of Health & Social Care supplement standards",
+        "official UK food supplement labelling guidance"
+      ],
+      "topics": ["home", "about", "lab", "terms", "faq", "category", "product"],
+      "lastVerified": "2026-12-10",
+      "status": 200
+    },
+    {
+      "id": "uk-legislation-2003",
+      "domain": "www.legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/uksi/2003/1387/contents/made",
+      "anchors": [
+        "Food Supplements (England) Regulations 2003",
+        "UK statutory supplement legislation (SI 2003/1387)"
+      ],
+      "topics": ["terms", "about", "lab", "faq"],
+      "lastVerified": "2026-12-10",
+      "status": 200
+    },
+    {
+      "id": "efsa-caffeine",
+      "domain": "www.efsa.europa.eu",
+      "url": "https://www.efsa.europa.eu/en/topics/topic/caffeine",
+      "anchors": [
+        "European Food Safety Authority (EFSA) caffeine guidance",
+        "EFSA scientific opinion on stimulant safety"
+      ],
+      "topics": ["faq", "terms", "calculators", "fat-burner"],
+      "lastVerified": "2026-12-10",
+      "status": 200
+    },
+    {
+      "id": "nhs-eat-well",
+      "domain": "www.nhs.uk",
+      "url": "https://www.nhs.uk/live-well/eat-well/",
+      "anchors": [
+        "NHS Eat Well balanced nutrition guidelines",
+        "official NHS dietary and nutrition advice"
+      ],
+      "topics": ["calculators", "home", "about", "terms"],
+      "lastVerified": "2026-12-10",
+      "status": 200
+    },
+    {
+      "id": "mhra-uk",
+      "domain": "www.gov.uk",
+      "url": "https://www.gov.uk/government/organisations/medicines-and-healthcare-products-regulatory-agency",
+      "anchors": [
+        "UK Medicines and Healthcare products Regulatory Agency (MHRA)",
+        "MHRA UK regulatory framework overview"
+      ],
+      "topics": ["lab", "about", "product", "category"],
+      "lastVerified": "2026-12-10",
+      "status": 200
+    },
+    {
+      "id": "royal-mail-tracked-48",
+      "domain": "www.royalmail.com",
+      "url": "https://www.royalmail.com/sending/uk/tracked-48",
+      "anchors": [
+        "Royal Mail Tracked 48 UK parcel service specification",
+        "official Royal Mail Tracked 48 delivery details"
+      ],
+      "topics": ["shipping", "wholesale", "faq", "contact", "home"],
+      "lastVerified": "2026-12-10",
+      "status": 200
+    },
+    {
+      "id": "dhl-uk",
+      "domain": "www.dhl.com",
+      "url": "https://www.dhl.com/gb-en/home.html",
+      "anchors": [
+        "DHL Express UK international courier network",
+        "official DHL Express worldwide shipping portal"
+      ],
+      "topics": ["shipping", "wholesale", "contact"],
+      "lastVerified": "2026-12-10",
+      "status": 200
+    },
+    {
+      "id": "gov-uk-customs",
+      "domain": "www.gov.uk",
+      "url": "https://www.gov.uk/government/collections/import-export-and-customs-for-businesses-detailed-information",
+      "anchors": [
+        "UK Government cross-border customs & trade guidance",
+        "HMRC international dispatch and customs reference"
+      ],
+      "topics": ["shipping", "wholesale"],
+      "lastVerified": "2026-12-10",
+      "status": 200
+    },
+    {
+      "id": "gov-uk-data-protection",
+      "domain": "www.gov.uk",
+      "url": "https://www.gov.uk/data-protection",
+      "anchors": [
+        "UK Government Data Protection Act & UK GDPR overview",
+        "official UK GDPR rights and compliance guide"
+      ],
+      "topics": ["privacy", "contact", "terms"],
+      "lastVerified": "2026-12-10",
+      "status": 200
+    },
+    {
+      "id": "gov-uk-vat-rates",
+      "domain": "www.gov.uk",
+      "url": "https://www.gov.uk/vat-rates",
+      "anchors": [
+        "HMRC official UK VAT rates reference",
+        "UK standard VAT rate guidance on GOV.UK"
+      ],
+      "topics": ["wholesale", "terms", "privacy", "shipping"],
+      "lastVerified": "2026-12-10",
+      "status": 200
+    }
+  ]
+}

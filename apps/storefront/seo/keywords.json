@@ -1,0 +1,393 @@
+{
+  "mode": "provided",
+  "updatedAt": "2026-12-10T05:30:00Z",
+  "notes": "Single source of truth for internal anchor linking on pharmaqo.co.uk. Populated from provided UK/IE/PK SEMrush organic position exports plus storefront category and core hub targets. Edit this file and run `pnpm --filter storefront links:build` to regenerate seo/link-plan.json.",
+  "contentGaps": [
+    {
+      "keyword": "crea pure",
+      "market": "UK",
+      "volume": 320,
+      "difficulty": 19,
+      "legacyUrl": "/product/prod_creatine_01",
+      "action": "301 redirected to /shop; create a dedicated Creatine Monohydrate (Creapure) product/guide page if stocked."
+    }
+  ],
+  "keywords": [
+    {
+      "keyword": "Pharmaqo",
+      "variants": ["Pharmaqo Labs UK", "Pharmaqo UK", "Pharmaqo Labs storefront"],
+      "priority": 1,
+      "intent": "navigational",
+      "target": "/",
+      "pages": [],
+      "source": "provided",
+      "notes": "UK 720/mo KD 7, PK 140/mo — primary brand term mapped exclusively to homepage to eliminate product cannibalization."
+    },
+    {
+      "keyword": "Proviron",
+      "variants": ["Proviron 25mg", "Pharmaqo Proviron 25mg", "Mesterolone 25mg tablets"],
+      "priority": 1,
+      "intent": "transactional",
+      "target": "/product/proviron-pharmaqo-labs-50tab-25mg",
+      "pages": [],
+      "source": "provided",
+      "notes": "UK 4,400/mo KD 41, current pos #29."
+    },
+    {
+      "keyword": "order HCG",
+      "variants": ["HCG 5000iu UK", "Pharmaqo HCG 5000iu", "lab-tested HCG 5000iu"],
+      "priority": 1,
+      "intent": "transactional",
+      "target": "/product/hcg-5000iu-pharmaqo-labs",
+      "pages": [],
+      "source": "provided",
+      "notes": "UK 320/mo KD 3, current pos #11 (top page-1 opportunity)."
+    },
+    {
+      "keyword": "Clenbolic",
+      "variants": ["Clenbuterol 40mcg UK", "Pharmaqo Clenbuterol", "Clenbuterol 40mcg tablets"],
+      "priority": 1,
+      "intent": "transactional",
+      "target": "/product/clenbuterol-pharmaqo-labs",
+      "pages": [],
+      "source": "provided",
+      "notes": "UK 140/mo, current pos #9."
+    },
+    {
+      "keyword": "MT2",
+      "variants": ["MT-2 Melanotan 2", "Melanotan 2 10mg UK & Ireland", "Pharmaqo MT-2 10mg"],
+      "priority": 1,
+      "intent": "transactional",
+      "target": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
+      "pages": [],
+      "source": "provided",
+      "notes": "IE 480/mo KD 18, current pos #37."
+    },
+    {
+      "keyword": "Test 400 UK",
+      "variants": ["Test 400 steroid", "Tri-Ester Test 400", "Pharmaqo Test 400mg/ml"],
+      "priority": 1,
+      "intent": "transactional",
+      "target": "/product/tri-ester-test-400-pharmaqo-labs",
+      "pages": [],
+      "source": "provided",
+      "notes": "UK 110 + 140/mo KD 16, current pos #43/#71."
+    },
+    {
+      "keyword": "Anavar in UK",
+      "variants": ["10 mg Anavar", "Anavar 10mg UK", "Pharmaqo Anavar 10mg"],
+      "priority": 1,
+      "intent": "transactional",
+      "target": "/product/anavar-10mg-pharmaqo-labs",
+      "pages": [],
+      "source": "provided",
+      "notes": "UK 210/mo KD 3 + 170/mo."
+    },
+    {
+      "keyword": "50 mg Anavar",
+      "variants": ["Anavar 50mg UK", "Pharmaqo Anavar 50mg", "Oxandrolone 50mg tablets"],
+      "priority": 2,
+      "intent": "transactional",
+      "target": "/product/anavar-50mg-pharmaqo-labs",
+      "pages": [],
+      "source": "provided",
+      "notes": "UK 140/mo KD 20."
+    },
+    {
+      "keyword": "buy Cabergoline",
+      "variants": ["Cabergoline 1mg UK", "Pharmaqo Caber 1mg", "Cabergoline 10 tablets"],
+      "priority": 1,
+      "intent": "transactional",
+      "target": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
+      "pages": [],
+      "source": "provided",
+      "notes": "UK 140/mo KD 6."
+    },
+    {
+      "keyword": "Primobolan",
+      "variants": ["Primobolan Depot UK", "Pharmaqo Primobolan", "Primobolan 100mg/ml"],
+      "priority": 2,
+      "intent": "transactional",
+      "target": "/product/primobolan-depot-pharmaqo-labs",
+      "pages": [],
+      "source": "provided",
+      "notes": "UK 1,900/mo KD 53."
+    },
+    {
+      "keyword": "Testosterone E 300",
+      "variants": [
+        "Testosterone E 300mg amps",
+        "Pharmaqo Test E 300",
+        "Testosterone Enanthate 300mg"
+      ],
+      "priority": 2,
+      "intent": "transactional",
+      "target": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
+      "pages": [],
+      "source": "provided",
+      "notes": "UK 260/mo KD 47."
+    },
+    {
+      "keyword": "Test 200",
+      "variants": [
+        "Testosterone C 200mg amps",
+        "Pharmaqo Test C 200",
+        "Testosterone Cypionate 200mg"
+      ],
+      "priority": 2,
+      "intent": "transactional",
+      "target": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
+      "pages": [],
+      "source": "provided",
+      "notes": "UK 110/mo KD 25."
+    },
+    {
+      "keyword": "YK 11",
+      "variants": ["YK-11 5mg UK", "Pharmaqo YK-11", "YK-11 SARM 5mg"],
+      "priority": 2,
+      "intent": "transactional",
+      "target": "/product/yk11-5mg-pharmaqo-labs",
+      "pages": [],
+      "source": "provided",
+      "notes": "UK 210/mo KD 34."
+    },
+    {
+      "keyword": "PCT supplement",
+      "variants": ["PCT support UK", "post cycle therapy catalog", "Pharmaqo PCT range"],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/category/pct",
+      "pages": [],
+      "source": "provided",
+      "notes": "UK 110/mo KD 9."
+    },
+    {
+      "keyword": "Pharmaqo UK shop",
+      "variants": ["full Pharmaqo catalog", "all 96 Pharmaqo products", "shop Pharmaqo UK"],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/shop",
+      "pages": [],
+      "source": "provided",
+      "notes": "Core storefront catalog hub."
+    },
+    {
+      "keyword": "Pharmaqo wholesale bulk",
+      "variants": [
+        "wholesale bulk tier pricing",
+        "bulk order builder",
+        "UK trade wholesale quotes"
+      ],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/wholesale",
+      "pages": [],
+      "source": "provided",
+      "notes": "Core wholesale hub (5-15% tier discounts)."
+    },
+    {
+      "keyword": "Pharmaqo lab test results",
+      "variants": [
+        "independent lab test reports",
+        "third-party lab certificates",
+        "verified lab testing"
+      ],
+      "priority": 1,
+      "intent": "informational",
+      "target": "/lab-test",
+      "pages": [],
+      "source": "provided",
+      "notes": "Core trust and E-E-A-T lab verification hub."
+    },
+    {
+      "keyword": "batch results lookup",
+      "variants": [
+        "tub batch code verification",
+        "Certificate of Analysis lookup",
+        "verify Pharmaqo batch"
+      ],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/batch-results",
+      "pages": [],
+      "source": "provided",
+      "notes": "Core batch verification page."
+    },
+    {
+      "keyword": "macro and serving calculators",
+      "variants": [
+        "nutrition and serving calculator",
+        "daily protein calculator",
+        "serving duration estimator"
+      ],
+      "priority": 3,
+      "intent": "informational",
+      "target": "/calculators",
+      "pages": [],
+      "source": "provided",
+      "notes": "Interactive calculator utility."
+    },
+    {
+      "keyword": "about Pharmaqo UK",
+      "variants": [
+        "Pharmaqo formulation standards",
+        "our UK quality standards",
+        "about Pharmaqo Supplements"
+      ],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/about",
+      "pages": [],
+      "source": "provided",
+      "notes": "Brand entity and E-E-A-T page."
+    },
+    {
+      "keyword": "UK and EU shipping rates",
+      "variants": [
+        "tracked UK & EU delivery",
+        "shipping and 30-day returns",
+        "Royal Mail & DPD delivery rates"
+      ],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/shipping",
+      "pages": [],
+      "source": "provided",
+      "notes": "Fulfillment and return policy hub."
+    },
+    {
+      "keyword": "Pharmaqo FAQ",
+      "variants": ["frequently asked questions", "order & shipping FAQ", "payment & lab test FAQ"],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/faq",
+      "pages": [],
+      "source": "provided",
+      "notes": "Customer FAQ hub."
+    },
+    {
+      "keyword": "contact Pharmaqo UK support",
+      "variants": [
+        "UK customer support desk",
+        "contact our support team",
+        "order and batch support"
+      ],
+      "priority": 2,
+      "intent": "navigational",
+      "target": "/contact",
+      "pages": [],
+      "source": "provided",
+      "notes": "Direct support contact page."
+    },
+    {
+      "keyword": "privacy and cookie policy",
+      "variants": ["UK GDPR privacy policy", "data protection policy"],
+      "priority": 4,
+      "intent": "informational",
+      "target": "/privacy",
+      "pages": [],
+      "source": "provided",
+      "notes": "Compliance and trust page."
+    },
+    {
+      "keyword": "terms of service",
+      "variants": ["UK terms of sale", "storefront terms and conditions"],
+      "priority": 4,
+      "intent": "informational",
+      "target": "/terms",
+      "pages": [],
+      "source": "provided",
+      "notes": "Compliance and trust page."
+    },
+    {
+      "keyword": "injectable steroids UK",
+      "variants": ["Pharmaqo injectables range", "injectable formulations catalog"],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/category/injectable-steroids",
+      "pages": [],
+      "source": "provided",
+      "notes": "Primary category hub (52 SKUs)."
+    },
+    {
+      "keyword": "oral steroids UK",
+      "variants": ["Pharmaqo oral tablets", "oral formulations catalog"],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/category/oral-steroids",
+      "pages": [],
+      "source": "provided",
+      "notes": "Primary category hub (24 SKUs)."
+    },
+    {
+      "keyword": "Pharmaqo bundle deals",
+      "variants": ["stack and bundle deals", "pre-built cycle bundles"],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/category/bundle-deals",
+      "pages": [],
+      "source": "provided",
+      "notes": "Category hub (7 SKUs)."
+    },
+    {
+      "keyword": "Pharmaqo SARMs UK",
+      "variants": ["lab-tested SARMs range", "SARMs catalog UK"],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/category/sarms",
+      "pages": [],
+      "source": "provided",
+      "notes": "Category hub (5 SKUs)."
+    },
+    {
+      "keyword": "growth hormone range",
+      "variants": ["Pharmaqo HGH & peptides", "growth hormone catalog"],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/category/growth-hormone",
+      "pages": [],
+      "source": "provided",
+      "notes": "Category hub."
+    },
+    {
+      "keyword": "fat burner catalog",
+      "variants": ["Pharmaqo fat burners", "cutting and fat-loss range"],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/category/fat-burner",
+      "pages": [],
+      "source": "provided",
+      "notes": "Category hub."
+    },
+    {
+      "keyword": "testosterone range UK",
+      "variants": ["Pharmaqo testosterone catalog", "testosterone esters UK"],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/category/testosterone",
+      "pages": [],
+      "source": "provided",
+      "notes": "Category hub."
+    },
+    {
+      "keyword": "needles and syringes UK",
+      "variants": ["sterile needles and syringes", "injection accessories UK"],
+      "priority": 3,
+      "intent": "commercial",
+      "target": "/category/needles-and-syringes",
+      "pages": [],
+      "source": "provided",
+      "notes": "Category hub."
+    },
+    {
+      "keyword": "Sustanon catalog UK",
+      "variants": ["Pharmaqo Sustanon range", "Sustanon blends UK"],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/category/sustanon",
+      "pages": [],
+      "source": "provided",
+      "notes": "Category hub."
+    }
+  ]
+}

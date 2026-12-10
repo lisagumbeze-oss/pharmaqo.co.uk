@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { brand } from '@/lib/brand'
 import { buildBreadcrumbSchema, buildPageMetadata, buildWebPageSchema } from '@/lib/seo'
 import JsonLd from '@/components/json-ld'
+import InternalLinkHub from '@/components/internal-link-hub'
 
 const PRIVACY_TITLE = 'Privacy & Cookies Policy'
 const PRIVACY_DESC =
@@ -89,6 +90,9 @@ export default function PrivacyPage() {
             .
           </p>
         </div>
+      </div>
+      <div className="mt-12">
+        <InternalLinkHub path="/privacy" />
       </div>
     </div>
   )

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { brand } from '@/lib/brand'
 import LabTestGallery from '@/components/lab-test-gallery'
+import InternalLinkHub from '@/components/internal-link-hub'
 import JsonLd from '@/components/json-ld'
 
 export const metadata: Metadata = {
@@ -226,6 +227,7 @@ export default function LabTestPage() {
           </div>
         </div>
       </section>
+      <InternalLinkHub path="/lab-test" />
     </div>
   )
 }

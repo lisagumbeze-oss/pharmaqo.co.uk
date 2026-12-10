@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { categories, getProductsByCategory, getCategoryBySlug } from '@/lib/data'
 import { buildBreadcrumbSchema, buildCollectionSchema, buildPageMetadata } from '@/lib/seo'
 import ShopCatalogClient from '@/components/shop-catalog-client'
+import InternalLinkHub from '@/components/internal-link-hub'
 import JsonLd from '@/components/json-ld'
 
 interface CategoryPageProps {
@@ -94,6 +95,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           categories={categories}
           activeCategorySlug={slug}
         />
+      </div>
+      <div className="mt-12">
+        <InternalLinkHub path={`/category/${category.slug}`} />
       </div>
     </div>
   )

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { brand } from '@/lib/brand'
 import { buildBreadcrumbSchema, buildPageMetadata, buildWebPageSchema } from '@/lib/seo'
 import JsonLd from '@/components/json-ld'
+import InternalLinkHub from '@/components/internal-link-hub'
 
 const TERMS_TITLE = 'Terms of Service'
 const TERMS_DESC =
@@ -85,6 +86,9 @@ export default function TermsPage() {
             rate. Contracts for purchase are governed exclusively by the laws of England and Wales.
           </p>
         </div>
+      </div>
+      <div className="mt-12">
+        <InternalLinkHub path="/terms" />
       </div>
     </div>
   )

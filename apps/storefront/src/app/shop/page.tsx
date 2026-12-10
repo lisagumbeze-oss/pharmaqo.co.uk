@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { products, categories } from '@/lib/data'
 import { buildBreadcrumbSchema, buildCollectionSchema, buildPageMetadata } from '@/lib/seo'
 import ShopCatalogClient from '@/components/shop-catalog-client'
+import InternalLinkHub from '@/components/internal-link-hub'
 import JsonLd from '@/components/json-ld'
 
 const SHOP_TITLE = 'Shop Pharmaqo Labs Online UK — 96 Products'
@@ -71,6 +72,9 @@ export default function ShopPage() {
         </div>
 
         <ShopCatalogClient initialProducts={products} categories={categories} />
+      </div>
+      <div className="mt-12">
+        <InternalLinkHub path="/shop" />
       </div>
     </div>
   )

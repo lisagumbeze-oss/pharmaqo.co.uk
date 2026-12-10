@@ -7,6 +7,7 @@ import {
   buildWebPageSchema,
 } from '@/lib/seo'
 import JsonLd from '@/components/json-ld'
+import InternalLinkHub from '@/components/internal-link-hub'
 
 const FAQ_TITLE = 'Frequently Asked Questions — Shipping, Lab Reports & Payment'
 const FAQ_DESC =
@@ -71,6 +72,7 @@ export default function FaqLayout({ children }: { children: ReactNode }) {
         }}
       />
       {children}
+      <InternalLinkHub path="/faq" />
     </>
   )
 }

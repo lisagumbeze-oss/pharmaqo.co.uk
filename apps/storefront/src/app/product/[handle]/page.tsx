@@ -5,6 +5,7 @@ import { brand } from '@/lib/brand'
 import { ORG_ID, PRODUCT_SEO_OVERRIDES, buildBreadcrumbSchema, buildPageMetadata } from '@/lib/seo'
 import { getProductTiers, getStorefrontWholesaleConfig } from '@/lib/wholesale'
 import ProductView from '@/components/product-view'
+import InternalLinkHub from '@/components/internal-link-hub'
 import JsonLd from '@/components/json-ld'
 
 interface ProductPageProps {
@@ -123,6 +124,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <JsonLd data={productSchema} />
       <JsonLd data={breadcrumbSchema} />
       <ProductView product={product} related={related} />
+      <InternalLinkHub path={`/product/${product.handle}`} />
     </>
   )
 }

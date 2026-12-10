@@ -9,6 +9,7 @@ import JsonLd from '@/components/json-ld'
 import WholesaleBuilderShell from '@/components/wholesale-builder-shell'
 import WholesaleInquiryForm from '@/components/wholesale-inquiry-form'
 import { WholesalePageTracker } from '@/components/wholesale-page-tracker'
+import InternalLinkHub from '@/components/internal-link-hub'
 
 const ogImageUrl = products.find((p) => Boolean(p.image))?.image
 
@@ -428,6 +429,7 @@ export default async function WholesalePage({
           </div>
         </div>
       </section>
+      <InternalLinkHub path="/wholesale" />
     </div>
   )
 }
