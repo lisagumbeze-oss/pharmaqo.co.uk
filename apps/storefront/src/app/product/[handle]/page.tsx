@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { products, getProductByHandle, getProductsByCategory } from '@/lib/data'
 import { brand } from '@/lib/brand'
+import { ORG_ID, buildBreadcrumbSchema, buildPageMetadata } from '@/lib/seo'
 import { getProductTiers, getStorefrontWholesaleConfig } from '@/lib/wholesale'
 import ProductView from '@/components/product-view'
 import JsonLd from '@/components/json-ld'
@@ -18,20 +19,13 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const { handle } = await params
   const product = getProductByHandle(handle) || products.find((p) => p.id === handle)
   if (!product) return {}
-  return {
+  return buildPageMetadata({
     title: `${product.name} — Retail & Wholesale Bulk`,
     description: `${product.description} Order single units or save up to 15% with wholesale bulk tier pricing.`,
-    alternates: {
-      canonical: `/product/${product.handle}`,
-    },
-    openGraph: {
-      title: `${product.name} | ${brand.name}`,
-      description: product.description,
-      images: product.image
-        ? [{ url: product.image }]
-        : [{ url: '/og-image.png', width: 1200, height: 630, alt: product.name }],
-    },
-  }
+    path: `/product/${product.handle}`,
+    image: product.image || undefined,
+    imageAlt: product.name,
+  })
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
@@ -49,9 +43,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const productSchema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Product',
+    '@id': `${productUrl}#product`,
     name: product.name,
     description: product.description,
     sku: product.handle,
+    category: product.category,
     image: product.images && product.images.length > 0 ? product.images : undefined,
     brand: {
       '@type': 'Brand',
@@ -68,16 +64,25 @@ export default async function ProductPage({ params }: ProductPageProps) {
             offerCount: tiers.length,
             availability:
               product.stock === 0 ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+            seller: { '@id': ORG_ID },
             offers: tiers.map((tier) => ({
               '@type': 'Offer',
               name: `${tier.label} (${tier.maxQty === null ? `${tier.minQty}+` : `${tier.minQty}-${tier.maxQty}`} units)`,
               price: (tier.unitPriceMinor / 100).toFixed(2),
               priceCurrency: config.currency,
               url: productUrl,
+              itemCondition: 'https://schema.org/NewCondition',
               availability:
                 product.stock === 0
                   ? 'https://schema.org/OutOfStock'
                   : 'https://schema.org/InStock',
+              seller: { '@id': ORG_ID },
+              hasMerchantReturnPolicy: {
+                '@type': 'MerchantReturnPolicy',
+                applicableCountry: ['GB', 'EU'],
+                returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+                merchantReturnDays: 30,
+              },
               eligibleQuantity: {
                 '@type': 'QuantitativeValue',
                 minValue: tier.minQty,
@@ -90,26 +95,25 @@ export default async function ProductPage({ params }: ProductPageProps) {
             url: productUrl,
             priceCurrency: config.currency,
             price: (product.price / 100).toFixed(2),
+            itemCondition: 'https://schema.org/NewCondition',
             availability:
               product.stock === 0 ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+            seller: { '@id': ORG_ID },
+            hasMerchantReturnPolicy: {
+              '@type': 'MerchantReturnPolicy',
+              applicableCountry: ['GB', 'EU'],
+              returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+              merchantReturnDays: 30,
+            },
           },
   }
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: brand.url },
-      { '@type': 'ListItem', position: 2, name: 'Shop', item: `${brand.url}/shop` },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: product.category,
-        item: `${brand.url}/category/${product.categorySlug}`,
-      },
-      { '@type': 'ListItem', position: 4, name: product.name, item: productUrl },
-    ],
-  }
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Shop', path: '/shop' },
+    { name: product.category, path: `/category/${product.categorySlug}` },
+    { name: product.name, path: `/product/${product.handle}` },
+  ])
 
   return (
     <>

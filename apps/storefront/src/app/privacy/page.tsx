@@ -1,14 +1,35 @@
 import React from 'react'
 import Link from 'next/link'
 import { brand } from '@/lib/brand'
+import { buildBreadcrumbSchema, buildPageMetadata, buildWebPageSchema } from '@/lib/seo'
+import JsonLd from '@/components/json-ld'
 
-export const metadata = {
-  title: `Privacy & Cookies Policy | ${brand.name}`,
-}
+const PRIVACY_TITLE = 'Privacy & Cookies Policy'
+const PRIVACY_DESC =
+  'UK GDPR and Data Protection Act 2018 privacy and cookie policy for Pharmaqo Supplements Ltd (pharmaqo.co.uk).'
+
+export const metadata = buildPageMetadata({
+  title: PRIVACY_TITLE,
+  description: PRIVACY_DESC,
+  path: '/privacy',
+})
 
 export default function PrivacyPage() {
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Privacy Policy', path: '/privacy' },
+  ])
+  const pageSchema = buildWebPageSchema({
+    type: 'WebPage',
+    name: PRIVACY_TITLE,
+    description: PRIVACY_DESC,
+    path: '/privacy',
+  })
+
   return (
     <div className="w-full bg-[#F6F5F1] py-12 sm:py-16">
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={pageSchema} />
       <div className="max-w-[840px] mx-auto px-6 sm:px-8 flex flex-col gap-8">
         <nav className="flex items-center gap-2 text-xs text-[#5B6470]">
           <Link href="/" className="hover:text-accent">

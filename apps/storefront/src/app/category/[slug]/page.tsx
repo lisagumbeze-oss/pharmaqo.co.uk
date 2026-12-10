@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { categories, getProductsByCategory, getCategoryBySlug } from '@/lib/data'
+import { buildBreadcrumbSchema, buildCollectionSchema, buildPageMetadata } from '@/lib/seo'
 import ShopCatalogClient from '@/components/shop-catalog-client'
+import JsonLd from '@/components/json-ld'
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>
@@ -16,10 +18,11 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const { slug } = await params
   const category = getCategoryBySlug(slug)
   if (!category) return {}
-  return {
+  return buildPageMetadata({
     title: `${category.name} — Retail & Wholesale Bulk`,
-    description: `${category.description} Save up to 15% on bulk quantities.`,
-  }
+    description: `${category.description} Browse ${category.productCount} UK-stocked products and save up to 15% on bulk quantities.`,
+    path: `/category/${category.slug}`,
+  })
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
@@ -28,9 +31,26 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   if (!category) notFound()
 
   const categoryProducts = getProductsByCategory(slug)
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Shop', path: '/shop' },
+    { name: category.name, path: `/category/${category.slug}` },
+  ])
+  const collectionSchema = buildCollectionSchema({
+    name: `${category.name} — Pharmaqo Labs`,
+    description: category.description,
+    path: `/category/${category.slug}`,
+    items: categoryProducts.map((p) => ({
+      name: p.name,
+      path: `/product/${p.handle}`,
+      image: p.image,
+    })),
+  })
 
   return (
     <div className="py-12">
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={collectionSchema} />
       <div className="container-main">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs text-ink-muted">

@@ -19,12 +19,25 @@ const faqItems = [
   },
   {
     id: 'delivery-times',
-    title: 'What are your UK and EU shipping times?',
+    title: 'What are your UK, EU and worldwide shipping rates and times?',
     content: (
       <p className="text-sm text-[#3D4650] leading-relaxed">
         UK orders placed before 2 pm are dispatched the same working day via Royal Mail Tracked 48
-        (2–3 business days, free over £40) or DPD Next Day (£5.99). EU orders are shipped via DPD
-        Europe with all duties and VAT pre-calculated.
+        (£15.00, 2–3 business days) or DPD Next Day Priority (£30.00). European orders ship via DPD
+        Europe Tracked Road (£25.00, 4–6 business days) or DPD Europe Air Express (£45.00, 2–3
+        business days). Worldwide shipments outside Europe ship via International Tracked Courier
+        (£35.00) or DHL Express Worldwide (£60.00).
+      </p>
+    ),
+  },
+  {
+    id: 'payment-methods',
+    title: 'What payment methods and bulk discounts do you offer?',
+    content: (
+      <p className="text-sm text-[#3D4650] leading-relaxed">
+        We accept Bank Transfer and Cryptocurrency (BTC, USDT, USDC — with an automatic 5% checkout
+        discount). Orders of 10+ units also qualify automatically for wholesale tier savings: 5% off
+        at 10+ units, 10% off at 50+ units, and 15% off at 100+ units.
       </p>
     ),
   },

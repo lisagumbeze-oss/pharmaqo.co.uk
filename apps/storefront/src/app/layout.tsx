@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
+import { Inter, Barlow_Condensed } from 'next/font/google'
 import Script from 'next/script'
 import { brand } from '@/lib/brand'
+import { buildOrganizationAndWebsiteGraph } from '@/lib/seo'
 import Header from '@/components/header'
 import Footer from '@/components/footer'
 import MobileBottomNav from '@/components/mobile-bottom-nav'
@@ -12,17 +14,39 @@ import CartDrawerShell from '@/components/cart-drawer-shell'
 import JsonLd from '@/components/json-ld'
 import './globals.css'
 
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-inter',
+})
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  display: 'swap',
+  variable: '--font-barlow-condensed',
+})
+
+const DEFAULT_DESCRIPTION = `${brand.name} is a UK-based supplier delivering lab-tested, transparently dosed formulations with retail & wholesale tier pricing and tracked UK & EU delivery.`
+
 export const metadata: Metadata = {
   title: {
     default: `${brand.name} — ${brand.tagline}`,
     template: `%s | ${brand.name}`,
   },
-  description: `${brand.name} is a UK-based supplier delivering lab-tested, transparently dosed formulations with retail & wholesale tier pricing and free UK delivery over £40.`,
+  description: DEFAULT_DESCRIPTION,
   metadataBase: new URL(brand.url),
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
     type: 'website',
     locale: brand.locale,
     siteName: brand.name,
+    url: brand.url,
+    title: `${brand.name} — ${brand.tagline}`,
+    description: DEFAULT_DESCRIPTION,
     images: [
       {
         url: '/og-image.png',
@@ -35,35 +59,18 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: `${brand.name} — ${brand.tagline}`,
-    description: `${brand.name} is a UK-based supplier delivering lab-tested, transparently dosed formulations with retail & wholesale tier pricing and free UK delivery over £40.`,
+    description: DEFAULT_DESCRIPTION,
     images: ['/og-image.png'],
   },
 }
 
-const orgSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: brand.name,
-  legalName: brand.legalName,
-  url: brand.url,
-  logo: `${brand.url}/images/logo.png`,
-  image: `${brand.url}/og-image.png`,
-  email: brand.support.email,
-}
-
-const websiteSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: brand.name,
-  url: brand.url,
-}
+const siteGraph = buildOrganizationAndWebsiteGraph()
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-GB">
+    <html lang="en-GB" className={`${inter.variable} ${barlowCondensed.variable}`}>
       <body className="flex min-h-screen flex-col bg-paper text-ink selection:bg-accent selection:text-white">
-        <JsonLd data={orgSchema} />
-        <JsonLd data={websiteSchema} />
+        <JsonLd data={siteGraph} />
         <CartProvider>
           <ScrollToTopOnLoad />
           <Header />

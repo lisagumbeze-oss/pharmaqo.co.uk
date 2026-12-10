@@ -1,14 +1,39 @@
 import React from 'react'
 import Link from 'next/link'
-import { brand } from '@/lib/brand'
+import {
+  LAST_UPDATED_ISO,
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  buildWebPageSchema,
+} from '@/lib/seo'
+import JsonLd from '@/components/json-ld'
 
-export const metadata = {
-  title: `Shipping & Returns | ${brand.name}`,
-}
+const SHIPPING_TITLE = 'UK, EU & Worldwide Shipping Rates and 30-Day Returns'
+const SHIPPING_DESC =
+  'Tracked UK delivery via Royal Mail Tracked 48 (£15.00) and DPD Next Day (£30.00), DPD Europe (£25.00 / £45.00), worldwide DHL Express (£60.00), and 30-day unopened returns.'
+
+export const metadata = buildPageMetadata({
+  title: SHIPPING_TITLE,
+  description: SHIPPING_DESC,
+  path: '/shipping',
+})
 
 export default function ShippingPage() {
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Shipping & Returns', path: '/shipping' },
+  ])
+  const pageSchema = buildWebPageSchema({
+    type: 'WebPage',
+    name: SHIPPING_TITLE,
+    description: SHIPPING_DESC,
+    path: '/shipping',
+  })
+
   return (
     <div className="w-full bg-[#F6F5F1] py-12 sm:py-16">
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={pageSchema} />
       <div className="max-w-[840px] mx-auto px-6 sm:px-8 flex flex-col gap-8">
         <nav className="flex items-center gap-2 text-xs text-[#5B6470]">
           <Link href="/" className="hover:text-accent">
@@ -28,6 +53,12 @@ export default function ShippingPage() {
         </div>
 
         <div className="bg-white border border-[#E3E1DA] rounded-2xl p-8 sm:p-10 flex flex-col gap-6 text-sm text-[#3D4650] leading-relaxed shadow-sm">
+          <p className="rounded-xl border border-[#E3E1DA] bg-paper/60 p-4 text-xs sm:text-sm text-[#0E1116]">
+            <strong>Summary:</strong> UK orders ship via Royal Mail Tracked 48 (£15.00, 2–3 business
+            days) or DPD Next Day Priority (£30.00 when ordered before 2 pm). European orders ship
+            via DPD Europe (£25.00 road / £45.00 air), and international orders via Tracked Courier
+            (£35.00) or DHL Express (£60.00). Unopened sealed items qualify for a 30-day return.
+          </p>
           <div>
             <h2 className="font-display font-bold text-lg uppercase text-[#0E1116] mb-2">
               UK Shipping Rates
@@ -90,6 +121,9 @@ export default function ShippingPage() {
               We take extreme pride in our clinical-grade supplements. If you change your mind,
               return any unopened tub with safety induction seal intact within 30 days of receipt
               for an immediate, full refund.
+            </p>
+            <p className="text-xs text-[#5B6470] mt-4 pt-4 border-t border-[#E3E1DA]">
+              Policy last updated: {LAST_UPDATED_ISO}
             </p>
           </div>
         </div>

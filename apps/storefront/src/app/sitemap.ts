@@ -1,43 +1,36 @@
 import type { MetadataRoute } from 'next'
 import { brand } from '@/lib/brand'
 import { categories, products } from '@/lib/data'
+import { LAST_UPDATED_ISO } from '@/lib/seo'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date()
+  const lastModified = new Date(LAST_UPDATED_ISO)
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${brand.url}/`, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
-    { url: `${brand.url}/wholesale`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${brand.url}/lab-test`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${brand.url}/shop`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
-    {
-      url: `${brand.url}/calculators`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${brand.url}/batch-results`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    { url: `${brand.url}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${brand.url}/shipping`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${brand.url}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${brand.url}/faq`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${brand.url}/`, lastModified, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${brand.url}/shop`, lastModified, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${brand.url}/wholesale`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${brand.url}/lab-test`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${brand.url}/batch-results`, lastModified, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${brand.url}/calculators`, lastModified, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${brand.url}/about`, lastModified, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${brand.url}/shipping`, lastModified, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${brand.url}/faq`, lastModified, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${brand.url}/contact`, lastModified, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${brand.url}/privacy`, lastModified, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${brand.url}/terms`, lastModified, changeFrequency: 'yearly', priority: 0.3 },
   ]
 
   const categoryRoutes: MetadataRoute.Sitemap = categories.map((cat) => ({
     url: `${brand.url}/category/${cat.slug}`,
-    lastModified: now,
+    lastModified,
     changeFrequency: 'weekly',
     priority: 0.8,
   }))
 
   const productRoutes: MetadataRoute.Sitemap = products.map((product) => ({
     url: `${brand.url}/product/${product.handle}`,
-    lastModified: now,
+    lastModified,
     changeFrequency: 'weekly',
     priority: 0.7,
   }))

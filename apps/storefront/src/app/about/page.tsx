@@ -2,16 +2,40 @@ import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { brand } from '@/lib/brand'
+import {
+  LAST_UPDATED_ISO,
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  buildWebPageSchema,
+} from '@/lib/seo'
+import JsonLd from '@/components/json-ld'
 
-export const metadata = {
-  title: `About Us | ${brand.name}`,
-  description:
-    'Learn about our UK-based science-led formulation standards and independent laboratory batch testing.',
-}
+const ABOUT_TITLE = 'About Pharmaqo — UK Formulation Standards & Lab Testing'
+const ABOUT_DESC =
+  'Learn about Pharmaqo Supplements Ltd in London, our UKAS ISO 17025 independent laboratory batch testing, and our transparent retail and wholesale standards.'
+
+export const metadata = buildPageMetadata({
+  title: ABOUT_TITLE,
+  description: ABOUT_DESC,
+  path: '/about',
+})
 
 export default function AboutPage() {
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about' },
+  ])
+  const aboutSchema = buildWebPageSchema({
+    type: 'AboutPage',
+    name: ABOUT_TITLE,
+    description: ABOUT_DESC,
+    path: '/about',
+  })
+
   return (
     <div className="w-full bg-[#F6F5F1] py-12 sm:py-16">
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={aboutSchema} />
       <div className="max-w-[1000px] mx-auto px-6 sm:px-8 flex flex-col gap-8">
         <nav className="flex items-center gap-2 text-xs text-[#5B6470]">
           <Link href="/" className="hover:text-accent">
@@ -82,7 +106,8 @@ export default function AboutPage() {
 
           <div className="border-t border-[#E3E1DA] pt-6 flex flex-wrap gap-4 items-center justify-between">
             <span className="text-xs text-[#5B6470]">
-              Registered in England & Wales. Manufactured under cGMP pharmaceutical conditions.
+              {brand.legalName} · 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ · Last
+              updated {LAST_UPDATED_ISO}.
             </span>
             <Link
               href="/batch-results"

@@ -1,17 +1,40 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { products, categories } from '@/lib/data'
+import { buildBreadcrumbSchema, buildCollectionSchema, buildPageMetadata } from '@/lib/seo'
 import ShopCatalogClient from '@/components/shop-catalog-client'
+import JsonLd from '@/components/json-ld'
 
-export const metadata: Metadata = {
-  title: 'Shop Trusted PharmaQo Labs Steroids Online in the UK',
-  description:
-    'If you want to boost your muscle growth and improve your overall appearance, then Pharmaqo supplements are the best option. Browse all 96 products with retail & wholesale tier pricing.',
-}
+const SHOP_TITLE = 'Shop Pharmaqo Labs Online UK — 96 Products'
+const SHOP_DESC =
+  'Browse all 96 authentic Pharmaqo Labs formulations across 10 categories with public lab verification, retail & bulk tier savings up to 15%, and tracked UK & EU shipping.'
+
+export const metadata: Metadata = buildPageMetadata({
+  title: SHOP_TITLE,
+  description: SHOP_DESC,
+  path: '/shop',
+})
 
 export default function ShopPage() {
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Shop', path: '/shop' },
+  ])
+  const collectionSchema = buildCollectionSchema({
+    name: SHOP_TITLE,
+    description: SHOP_DESC,
+    path: '/shop',
+    items: products.map((p) => ({
+      name: p.name,
+      path: `/product/${p.handle}`,
+      image: p.image,
+    })),
+  })
+
   return (
     <div className="py-12">
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={collectionSchema} />
       <div className="container-main">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs text-ink-muted">

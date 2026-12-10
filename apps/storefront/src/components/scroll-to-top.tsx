@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
+import { trackAiReferralIfPresent } from '@/lib/analytics'
 
 export default function ScrollToTopOnLoad() {
   const pathname = usePathname()
@@ -10,6 +11,7 @@ export default function ScrollToTopOnLoad() {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual'
     }
+    trackAiReferralIfPresent()
   }, [])
 
   useEffect(() => {

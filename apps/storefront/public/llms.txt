@@ -1,0 +1,31 @@
+# Pharmaqo (pharmaqo.co.uk)
+
+> UK-based direct storefront for Pharmaqo Labs formulations (96 products across 10 categories) with public third-party laboratory test verification, transparent retail and wholesale quantity-tier pricing, and tracked UK, European, and worldwide shipping.
+
+## Core Pages
+- [Home](https://pharmaqo.co.uk/): Overview of catalog, categories, wholesale tiers, batch check, and newsletter.
+- [Shop All Products](https://pharmaqo.co.uk/shop): Full 96-product catalog filterable by category and price with live retail and wholesale tier pricing.
+- [Wholesale & Bulk Orders](https://pharmaqo.co.uk/wholesale): Public bulk order builder with automatic 5% off at 10+ units, 10% off at 50+ units, and 15% off at 100+ units, plus custom 500+ unit trade quotes.
+- [Lab Test Results](https://pharmaqo.co.uk/lab-test): Published third-party laboratory test certificates covering purity, potency, stability, and microbial testing.
+- [Batch Results Lookup](https://pharmaqo.co.uk/batch-results): Certificate of Analysis lookup by tub batch code.
+- [Nutrition & Serving Calculators](https://pharmaqo.co.uk/calculators): Interactive calorie, macro, and serving duration calculator.
+
+## Company, Shipping & Policies
+- [About Pharmaqo](https://pharmaqo.co.uk/about): Formulation standards, ISO 17025 lab testing, and UK registered company details (Pharmaqo Supplements Ltd, 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ).
+- [Shipping & 30-Day Returns](https://pharmaqo.co.uk/shipping): UK Royal Mail Tracked 48 (£15.00, 2–3 business days), DPD Next Day Priority (£30.00), DPD Europe (£25.00 / £45.00), International Tracked (£35.00) & DHL Express (£60.00), plus 30-day unopened return guarantee.
+- [Frequently Asked Questions](https://pharmaqo.co.uk/faq): Answers on batch verification, shipping rates and transit times, payment options (Bank Transfer and Cryptocurrency with 5% discount), and 30-day returns.
+- [Contact Support](https://pharmaqo.co.uk/contact): Direct support form and contact details (info@pharmaqo.co.uk).
+- [Privacy Policy](https://pharmaqo.co.uk/privacy): UK GDPR data protection and cookie policy.
+- [Terms of Service](https://pharmaqo.co.uk/terms): Terms of sale, pricing in GBP inclusive of UK VAT, and governing law (England and Wales).
+
+## Product Categories
+- [Injectable Steroids](https://pharmaqo.co.uk/category/injectable-steroids)
+- [Oral Steroids](https://pharmaqo.co.uk/category/oral-steroids)
+- [Bundle Deals](https://pharmaqo.co.uk/category/bundle-deals)
+- [SARMs](https://pharmaqo.co.uk/category/sarms)
+- [Growth Hormone](https://pharmaqo.co.uk/category/growth-hormone)
+- [Peptides](https://pharmaqo.co.uk/category/peptides)
+- [PCT & Ancillaries](https://pharmaqo.co.uk/category/pct-ancillaries)
+- [Fat Burners](https://pharmaqo.co.uk/category/fat-burners)
+- [Sexual Health](https://pharmaqo.co.uk/category/sexual-health)
+- [Cycles](https://pharmaqo.co.uk/category/cycles)
