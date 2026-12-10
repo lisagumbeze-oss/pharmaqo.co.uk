@@ -14,7 +14,12 @@
     "questions:build": "node scripts/build-questions.mjs",
     "questions:check": "node scripts/check-questions.mjs",
     "quickanswers:build": "node scripts/build-quick-answers.mjs",
-    "quickanswers:check": "node scripts/check-quick-answers.mjs"
+    "quickanswers:check": "node scripts/check-quick-answers.mjs",
+    "blog:plan": "node scripts/blog-engine.mjs plan",
+    "blog:generate": "node scripts/blog-engine.mjs generate",
+    "blog:publish": "node scripts/blog-engine.mjs publish",
+    "blog:check": "node scripts/blog-engine.mjs check",
+    "blog:unpublish": "node scripts/blog-engine.mjs unpublish"
   },
   "dependencies": {
     "@pharmaqo/calculators": "workspace:*",

@@ -1,0 +1,1105 @@
+{
+  "version": 1,
+  "mode": "provided",
+  "keywordsHash": "785e2ec9cfae7859",
+  "updatedAt": "2026-12-10T21:15:10.951Z",
+  "topics": [
+    {
+      "id": "topic_pharmaqo_commercial",
+      "keyword": "Pharmaqo",
+      "secondaryKeywords": ["Pharmaqo Labs", "Pharmaqo Labs UK", "Pharmaqo UK"],
+      "intent": "navigational",
+      "slotType": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Pharmaqo: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for Pharmaqo.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Pharmaqo?",
+        "How do automatic 5% to 15% bulk discounts apply to Pharmaqo?",
+        "What are the UK, EU, and worldwide shipping options for Pharmaqo?"
+      ],
+      "targetPage": "/",
+      "priority": 1,
+      "status": "published",
+      "publishAt": "2026-12-14",
+      "week": 1,
+      "url": "/blog/pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing",
+      "publishedAt": "2026-12-10T21:15:10.945Z",
+      "wordCount": 1026,
+      "gateResult": "passed",
+      "quarantineReasons": []
+    },
+    {
+      "id": "topic_pharmaqo_informational",
+      "keyword": "Pharmaqo",
+      "secondaryKeywords": ["Pharmaqo Labs", "Pharmaqo Labs UK", "Pharmaqo UK"],
+      "intent": "navigational",
+      "slotType": "informational",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Pharmaqo Batch Reports & Authenticity in the UK",
+      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for Pharmaqo.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Pharmaqo?",
+        "How do automatic 5% to 15% bulk discounts apply to Pharmaqo?",
+        "What are the UK, EU, and worldwide shipping options for Pharmaqo?"
+      ],
+      "targetPage": "/",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2026-12-16",
+      "week": 1,
+      "url": null
+    },
+    {
+      "id": "topic_pharmaqo_guide",
+      "keyword": "Pharmaqo",
+      "secondaryKeywords": ["Pharmaqo Labs", "Pharmaqo Labs UK", "Pharmaqo UK"],
+      "intent": "navigational",
+      "slotType": "guide",
+      "contentType": "comparison-faq",
+      "workingTitle": "Pharmaqo UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for Pharmaqo.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Pharmaqo?",
+        "How do automatic 5% to 15% bulk discounts apply to Pharmaqo?",
+        "What are the UK, EU, and worldwide shipping options for Pharmaqo?"
+      ],
+      "targetPage": "/",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2026-12-18",
+      "week": 1,
+      "url": null
+    },
+    {
+      "id": "topic_proviron_commercial",
+      "keyword": "Proviron",
+      "secondaryKeywords": ["Proviron 25mg", "Pharmaqo Proviron 25mg", "Mesterolone 25mg tablets"],
+      "intent": "transactional",
+      "slotType": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Proviron: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for Proviron.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Proviron?",
+        "How do automatic 5% to 15% bulk discounts apply to Proviron?",
+        "What are the UK, EU, and worldwide shipping options for Proviron?"
+      ],
+      "targetPage": "/product/proviron-pharmaqo-labs-50tab-25mg",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2026-12-21",
+      "week": 2,
+      "url": null
+    },
+    {
+      "id": "topic_proviron_informational",
+      "keyword": "Proviron",
+      "secondaryKeywords": ["Proviron 25mg", "Pharmaqo Proviron 25mg", "Mesterolone 25mg tablets"],
+      "intent": "transactional",
+      "slotType": "informational",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Proviron Batch Reports & Authenticity in the UK",
+      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for Proviron.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Proviron?",
+        "How do automatic 5% to 15% bulk discounts apply to Proviron?",
+        "What are the UK, EU, and worldwide shipping options for Proviron?"
+      ],
+      "targetPage": "/product/proviron-pharmaqo-labs-50tab-25mg",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2026-12-23",
+      "week": 2,
+      "url": null
+    },
+    {
+      "id": "topic_proviron_guide",
+      "keyword": "Proviron",
+      "secondaryKeywords": ["Proviron 25mg", "Pharmaqo Proviron 25mg", "Mesterolone 25mg tablets"],
+      "intent": "transactional",
+      "slotType": "guide",
+      "contentType": "comparison-faq",
+      "workingTitle": "Proviron UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for Proviron.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Proviron?",
+        "How do automatic 5% to 15% bulk discounts apply to Proviron?",
+        "What are the UK, EU, and worldwide shipping options for Proviron?"
+      ],
+      "targetPage": "/product/proviron-pharmaqo-labs-50tab-25mg",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2026-12-25",
+      "week": 2,
+      "url": null
+    },
+    {
+      "id": "topic_order-hcg_commercial",
+      "keyword": "order HCG",
+      "secondaryKeywords": ["HCG 5000iu UK", "Pharmaqo HCG 5000iu", "lab-tested HCG 5000iu"],
+      "intent": "transactional",
+      "slotType": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "order HCG: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for order HCG.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering order HCG?",
+        "How do automatic 5% to 15% bulk discounts apply to order HCG?",
+        "What are the UK, EU, and worldwide shipping options for order HCG?"
+      ],
+      "targetPage": "/product/hcg-5000iu-pharmaqo-labs",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2026-12-28",
+      "week": 3,
+      "url": null
+    },
+    {
+      "id": "topic_order-hcg_informational",
+      "keyword": "order HCG",
+      "secondaryKeywords": ["HCG 5000iu UK", "Pharmaqo HCG 5000iu", "lab-tested HCG 5000iu"],
+      "intent": "transactional",
+      "slotType": "informational",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify order HCG Batch Reports & Authenticity in the UK",
+      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for order HCG.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering order HCG?",
+        "How do automatic 5% to 15% bulk discounts apply to order HCG?",
+        "What are the UK, EU, and worldwide shipping options for order HCG?"
+      ],
+      "targetPage": "/product/hcg-5000iu-pharmaqo-labs",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2026-12-30",
+      "week": 3,
+      "url": null
+    },
+    {
+      "id": "topic_order-hcg_guide",
+      "keyword": "order HCG",
+      "secondaryKeywords": ["HCG 5000iu UK", "Pharmaqo HCG 5000iu", "lab-tested HCG 5000iu"],
+      "intent": "transactional",
+      "slotType": "guide",
+      "contentType": "comparison-faq",
+      "workingTitle": "order HCG UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for order HCG.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering order HCG?",
+        "How do automatic 5% to 15% bulk discounts apply to order HCG?",
+        "What are the UK, EU, and worldwide shipping options for order HCG?"
+      ],
+      "targetPage": "/product/hcg-5000iu-pharmaqo-labs",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-01",
+      "week": 3,
+      "url": null
+    },
+    {
+      "id": "topic_clenbolic_commercial",
+      "keyword": "Clenbolic",
+      "secondaryKeywords": [
+        "Clenbuterol 40mcg UK",
+        "Pharmaqo Clenbuterol",
+        "Clenbuterol 40mcg tablets"
+      ],
+      "intent": "transactional",
+      "slotType": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Clenbolic: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for Clenbolic.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Clenbolic?",
+        "How do automatic 5% to 15% bulk discounts apply to Clenbolic?",
+        "What are the UK, EU, and worldwide shipping options for Clenbolic?"
+      ],
+      "targetPage": "/product/clenbuterol-pharmaqo-labs",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-04",
+      "week": 4,
+      "url": null
+    },
+    {
+      "id": "topic_clenbolic_informational",
+      "keyword": "Clenbolic",
+      "secondaryKeywords": [
+        "Clenbuterol 40mcg UK",
+        "Pharmaqo Clenbuterol",
+        "Clenbuterol 40mcg tablets"
+      ],
+      "intent": "transactional",
+      "slotType": "informational",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Clenbolic Batch Reports & Authenticity in the UK",
+      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for Clenbolic.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Clenbolic?",
+        "How do automatic 5% to 15% bulk discounts apply to Clenbolic?",
+        "What are the UK, EU, and worldwide shipping options for Clenbolic?"
+      ],
+      "targetPage": "/product/clenbuterol-pharmaqo-labs",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-06",
+      "week": 4,
+      "url": null
+    },
+    {
+      "id": "topic_clenbolic_guide",
+      "keyword": "Clenbolic",
+      "secondaryKeywords": [
+        "Clenbuterol 40mcg UK",
+        "Pharmaqo Clenbuterol",
+        "Clenbuterol 40mcg tablets"
+      ],
+      "intent": "transactional",
+      "slotType": "guide",
+      "contentType": "comparison-faq",
+      "workingTitle": "Clenbolic UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for Clenbolic.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Clenbolic?",
+        "How do automatic 5% to 15% bulk discounts apply to Clenbolic?",
+        "What are the UK, EU, and worldwide shipping options for Clenbolic?"
+      ],
+      "targetPage": "/product/clenbuterol-pharmaqo-labs",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-08",
+      "week": 4,
+      "url": null
+    },
+    {
+      "id": "topic_mt2_commercial",
+      "keyword": "MT2",
+      "secondaryKeywords": [
+        "MT-2 Melanotan 2",
+        "Melanotan 2 10mg UK & Ireland",
+        "Pharmaqo MT-2 10mg"
+      ],
+      "intent": "transactional",
+      "slotType": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "MT2: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for MT2.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering MT2?",
+        "How do automatic 5% to 15% bulk discounts apply to MT2?",
+        "What are the UK, EU, and worldwide shipping options for MT2?"
+      ],
+      "targetPage": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-11",
+      "week": 5,
+      "url": null
+    },
+    {
+      "id": "topic_mt2_informational",
+      "keyword": "MT2",
+      "secondaryKeywords": [
+        "MT-2 Melanotan 2",
+        "Melanotan 2 10mg UK & Ireland",
+        "Pharmaqo MT-2 10mg"
+      ],
+      "intent": "transactional",
+      "slotType": "informational",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify MT2 Batch Reports & Authenticity in the UK",
+      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for MT2.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering MT2?",
+        "How do automatic 5% to 15% bulk discounts apply to MT2?",
+        "What are the UK, EU, and worldwide shipping options for MT2?"
+      ],
+      "targetPage": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-13",
+      "week": 5,
+      "url": null
+    },
+    {
+      "id": "topic_mt2_guide",
+      "keyword": "MT2",
+      "secondaryKeywords": [
+        "MT-2 Melanotan 2",
+        "Melanotan 2 10mg UK & Ireland",
+        "Pharmaqo MT-2 10mg"
+      ],
+      "intent": "transactional",
+      "slotType": "guide",
+      "contentType": "comparison-faq",
+      "workingTitle": "MT2 UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for MT2.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering MT2?",
+        "How do automatic 5% to 15% bulk discounts apply to MT2?",
+        "What are the UK, EU, and worldwide shipping options for MT2?"
+      ],
+      "targetPage": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-15",
+      "week": 5,
+      "url": null
+    },
+    {
+      "id": "topic_test-400-uk_commercial",
+      "keyword": "Test 400 UK",
+      "secondaryKeywords": ["Test 400 steroid", "Tri-Ester Test 400", "Pharmaqo Test 400mg/ml"],
+      "intent": "transactional",
+      "slotType": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Test 400 UK: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for Test 400 UK.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Test 400 UK?",
+        "How do automatic 5% to 15% bulk discounts apply to Test 400 UK?",
+        "What are the UK, EU, and worldwide shipping options for Test 400 UK?"
+      ],
+      "targetPage": "/product/tri-ester-test-400-pharmaqo-labs",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-18",
+      "week": 6,
+      "url": null
+    },
+    {
+      "id": "topic_test-400-uk_informational",
+      "keyword": "Test 400 UK",
+      "secondaryKeywords": ["Test 400 steroid", "Tri-Ester Test 400", "Pharmaqo Test 400mg/ml"],
+      "intent": "transactional",
+      "slotType": "informational",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Test 400 UK Batch Reports & Authenticity in the UK",
+      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for Test 400 UK.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Test 400 UK?",
+        "How do automatic 5% to 15% bulk discounts apply to Test 400 UK?",
+        "What are the UK, EU, and worldwide shipping options for Test 400 UK?"
+      ],
+      "targetPage": "/product/tri-ester-test-400-pharmaqo-labs",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-20",
+      "week": 6,
+      "url": null
+    },
+    {
+      "id": "topic_test-400-uk_guide",
+      "keyword": "Test 400 UK",
+      "secondaryKeywords": ["Test 400 steroid", "Tri-Ester Test 400", "Pharmaqo Test 400mg/ml"],
+      "intent": "transactional",
+      "slotType": "guide",
+      "contentType": "comparison-faq",
+      "workingTitle": "Test 400 UK UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for Test 400 UK.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Test 400 UK?",
+        "How do automatic 5% to 15% bulk discounts apply to Test 400 UK?",
+        "What are the UK, EU, and worldwide shipping options for Test 400 UK?"
+      ],
+      "targetPage": "/product/tri-ester-test-400-pharmaqo-labs",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-22",
+      "week": 6,
+      "url": null
+    },
+    {
+      "id": "topic_anavar-in-uk_commercial",
+      "keyword": "Anavar in UK",
+      "secondaryKeywords": ["10 mg Anavar", "Anavar 10mg UK", "Pharmaqo Anavar 10mg"],
+      "intent": "transactional",
+      "slotType": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Anavar in UK: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for Anavar in UK.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Anavar in UK?",
+        "How do automatic 5% to 15% bulk discounts apply to Anavar in UK?",
+        "What are the UK, EU, and worldwide shipping options for Anavar in UK?"
+      ],
+      "targetPage": "/product/anavar-10mg-pharmaqo-labs",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-25",
+      "week": 7,
+      "url": null
+    },
+    {
+      "id": "topic_anavar-in-uk_informational",
+      "keyword": "Anavar in UK",
+      "secondaryKeywords": ["10 mg Anavar", "Anavar 10mg UK", "Pharmaqo Anavar 10mg"],
+      "intent": "transactional",
+      "slotType": "informational",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Anavar in UK Batch Reports & Authenticity in the UK",
+      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for Anavar in UK.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Anavar in UK?",
+        "How do automatic 5% to 15% bulk discounts apply to Anavar in UK?",
+        "What are the UK, EU, and worldwide shipping options for Anavar in UK?"
+      ],
+      "targetPage": "/product/anavar-10mg-pharmaqo-labs",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-27",
+      "week": 7,
+      "url": null
+    },
+    {
+      "id": "topic_anavar-in-uk_guide",
+      "keyword": "Anavar in UK",
+      "secondaryKeywords": ["10 mg Anavar", "Anavar 10mg UK", "Pharmaqo Anavar 10mg"],
+      "intent": "transactional",
+      "slotType": "guide",
+      "contentType": "comparison-faq",
+      "workingTitle": "Anavar in UK UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for Anavar in UK.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Anavar in UK?",
+        "How do automatic 5% to 15% bulk discounts apply to Anavar in UK?",
+        "What are the UK, EU, and worldwide shipping options for Anavar in UK?"
+      ],
+      "targetPage": "/product/anavar-10mg-pharmaqo-labs",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-29",
+      "week": 7,
+      "url": null
+    },
+    {
+      "id": "topic_buy-cabergoline_commercial",
+      "keyword": "buy Cabergoline",
+      "secondaryKeywords": ["Cabergoline 1mg UK", "Pharmaqo Caber 1mg", "Cabergoline 10 tablets"],
+      "intent": "transactional",
+      "slotType": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "buy Cabergoline: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for buy Cabergoline.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering buy Cabergoline?",
+        "How do automatic 5% to 15% bulk discounts apply to buy Cabergoline?",
+        "What are the UK, EU, and worldwide shipping options for buy Cabergoline?"
+      ],
+      "targetPage": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-02-01",
+      "week": 8,
+      "url": null
+    },
+    {
+      "id": "topic_buy-cabergoline_informational",
+      "keyword": "buy Cabergoline",
+      "secondaryKeywords": ["Cabergoline 1mg UK", "Pharmaqo Caber 1mg", "Cabergoline 10 tablets"],
+      "intent": "transactional",
+      "slotType": "informational",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify buy Cabergoline Batch Reports & Authenticity in the UK",
+      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for buy Cabergoline.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering buy Cabergoline?",
+        "How do automatic 5% to 15% bulk discounts apply to buy Cabergoline?",
+        "What are the UK, EU, and worldwide shipping options for buy Cabergoline?"
+      ],
+      "targetPage": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-02-03",
+      "week": 8,
+      "url": null
+    },
+    {
+      "id": "topic_buy-cabergoline_guide",
+      "keyword": "buy Cabergoline",
+      "secondaryKeywords": ["Cabergoline 1mg UK", "Pharmaqo Caber 1mg", "Cabergoline 10 tablets"],
+      "intent": "transactional",
+      "slotType": "guide",
+      "contentType": "comparison-faq",
+      "workingTitle": "buy Cabergoline UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for buy Cabergoline.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering buy Cabergoline?",
+        "How do automatic 5% to 15% bulk discounts apply to buy Cabergoline?",
+        "What are the UK, EU, and worldwide shipping options for buy Cabergoline?"
+      ],
+      "targetPage": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-02-05",
+      "week": 8,
+      "url": null
+    },
+    {
+      "id": "topic_pct-supplement_commercial",
+      "keyword": "PCT supplement",
+      "secondaryKeywords": ["PCT support UK", "post cycle therapy catalog", "Pharmaqo PCT range"],
+      "intent": "commercial",
+      "slotType": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "PCT supplement: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for PCT supplement.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering PCT supplement?",
+        "How do automatic 5% to 15% bulk discounts apply to PCT supplement?",
+        "What are the UK, EU, and worldwide shipping options for PCT supplement?"
+      ],
+      "targetPage": "/category/pct",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-02-08",
+      "week": 9,
+      "url": null
+    },
+    {
+      "id": "topic_pct-supplement_informational",
+      "keyword": "PCT supplement",
+      "secondaryKeywords": ["PCT support UK", "post cycle therapy catalog", "Pharmaqo PCT range"],
+      "intent": "commercial",
+      "slotType": "informational",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify PCT supplement Batch Reports & Authenticity in the UK",
+      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for PCT supplement.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering PCT supplement?",
+        "How do automatic 5% to 15% bulk discounts apply to PCT supplement?",
+        "What are the UK, EU, and worldwide shipping options for PCT supplement?"
+      ],
+      "targetPage": "/category/pct",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-02-10",
+      "week": 9,
+      "url": null
+    },
+    {
+      "id": "topic_pct-supplement_guide",
+      "keyword": "PCT supplement",
+      "secondaryKeywords": ["PCT support UK", "post cycle therapy catalog", "Pharmaqo PCT range"],
+      "intent": "commercial",
+      "slotType": "guide",
+      "contentType": "comparison-faq",
+      "workingTitle": "PCT supplement UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for PCT supplement.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering PCT supplement?",
+        "How do automatic 5% to 15% bulk discounts apply to PCT supplement?",
+        "What are the UK, EU, and worldwide shipping options for PCT supplement?"
+      ],
+      "targetPage": "/category/pct",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-02-12",
+      "week": 9,
+      "url": null
+    },
+    {
+      "id": "topic_pharmaqo-uk-shop_commercial",
+      "keyword": "Pharmaqo UK shop",
+      "secondaryKeywords": [
+        "full Pharmaqo catalog",
+        "all 96 Pharmaqo products",
+        "shop Pharmaqo UK"
+      ],
+      "intent": "commercial",
+      "slotType": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Pharmaqo UK shop: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for Pharmaqo UK shop.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Pharmaqo UK shop?",
+        "How do automatic 5% to 15% bulk discounts apply to Pharmaqo UK shop?",
+        "What are the UK, EU, and worldwide shipping options for Pharmaqo UK shop?"
+      ],
+      "targetPage": "/shop",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-02-15",
+      "week": 10,
+      "url": null
+    },
+    {
+      "id": "topic_pharmaqo-uk-shop_informational",
+      "keyword": "Pharmaqo UK shop",
+      "secondaryKeywords": [
+        "full Pharmaqo catalog",
+        "all 96 Pharmaqo products",
+        "shop Pharmaqo UK"
+      ],
+      "intent": "commercial",
+      "slotType": "informational",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Pharmaqo UK shop Batch Reports & Authenticity in the UK",
+      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for Pharmaqo UK shop.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Pharmaqo UK shop?",
+        "How do automatic 5% to 15% bulk discounts apply to Pharmaqo UK shop?",
+        "What are the UK, EU, and worldwide shipping options for Pharmaqo UK shop?"
+      ],
+      "targetPage": "/shop",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-02-17",
+      "week": 10,
+      "url": null
+    },
+    {
+      "id": "topic_pharmaqo-uk-shop_guide",
+      "keyword": "Pharmaqo UK shop",
+      "secondaryKeywords": [
+        "full Pharmaqo catalog",
+        "all 96 Pharmaqo products",
+        "shop Pharmaqo UK"
+      ],
+      "intent": "commercial",
+      "slotType": "guide",
+      "contentType": "comparison-faq",
+      "workingTitle": "Pharmaqo UK shop UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for Pharmaqo UK shop.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Pharmaqo UK shop?",
+        "How do automatic 5% to 15% bulk discounts apply to Pharmaqo UK shop?",
+        "What are the UK, EU, and worldwide shipping options for Pharmaqo UK shop?"
+      ],
+      "targetPage": "/shop",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-02-19",
+      "week": 10,
+      "url": null
+    },
+    {
+      "id": "topic_pharmaqo-wholesale-bulk_commercial",
+      "keyword": "Pharmaqo wholesale bulk",
+      "secondaryKeywords": [
+        "wholesale bulk tier pricing",
+        "bulk order builder",
+        "UK trade wholesale quotes"
+      ],
+      "intent": "commercial",
+      "slotType": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Pharmaqo wholesale bulk: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for Pharmaqo wholesale bulk.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Pharmaqo wholesale bulk?",
+        "How do automatic 5% to 15% bulk discounts apply to Pharmaqo wholesale bulk?",
+        "What are the UK, EU, and worldwide shipping options for Pharmaqo wholesale bulk?"
+      ],
+      "targetPage": "/wholesale",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-02-22",
+      "week": 11,
+      "url": null
+    },
+    {
+      "id": "topic_pharmaqo-wholesale-bulk_informational",
+      "keyword": "Pharmaqo wholesale bulk",
+      "secondaryKeywords": [
+        "wholesale bulk tier pricing",
+        "bulk order builder",
+        "UK trade wholesale quotes"
+      ],
+      "intent": "commercial",
+      "slotType": "informational",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Pharmaqo wholesale bulk Batch Reports & Authenticity in the UK",
+      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for Pharmaqo wholesale bulk.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Pharmaqo wholesale bulk?",
+        "How do automatic 5% to 15% bulk discounts apply to Pharmaqo wholesale bulk?",
+        "What are the UK, EU, and worldwide shipping options for Pharmaqo wholesale bulk?"
+      ],
+      "targetPage": "/wholesale",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-02-24",
+      "week": 11,
+      "url": null
+    },
+    {
+      "id": "topic_pharmaqo-wholesale-bulk_guide",
+      "keyword": "Pharmaqo wholesale bulk",
+      "secondaryKeywords": [
+        "wholesale bulk tier pricing",
+        "bulk order builder",
+        "UK trade wholesale quotes"
+      ],
+      "intent": "commercial",
+      "slotType": "guide",
+      "contentType": "comparison-faq",
+      "workingTitle": "Pharmaqo wholesale bulk UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for Pharmaqo wholesale bulk.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Pharmaqo wholesale bulk?",
+        "How do automatic 5% to 15% bulk discounts apply to Pharmaqo wholesale bulk?",
+        "What are the UK, EU, and worldwide shipping options for Pharmaqo wholesale bulk?"
+      ],
+      "targetPage": "/wholesale",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-02-26",
+      "week": 11,
+      "url": null
+    },
+    {
+      "id": "topic_pharmaqo-lab-test-results_commercial",
+      "keyword": "Pharmaqo lab test results",
+      "secondaryKeywords": [
+        "Pharmaqo Labs review",
+        "is Pharmaqo legit",
+        "independent lab test reports"
+      ],
+      "intent": "informational",
+      "slotType": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Pharmaqo lab test results: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for Pharmaqo lab test results.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Pharmaqo lab test results?",
+        "How do automatic 5% to 15% bulk discounts apply to Pharmaqo lab test results?",
+        "What are the UK, EU, and worldwide shipping options for Pharmaqo lab test results?"
+      ],
+      "targetPage": "/lab-test",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-03-01",
+      "week": 12,
+      "url": null
+    },
+    {
+      "id": "topic_pharmaqo-lab-test-results_informational",
+      "keyword": "Pharmaqo lab test results",
+      "secondaryKeywords": [
+        "Pharmaqo Labs review",
+        "is Pharmaqo legit",
+        "independent lab test reports"
+      ],
+      "intent": "informational",
+      "slotType": "informational",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Pharmaqo lab test results Batch Reports & Authenticity in the UK",
+      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for Pharmaqo lab test results.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Pharmaqo lab test results?",
+        "How do automatic 5% to 15% bulk discounts apply to Pharmaqo lab test results?",
+        "What are the UK, EU, and worldwide shipping options for Pharmaqo lab test results?"
+      ],
+      "targetPage": "/lab-test",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-03-03",
+      "week": 12,
+      "url": null
+    },
+    {
+      "id": "topic_pharmaqo-lab-test-results_guide",
+      "keyword": "Pharmaqo lab test results",
+      "secondaryKeywords": [
+        "Pharmaqo Labs review",
+        "is Pharmaqo legit",
+        "independent lab test reports"
+      ],
+      "intent": "informational",
+      "slotType": "guide",
+      "contentType": "comparison-faq",
+      "workingTitle": "Pharmaqo lab test results UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for Pharmaqo lab test results.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Pharmaqo lab test results?",
+        "How do automatic 5% to 15% bulk discounts apply to Pharmaqo lab test results?",
+        "What are the UK, EU, and worldwide shipping options for Pharmaqo lab test results?"
+      ],
+      "targetPage": "/lab-test",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-03-05",
+      "week": 12,
+      "url": null
+    },
+    {
+      "id": "topic_50-mg-anavar_commercial",
+      "keyword": "50 mg Anavar",
+      "secondaryKeywords": ["Anavar 50mg UK", "Pharmaqo Anavar 50mg", "Oxandrolone 50mg tablets"],
+      "intent": "transactional",
+      "slotType": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "50 mg Anavar: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for 50 mg Anavar.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering 50 mg Anavar?",
+        "How do automatic 5% to 15% bulk discounts apply to 50 mg Anavar?",
+        "What are the UK, EU, and worldwide shipping options for 50 mg Anavar?"
+      ],
+      "targetPage": "/product/anavar-50mg-pharmaqo-labs",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-03-08",
+      "week": 13,
+      "url": null
+    },
+    {
+      "id": "topic_50-mg-anavar_informational",
+      "keyword": "50 mg Anavar",
+      "secondaryKeywords": ["Anavar 50mg UK", "Pharmaqo Anavar 50mg", "Oxandrolone 50mg tablets"],
+      "intent": "transactional",
+      "slotType": "informational",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify 50 mg Anavar Batch Reports & Authenticity in the UK",
+      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for 50 mg Anavar.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering 50 mg Anavar?",
+        "How do automatic 5% to 15% bulk discounts apply to 50 mg Anavar?",
+        "What are the UK, EU, and worldwide shipping options for 50 mg Anavar?"
+      ],
+      "targetPage": "/product/anavar-50mg-pharmaqo-labs",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-03-10",
+      "week": 13,
+      "url": null
+    },
+    {
+      "id": "topic_50-mg-anavar_guide",
+      "keyword": "50 mg Anavar",
+      "secondaryKeywords": ["Anavar 50mg UK", "Pharmaqo Anavar 50mg", "Oxandrolone 50mg tablets"],
+      "intent": "transactional",
+      "slotType": "guide",
+      "contentType": "comparison-faq",
+      "workingTitle": "50 mg Anavar UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for 50 mg Anavar.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering 50 mg Anavar?",
+        "How do automatic 5% to 15% bulk discounts apply to 50 mg Anavar?",
+        "What are the UK, EU, and worldwide shipping options for 50 mg Anavar?"
+      ],
+      "targetPage": "/product/anavar-50mg-pharmaqo-labs",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-03-12",
+      "week": 13,
+      "url": null
+    },
+    {
+      "id": "topic_primobolan_commercial",
+      "keyword": "Primobolan",
+      "secondaryKeywords": ["Primobolan Depot UK", "Pharmaqo Primobolan", "Primobolan 100mg/ml"],
+      "intent": "transactional",
+      "slotType": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Primobolan: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for Primobolan.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Primobolan?",
+        "How do automatic 5% to 15% bulk discounts apply to Primobolan?",
+        "What are the UK, EU, and worldwide shipping options for Primobolan?"
+      ],
+      "targetPage": "/product/primobolan-depot-pharmaqo-labs",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-03-15",
+      "week": 14,
+      "url": null
+    },
+    {
+      "id": "topic_primobolan_informational",
+      "keyword": "Primobolan",
+      "secondaryKeywords": ["Primobolan Depot UK", "Pharmaqo Primobolan", "Primobolan 100mg/ml"],
+      "intent": "transactional",
+      "slotType": "informational",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Primobolan Batch Reports & Authenticity in the UK",
+      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for Primobolan.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Primobolan?",
+        "How do automatic 5% to 15% bulk discounts apply to Primobolan?",
+        "What are the UK, EU, and worldwide shipping options for Primobolan?"
+      ],
+      "targetPage": "/product/primobolan-depot-pharmaqo-labs",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-03-17",
+      "week": 14,
+      "url": null
+    },
+    {
+      "id": "topic_primobolan_guide",
+      "keyword": "Primobolan",
+      "secondaryKeywords": ["Primobolan Depot UK", "Pharmaqo Primobolan", "Primobolan 100mg/ml"],
+      "intent": "transactional",
+      "slotType": "guide",
+      "contentType": "comparison-faq",
+      "workingTitle": "Primobolan UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for Primobolan.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Primobolan?",
+        "How do automatic 5% to 15% bulk discounts apply to Primobolan?",
+        "What are the UK, EU, and worldwide shipping options for Primobolan?"
+      ],
+      "targetPage": "/product/primobolan-depot-pharmaqo-labs",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-03-19",
+      "week": 14,
+      "url": null
+    },
+    {
+      "id": "topic_testosterone-e-300_commercial",
+      "keyword": "Testosterone E 300",
+      "secondaryKeywords": [
+        "Testosterone E 300mg amps",
+        "Pharmaqo Test E 300",
+        "Testosterone Enanthate 300mg"
+      ],
+      "intent": "transactional",
+      "slotType": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Testosterone E 300: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for Testosterone E 300.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Testosterone E 300?",
+        "How do automatic 5% to 15% bulk discounts apply to Testosterone E 300?",
+        "What are the UK, EU, and worldwide shipping options for Testosterone E 300?"
+      ],
+      "targetPage": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-03-22",
+      "week": 15,
+      "url": null
+    },
+    {
+      "id": "topic_testosterone-e-300_informational",
+      "keyword": "Testosterone E 300",
+      "secondaryKeywords": [
+        "Testosterone E 300mg amps",
+        "Pharmaqo Test E 300",
+        "Testosterone Enanthate 300mg"
+      ],
+      "intent": "transactional",
+      "slotType": "informational",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Testosterone E 300 Batch Reports & Authenticity in the UK",
+      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for Testosterone E 300.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Testosterone E 300?",
+        "How do automatic 5% to 15% bulk discounts apply to Testosterone E 300?",
+        "What are the UK, EU, and worldwide shipping options for Testosterone E 300?"
+      ],
+      "targetPage": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-03-24",
+      "week": 15,
+      "url": null
+    },
+    {
+      "id": "topic_testosterone-e-300_guide",
+      "keyword": "Testosterone E 300",
+      "secondaryKeywords": [
+        "Testosterone E 300mg amps",
+        "Pharmaqo Test E 300",
+        "Testosterone Enanthate 300mg"
+      ],
+      "intent": "transactional",
+      "slotType": "guide",
+      "contentType": "comparison-faq",
+      "workingTitle": "Testosterone E 300 UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for Testosterone E 300.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Testosterone E 300?",
+        "How do automatic 5% to 15% bulk discounts apply to Testosterone E 300?",
+        "What are the UK, EU, and worldwide shipping options for Testosterone E 300?"
+      ],
+      "targetPage": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-03-26",
+      "week": 15,
+      "url": null
+    },
+    {
+      "id": "topic_test-200_commercial",
+      "keyword": "Test 200",
+      "secondaryKeywords": [
+        "Testosterone C 200mg amps",
+        "Pharmaqo Test C 200",
+        "Testosterone Cypionate 200mg"
+      ],
+      "intent": "transactional",
+      "slotType": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Test 200: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for Test 200.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Test 200?",
+        "How do automatic 5% to 15% bulk discounts apply to Test 200?",
+        "What are the UK, EU, and worldwide shipping options for Test 200?"
+      ],
+      "targetPage": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-03-29",
+      "week": 16,
+      "url": null
+    },
+    {
+      "id": "topic_test-200_informational",
+      "keyword": "Test 200",
+      "secondaryKeywords": [
+        "Testosterone C 200mg amps",
+        "Pharmaqo Test C 200",
+        "Testosterone Cypionate 200mg"
+      ],
+      "intent": "transactional",
+      "slotType": "informational",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Test 200 Batch Reports & Authenticity in the UK",
+      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for Test 200.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Test 200?",
+        "How do automatic 5% to 15% bulk discounts apply to Test 200?",
+        "What are the UK, EU, and worldwide shipping options for Test 200?"
+      ],
+      "targetPage": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-03-31",
+      "week": 16,
+      "url": null
+    },
+    {
+      "id": "topic_test-200_guide",
+      "keyword": "Test 200",
+      "secondaryKeywords": [
+        "Testosterone C 200mg amps",
+        "Pharmaqo Test C 200",
+        "Testosterone Cypionate 200mg"
+      ],
+      "intent": "transactional",
+      "slotType": "guide",
+      "contentType": "comparison-faq",
+      "workingTitle": "Test 200 UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for Test 200.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Test 200?",
+        "How do automatic 5% to 15% bulk discounts apply to Test 200?",
+        "What are the UK, EU, and worldwide shipping options for Test 200?"
+      ],
+      "targetPage": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-04-02",
+      "week": 16,
+      "url": null
+    }
+  ],
+  "archivedTopics": []
+}

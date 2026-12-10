@@ -94,6 +94,9 @@ export default function Footer() {
             <span className="text-[#F6F5F1] font-semibold uppercase font-display tracking-wider text-xs">
               Learn
             </span>
+            <Link href="/blog" className="hover:text-accent-on-dark transition-colors">
+              Guides &amp; Blog
+            </Link>
             <Link href="/calculators" className="hover:text-accent-on-dark transition-colors">
               Calculators
             </Link>

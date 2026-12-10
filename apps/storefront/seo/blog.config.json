@@ -1,0 +1,44 @@
+{
+  "enabled": true,
+  "requireApproval": false,
+  "postsPerWeek": 3,
+  "publishDays": ["Monday", "Wednesday", "Friday"],
+  "publishTime": "09:00",
+  "timezone": "Europe/London",
+  "generateLeadDays": 2,
+  "minWords": 1200,
+  "maxWords": 2000,
+  "languages": ["en-GB"],
+  "author": {
+    "name": "Pharmaqo Editorial Team",
+    "role": "UK Quality & Formulation Desk",
+    "bio": "UK-based catalog, laboratory verification, and fulfillment editorial desk for Pharmaqo Supplements Ltd (London, UK).",
+    "url": "/about"
+  },
+  "aiAssistedDisclosure": true,
+  "llmProvider": "openai",
+  "llmModel": "gpt-4o-mini",
+  "imageProvider": "openai",
+  "imageModel": "gpt-image-1",
+  "maxPostsPerRun": 1,
+  "refreshAfterMonths": 9,
+  "weeklyMix": ["commercial", "informational", "guide"],
+  "weeklyCaps": {
+    "maxTokens": 120000,
+    "maxImages": 9,
+    "maxApiCalls": 30
+  },
+  "qualityGates": {
+    "maxExactKeywordDensityPercent": 2.5,
+    "minOutboundLinks": 2,
+    "maxOutboundLinks": 3,
+    "minInternalLinks": 4,
+    "maxInternalLinks": 15,
+    "minFaqCount": 3,
+    "maxFaqCount": 6,
+    "maxSimilarityScore": 0.72
+  },
+  "notifications": {
+    "email": "info@pharmaqo.co.uk"
+  }
+}

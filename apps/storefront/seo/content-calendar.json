@@ -1,0 +1,702 @@
+{
+  "updatedAt": "2026-12-10T21:15:10.958Z",
+  "enabled": true,
+  "requireApproval": false,
+  "postsPerWeek": 3,
+  "publishDays": ["Monday", "Wednesday", "Friday"],
+  "publishTime": "09:00",
+  "timezone": "Europe/London",
+  "summary": {
+    "total": 48,
+    "published": 1,
+    "scheduled": 47,
+    "quarantined": 0,
+    "needsRefresh": 0
+  },
+  "entries": [
+    {
+      "week": 1,
+      "publishAt": "2026-12-14",
+      "topicId": "topic_pharmaqo_commercial",
+      "keyword": "Pharmaqo",
+      "contentType": "buying-guide",
+      "workingTitle": "Pharmaqo: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "targetPage": "/",
+      "status": "published",
+      "url": "/blog/pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing",
+      "wordCount": 1026,
+      "gateResult": "passed",
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 1,
+      "publishAt": "2026-12-16",
+      "topicId": "topic_pharmaqo_informational",
+      "keyword": "Pharmaqo",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Pharmaqo Batch Reports & Authenticity in the UK",
+      "targetPage": "/",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 1,
+      "publishAt": "2026-12-18",
+      "topicId": "topic_pharmaqo_guide",
+      "keyword": "Pharmaqo",
+      "contentType": "comparison-faq",
+      "workingTitle": "Pharmaqo UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "targetPage": "/",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 2,
+      "publishAt": "2026-12-21",
+      "topicId": "topic_proviron_commercial",
+      "keyword": "Proviron",
+      "contentType": "buying-guide",
+      "workingTitle": "Proviron: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "targetPage": "/product/proviron-pharmaqo-labs-50tab-25mg",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 2,
+      "publishAt": "2026-12-23",
+      "topicId": "topic_proviron_informational",
+      "keyword": "Proviron",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Proviron Batch Reports & Authenticity in the UK",
+      "targetPage": "/product/proviron-pharmaqo-labs-50tab-25mg",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 2,
+      "publishAt": "2026-12-25",
+      "topicId": "topic_proviron_guide",
+      "keyword": "Proviron",
+      "contentType": "comparison-faq",
+      "workingTitle": "Proviron UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "targetPage": "/product/proviron-pharmaqo-labs-50tab-25mg",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 3,
+      "publishAt": "2026-12-28",
+      "topicId": "topic_order-hcg_commercial",
+      "keyword": "order HCG",
+      "contentType": "buying-guide",
+      "workingTitle": "order HCG: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "targetPage": "/product/hcg-5000iu-pharmaqo-labs",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 3,
+      "publishAt": "2026-12-30",
+      "topicId": "topic_order-hcg_informational",
+      "keyword": "order HCG",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify order HCG Batch Reports & Authenticity in the UK",
+      "targetPage": "/product/hcg-5000iu-pharmaqo-labs",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 3,
+      "publishAt": "2027-01-01",
+      "topicId": "topic_order-hcg_guide",
+      "keyword": "order HCG",
+      "contentType": "comparison-faq",
+      "workingTitle": "order HCG UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "targetPage": "/product/hcg-5000iu-pharmaqo-labs",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 4,
+      "publishAt": "2027-01-04",
+      "topicId": "topic_clenbolic_commercial",
+      "keyword": "Clenbolic",
+      "contentType": "buying-guide",
+      "workingTitle": "Clenbolic: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "targetPage": "/product/clenbuterol-pharmaqo-labs",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 4,
+      "publishAt": "2027-01-06",
+      "topicId": "topic_clenbolic_informational",
+      "keyword": "Clenbolic",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Clenbolic Batch Reports & Authenticity in the UK",
+      "targetPage": "/product/clenbuterol-pharmaqo-labs",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 4,
+      "publishAt": "2027-01-08",
+      "topicId": "topic_clenbolic_guide",
+      "keyword": "Clenbolic",
+      "contentType": "comparison-faq",
+      "workingTitle": "Clenbolic UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "targetPage": "/product/clenbuterol-pharmaqo-labs",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 5,
+      "publishAt": "2027-01-11",
+      "topicId": "topic_mt2_commercial",
+      "keyword": "MT2",
+      "contentType": "buying-guide",
+      "workingTitle": "MT2: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "targetPage": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 5,
+      "publishAt": "2027-01-13",
+      "topicId": "topic_mt2_informational",
+      "keyword": "MT2",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify MT2 Batch Reports & Authenticity in the UK",
+      "targetPage": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 5,
+      "publishAt": "2027-01-15",
+      "topicId": "topic_mt2_guide",
+      "keyword": "MT2",
+      "contentType": "comparison-faq",
+      "workingTitle": "MT2 UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "targetPage": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 6,
+      "publishAt": "2027-01-18",
+      "topicId": "topic_test-400-uk_commercial",
+      "keyword": "Test 400 UK",
+      "contentType": "buying-guide",
+      "workingTitle": "Test 400 UK: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "targetPage": "/product/tri-ester-test-400-pharmaqo-labs",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 6,
+      "publishAt": "2027-01-20",
+      "topicId": "topic_test-400-uk_informational",
+      "keyword": "Test 400 UK",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Test 400 UK Batch Reports & Authenticity in the UK",
+      "targetPage": "/product/tri-ester-test-400-pharmaqo-labs",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 6,
+      "publishAt": "2027-01-22",
+      "topicId": "topic_test-400-uk_guide",
+      "keyword": "Test 400 UK",
+      "contentType": "comparison-faq",
+      "workingTitle": "Test 400 UK UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "targetPage": "/product/tri-ester-test-400-pharmaqo-labs",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 7,
+      "publishAt": "2027-01-25",
+      "topicId": "topic_anavar-in-uk_commercial",
+      "keyword": "Anavar in UK",
+      "contentType": "buying-guide",
+      "workingTitle": "Anavar in UK: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "targetPage": "/product/anavar-10mg-pharmaqo-labs",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 7,
+      "publishAt": "2027-01-27",
+      "topicId": "topic_anavar-in-uk_informational",
+      "keyword": "Anavar in UK",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Anavar in UK Batch Reports & Authenticity in the UK",
+      "targetPage": "/product/anavar-10mg-pharmaqo-labs",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 7,
+      "publishAt": "2027-01-29",
+      "topicId": "topic_anavar-in-uk_guide",
+      "keyword": "Anavar in UK",
+      "contentType": "comparison-faq",
+      "workingTitle": "Anavar in UK UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "targetPage": "/product/anavar-10mg-pharmaqo-labs",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 8,
+      "publishAt": "2027-02-01",
+      "topicId": "topic_buy-cabergoline_commercial",
+      "keyword": "buy Cabergoline",
+      "contentType": "buying-guide",
+      "workingTitle": "buy Cabergoline: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "targetPage": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 8,
+      "publishAt": "2027-02-03",
+      "topicId": "topic_buy-cabergoline_informational",
+      "keyword": "buy Cabergoline",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify buy Cabergoline Batch Reports & Authenticity in the UK",
+      "targetPage": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 8,
+      "publishAt": "2027-02-05",
+      "topicId": "topic_buy-cabergoline_guide",
+      "keyword": "buy Cabergoline",
+      "contentType": "comparison-faq",
+      "workingTitle": "buy Cabergoline UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "targetPage": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 9,
+      "publishAt": "2027-02-08",
+      "topicId": "topic_pct-supplement_commercial",
+      "keyword": "PCT supplement",
+      "contentType": "buying-guide",
+      "workingTitle": "PCT supplement: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "targetPage": "/category/pct",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 9,
+      "publishAt": "2027-02-10",
+      "topicId": "topic_pct-supplement_informational",
+      "keyword": "PCT supplement",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify PCT supplement Batch Reports & Authenticity in the UK",
+      "targetPage": "/category/pct",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 9,
+      "publishAt": "2027-02-12",
+      "topicId": "topic_pct-supplement_guide",
+      "keyword": "PCT supplement",
+      "contentType": "comparison-faq",
+      "workingTitle": "PCT supplement UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "targetPage": "/category/pct",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 10,
+      "publishAt": "2027-02-15",
+      "topicId": "topic_pharmaqo-uk-shop_commercial",
+      "keyword": "Pharmaqo UK shop",
+      "contentType": "buying-guide",
+      "workingTitle": "Pharmaqo UK shop: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "targetPage": "/shop",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 10,
+      "publishAt": "2027-02-17",
+      "topicId": "topic_pharmaqo-uk-shop_informational",
+      "keyword": "Pharmaqo UK shop",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Pharmaqo UK shop Batch Reports & Authenticity in the UK",
+      "targetPage": "/shop",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 10,
+      "publishAt": "2027-02-19",
+      "topicId": "topic_pharmaqo-uk-shop_guide",
+      "keyword": "Pharmaqo UK shop",
+      "contentType": "comparison-faq",
+      "workingTitle": "Pharmaqo UK shop UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "targetPage": "/shop",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 11,
+      "publishAt": "2027-02-22",
+      "topicId": "topic_pharmaqo-wholesale-bulk_commercial",
+      "keyword": "Pharmaqo wholesale bulk",
+      "contentType": "buying-guide",
+      "workingTitle": "Pharmaqo wholesale bulk: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "targetPage": "/wholesale",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 11,
+      "publishAt": "2027-02-24",
+      "topicId": "topic_pharmaqo-wholesale-bulk_informational",
+      "keyword": "Pharmaqo wholesale bulk",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Pharmaqo wholesale bulk Batch Reports & Authenticity in the UK",
+      "targetPage": "/wholesale",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 11,
+      "publishAt": "2027-02-26",
+      "topicId": "topic_pharmaqo-wholesale-bulk_guide",
+      "keyword": "Pharmaqo wholesale bulk",
+      "contentType": "comparison-faq",
+      "workingTitle": "Pharmaqo wholesale bulk UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "targetPage": "/wholesale",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 12,
+      "publishAt": "2027-03-01",
+      "topicId": "topic_pharmaqo-lab-test-results_commercial",
+      "keyword": "Pharmaqo lab test results",
+      "contentType": "buying-guide",
+      "workingTitle": "Pharmaqo lab test results: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "targetPage": "/lab-test",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 12,
+      "publishAt": "2027-03-03",
+      "topicId": "topic_pharmaqo-lab-test-results_informational",
+      "keyword": "Pharmaqo lab test results",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Pharmaqo lab test results Batch Reports & Authenticity in the UK",
+      "targetPage": "/lab-test",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    },
+    {
+      "week": 12,
+      "publishAt": "2027-03-05",
+      "topicId": "topic_pharmaqo-lab-test-results_guide",
+      "keyword": "Pharmaqo lab test results",
+      "contentType": "comparison-faq",
+      "workingTitle": "Pharmaqo lab test results UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "targetPage": "/lab-test",
+      "status": "scheduled",
+      "url": null,
+      "wordCount": null,
+      "gateResult": null,
+      "quarantineReasons": [],
+      "promotionChecklist": [
+        "Share guide in weekly newsletter",
+        "Link from relevant support replies",
+        "Verify Search Console indexing"
+      ]
+    }
+  ]
+}

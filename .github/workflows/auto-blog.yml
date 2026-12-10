@@ -1,0 +1,82 @@
+name: Auto Blog Engine (3x Weekly)
+
+on:
+  schedule:
+    # Monday, Wednesday, Friday at 09:00 UTC
+    - cron: '0 9 * * 1,3,5'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run generation & quality gates without publishing'
+        required: false
+        default: 'false'
+        type: choice
+        options: ['false', 'true']
+      count:
+        description: 'Number of scheduled posts to process'
+        required: false
+        default: '1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-blog-engine
+  cancel-in-progress: false
+
+jobs:
+  auto-blog:
+    runs-on: ubuntu-latest
+    if: vars.BLOG_AUTOMATION_ENABLED != 'false'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Update keyword queue & 12-week content calendar
+        run: pnpm --filter storefront blog:plan
+
+      - name: Generate and publish scheduled post
+        env:
+          BLOG_AUTOMATION_ENABLED: ${{ vars.BLOG_AUTOMATION_ENABLED || 'true' }}
+          BLOG_LLM_PROVIDER: ${{ vars.BLOG_LLM_PROVIDER || 'openai' }}
+          BLOG_LLM_MODEL: ${{ vars.BLOG_LLM_MODEL || 'gpt-4o-mini' }}
+          BLOG_LLM_API_KEY: ${{ secrets.BLOG_LLM_API_KEY }}
+          BLOG_IMAGE_PROVIDER: ${{ vars.BLOG_IMAGE_PROVIDER || 'openai' }}
+          BLOG_IMAGE_API_KEY: ${{ secrets.BLOG_IMAGE_API_KEY }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            pnpm --filter storefront blog:generate -- --dry-run --count ${{ github.event.inputs.count || '1' }}
+          else
+            pnpm --filter storefront blog:publish -- --count ${{ github.event.inputs.count || '1' }}
+            pnpm --filter storefront blog:check
+            pnpm --filter storefront links:build
+            pnpm --filter storefront links:check
+            pnpm --filter storefront quickanswers:build
+            pnpm --filter storefront quickanswers:check
+          fi
+
+      - name: Commit and push published post & calendar updates
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "Pharmaqo Auto Blog Bot"
+          git config user.email "info@pharmaqo.co.uk"
+          git add apps/storefront/content/ apps/storefront/public/images/blog/ apps/storefront/seo/ CONTENT_CALENDAR.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(blog): publish scheduled SEO/GEO article and update content calendar"
+            git push
+          fi

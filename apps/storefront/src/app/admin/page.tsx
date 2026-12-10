@@ -13,7 +13,14 @@ export const metadata: Metadata = {
   },
 }
 
-const VALID_TABS = new Set<AdminTab>(['orders', 'inquiries', 'messages', 'wholesale', 'catalog'])
+const VALID_TABS = new Set<AdminTab>([
+  'orders',
+  'inquiries',
+  'messages',
+  'wholesale',
+  'catalog',
+  'blog',
+])
 
 export default async function AdminPage({
   searchParams,
