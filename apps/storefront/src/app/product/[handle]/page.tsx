@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { products, getProductByHandle, getProductsByCategory } from '@/lib/data'
 import { brand } from '@/lib/brand'
-import { ORG_ID, buildBreadcrumbSchema, buildPageMetadata } from '@/lib/seo'
+import { ORG_ID, PRODUCT_SEO_OVERRIDES, buildBreadcrumbSchema, buildPageMetadata } from '@/lib/seo'
 import { getProductTiers, getStorefrontWholesaleConfig } from '@/lib/wholesale'
 import ProductView from '@/components/product-view'
 import JsonLd from '@/components/json-ld'
@@ -19,9 +19,12 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const { handle } = await params
   const product = getProductByHandle(handle) || products.find((p) => p.id === handle)
   if (!product) return {}
+  const seoOverride = PRODUCT_SEO_OVERRIDES[product.handle]
   return buildPageMetadata({
-    title: `${product.name} — Retail & Wholesale Bulk`,
-    description: `${product.description} Order single units or save up to 15% with wholesale bulk tier pricing.`,
+    title: seoOverride?.title || `${product.name} — Retail & Wholesale Bulk`,
+    description:
+      seoOverride?.description ||
+      `${product.description} Order single units or save up to 15% with wholesale bulk tier pricing.`,
     path: `/product/${product.handle}`,
     image: product.image || undefined,
     imageAlt: product.name,

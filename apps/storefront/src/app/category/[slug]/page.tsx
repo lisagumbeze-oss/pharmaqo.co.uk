@@ -18,9 +18,14 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const { slug } = await params
   const category = getCategoryBySlug(slug)
   if (!category) return {}
+  const isPct = category.slug === 'pct'
   return buildPageMetadata({
-    title: `${category.name} — Retail & Wholesale Bulk`,
-    description: `${category.description} Browse ${category.productCount} UK-stocked products and save up to 15% on bulk quantities.`,
+    title: isPct
+      ? 'PCT Supplements & Post Cycle Support UK — Pharmaqo Labs'
+      : `${category.name} — Retail & Wholesale Bulk`,
+    description: isPct
+      ? `Shop lab-tested Pharmaqo Labs PCT supplements and post-cycle support products (${category.productCount} UK-stocked formulations) with tracked UK & EU delivery and up to 15% bulk savings.`
+      : `${category.description} Browse ${category.productCount} UK-stocked products and save up to 15% on bulk quantities.`,
     path: `/category/${category.slug}`,
   })
 }

@@ -28,11 +28,13 @@ const barlowCondensed = Barlow_Condensed({
   variable: '--font-barlow-condensed',
 })
 
-const DEFAULT_DESCRIPTION = `${brand.name} is a UK-based supplier delivering lab-tested, transparently dosed formulations with retail & wholesale tier pricing and tracked UK & EU delivery.`
+const DEFAULT_TITLE = 'Pharmaqo Labs UK — Official Storefront, Lab Tests & Bulk'
+const DEFAULT_DESCRIPTION =
+  'Official Pharmaqo Labs UK storefront: browse 96 lab-tested formulations with public batch verification, 5–15% wholesale tier discounts, and tracked UK, Ireland & EU delivery.'
 
 export const metadata: Metadata = {
   title: {
-    default: `${brand.name} — ${brand.tagline}`,
+    default: DEFAULT_TITLE,
     template: `%s | ${brand.name}`,
   },
   description: DEFAULT_DESCRIPTION,
@@ -45,20 +47,20 @@ export const metadata: Metadata = {
     locale: brand.locale,
     siteName: brand.name,
     url: brand.url,
-    title: `${brand.name} — ${brand.tagline}`,
+    title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: `${brand.name} — ${brand.tagline}`,
+        alt: `${brand.name} Labs UK — ${brand.tagline}`,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${brand.name} — ${brand.tagline}`,
+    title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
     images: ['/og-image.png'],
   },

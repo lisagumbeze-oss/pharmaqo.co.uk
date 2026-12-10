@@ -80,8 +80,8 @@ export default function Hero() {
           </div>
 
           <h1 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl leading-[0.96] tracking-[0.01em] uppercase text-white">
-            Pharmaceutical
-            <span className="block text-accent-on-dark">Precision.</span>
+            Pharmaqo Labs UK
+            <span className="block text-accent-on-dark">Pharmaceutical Precision.</span>
             <span className="block text-[#F6F5F1]">Lab Verified.</span>
           </h1>
 

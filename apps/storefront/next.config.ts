@@ -33,6 +33,15 @@ const nextConfig: NextConfig = {
       },
     ]
   },
+  async redirects() {
+    return [
+      {
+        source: '/product/prod_creatine_01',
+        destination: '/shop',
+        permanent: true,
+      },
+    ]
+  },
   async rewrites() {
     return [
       {
