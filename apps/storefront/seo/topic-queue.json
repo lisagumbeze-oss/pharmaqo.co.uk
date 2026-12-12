@@ -2,7 +2,7 @@
   "version": 1,
   "mode": "provided",
   "keywordsHash": "785e2ec9cfae7859",
-  "updatedAt": "2026-12-10T21:53:55.095Z",
+  "updatedAt": "2026-12-12T02:19:36.165Z",
   "topics": [
     {
       "id": "topic_pharmaqo_commercial",
@@ -45,10 +45,14 @@
       ],
       "targetPage": "/",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2026-12-14",
       "week": 1,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_pharmaqo_guide",
@@ -66,10 +70,14 @@
       ],
       "targetPage": "/",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2026-12-16",
       "week": 1,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_proviron_commercial",
@@ -87,10 +95,14 @@
       ],
       "targetPage": "/product/proviron-pharmaqo-labs-50tab-25mg",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2026-12-18",
       "week": 1,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_proviron_informational",
@@ -108,10 +120,14 @@
       ],
       "targetPage": "/product/proviron-pharmaqo-labs-50tab-25mg",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2026-12-21",
       "week": 2,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_proviron_guide",
@@ -129,10 +145,14 @@
       ],
       "targetPage": "/product/proviron-pharmaqo-labs-50tab-25mg",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2026-12-23",
       "week": 2,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_order-hcg_commercial",
@@ -150,10 +170,14 @@
       ],
       "targetPage": "/product/hcg-5000iu-pharmaqo-labs",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2026-12-25",
       "week": 2,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_order-hcg_informational",
@@ -171,10 +195,14 @@
       ],
       "targetPage": "/product/hcg-5000iu-pharmaqo-labs",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2026-12-28",
       "week": 3,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_order-hcg_guide",
@@ -192,10 +220,14 @@
       ],
       "targetPage": "/product/hcg-5000iu-pharmaqo-labs",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2026-12-30",
       "week": 3,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_clenbolic_commercial",
@@ -217,10 +249,14 @@
       ],
       "targetPage": "/product/clenbuterol-pharmaqo-labs",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-01-01",
       "week": 3,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_clenbolic_informational",
@@ -242,10 +278,14 @@
       ],
       "targetPage": "/product/clenbuterol-pharmaqo-labs",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-01-04",
       "week": 4,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_clenbolic_guide",
@@ -267,10 +307,14 @@
       ],
       "targetPage": "/product/clenbuterol-pharmaqo-labs",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-01-06",
       "week": 4,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_mt2_commercial",
@@ -292,10 +336,14 @@
       ],
       "targetPage": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-01-08",
       "week": 4,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_mt2_informational",
@@ -317,10 +365,14 @@
       ],
       "targetPage": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-01-11",
       "week": 5,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_mt2_guide",
@@ -342,10 +394,14 @@
       ],
       "targetPage": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-01-13",
       "week": 5,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_test-400-uk_commercial",
@@ -363,10 +419,14 @@
       ],
       "targetPage": "/product/tri-ester-test-400-pharmaqo-labs",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-01-15",
       "week": 5,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_test-400-uk_informational",
@@ -384,10 +444,14 @@
       ],
       "targetPage": "/product/tri-ester-test-400-pharmaqo-labs",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-01-18",
       "week": 6,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_test-400-uk_guide",
@@ -405,10 +469,14 @@
       ],
       "targetPage": "/product/tri-ester-test-400-pharmaqo-labs",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-01-20",
       "week": 6,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_anavar-in-uk_commercial",
@@ -426,10 +494,14 @@
       ],
       "targetPage": "/product/anavar-10mg-pharmaqo-labs",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-01-22",
       "week": 6,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_anavar-in-uk_informational",
@@ -447,10 +519,14 @@
       ],
       "targetPage": "/product/anavar-10mg-pharmaqo-labs",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-01-25",
       "week": 7,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_anavar-in-uk_guide",
@@ -468,10 +544,14 @@
       ],
       "targetPage": "/product/anavar-10mg-pharmaqo-labs",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-01-27",
       "week": 7,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_buy-cabergoline_commercial",
@@ -489,10 +569,14 @@
       ],
       "targetPage": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-01-29",
       "week": 7,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_buy-cabergoline_informational",
@@ -510,10 +594,14 @@
       ],
       "targetPage": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-02-01",
       "week": 8,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_buy-cabergoline_guide",
@@ -531,10 +619,14 @@
       ],
       "targetPage": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-02-03",
       "week": 8,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_pct-supplement_commercial",
@@ -552,10 +644,14 @@
       ],
       "targetPage": "/category/pct",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-02-05",
       "week": 8,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_pct-supplement_informational",
@@ -573,10 +669,14 @@
       ],
       "targetPage": "/category/pct",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-02-08",
       "week": 9,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_pct-supplement_guide",
@@ -594,10 +694,14 @@
       ],
       "targetPage": "/category/pct",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-02-10",
       "week": 9,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_pharmaqo-uk-shop_commercial",
@@ -619,10 +723,14 @@
       ],
       "targetPage": "/shop",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-02-12",
       "week": 9,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_pharmaqo-uk-shop_informational",
@@ -644,10 +752,14 @@
       ],
       "targetPage": "/shop",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-02-15",
       "week": 10,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_pharmaqo-uk-shop_guide",
@@ -669,10 +781,14 @@
       ],
       "targetPage": "/shop",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-02-17",
       "week": 10,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_pharmaqo-wholesale-bulk_commercial",
@@ -694,10 +810,14 @@
       ],
       "targetPage": "/wholesale",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-02-19",
       "week": 10,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_pharmaqo-wholesale-bulk_informational",
@@ -719,10 +839,14 @@
       ],
       "targetPage": "/wholesale",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-02-22",
       "week": 11,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_pharmaqo-wholesale-bulk_guide",
@@ -744,10 +868,14 @@
       ],
       "targetPage": "/wholesale",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-02-24",
       "week": 11,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_pharmaqo-lab-test-results_commercial",
@@ -769,10 +897,14 @@
       ],
       "targetPage": "/lab-test",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-02-26",
       "week": 11,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_pharmaqo-lab-test-results_informational",
@@ -794,10 +926,14 @@
       ],
       "targetPage": "/lab-test",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-03-01",
       "week": 12,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_pharmaqo-lab-test-results_guide",
@@ -819,10 +955,14 @@
       ],
       "targetPage": "/lab-test",
       "priority": 1,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-03-03",
       "week": 12,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_50-mg-anavar_commercial",
@@ -840,10 +980,14 @@
       ],
       "targetPage": "/product/anavar-50mg-pharmaqo-labs",
       "priority": 2,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-03-05",
       "week": 12,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_50-mg-anavar_informational",
@@ -861,10 +1005,14 @@
       ],
       "targetPage": "/product/anavar-50mg-pharmaqo-labs",
       "priority": 2,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-03-08",
       "week": 13,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_50-mg-anavar_guide",
@@ -882,10 +1030,14 @@
       ],
       "targetPage": "/product/anavar-50mg-pharmaqo-labs",
       "priority": 2,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-03-10",
       "week": 13,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_primobolan_commercial",
@@ -903,10 +1055,14 @@
       ],
       "targetPage": "/product/primobolan-depot-pharmaqo-labs",
       "priority": 2,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-03-12",
       "week": 13,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_primobolan_informational",
@@ -924,10 +1080,14 @@
       ],
       "targetPage": "/product/primobolan-depot-pharmaqo-labs",
       "priority": 2,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-03-15",
       "week": 14,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_primobolan_guide",
@@ -945,10 +1105,14 @@
       ],
       "targetPage": "/product/primobolan-depot-pharmaqo-labs",
       "priority": 2,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-03-17",
       "week": 14,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_testosterone-e-300_commercial",
@@ -970,10 +1134,14 @@
       ],
       "targetPage": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
       "priority": 2,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-03-19",
       "week": 14,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_testosterone-e-300_informational",
@@ -995,10 +1163,14 @@
       ],
       "targetPage": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
       "priority": 2,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-03-22",
       "week": 15,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_testosterone-e-300_guide",
@@ -1020,10 +1192,14 @@
       ],
       "targetPage": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
       "priority": 2,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-03-24",
       "week": 15,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_test-200_commercial",
@@ -1045,10 +1221,14 @@
       ],
       "targetPage": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
       "priority": 2,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-03-26",
       "week": 15,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_test-200_informational",
@@ -1070,10 +1250,14 @@
       ],
       "targetPage": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
       "priority": 2,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-03-29",
       "week": 16,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     },
     {
       "id": "topic_test-200_guide",
@@ -1095,10 +1279,14 @@
       ],
       "targetPage": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
       "priority": 2,
-      "status": "scheduled",
+      "status": "quarantined",
       "publishAt": "2027-03-31",
       "week": 16,
-      "url": null
+      "url": null,
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ]
     }
   ],
   "archivedTopics": []

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T21:53:55.101Z",
+  "updatedAt": "2026-12-12T02:19:36.166Z",
   "enabled": true,
   "requireApproval": false,
   "postsPerWeek": 3,
@@ -9,8 +9,8 @@
   "summary": {
     "total": 48,
     "published": 1,
-    "scheduled": 47,
-    "quarantined": 0,
+    "scheduled": 0,
+    "quarantined": 47,
     "needsRefresh": 0
   },
   "entries": [
@@ -41,11 +41,13 @@
       "contentType": "how-to-verify",
       "workingTitle": "How to Verify Pharmaqo Batch Reports & Authenticity in the UK",
       "targetPage": "/",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -60,11 +62,13 @@
       "contentType": "comparison-faq",
       "workingTitle": "Pharmaqo UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
       "targetPage": "/",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -79,11 +83,13 @@
       "contentType": "buying-guide",
       "workingTitle": "Proviron: UK Catalog Specs, Lab Verification & Bulk Pricing",
       "targetPage": "/product/proviron-pharmaqo-labs-50tab-25mg",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -98,11 +104,13 @@
       "contentType": "how-to-verify",
       "workingTitle": "How to Verify Proviron Batch Reports & Authenticity in the UK",
       "targetPage": "/product/proviron-pharmaqo-labs-50tab-25mg",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -117,11 +125,13 @@
       "contentType": "comparison-faq",
       "workingTitle": "Proviron UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
       "targetPage": "/product/proviron-pharmaqo-labs-50tab-25mg",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -136,11 +146,13 @@
       "contentType": "buying-guide",
       "workingTitle": "order HCG: UK Catalog Specs, Lab Verification & Bulk Pricing",
       "targetPage": "/product/hcg-5000iu-pharmaqo-labs",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -155,11 +167,13 @@
       "contentType": "how-to-verify",
       "workingTitle": "How to Verify order HCG Batch Reports & Authenticity in the UK",
       "targetPage": "/product/hcg-5000iu-pharmaqo-labs",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -174,11 +188,13 @@
       "contentType": "comparison-faq",
       "workingTitle": "order HCG UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
       "targetPage": "/product/hcg-5000iu-pharmaqo-labs",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -193,11 +209,13 @@
       "contentType": "buying-guide",
       "workingTitle": "Clenbolic: UK Catalog Specs, Lab Verification & Bulk Pricing",
       "targetPage": "/product/clenbuterol-pharmaqo-labs",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -212,11 +230,13 @@
       "contentType": "how-to-verify",
       "workingTitle": "How to Verify Clenbolic Batch Reports & Authenticity in the UK",
       "targetPage": "/product/clenbuterol-pharmaqo-labs",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -231,11 +251,13 @@
       "contentType": "comparison-faq",
       "workingTitle": "Clenbolic UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
       "targetPage": "/product/clenbuterol-pharmaqo-labs",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -250,11 +272,13 @@
       "contentType": "buying-guide",
       "workingTitle": "MT2: UK Catalog Specs, Lab Verification & Bulk Pricing",
       "targetPage": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -269,11 +293,13 @@
       "contentType": "how-to-verify",
       "workingTitle": "How to Verify MT2 Batch Reports & Authenticity in the UK",
       "targetPage": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -288,11 +314,13 @@
       "contentType": "comparison-faq",
       "workingTitle": "MT2 UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
       "targetPage": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -307,11 +335,13 @@
       "contentType": "buying-guide",
       "workingTitle": "Test 400 UK: UK Catalog Specs, Lab Verification & Bulk Pricing",
       "targetPage": "/product/tri-ester-test-400-pharmaqo-labs",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -326,11 +356,13 @@
       "contentType": "how-to-verify",
       "workingTitle": "How to Verify Test 400 UK Batch Reports & Authenticity in the UK",
       "targetPage": "/product/tri-ester-test-400-pharmaqo-labs",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -345,11 +377,13 @@
       "contentType": "comparison-faq",
       "workingTitle": "Test 400 UK UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
       "targetPage": "/product/tri-ester-test-400-pharmaqo-labs",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -364,11 +398,13 @@
       "contentType": "buying-guide",
       "workingTitle": "Anavar in UK: UK Catalog Specs, Lab Verification & Bulk Pricing",
       "targetPage": "/product/anavar-10mg-pharmaqo-labs",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -383,11 +419,13 @@
       "contentType": "how-to-verify",
       "workingTitle": "How to Verify Anavar in UK Batch Reports & Authenticity in the UK",
       "targetPage": "/product/anavar-10mg-pharmaqo-labs",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -402,11 +440,13 @@
       "contentType": "comparison-faq",
       "workingTitle": "Anavar in UK UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
       "targetPage": "/product/anavar-10mg-pharmaqo-labs",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -421,11 +461,13 @@
       "contentType": "buying-guide",
       "workingTitle": "buy Cabergoline: UK Catalog Specs, Lab Verification & Bulk Pricing",
       "targetPage": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -440,11 +482,13 @@
       "contentType": "how-to-verify",
       "workingTitle": "How to Verify buy Cabergoline Batch Reports & Authenticity in the UK",
       "targetPage": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -459,11 +503,13 @@
       "contentType": "comparison-faq",
       "workingTitle": "buy Cabergoline UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
       "targetPage": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -478,11 +524,13 @@
       "contentType": "buying-guide",
       "workingTitle": "PCT supplement: UK Catalog Specs, Lab Verification & Bulk Pricing",
       "targetPage": "/category/pct",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -497,11 +545,13 @@
       "contentType": "how-to-verify",
       "workingTitle": "How to Verify PCT supplement Batch Reports & Authenticity in the UK",
       "targetPage": "/category/pct",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -516,11 +566,13 @@
       "contentType": "comparison-faq",
       "workingTitle": "PCT supplement UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
       "targetPage": "/category/pct",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -535,11 +587,13 @@
       "contentType": "buying-guide",
       "workingTitle": "Pharmaqo UK shop: UK Catalog Specs, Lab Verification & Bulk Pricing",
       "targetPage": "/shop",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -554,11 +608,13 @@
       "contentType": "how-to-verify",
       "workingTitle": "How to Verify Pharmaqo UK shop Batch Reports & Authenticity in the UK",
       "targetPage": "/shop",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -573,11 +629,13 @@
       "contentType": "comparison-faq",
       "workingTitle": "Pharmaqo UK shop UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
       "targetPage": "/shop",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -592,11 +650,13 @@
       "contentType": "buying-guide",
       "workingTitle": "Pharmaqo wholesale bulk: UK Catalog Specs, Lab Verification & Bulk Pricing",
       "targetPage": "/wholesale",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -611,11 +671,13 @@
       "contentType": "how-to-verify",
       "workingTitle": "How to Verify Pharmaqo wholesale bulk Batch Reports & Authenticity in the UK",
       "targetPage": "/wholesale",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -630,11 +692,13 @@
       "contentType": "comparison-faq",
       "workingTitle": "Pharmaqo wholesale bulk UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
       "targetPage": "/wholesale",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -649,11 +713,13 @@
       "contentType": "buying-guide",
       "workingTitle": "Pharmaqo lab test results: UK Catalog Specs, Lab Verification & Bulk Pricing",
       "targetPage": "/lab-test",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -668,11 +734,13 @@
       "contentType": "how-to-verify",
       "workingTitle": "How to Verify Pharmaqo lab test results Batch Reports & Authenticity in the UK",
       "targetPage": "/lab-test",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",
@@ -687,11 +755,13 @@
       "contentType": "comparison-faq",
       "workingTitle": "Pharmaqo lab test results UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
       "targetPage": "/lab-test",
-      "status": "scheduled",
+      "status": "quarantined",
       "url": null,
       "wordCount": null,
-      "gateResult": null,
-      "quarantineReasons": [],
+      "gateResult": "failed",
+      "quarantineReasons": [
+        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
+      ],
       "promotionChecklist": [
         "Share guide in weekly newsletter",
         "Link from relevant support replies",

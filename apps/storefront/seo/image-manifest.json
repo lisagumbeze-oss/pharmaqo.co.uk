@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T21:15:10.872Z",
+  "updatedAt": "2026-12-12T02:19:36.164Z",
   "images": [
     {
       "slug": "pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing",
@@ -10,6 +10,476 @@
       "generator": "branded-svg-fallback",
       "aiGenerated": false,
       "date": "2026-12-10"
+    },
+    {
+      "slug": "how-to-verify-pharmaqo-batch-reports-authenticity-in-the-uk",
+      "src": "/images/blog/how-to-verify-pharmaqo-batch-reports-authenticity-in-the-uk-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for How to Verify Pharmaqo Batch Reports & Authenticity in the UK",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "pharmaqo-uk-guide-retail-vs-bulk-pricing-shipping-faq",
+      "src": "/images/blog/pharmaqo-uk-guide-retail-vs-bulk-pricing-shipping-faq-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Pharmaqo UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "proviron-uk-catalog-specs-lab-verification-bulk-pricing",
+      "src": "/images/blog/proviron-uk-catalog-specs-lab-verification-bulk-pricing-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Proviron: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "how-to-verify-proviron-batch-reports-authenticity-in-the-uk",
+      "src": "/images/blog/how-to-verify-proviron-batch-reports-authenticity-in-the-uk-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for How to Verify Proviron Batch Reports & Authenticity in the UK",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "proviron-uk-guide-retail-vs-bulk-pricing-shipping-faq",
+      "src": "/images/blog/proviron-uk-guide-retail-vs-bulk-pricing-shipping-faq-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Proviron UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "order-hcg-uk-catalog-specs-lab-verification-bulk-pricing",
+      "src": "/images/blog/order-hcg-uk-catalog-specs-lab-verification-bulk-pricing-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for order HCG: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "how-to-verify-order-hcg-batch-reports-authenticity-in-the-uk",
+      "src": "/images/blog/how-to-verify-order-hcg-batch-reports-authenticity-in-the-uk-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for How to Verify order HCG Batch Reports & Authenticity in the UK",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "order-hcg-uk-guide-retail-vs-bulk-pricing-shipping-faq",
+      "src": "/images/blog/order-hcg-uk-guide-retail-vs-bulk-pricing-shipping-faq-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for order HCG UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "clenbolic-uk-catalog-specs-lab-verification-bulk-pricing",
+      "src": "/images/blog/clenbolic-uk-catalog-specs-lab-verification-bulk-pricing-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Clenbolic: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "how-to-verify-clenbolic-batch-reports-authenticity-in-the-uk",
+      "src": "/images/blog/how-to-verify-clenbolic-batch-reports-authenticity-in-the-uk-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for How to Verify Clenbolic Batch Reports & Authenticity in the UK",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "clenbolic-uk-guide-retail-vs-bulk-pricing-shipping-faq",
+      "src": "/images/blog/clenbolic-uk-guide-retail-vs-bulk-pricing-shipping-faq-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Clenbolic UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "mt2-uk-catalog-specs-lab-verification-bulk-pricing",
+      "src": "/images/blog/mt2-uk-catalog-specs-lab-verification-bulk-pricing-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for MT2: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "how-to-verify-mt2-batch-reports-authenticity-in-the-uk",
+      "src": "/images/blog/how-to-verify-mt2-batch-reports-authenticity-in-the-uk-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for How to Verify MT2 Batch Reports & Authenticity in the UK",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "mt2-uk-guide-retail-vs-bulk-pricing-shipping-faq",
+      "src": "/images/blog/mt2-uk-guide-retail-vs-bulk-pricing-shipping-faq-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for MT2 UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "test-400-uk-uk-catalog-specs-lab-verification-bulk-pricing",
+      "src": "/images/blog/test-400-uk-uk-catalog-specs-lab-verification-bulk-pricing-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Test 400 UK: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "how-to-verify-test-400-uk-batch-reports-authenticity-in-the-uk",
+      "src": "/images/blog/how-to-verify-test-400-uk-batch-reports-authenticity-in-the-uk-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for How to Verify Test 400 UK Batch Reports & Authenticity in the UK",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "test-400-uk-uk-guide-retail-vs-bulk-pricing-shipping-faq",
+      "src": "/images/blog/test-400-uk-uk-guide-retail-vs-bulk-pricing-shipping-faq-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Test 400 UK UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "anavar-in-uk-uk-catalog-specs-lab-verification-bulk-pricing",
+      "src": "/images/blog/anavar-in-uk-uk-catalog-specs-lab-verification-bulk-pricing-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Anavar in UK: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "how-to-verify-anavar-in-uk-batch-reports-authenticity-in-the-uk",
+      "src": "/images/blog/how-to-verify-anavar-in-uk-batch-reports-authenticity-in-the-uk-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for How to Verify Anavar in UK Batch Reports & Authenticity in the UK",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "anavar-in-uk-uk-guide-retail-vs-bulk-pricing-shipping-faq",
+      "src": "/images/blog/anavar-in-uk-uk-guide-retail-vs-bulk-pricing-shipping-faq-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Anavar in UK UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "buy-cabergoline-uk-catalog-specs-lab-verification-bulk-pricing",
+      "src": "/images/blog/buy-cabergoline-uk-catalog-specs-lab-verification-bulk-pricing-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for buy Cabergoline: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "how-to-verify-buy-cabergoline-batch-reports-authenticity-in-the-uk",
+      "src": "/images/blog/how-to-verify-buy-cabergoline-batch-reports-authenticity-in-the-uk-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for How to Verify buy Cabergoline Batch Reports & Authenticity in the UK",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "buy-cabergoline-uk-guide-retail-vs-bulk-pricing-shipping-faq",
+      "src": "/images/blog/buy-cabergoline-uk-guide-retail-vs-bulk-pricing-shipping-faq-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for buy Cabergoline UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "pct-supplement-uk-catalog-specs-lab-verification-bulk-pricing",
+      "src": "/images/blog/pct-supplement-uk-catalog-specs-lab-verification-bulk-pricing-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for PCT supplement: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "how-to-verify-pct-supplement-batch-reports-authenticity-in-the-uk",
+      "src": "/images/blog/how-to-verify-pct-supplement-batch-reports-authenticity-in-the-uk-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for How to Verify PCT supplement Batch Reports & Authenticity in the UK",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "pct-supplement-uk-guide-retail-vs-bulk-pricing-shipping-faq",
+      "src": "/images/blog/pct-supplement-uk-guide-retail-vs-bulk-pricing-shipping-faq-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for PCT supplement UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "pharmaqo-uk-shop-uk-catalog-specs-lab-verification-bulk-pricing",
+      "src": "/images/blog/pharmaqo-uk-shop-uk-catalog-specs-lab-verification-bulk-pricing-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Pharmaqo UK shop: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "how-to-verify-pharmaqo-uk-shop-batch-reports-authenticity-in-the-uk",
+      "src": "/images/blog/how-to-verify-pharmaqo-uk-shop-batch-reports-authenticity-in-the-uk-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for How to Verify Pharmaqo UK shop Batch Reports & Authenticity in the UK",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "pharmaqo-uk-shop-uk-guide-retail-vs-bulk-pricing-shipping-faq",
+      "src": "/images/blog/pharmaqo-uk-shop-uk-guide-retail-vs-bulk-pricing-shipping-faq-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Pharmaqo UK shop UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "pharmaqo-wholesale-bulk-uk-catalog-specs-lab-verification-bulk-pricing",
+      "src": "/images/blog/pharmaqo-wholesale-bulk-uk-catalog-specs-lab-verification-bulk-pricing-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Pharmaqo wholesale bulk: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "how-to-verify-pharmaqo-wholesale-bulk-batch-reports-authenticity-in-the-",
+      "src": "/images/blog/how-to-verify-pharmaqo-wholesale-bulk-batch-reports-authenticity-in-the--featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for How to Verify Pharmaqo wholesale bulk Batch Reports & Authenticity in the UK",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "pharmaqo-wholesale-bulk-uk-guide-retail-vs-bulk-pricing-shipping-faq",
+      "src": "/images/blog/pharmaqo-wholesale-bulk-uk-guide-retail-vs-bulk-pricing-shipping-faq-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Pharmaqo wholesale bulk UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "pharmaqo-lab-test-results-uk-catalog-specs-lab-verification-bulk-pricing",
+      "src": "/images/blog/pharmaqo-lab-test-results-uk-catalog-specs-lab-verification-bulk-pricing-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Pharmaqo lab test results: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "how-to-verify-pharmaqo-lab-test-results-batch-reports-authenticity-in-th",
+      "src": "/images/blog/how-to-verify-pharmaqo-lab-test-results-batch-reports-authenticity-in-th-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for How to Verify Pharmaqo lab test results Batch Reports & Authenticity in the UK",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "pharmaqo-lab-test-results-uk-guide-retail-vs-bulk-pricing-shipping-faq",
+      "src": "/images/blog/pharmaqo-lab-test-results-uk-guide-retail-vs-bulk-pricing-shipping-faq-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Pharmaqo lab test results UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "50-mg-anavar-uk-catalog-specs-lab-verification-bulk-pricing",
+      "src": "/images/blog/50-mg-anavar-uk-catalog-specs-lab-verification-bulk-pricing-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for 50 mg Anavar: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "how-to-verify-50-mg-anavar-batch-reports-authenticity-in-the-uk",
+      "src": "/images/blog/how-to-verify-50-mg-anavar-batch-reports-authenticity-in-the-uk-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for How to Verify 50 mg Anavar Batch Reports & Authenticity in the UK",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "50-mg-anavar-uk-guide-retail-vs-bulk-pricing-shipping-faq",
+      "src": "/images/blog/50-mg-anavar-uk-guide-retail-vs-bulk-pricing-shipping-faq-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for 50 mg Anavar UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "primobolan-uk-catalog-specs-lab-verification-bulk-pricing",
+      "src": "/images/blog/primobolan-uk-catalog-specs-lab-verification-bulk-pricing-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Primobolan: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "how-to-verify-primobolan-batch-reports-authenticity-in-the-uk",
+      "src": "/images/blog/how-to-verify-primobolan-batch-reports-authenticity-in-the-uk-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for How to Verify Primobolan Batch Reports & Authenticity in the UK",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "primobolan-uk-guide-retail-vs-bulk-pricing-shipping-faq",
+      "src": "/images/blog/primobolan-uk-guide-retail-vs-bulk-pricing-shipping-faq-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Primobolan UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "testosterone-e-300-uk-catalog-specs-lab-verification-bulk-pricing",
+      "src": "/images/blog/testosterone-e-300-uk-catalog-specs-lab-verification-bulk-pricing-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Testosterone E 300: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "how-to-verify-testosterone-e-300-batch-reports-authenticity-in-the-uk",
+      "src": "/images/blog/how-to-verify-testosterone-e-300-batch-reports-authenticity-in-the-uk-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for How to Verify Testosterone E 300 Batch Reports & Authenticity in the UK",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "testosterone-e-300-uk-guide-retail-vs-bulk-pricing-shipping-faq",
+      "src": "/images/blog/testosterone-e-300-uk-guide-retail-vs-bulk-pricing-shipping-faq-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Testosterone E 300 UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "test-200-uk-catalog-specs-lab-verification-bulk-pricing",
+      "src": "/images/blog/test-200-uk-catalog-specs-lab-verification-bulk-pricing-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Test 200: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "how-to-verify-test-200-batch-reports-authenticity-in-the-uk",
+      "src": "/images/blog/how-to-verify-test-200-batch-reports-authenticity-in-the-uk-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for How to Verify Test 200 Batch Reports & Authenticity in the UK",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "test-200-uk-guide-retail-vs-bulk-pricing-shipping-faq",
+      "src": "/images/blog/test-200-uk-guide-retail-vs-bulk-pricing-shipping-faq-featured.svg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Editorial laboratory visual for Test 200 UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "generator": "branded-svg-fallback",
+      "aiGenerated": false,
+      "date": "2026-12-12"
     }
   ]
 }

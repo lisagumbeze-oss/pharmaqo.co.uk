@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="How to Verify Pharmaqo lab test results Batch Reports &amp; Authenticity in the UK">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E1116"/>
+      <stop offset="60%" stop-color="#1A2029"/>
+      <stop offset="100%" stop-color="#5D0261"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#D98CE6" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0E1116" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1">
+    <line x1="0" y1="158" x2="1200" y2="158"/>
+    <line x1="0" y1="315" x2="1200" y2="315"/>
+    <line x1="0" y1="472" x2="1200" y2="472"/>
+    <line x1="300" y1="0" x2="300" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="900" y1="0" x2="900" y2="630"/>
+  </g>
+  <circle cx="940" cy="315" r="170" fill="none" stroke="#19C3A6" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="940" cy="315" r="118" fill="none" stroke="#D98CE6" stroke-opacity="0.55" stroke-width="2"/>
+  <rect x="72" y="72" width="120" height="6" rx="3" fill="#19C3A6"/>
+  <rect x="72" y="544" width="240" height="4" rx="2" fill="#D98CE6" fill-opacity="0.7"/>
+</svg>
