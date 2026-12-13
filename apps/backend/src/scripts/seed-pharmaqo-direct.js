@@ -79,12 +79,43 @@ async function main() {
   const salesChannelId = scRes.rows[0].id
   console.log(`📺 Sales Channel ID: ${salesChannelId}`)
 
-  // 2. Map categories by handle
+  // 2. Map & create any missing categories by handle
+  const now = new Date().toISOString()
   const catMap = {}
   const catRes = await client.query('SELECT id, handle FROM product_category')
   for (const row of catRes.rows) {
     catMap[row.handle] = row.id
   }
+
+  let nextRank = catRes.rows.length
+  for (const c of catalog.meta.categories) {
+    if (!catMap[c.slug]) {
+      const catId = genId('pcat')
+      await client.query(
+        `
+        INSERT INTO product_category (
+          id, name, description, handle, mpath, is_active, is_internal, rank, created_at, updated_at
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+        ON CONFLICT DO NOTHING
+      `,
+        [
+          catId,
+          c.name,
+          `Official Pharmaqo Labs ${c.name}`,
+          c.slug,
+          catId,
+          true,
+          false,
+          c.slug === 'pharmagrade' ? 0 : nextRank++,
+          now,
+          now,
+        ],
+      )
+      catMap[c.slug] = catId
+      console.log(`➕ Created category in DB: ${c.name} (${c.slug}) => ${catId}`)
+    }
+  }
+
   console.log(
     `📁 Categories in DB: ${Object.keys(catMap).length} — [${Object.keys(catMap).join(', ')}]`,
   )
@@ -96,7 +127,6 @@ async function main() {
   }
 
   // 3. Import each product (autocommit, no BEGIN/COMMIT)
-  const now = new Date().toISOString()
   let created = 0
   let skipped = 0
   let errors = 0

@@ -1,10 +1,10 @@
 # Pharmaqo (pharmaqo.co.uk)
 
-> UK-based direct storefront for Pharmaqo Labs formulations (96 products across 10 categories) with public third-party laboratory test verification, transparent retail and wholesale quantity-tier pricing, and tracked UK, European, and worldwide shipping.
+> UK-based direct storefront for Pharmaqo Labs formulations (101 products across 11 categories, including PHARMAGRADE cycle stacks) with public third-party laboratory test verification, transparent retail and wholesale quantity-tier pricing, and tracked UK, European, and worldwide shipping.
 
 ## Core Pages
 - [Home](https://pharmaqo.co.uk/): Overview of catalog, categories, wholesale tiers, batch check, and newsletter.
-- [Shop All Products](https://pharmaqo.co.uk/shop): Full 96-product catalog filterable by category and price with live retail and wholesale tier pricing.
+- [Shop All Products](https://pharmaqo.co.uk/shop): Full 101-product catalog filterable by category and price with live retail and wholesale tier pricing.
 - [Wholesale & Bulk Orders](https://pharmaqo.co.uk/wholesale): Public bulk order builder with automatic 5% off at 10+ units, 10% off at 50+ units, and 15% off at 100+ units, plus custom 500+ unit trade quotes.
 - [Lab Test Results](https://pharmaqo.co.uk/lab-test): Published third-party laboratory test certificates covering purity, potency, stability, and microbial testing.
 - [Batch Results Lookup](https://pharmaqo.co.uk/batch-results): Certificate of Analysis lookup by tub batch code.
@@ -19,6 +19,7 @@
 - [Terms of Service](https://pharmaqo.co.uk/terms): Terms of sale, pricing in GBP inclusive of UK VAT, and governing law (England and Wales).
 
 ## Product Categories
+- [PHARMAGRADE](https://pharmaqo.co.uk/category/pharmagrade)
 - [Injectable Steroids](https://pharmaqo.co.uk/category/injectable-steroids)
 - [Oral Steroids](https://pharmaqo.co.uk/category/oral-steroids)
 - [Bundle Deals](https://pharmaqo.co.uk/category/bundle-deals)

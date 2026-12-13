@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "inputHash": "ad2b84f7fc82465a",
+  "inputHash": "68eda52e678ade0b",
   "updatedAt": "2026-12-10",
   "summary": {
-    "totalUrls": 122,
-    "done": 116,
+    "totalUrls": 128,
+    "done": 122,
     "excluded": 6,
     "coveragePercent": 100
   },
@@ -176,6 +176,23 @@
       },
       "wordCount": 48,
       "source": "seo/facts.json",
+      "schemaOk": true,
+      "lastGenerated": "2026-12-10"
+    },
+    "/category/pharmagrade": {
+      "url": "/category/pharmagrade",
+      "templateType": "category",
+      "status": "done",
+      "exclusionReason": null,
+      "id": "qa-cat-pharmagrade",
+      "question": "What PHARMAGRADE products are stocked on Pharmaqo UK?",
+      "answer": "The Pharmaqo PHARMAGRADE collection includes 5 UK-stocked formulations ranging from £182.00 to £618.00, including Old School Cut Cycle and Beginner Cut Cycle. Automatic bulk discounts apply from 10 units (5% to 15% off), and tracked UK and European shipping dispatches same day before 2 pm. Filter options below or review Pharmaqo lab test results.",
+      "link": {
+        "href": "/lab-test",
+        "anchor": "Pharmaqo lab test results"
+      },
+      "wordCount": 54,
+      "source": "catalog.category + seo/facts.json",
       "schemaOk": true,
       "lastGenerated": "2026-12-10"
     },
@@ -1977,6 +1994,91 @@
         "anchor": "UK and EU shipping rates"
       },
       "wordCount": 55,
+      "source": "catalog.product + seo/facts.json",
+      "schemaOk": true,
+      "lastGenerated": "2026-12-10"
+    },
+    "/product/old-scool-cut-cycle": {
+      "url": "/product/old-scool-cut-cycle",
+      "templateType": "product",
+      "status": "done",
+      "exclusionReason": null,
+      "id": "qa-prod-old-scool-cut-cycle",
+      "question": "What is Old School Cut Cycle and how do I order it in the UK?",
+      "answer": "Old School Cut Cycle is a Pharmaqo Labs pharmagrade product priced at £618.00 per unit on pharmaqo.co.uk. Its profile lists supplied as complete pharmaceutical-grade cycle stack. Orders of 10+ units drop to £587.10 each with tracked UK Royal Mail and DPD delivery. Review specifications below or check Pharmaqo lab test results before ordering.",
+      "link": {
+        "href": "/lab-test",
+        "anchor": "Pharmaqo lab test results"
+      },
+      "wordCount": 53,
+      "source": "catalog.product + seo/facts.json",
+      "schemaOk": true,
+      "lastGenerated": "2026-12-10"
+    },
+    "/product/beginner-cut-cycle-pharmaqo-labs-transform-your-physique": {
+      "url": "/product/beginner-cut-cycle-pharmaqo-labs-transform-your-physique",
+      "templateType": "product",
+      "status": "done",
+      "exclusionReason": null,
+      "id": "qa-prod-beginner-cut-cycle-pharmaqo-labs-transform-your-physique",
+      "question": "Where can I buy Beginner Cut Cycle by Pharmaqo Labs online?",
+      "answer": "Beginner Cut Cycle is stocked on pharmaqo.co.uk for UK, European, and worldwide tracked delivery at £261.00 per unit. Its profile lists supplied as complete pharmaceutical-grade cycle stack. Automatic bulk tiers reduce pricing to £221.85 at 100 units, with 5% off via Cryptocurrency. Compare options in the PHARMAGRADE catalog below.",
+      "link": {
+        "href": "/category/pharmagrade",
+        "anchor": "PHARMAGRADE catalog"
+      },
+      "wordCount": 49,
+      "source": "catalog.product + seo/facts.json",
+      "schemaOk": true,
+      "lastGenerated": "2026-12-10"
+    },
+    "/product/beginner-bulk-cycle": {
+      "url": "/product/beginner-bulk-cycle",
+      "templateType": "product",
+      "status": "done",
+      "exclusionReason": null,
+      "id": "qa-prod-beginner-bulk-cycle",
+      "question": "What are the key details and bulk pricing for Beginner Bulk Cycle?",
+      "answer": "Beginner Bulk Cycle by Pharmaqo Labs retails at £182.00 in the PHARMAGRADE range, scaling to £172.90 at 10 units and £154.70 at 100 units. Its profile lists supplied as complete pharmaceutical-grade cycle stack. Pay via Bank Transfer or Cryptocurrency (5% off). Explore wholesale bulk tier pricing or review full product specs below.",
+      "link": {
+        "href": "/wholesale",
+        "anchor": "wholesale bulk tier pricing"
+      },
+      "wordCount": 52,
+      "source": "catalog.product + seo/facts.json",
+      "schemaOk": true,
+      "lastGenerated": "2026-12-10"
+    },
+    "/product/advanced-cut-cycle": {
+      "url": "/product/advanced-cut-cycle",
+      "templateType": "product",
+      "status": "done",
+      "exclusionReason": null,
+      "id": "qa-prod-advanced-cut-cycle",
+      "question": "How is Advanced Cut Cycle supplied and shipped from pharmaqo.co.uk?",
+      "answer": "pharmaqo.co.uk supplies Advanced Cut Cycle in the PHARMAGRADE category at £602.00 per unit, dispatched same working day for UK orders before 2 pm. Its profile lists supplied as complete pharmaceutical-grade cycle stack. Independent third-party testing covers purity and potency. Review UK and EU shipping rates and 30-day unopened return terms before checkout.",
+      "link": {
+        "href": "/shipping",
+        "anchor": "UK and EU shipping rates"
+      },
+      "wordCount": 52,
+      "source": "catalog.product + seo/facts.json",
+      "schemaOk": true,
+      "lastGenerated": "2026-12-10"
+    },
+    "/product/advanced-bulk-cycle-pharmaqo-labs-build-muscle-fast": {
+      "url": "/product/advanced-bulk-cycle-pharmaqo-labs-build-muscle-fast",
+      "templateType": "product",
+      "status": "done",
+      "exclusionReason": null,
+      "id": "qa-prod-advanced-bulk-cycle-pharmaqo-labs-build-muscle-fast",
+      "question": "What is Advanced Bulk Cycle and how do I order it in the UK?",
+      "answer": "Advanced Bulk Cycle is a Pharmaqo Labs pharmagrade product priced at £352.00 per unit on pharmaqo.co.uk. Its profile lists supplied as complete pharmaceutical-grade cycle stack. Orders of 10+ units drop to £334.40 each with tracked UK Royal Mail and DPD delivery. Review specifications below or check Pharmaqo lab test results before ordering.",
+      "link": {
+        "href": "/lab-test",
+        "anchor": "Pharmaqo lab test results"
+      },
+      "wordCount": 52,
       "source": "catalog.product + seo/facts.json",
       "schemaOk": true,
       "lastGenerated": "2026-12-10"

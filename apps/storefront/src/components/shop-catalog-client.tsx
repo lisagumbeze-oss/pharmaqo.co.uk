@@ -119,7 +119,45 @@ export default function ShopCatalogClient({
       </div>
 
       {/* Filter & Toggle Controls */}
-      <div className="mt-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div className="mt-5 flex flex-wrap items-center gap-2">
+        <Link
+          href="/shop"
+          className={`inline-flex items-center min-h-[38px] px-3.5 rounded-full border font-display text-xs font-bold uppercase tracking-wider transition-colors ${
+            !activeCategorySlug
+              ? 'bg-[#0E1116] text-white border-[#0E1116]'
+              : 'bg-white text-[#0E1116] border-[#CFCDC5] hover:border-accent'
+          }`}
+        >
+          All ({categories.reduce((sum, c) => sum + c.productCount, 0)})
+        </Link>
+        {categories.map((cat) => {
+          const isActive = activeCategorySlug === cat.slug
+          const isPharmagrade = cat.slug === 'pharmagrade'
+          return (
+            <Link
+              key={cat.slug}
+              href={`/category/${cat.slug}`}
+              className={`inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full border font-display text-xs font-bold uppercase tracking-wider transition-colors ${
+                isActive
+                  ? 'bg-accent text-white border-accent shadow-sm'
+                  : isPharmagrade
+                    ? 'bg-[#0E1116] text-[#F6F5F1] border-[#0E1116] hover:bg-accent hover:border-accent'
+                    : 'bg-white text-[#0E1116] border-[#CFCDC5] hover:border-accent'
+              }`}
+            >
+              {isPharmagrade && (
+                <span className="w-1.5 h-1.5 rounded-full bg-[#19C3A6]" aria-hidden="true" />
+              )}
+              <span>{cat.name}</span>
+              <span className={isActive || isPharmagrade ? 'opacity-80' : 'text-ink-muted'}>
+                ({cat.productCount})
+              </span>
+            </Link>
+          )
+        })}
+      </div>
+
+      <div className="mt-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         {/* Category & Sort dropdowns */}
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 lg:shrink-0">
           {/* Category dropdown */}

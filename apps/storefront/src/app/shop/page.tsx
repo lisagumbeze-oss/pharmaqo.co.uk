@@ -8,9 +8,8 @@ import FaqSection from '@/components/faq-section'
 import InternalLinkHub from '@/components/internal-link-hub'
 import JsonLd from '@/components/json-ld'
 
-const SHOP_TITLE = 'Shop Pharmaqo Labs Online UK — 96 Products'
-const SHOP_DESC =
-  'Browse all 96 authentic Pharmaqo Labs formulations across 10 categories with public lab verification, retail & bulk tier savings up to 15%, and tracked UK & EU shipping.'
+const SHOP_TITLE = `Shop Pharmaqo Labs Online UK — ${products.length} Products`
+const SHOP_DESC = `Browse all ${products.length} authentic Pharmaqo Labs formulations across ${categories.length} categories including PHARMAGRADE cycle stacks, with public lab verification, bulk tier savings up to 15%, and tracked UK & EU shipping.`
 
 export const metadata: Metadata = buildPageMetadata({
   title: SHOP_TITLE,

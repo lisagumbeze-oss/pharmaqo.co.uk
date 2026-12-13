@@ -313,6 +313,11 @@ export const PRODUCT_SEO_OVERRIDES: Record<string, ProductSeoOverride> = {
 }
 
 export const CATEGORY_SEO_OVERRIDES: Record<string, ProductSeoOverride> = {
+  pharmagrade: {
+    title: 'PHARMAGRADE Cycle Stacks UK (GBP) — Pharmaqo Labs',
+    description:
+      'Shop Pharmaqo Labs PHARMAGRADE beginner & advanced cutting and bulking cycle stacks priced in GBP with automatic 5–15% bulk tier discounts and tracked UK & EU delivery.',
+  },
   pct: {
     title: 'PCT Supplements & Post Cycle Support UK — Pharmaqo Labs',
     description:

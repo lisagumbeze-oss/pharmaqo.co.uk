@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T09:02:07.673Z",
-  "inputHash": "ed53c44ddee41837",
+  "generatedAt": "2026-12-13T17:11:36.915Z",
+  "inputHash": "f5f94537c01e1055",
   "stats": {
     "bankTotal": 52,
     "bankReady": 42,
@@ -17,8 +17,8 @@
       "when": 4,
       "is": 2
     },
-    "pagesCovered": 111,
-    "totalRenderedFaqs": 567
+    "pagesCovered": 117,
+    "totalRenderedFaqs": 598
   },
   "pages": {
     "/": {
@@ -358,6 +358,79 @@
               "href": "/wholesale#wholesale-inquiry"
             }
           ]
+        }
+      ]
+    },
+    "/category/pharmagrade": {
+      "path": "/category/pharmagrade",
+      "pageType": "category",
+      "heading": "PHARMAGRADE: Frequently Asked Questions",
+      "faqs": [
+        {
+          "id": "q-0016",
+          "type": "how",
+          "question": "How do I choose the right PHARMAGRADE product from Pharmaqo?",
+          "answer": "Compare the 5 UK-stocked PHARMAGRADE formulations in this collection by reviewing each product's listed active ingredients, pack specifications, and independent batch certificates. Always consult a qualified healthcare professional before selecting any compound.",
+          "answerSource": "catalog.category + facts.labTesting + facts.compliance",
+          "links": [
+            {
+              "label": "Lab Test Certificates",
+              "href": "/lab-test"
+            }
+          ]
+        },
+        {
+          "id": "q-0017",
+          "type": "where",
+          "question": "Where can I buy authentic Pharmaqo PHARMAGRADE in the UK?",
+          "answer": "Authentic Pharmaqo Labs PHARMAGRADE are available directly from pharmaqo.co.uk (Pharmaqo Supplements Ltd, London). Every batch is backed by independent UKAS ISO 17025 lab testing and ships tracked across the UK, EU, and worldwide.",
+          "answerSource": "facts.brand + facts.shipping + facts.labTesting",
+          "links": [
+            {
+              "label": "Batch Results Lookup",
+              "href": "/batch-results"
+            }
+          ]
+        },
+        {
+          "id": "q-0018",
+          "type": "how",
+          "question": "How much do PHARMAGRADE products cost and are bulk discounts available?",
+          "answer": "PHARMAGRADE retail prices range from £182.00 to £618.00 per unit across 5 stocked items. Automatic wholesale tiers apply without a trade account: 5% off at 10+ units, 10% off at 50+ units, and 15% off at 100+ units.",
+          "answerSource": "catalog.category + facts.wholesale",
+          "links": [
+            {
+              "label": "Wholesale Bulk Builder",
+              "href": "/wholesale"
+            }
+          ]
+        },
+        {
+          "id": "q-0019",
+          "type": "what",
+          "question": "What PHARMAGRADE products are currently stocked in this collection?",
+          "answer": "This PHARMAGRADE category currently stocks 5 formulations, including Old School Cut Cycle, Beginner Cut Cycle, Beginner Bulk Cycle, Advanced Cut Cycle, and more. Use the sort and search controls above to filter by price, name, or wholesale eligibility.",
+          "answerSource": "catalog.category"
+        },
+        {
+          "id": "q-0021",
+          "type": "where",
+          "question": "Where do you ship PHARMAGRADE orders and how fast is delivery?",
+          "answer": "UK PHARMAGRADE orders placed before 2 pm dispatch the same working day via Royal Mail Tracked 48 (£15.00, 2–3 business days) or DPD Next Day Priority (£30.00). EU orders ship via DPD Europe (£25.00 road / £45.00 air), and worldwide orders via Tracked Courier (£35.00) or DHL Express (£60.00).",
+          "answerSource": "facts.shipping",
+          "links": [
+            {
+              "label": "Full Shipping & Returns Policy",
+              "href": "/shipping"
+            }
+          ]
+        },
+        {
+          "id": "q-0022",
+          "type": "which",
+          "question": "Which payment methods can I use for PHARMAGRADE orders?",
+          "answer": "You can pay for PHARMAGRADE orders using Cryptocurrency (BTC, USDT, or USDC for an automatic 5% checkout discount) or Bank Transfer (contact our support team on WhatsApp after placing your order for bank details).",
+          "answerSource": "facts.payments"
         }
       ]
     },
@@ -9703,6 +9776,432 @@
           "type": "how",
           "question": "How much does Primobolan Depot 175 cost and how do bulk discounts work?",
           "answer": "Primobolan Depot 175 is priced at £87.90 for single retail units (1–9 units), with automatic wholesale tier discounts starting at 10 units. Automatic tiers reduce the unit price to £83.51 (5% off at 10–49 units), £79.11 (10% off at 50–99 units), and £74.72 (15% off at 100+ units).",
+          "answerSource": "catalog.product.price_gbp + facts.wholesale.tiers"
+        }
+      ]
+    },
+    "/product/old-scool-cut-cycle": {
+      "path": "/product/old-scool-cut-cycle",
+      "pageType": "product",
+      "heading": "Questions & Answers About Old School Cut Cycle",
+      "faqs": [
+        {
+          "id": "q-0002",
+          "type": "where",
+          "question": "Where to buy Old School Cut Cycle in the UK and Europe?",
+          "answer": "Old School Cut Cycle is stocked directly at pharmaqo.co.uk (Pharmaqo Supplements Ltd, London) for dispatch across the UK, Europe, and worldwide. UK parcels ship via Royal Mail Tracked 48 (£15.00, 2–3 business days) or DPD Next Day Priority (£30.00), while European orders travel via DPD Europe (£25.00 road / £45.00 air).",
+          "answerSource": "facts.brand + facts.shipping + catalog.product",
+          "links": [
+            {
+              "label": "Full UK & EU Shipping Table",
+              "href": "/shipping"
+            }
+          ]
+        },
+        {
+          "id": "q-0003",
+          "type": "how",
+          "question": "How much does Old School Cut Cycle cost and how do bulk discounts work?",
+          "answer": "A single unit of Old School Cut Cycle costs £618.00 (incl. VAT), and bulk savings apply automatically in your basket from 10+ units. Automatic tiers reduce the unit price to £587.10 (5% off at 10–49 units), £556.20 (10% off at 50–99 units), and £525.30 (15% off at 100+ units).",
+          "answerSource": "catalog.product.price_gbp + facts.wholesale.tiers",
+          "links": [
+            {
+              "label": "Wholesale Bulk Order Builder",
+              "href": "/wholesale"
+            }
+          ]
+        },
+        {
+          "id": "q-0005",
+          "type": "what",
+          "question": "What are the verified specifications and active ingredients of Old School Cut Cycle?",
+          "answer": "Catalog specifications listed for Old School Cut Cycle (PHARMAGRADE) include form: Complete Pharmaceutical-Grade Cycle Stack. All specification details are provided for reference only—consult a qualified healthcare professional before use.",
+          "answerSource": "catalog.product.specs",
+          "links": [
+            {
+              "label": "View Lab Testing Protocols",
+              "href": "/lab-test"
+            }
+          ]
+        },
+        {
+          "id": "q-0007",
+          "type": "how",
+          "question": "How is Old School Cut Cycle packaged and what form does it come in?",
+          "answer": "Old School Cut Cycle (PHARMAGRADE) is supplied as form: Complete Pharmaceutical-Grade Cycle Stack by Pharmaqo Labs. Each unit is priced at £618.00 with automatic bulk savings starting at 10+ units.",
+          "answerSource": "catalog.product.specs.Form+Packaging"
+        },
+        {
+          "id": "q-0015",
+          "type": "which",
+          "question": "Which payment methods are accepted for Old School Cut Cycle?",
+          "answer": "Old School Cut Cycle orders can be paid via Cryptocurrency (BTC, USDT, or USDC with an automatic 5% checkout discount) or Bank Transfer (place your order and message our support team on WhatsApp for bank transfer details).",
+          "answerSource": "facts.payments",
+          "links": [
+            {
+              "label": "Contact Support",
+              "href": "/contact"
+            }
+          ]
+        }
+      ],
+      "descriptionQa": [
+        {
+          "id": "q-0005",
+          "type": "what",
+          "question": "What are the verified specifications and active ingredients of Old School Cut Cycle?",
+          "answer": "Catalog specifications listed for Old School Cut Cycle (PHARMAGRADE) include form: Complete Pharmaceutical-Grade Cycle Stack. All specification details are provided for reference only—consult a qualified healthcare professional before use.",
+          "answerSource": "catalog.product.specs"
+        },
+        {
+          "id": "q-0003",
+          "type": "how",
+          "question": "How much does Old School Cut Cycle cost and how do bulk discounts work?",
+          "answer": "A single unit of Old School Cut Cycle costs £618.00 (incl. VAT), and bulk savings apply automatically in your basket from 10+ units. Automatic tiers reduce the unit price to £587.10 (5% off at 10–49 units), £556.20 (10% off at 50–99 units), and £525.30 (15% off at 100+ units).",
+          "answerSource": "catalog.product.price_gbp + facts.wholesale.tiers"
+        }
+      ]
+    },
+    "/product/beginner-cut-cycle-pharmaqo-labs-transform-your-physique": {
+      "path": "/product/beginner-cut-cycle-pharmaqo-labs-transform-your-physique",
+      "pageType": "product",
+      "heading": "Questions & Answers About Beginner Cut Cycle",
+      "faqs": [
+        {
+          "id": "q-0002",
+          "type": "where",
+          "question": "Where to buy Beginner Cut Cycle in the UK and Europe?",
+          "answer": "UK and EU buyers can order Beginner Cut Cycle directly from pharmaqo.co.uk at £261.00 per unit with tracked courier delivery. UK parcels ship via Royal Mail Tracked 48 (£15.00, 2–3 business days) or DPD Next Day Priority (£30.00), while European orders travel via DPD Europe (£25.00 road / £45.00 air).",
+          "answerSource": "facts.brand + facts.shipping + catalog.product",
+          "links": [
+            {
+              "label": "Full UK & EU Shipping Table",
+              "href": "/shipping"
+            }
+          ]
+        },
+        {
+          "id": "q-0003",
+          "type": "how",
+          "question": "How much does Beginner Cut Cycle cost and how do bulk discounts work?",
+          "answer": "Beginner Cut Cycle is priced at £261.00 for single retail units (1–9 units), with automatic wholesale tier discounts starting at 10 units. Automatic tiers reduce the unit price to £247.95 (5% off at 10–49 units), £234.90 (10% off at 50–99 units), and £221.85 (15% off at 100+ units).",
+          "answerSource": "catalog.product.price_gbp + facts.wholesale.tiers",
+          "links": [
+            {
+              "label": "Wholesale Bulk Order Builder",
+              "href": "/wholesale"
+            }
+          ]
+        },
+        {
+          "id": "q-0005",
+          "type": "what",
+          "question": "What are the verified specifications and active ingredients of Beginner Cut Cycle?",
+          "answer": "Catalog specifications listed for Beginner Cut Cycle (PHARMAGRADE) include form: Complete Pharmaceutical-Grade Cycle Stack. All specification details are provided for reference only—consult a qualified healthcare professional before use.",
+          "answerSource": "catalog.product.specs",
+          "links": [
+            {
+              "label": "View Lab Testing Protocols",
+              "href": "/lab-test"
+            }
+          ]
+        },
+        {
+          "id": "q-0007",
+          "type": "how",
+          "question": "How is Beginner Cut Cycle packaged and what form does it come in?",
+          "answer": "Beginner Cut Cycle (PHARMAGRADE) is supplied as form: Complete Pharmaceutical-Grade Cycle Stack by Pharmaqo Labs. Each unit is priced at £261.00 with automatic bulk savings starting at 10+ units.",
+          "answerSource": "catalog.product.specs.Form+Packaging"
+        },
+        {
+          "id": "q-0004",
+          "type": "how",
+          "question": "How do I verify the lab test results for Beginner Cut Cycle?",
+          "answer": "Every Beginner Cut Cycle batch carries a 6-character batch code printed beside the expiry date so you can verify its third-party UKAS ISO 17025 Certificate of Analysis. Enter your code on our Batch Results page or browse published purity, potency, stability, and microbial screening certificates on the Lab Test Results page.",
+          "answerSource": "facts.labTesting",
+          "links": [
+            {
+              "label": "Lab Test Results",
+              "href": "/lab-test"
+            },
+            {
+              "label": "Batch Results Lookup",
+              "href": "/batch-results"
+            }
+          ]
+        }
+      ],
+      "descriptionQa": [
+        {
+          "id": "q-0005",
+          "type": "what",
+          "question": "What are the verified specifications and active ingredients of Beginner Cut Cycle?",
+          "answer": "Catalog specifications listed for Beginner Cut Cycle (PHARMAGRADE) include form: Complete Pharmaceutical-Grade Cycle Stack. All specification details are provided for reference only—consult a qualified healthcare professional before use.",
+          "answerSource": "catalog.product.specs"
+        },
+        {
+          "id": "q-0003",
+          "type": "how",
+          "question": "How much does Beginner Cut Cycle cost and how do bulk discounts work?",
+          "answer": "Beginner Cut Cycle is priced at £261.00 for single retail units (1–9 units), with automatic wholesale tier discounts starting at 10 units. Automatic tiers reduce the unit price to £247.95 (5% off at 10–49 units), £234.90 (10% off at 50–99 units), and £221.85 (15% off at 100+ units).",
+          "answerSource": "catalog.product.price_gbp + facts.wholesale.tiers"
+        }
+      ]
+    },
+    "/product/beginner-bulk-cycle": {
+      "path": "/product/beginner-bulk-cycle",
+      "pageType": "product",
+      "heading": "Questions & Answers About Beginner Bulk Cycle",
+      "faqs": [
+        {
+          "id": "q-0001",
+          "type": "how",
+          "question": "How do I order Beginner Bulk Cycle online in the UK?",
+          "answer": "Ordering Beginner Bulk Cycle in the UK takes under two minutes on pharmaqo.co.uk (retail price £182.00 per unit). Select your quantity, add to basket, and complete checkout using Cryptocurrency (BTC, USDT, or USDC for an automatic 5% discount, bringing a single unit to £172.90) or Bank Transfer via WhatsApp.",
+          "answerSource": "facts.shipping + facts.payments + catalog.product",
+          "links": [
+            {
+              "label": "Shipping & Delivery Rates",
+              "href": "/shipping"
+            },
+            {
+              "label": "All PHARMAGRADE",
+              "href": "/category/pharmagrade"
+            }
+          ]
+        },
+        {
+          "id": "q-0003",
+          "type": "how",
+          "question": "How much does Beginner Bulk Cycle cost and how do bulk discounts work?",
+          "answer": "Beginner Bulk Cycle is priced at £182.00 for single retail units (1–9 units), with automatic wholesale tier discounts starting at 10 units. Automatic tiers reduce the unit price to £172.90 (5% off at 10–49 units), £163.80 (10% off at 50–99 units), and £154.70 (15% off at 100+ units).",
+          "answerSource": "catalog.product.price_gbp + facts.wholesale.tiers",
+          "links": [
+            {
+              "label": "Wholesale Bulk Order Builder",
+              "href": "/wholesale"
+            }
+          ]
+        },
+        {
+          "id": "q-0005",
+          "type": "what",
+          "question": "What are the verified specifications and active ingredients of Beginner Bulk Cycle?",
+          "answer": "Catalog specifications listed for Beginner Bulk Cycle (PHARMAGRADE) include form: Complete Pharmaceutical-Grade Cycle Stack. All specification details are provided for reference only—consult a qualified healthcare professional before use.",
+          "answerSource": "catalog.product.specs",
+          "links": [
+            {
+              "label": "View Lab Testing Protocols",
+              "href": "/lab-test"
+            }
+          ]
+        },
+        {
+          "id": "q-0007",
+          "type": "how",
+          "question": "How is Beginner Bulk Cycle packaged and what form does it come in?",
+          "answer": "Beginner Bulk Cycle (PHARMAGRADE) is supplied as form: Complete Pharmaceutical-Grade Cycle Stack by Pharmaqo Labs. Each unit is priced at £182.00 with automatic bulk savings starting at 10+ units.",
+          "answerSource": "catalog.product.specs.Form+Packaging"
+        },
+        {
+          "id": "q-0014",
+          "type": "does",
+          "question": "Does Pharmaqo ship Beginner Bulk Cycle internationally outside the UK?",
+          "answer": "Yes. Beyond the UK, Pharmaqo ships Beginner Bulk Cycle across Europe via DPD Europe Tracked Road (£25.00, 4–6 business days) and DPD Europe Air Express (£45.00, 2–3 business days), plus worldwide via International Tracked Courier (£35.00) or DHL Express (£60.00).",
+          "answerSource": "facts.shipping",
+          "links": [
+            {
+              "label": "International Shipping Rates",
+              "href": "/shipping"
+            }
+          ]
+        }
+      ],
+      "descriptionQa": [
+        {
+          "id": "q-0005",
+          "type": "what",
+          "question": "What are the verified specifications and active ingredients of Beginner Bulk Cycle?",
+          "answer": "Catalog specifications listed for Beginner Bulk Cycle (PHARMAGRADE) include form: Complete Pharmaceutical-Grade Cycle Stack. All specification details are provided for reference only—consult a qualified healthcare professional before use.",
+          "answerSource": "catalog.product.specs"
+        },
+        {
+          "id": "q-0003",
+          "type": "how",
+          "question": "How much does Beginner Bulk Cycle cost and how do bulk discounts work?",
+          "answer": "Beginner Bulk Cycle is priced at £182.00 for single retail units (1–9 units), with automatic wholesale tier discounts starting at 10 units. Automatic tiers reduce the unit price to £172.90 (5% off at 10–49 units), £163.80 (10% off at 50–99 units), and £154.70 (15% off at 100+ units).",
+          "answerSource": "catalog.product.price_gbp + facts.wholesale.tiers"
+        }
+      ]
+    },
+    "/product/advanced-cut-cycle": {
+      "path": "/product/advanced-cut-cycle",
+      "pageType": "product",
+      "heading": "Questions & Answers About Advanced Cut Cycle",
+      "faqs": [
+        {
+          "id": "q-0002",
+          "type": "where",
+          "question": "Where to buy Advanced Cut Cycle in the UK and Europe?",
+          "answer": "Buy Advanced Cut Cycle (PHARMAGRADE) online at pharmaqo.co.uk, with UK same-working-day dispatch on in-stock orders placed before 2 pm. UK parcels ship via Royal Mail Tracked 48 (£15.00, 2–3 business days) or DPD Next Day Priority (£30.00), while European orders travel via DPD Europe (£25.00 road / £45.00 air).",
+          "answerSource": "facts.brand + facts.shipping + catalog.product",
+          "links": [
+            {
+              "label": "Full UK & EU Shipping Table",
+              "href": "/shipping"
+            }
+          ]
+        },
+        {
+          "id": "q-0003",
+          "type": "how",
+          "question": "How much does Advanced Cut Cycle cost and how do bulk discounts work?",
+          "answer": "Retail pricing for Advanced Cut Cycle is £602.00 per unit, dropping to £571.90 at 10+ units, £541.80 at 50+ units, and £511.70 at 100+ units. No trade login is needed—simply adjust quantity on this page or use our Bulk Order Builder for multi-SKU orders.",
+          "answerSource": "catalog.product.price_gbp + facts.wholesale.tiers",
+          "links": [
+            {
+              "label": "Wholesale Bulk Order Builder",
+              "href": "/wholesale"
+            }
+          ]
+        },
+        {
+          "id": "q-0005",
+          "type": "what",
+          "question": "What are the verified specifications and active ingredients of Advanced Cut Cycle?",
+          "answer": "Catalog specifications listed for Advanced Cut Cycle (PHARMAGRADE) include form: Complete Pharmaceutical-Grade Cycle Stack. All specification details are provided for reference only—consult a qualified healthcare professional before use.",
+          "answerSource": "catalog.product.specs",
+          "links": [
+            {
+              "label": "View Lab Testing Protocols",
+              "href": "/lab-test"
+            }
+          ]
+        },
+        {
+          "id": "q-0007",
+          "type": "how",
+          "question": "How is Advanced Cut Cycle packaged and what form does it come in?",
+          "answer": "Advanced Cut Cycle (PHARMAGRADE) is supplied as form: Complete Pharmaceutical-Grade Cycle Stack by Pharmaqo Labs. Each unit is priced at £602.00 with automatic bulk savings starting at 10+ units.",
+          "answerSource": "catalog.product.specs.Form+Packaging"
+        },
+        {
+          "id": "q-0012",
+          "type": "can",
+          "question": "Can I return Advanced Cut Cycle if I change my mind?",
+          "answer": "Yes. Unopened Advanced Cut Cycle items in their original sealed packaging with the safety induction seal intact can be returned within 30 days of receipt for a full refund. Email info@pharmaqo.co.uk with your order reference for return authorisation.",
+          "answerSource": "facts.returns",
+          "links": [
+            {
+              "label": "30-Day Return Policy",
+              "href": "/shipping"
+            }
+          ]
+        }
+      ],
+      "descriptionQa": [
+        {
+          "id": "q-0005",
+          "type": "what",
+          "question": "What are the verified specifications and active ingredients of Advanced Cut Cycle?",
+          "answer": "Catalog specifications listed for Advanced Cut Cycle (PHARMAGRADE) include form: Complete Pharmaceutical-Grade Cycle Stack. All specification details are provided for reference only—consult a qualified healthcare professional before use.",
+          "answerSource": "catalog.product.specs"
+        },
+        {
+          "id": "q-0003",
+          "type": "how",
+          "question": "How much does Advanced Cut Cycle cost and how do bulk discounts work?",
+          "answer": "Retail pricing for Advanced Cut Cycle is £602.00 per unit, dropping to £571.90 at 10+ units, £541.80 at 50+ units, and £511.70 at 100+ units. No trade login is needed—simply adjust quantity on this page or use our Bulk Order Builder for multi-SKU orders.",
+          "answerSource": "catalog.product.price_gbp + facts.wholesale.tiers"
+        }
+      ]
+    },
+    "/product/advanced-bulk-cycle-pharmaqo-labs-build-muscle-fast": {
+      "path": "/product/advanced-bulk-cycle-pharmaqo-labs-build-muscle-fast",
+      "pageType": "product",
+      "heading": "Questions & Answers About Advanced Bulk Cycle",
+      "faqs": [
+        {
+          "id": "q-0001",
+          "type": "how",
+          "question": "How do I order Advanced Bulk Cycle online in the UK?",
+          "answer": "Ordering Advanced Bulk Cycle in the UK takes under two minutes on pharmaqo.co.uk (retail price £352.00 per unit). Select your quantity, add to basket, and complete checkout using Cryptocurrency (BTC, USDT, or USDC for an automatic 5% discount, bringing a single unit to £334.40) or Bank Transfer via WhatsApp.",
+          "answerSource": "facts.shipping + facts.payments + catalog.product",
+          "links": [
+            {
+              "label": "Shipping & Delivery Rates",
+              "href": "/shipping"
+            },
+            {
+              "label": "All PHARMAGRADE",
+              "href": "/category/pharmagrade"
+            }
+          ]
+        },
+        {
+          "id": "q-0003",
+          "type": "how",
+          "question": "How much does Advanced Bulk Cycle cost and how do bulk discounts work?",
+          "answer": "Advanced Bulk Cycle is priced at £352.00 for single retail units (1–9 units), with automatic wholesale tier discounts starting at 10 units. Automatic tiers reduce the unit price to £334.40 (5% off at 10–49 units), £316.80 (10% off at 50–99 units), and £299.20 (15% off at 100+ units).",
+          "answerSource": "catalog.product.price_gbp + facts.wholesale.tiers",
+          "links": [
+            {
+              "label": "Wholesale Bulk Order Builder",
+              "href": "/wholesale"
+            }
+          ]
+        },
+        {
+          "id": "q-0005",
+          "type": "what",
+          "question": "What are the verified specifications and active ingredients of Advanced Bulk Cycle?",
+          "answer": "Catalog specifications listed for Advanced Bulk Cycle (PHARMAGRADE) include form: Complete Pharmaceutical-Grade Cycle Stack. All specification details are provided for reference only—consult a qualified healthcare professional before use.",
+          "answerSource": "catalog.product.specs",
+          "links": [
+            {
+              "label": "View Lab Testing Protocols",
+              "href": "/lab-test"
+            }
+          ]
+        },
+        {
+          "id": "q-0007",
+          "type": "how",
+          "question": "How is Advanced Bulk Cycle packaged and what form does it come in?",
+          "answer": "Advanced Bulk Cycle (PHARMAGRADE) is supplied as form: Complete Pharmaceutical-Grade Cycle Stack by Pharmaqo Labs. Each unit is priced at £352.00 with automatic bulk savings starting at 10+ units.",
+          "answerSource": "catalog.product.specs.Form+Packaging"
+        },
+        {
+          "id": "q-0004",
+          "type": "how",
+          "question": "How do I verify the lab test results for Advanced Bulk Cycle?",
+          "answer": "You can verify independent third-party lab testing for Advanced Bulk Cycle using the 6-character batch code printed on the packaging. Enter your code on our Batch Results page or browse published purity, potency, stability, and microbial screening certificates on the Lab Test Results page.",
+          "answerSource": "facts.labTesting",
+          "links": [
+            {
+              "label": "Lab Test Results",
+              "href": "/lab-test"
+            },
+            {
+              "label": "Batch Results Lookup",
+              "href": "/batch-results"
+            }
+          ]
+        }
+      ],
+      "descriptionQa": [
+        {
+          "id": "q-0005",
+          "type": "what",
+          "question": "What are the verified specifications and active ingredients of Advanced Bulk Cycle?",
+          "answer": "Catalog specifications listed for Advanced Bulk Cycle (PHARMAGRADE) include form: Complete Pharmaceutical-Grade Cycle Stack. All specification details are provided for reference only—consult a qualified healthcare professional before use.",
+          "answerSource": "catalog.product.specs"
+        },
+        {
+          "id": "q-0003",
+          "type": "how",
+          "question": "How much does Advanced Bulk Cycle cost and how do bulk discounts work?",
+          "answer": "Advanced Bulk Cycle is priced at £352.00 for single retail units (1–9 units), with automatic wholesale tier discounts starting at 10 units. Automatic tiers reduce the unit price to £334.40 (5% off at 10–49 units), £316.80 (10% off at 50–99 units), and £299.20 (15% off at 100+ units).",
           "answerSource": "catalog.product.price_gbp + facts.wholesale.tiers"
         }
       ]

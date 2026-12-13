@@ -1,6 +1,6 @@
 /**
  * Storefront Product and Category Data
- * Sourced from Pharmaqo Labs Catalog (96 products across 10 categories)
+ * Sourced from Pharmaqo Labs Catalog (101 products across 11 categories)
  */
 
 import catalogData from './pharmaqo_catalog.json'
@@ -47,7 +47,10 @@ function cleanTitle(raw: string): string {
 export const categories: Category[] = catalogData.meta.categories.map((c) => ({
   name: c.name,
   slug: c.slug,
-  description: `Official Pharmaqo Labs ${c.name} — certified pharmaceutical grade, laboratory tested purity.`,
+  description:
+    c.slug === 'pharmagrade'
+      ? 'Official Pharmaqo Labs PHARMAGRADE — complete pharmaceutical-grade cycle stacks, independently lab verified and priced in GBP.'
+      : `Official Pharmaqo Labs ${c.name} — certified pharmaceutical grade, laboratory tested purity.`,
   productCount: c.count,
 }))
 

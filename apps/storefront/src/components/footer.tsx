@@ -51,6 +51,12 @@ export default function Footer() {
               Wholesale &amp; Bulk Orders
             </Link>
             <Link
+              href="/category/pharmagrade"
+              className="text-[#19C3A6] font-semibold hover:underline transition-colors"
+            >
+              PHARMAGRADE
+            </Link>
+            <Link
               href="/category/injectable-steroids"
               className="hover:text-accent-on-dark transition-colors"
             >

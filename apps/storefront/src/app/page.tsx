@@ -80,10 +80,14 @@ export default function HomePage() {
     }
   }
 
-  // 4 Featured Pharmaqo Best Sellers
-  const bestSellers = products.filter((p) => Boolean(p.image)).slice(0, 4)
+  // 4 Featured Pharmaqo Best Sellers & Pharmagrade Collection
+  const pharmagradeProducts = getProductsByCategory('pharmagrade')
+  const bestSellers = products
+    .filter((p) => Boolean(p.image) && p.categorySlug !== 'pharmagrade')
+    .slice(0, 4)
 
   const categoryTubs: Record<string, string> = {
+    pharmagrade: '#0E1116',
     'injectable-steroids': '#5D0261',
     'oral-steroids': '#2B3440',
     'bundle-deals': '#8A6D3B',
@@ -223,13 +227,27 @@ export default function HomePage() {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
           {categories.map((c) => {
             const repImg = getProductsByCategory(c.slug).find((p) => Boolean(p.image))?.image
+            const isPharmagrade = c.slug === 'pharmagrade'
             return (
               <Link
                 key={c.slug}
                 href={`/category/${c.slug}`}
-                className="group bg-white border border-[#E3E1DA] rounded-xl p-5 flex flex-col gap-4 transition-all duration-200 hover:-translate-y-1 hover:shadow-md hover:border-accent"
+                className={`group rounded-xl p-5 flex flex-col gap-4 transition-all duration-200 hover:-translate-y-1 hover:shadow-md hover:border-accent ${
+                  isPharmagrade
+                    ? 'bg-[#0E1116] text-white border-2 border-[#19C3A6]/70 shadow-sm'
+                    : 'bg-white border border-[#E3E1DA]'
+                }`}
               >
-                <div className="bg-[#ECEAE4] rounded-lg h-40 flex items-center justify-center overflow-hidden p-3">
+                <div
+                  className={`rounded-lg h-40 flex items-center justify-center overflow-hidden p-3 relative ${
+                    isPharmagrade ? 'bg-[#1A2029]' : 'bg-[#ECEAE4]'
+                  }`}
+                >
+                  {isPharmagrade && (
+                    <span className="absolute top-2.5 left-2.5 z-10 inline-flex items-center px-2 py-0.5 rounded-full bg-[#19C3A6] text-[#0E1116] font-display text-[10px] font-bold uppercase tracking-wider">
+                      Featured
+                    </span>
+                  )}
                   {repImg ? (
                     <Image
                       src={repImg}
@@ -248,10 +266,18 @@ export default function HomePage() {
                   )}
                 </div>
                 <div className="flex justify-between items-center gap-2">
-                  <span className="font-display font-bold text-sm sm:text-base uppercase tracking-[0.03em] text-[#0E1116] leading-tight">
+                  <span
+                    className={`font-display font-bold text-sm sm:text-base uppercase tracking-[0.03em] leading-tight ${
+                      isPharmagrade ? 'text-white' : 'text-[#0E1116]'
+                    }`}
+                  >
                     {c.name}
                   </span>
-                  <span className="text-xs text-[#5B6470] font-medium shrink-0">
+                  <span
+                    className={`text-xs font-medium shrink-0 ${
+                      isPharmagrade ? 'text-[#19C3A6]' : 'text-[#5B6470]'
+                    }`}
+                  >
                     {c.productCount} {c.productCount === 1 ? 'product' : 'products'}
                   </span>
                 </div>
@@ -260,6 +286,39 @@ export default function HomePage() {
           })}
         </div>
       </section>
+
+      {/* ── 3b. PHARMAGRADE Featured Collection ───────── */}
+      {pharmagradeProducts.length > 0 && (
+        <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 pb-16 flex flex-col gap-6">
+          <div className="rounded-2xl bg-[#0E1116] text-[#F6F5F1] border border-[#2B3440] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="flex flex-col gap-2 max-w-2xl">
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#19C3A6]">
+                <span className="w-2 h-2 rounded-full bg-[#19C3A6]" aria-hidden="true" />
+                PHARMAGRADE Collection · GBP Direct Pricing
+              </span>
+              <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-[0.02em] text-white">
+                Complete Pharmagrade Cycle Stacks
+              </h2>
+              <p className="text-xs sm:text-sm text-[#C9CDD2] leading-relaxed">
+                Structured beginner, intermediate, and advanced cutting &amp; bulking cycles —
+                converted to transparent GBP pricing with UK/EU tracked courier delivery and
+                automatic bulk tier savings.
+              </p>
+            </div>
+            <Link
+              href="/category/pharmagrade"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 bg-[#19C3A6] text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-white transition-colors shrink-0"
+            >
+              Explore PHARMAGRADE →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            {pharmagradeProducts.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ── 4. Best Sellers ───────────────────────────── */}
       <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 pb-16 sm:pb-24 flex flex-col gap-9">

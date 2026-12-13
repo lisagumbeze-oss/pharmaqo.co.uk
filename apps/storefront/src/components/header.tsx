@@ -99,11 +99,25 @@ export default function Header() {
               href="/shop"
               className={navLinkClass(
                 pathname === '/shop' ||
-                  pathname.startsWith('/category/') ||
+                  (pathname.startsWith('/category/') && pathname !== '/category/pharmagrade') ||
                   pathname.startsWith('/product/'),
               )}
             >
               Shop
+            </Link>
+            <Link
+              href="/category/pharmagrade"
+              className={`inline-flex items-center px-3 py-1 rounded-full border font-semibold text-sm transition-colors ${
+                pathname === '/category/pharmagrade'
+                  ? 'bg-accent text-white border-accent shadow-sm'
+                  : 'bg-[#0E1116] border-[#0E1116] text-[#F6F5F1] hover:bg-accent hover:border-accent'
+              }`}
+            >
+              <span
+                className="w-1.5 h-1.5 rounded-full bg-[#19C3A6] mr-1.5 shrink-0"
+                aria-hidden="true"
+              />
+              PHARMAGRADE
             </Link>
             {wholesaleConfig.enabled && (
               <Link
@@ -232,6 +246,17 @@ export default function Header() {
                 <span>→</span>
               </Link>
             )}
+            <Link
+              href="/category/pharmagrade"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex items-center justify-between min-h-[44px] px-3 rounded-lg bg-[#0E1116] text-[#F6F5F1] border border-[#0E1116]"
+            >
+              <span className="inline-flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#19C3A6]" aria-hidden="true" />
+                PHARMAGRADE — Cycle Stacks
+              </span>
+              <span>→</span>
+            </Link>
             <Link
               href="/shop"
               className="min-h-[42px] flex items-center"

@@ -47,6 +47,11 @@ const nextConfig: NextConfig = {
         destination: '/shop',
         permanent: true,
       },
+      {
+        source: '/pharmagrade',
+        destination: '/category/pharmagrade',
+        permanent: true,
+      },
     ]
   },
   async rewrites() {
