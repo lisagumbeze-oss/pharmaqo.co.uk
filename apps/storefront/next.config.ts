@@ -3,6 +3,13 @@ import type { NextConfig } from 'next'
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   serverExternalPackages: ['pg'],
+  outputFileTracingIncludes: {
+    '/blog': ['./content/blog/**/*'],
+    '/blog/[slug]': ['./content/blog/**/*'],
+    '/blog/rss.xml': ['./content/blog/**/*'],
+    '/sitemap.xml': ['./content/blog/**/*'],
+    '/api/admin/blog': ['./content/blog/**/*', './seo/**/*'],
+  },
   images: {
     unoptimized: true,
     remotePatterns: [

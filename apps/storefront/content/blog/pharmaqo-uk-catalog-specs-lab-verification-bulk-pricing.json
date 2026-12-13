@@ -201,6 +201,15 @@
       "domain": "www.gov.uk"
     }
   ],
-  "reciprocalLinks": [],
+  "reciprocalLinks": [
+    {
+      "href": "/blog/how-to-verify-pharmaqo-lab-test-results-batch-reports-authenticity-in-th",
+      "anchor": "Pharmaqo lab test results: UK Verification, Bulk Tiers & Shipping"
+    },
+    {
+      "href": "/blog/how-to-verify-pharmaqo-batch-reports-authenticity-in-the-uk",
+      "anchor": "How to Verify Pharmaqo Batch Reports & Authenticity in the UK"
+    }
+  ],
   "claimsToVerify": []
 }

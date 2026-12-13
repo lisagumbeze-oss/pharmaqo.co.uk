@@ -1,8 +1,8 @@
 {
   "version": 1,
   "mode": "provided",
-  "keywordsHash": "785e2ec9cfae7859",
-  "updatedAt": "2026-12-12T02:19:36.165Z",
+  "keywordsHash": "1b7b65b060cda97f",
+  "updatedAt": "2026-12-13T15:27:29.977Z",
   "topics": [
     {
       "id": "topic_pharmaqo_commercial",
@@ -45,14 +45,14 @@
       ],
       "targetPage": "/",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2026-12-14",
+      "status": "published",
+      "publishAt": "2026-12-13",
       "week": 1,
-      "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "url": "/blog/how-to-verify-pharmaqo-batch-reports-authenticity-in-the-uk",
+      "quarantineReasons": [],
+      "publishedAt": "2026-12-13T15:27:29.718Z",
+      "wordCount": 779,
+      "gateResult": "passed"
     },
     {
       "id": "topic_pharmaqo_guide",
@@ -70,14 +70,11 @@
       ],
       "targetPage": "/",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2026-12-16",
+      "status": "scheduled",
+      "publishAt": "2026-12-14",
       "week": 1,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_proviron_commercial",
@@ -95,14 +92,11 @@
       ],
       "targetPage": "/product/proviron-pharmaqo-labs-50tab-25mg",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2026-12-18",
+      "status": "scheduled",
+      "publishAt": "2026-12-16",
       "week": 1,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_proviron_informational",
@@ -120,14 +114,11 @@
       ],
       "targetPage": "/product/proviron-pharmaqo-labs-50tab-25mg",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2026-12-21",
-      "week": 2,
+      "status": "scheduled",
+      "publishAt": "2026-12-18",
+      "week": 1,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_proviron_guide",
@@ -145,14 +136,11 @@
       ],
       "targetPage": "/product/proviron-pharmaqo-labs-50tab-25mg",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2026-12-23",
+      "status": "scheduled",
+      "publishAt": "2026-12-21",
       "week": 2,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_order-hcg_commercial",
@@ -170,14 +158,11 @@
       ],
       "targetPage": "/product/hcg-5000iu-pharmaqo-labs",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2026-12-25",
+      "status": "scheduled",
+      "publishAt": "2026-12-23",
       "week": 2,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_order-hcg_informational",
@@ -195,14 +180,11 @@
       ],
       "targetPage": "/product/hcg-5000iu-pharmaqo-labs",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2026-12-28",
-      "week": 3,
+      "status": "scheduled",
+      "publishAt": "2026-12-25",
+      "week": 2,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_order-hcg_guide",
@@ -220,14 +202,11 @@
       ],
       "targetPage": "/product/hcg-5000iu-pharmaqo-labs",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2026-12-30",
+      "status": "scheduled",
+      "publishAt": "2026-12-28",
       "week": 3,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_clenbolic_commercial",
@@ -249,14 +228,11 @@
       ],
       "targetPage": "/product/clenbuterol-pharmaqo-labs",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-01-01",
+      "status": "scheduled",
+      "publishAt": "2026-12-30",
       "week": 3,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_clenbolic_informational",
@@ -278,14 +254,11 @@
       ],
       "targetPage": "/product/clenbuterol-pharmaqo-labs",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-01-04",
-      "week": 4,
+      "status": "scheduled",
+      "publishAt": "2027-01-01",
+      "week": 3,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_clenbolic_guide",
@@ -307,14 +280,11 @@
       ],
       "targetPage": "/product/clenbuterol-pharmaqo-labs",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-01-06",
+      "status": "scheduled",
+      "publishAt": "2027-01-04",
       "week": 4,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_mt2_commercial",
@@ -336,14 +306,11 @@
       ],
       "targetPage": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-01-08",
+      "status": "scheduled",
+      "publishAt": "2027-01-06",
       "week": 4,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_mt2_informational",
@@ -365,14 +332,11 @@
       ],
       "targetPage": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-01-11",
-      "week": 5,
+      "status": "scheduled",
+      "publishAt": "2027-01-08",
+      "week": 4,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_mt2_guide",
@@ -394,14 +358,11 @@
       ],
       "targetPage": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-01-13",
+      "status": "scheduled",
+      "publishAt": "2027-01-11",
       "week": 5,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_test-400-uk_commercial",
@@ -419,14 +380,11 @@
       ],
       "targetPage": "/product/tri-ester-test-400-pharmaqo-labs",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-01-15",
+      "status": "scheduled",
+      "publishAt": "2027-01-13",
       "week": 5,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_test-400-uk_informational",
@@ -444,14 +402,11 @@
       ],
       "targetPage": "/product/tri-ester-test-400-pharmaqo-labs",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-01-18",
-      "week": 6,
+      "status": "scheduled",
+      "publishAt": "2027-01-15",
+      "week": 5,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_test-400-uk_guide",
@@ -469,14 +424,11 @@
       ],
       "targetPage": "/product/tri-ester-test-400-pharmaqo-labs",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-01-20",
+      "status": "scheduled",
+      "publishAt": "2027-01-18",
       "week": 6,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_anavar-in-uk_commercial",
@@ -494,14 +446,11 @@
       ],
       "targetPage": "/product/anavar-10mg-pharmaqo-labs",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-01-22",
+      "status": "scheduled",
+      "publishAt": "2027-01-20",
       "week": 6,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_anavar-in-uk_informational",
@@ -519,14 +468,11 @@
       ],
       "targetPage": "/product/anavar-10mg-pharmaqo-labs",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-01-25",
-      "week": 7,
+      "status": "scheduled",
+      "publishAt": "2027-01-22",
+      "week": 6,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_anavar-in-uk_guide",
@@ -544,14 +490,11 @@
       ],
       "targetPage": "/product/anavar-10mg-pharmaqo-labs",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-01-27",
+      "status": "scheduled",
+      "publishAt": "2027-01-25",
       "week": 7,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_buy-cabergoline_commercial",
@@ -569,14 +512,11 @@
       ],
       "targetPage": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-01-29",
+      "status": "scheduled",
+      "publishAt": "2027-01-27",
       "week": 7,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_buy-cabergoline_informational",
@@ -594,14 +534,11 @@
       ],
       "targetPage": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-02-01",
-      "week": 8,
+      "status": "scheduled",
+      "publishAt": "2027-01-29",
+      "week": 7,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_buy-cabergoline_guide",
@@ -619,14 +556,11 @@
       ],
       "targetPage": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-02-03",
+      "status": "scheduled",
+      "publishAt": "2027-02-01",
       "week": 8,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_pct-supplement_commercial",
@@ -644,14 +578,11 @@
       ],
       "targetPage": "/category/pct",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-02-05",
+      "status": "scheduled",
+      "publishAt": "2027-02-03",
       "week": 8,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_pct-supplement_informational",
@@ -669,14 +600,11 @@
       ],
       "targetPage": "/category/pct",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-02-08",
-      "week": 9,
+      "status": "scheduled",
+      "publishAt": "2027-02-05",
+      "week": 8,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_pct-supplement_guide",
@@ -694,14 +622,11 @@
       ],
       "targetPage": "/category/pct",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-02-10",
+      "status": "scheduled",
+      "publishAt": "2027-02-08",
       "week": 9,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_pharmaqo-uk-shop_commercial",
@@ -723,14 +648,11 @@
       ],
       "targetPage": "/shop",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-02-12",
+      "status": "scheduled",
+      "publishAt": "2027-02-10",
       "week": 9,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_pharmaqo-uk-shop_informational",
@@ -752,14 +674,11 @@
       ],
       "targetPage": "/shop",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-02-15",
-      "week": 10,
+      "status": "scheduled",
+      "publishAt": "2027-02-12",
+      "week": 9,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_pharmaqo-uk-shop_guide",
@@ -781,14 +700,11 @@
       ],
       "targetPage": "/shop",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-02-17",
+      "status": "scheduled",
+      "publishAt": "2027-02-15",
       "week": 10,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_pharmaqo-wholesale-bulk_commercial",
@@ -810,14 +726,11 @@
       ],
       "targetPage": "/wholesale",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-02-19",
+      "status": "scheduled",
+      "publishAt": "2027-02-17",
       "week": 10,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_pharmaqo-wholesale-bulk_informational",
@@ -839,14 +752,11 @@
       ],
       "targetPage": "/wholesale",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-02-22",
-      "week": 11,
+      "status": "scheduled",
+      "publishAt": "2027-02-19",
+      "week": 10,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_pharmaqo-wholesale-bulk_guide",
@@ -868,14 +778,11 @@
       ],
       "targetPage": "/wholesale",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-02-24",
+      "status": "scheduled",
+      "publishAt": "2027-02-22",
       "week": 11,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_pharmaqo-lab-test-results_commercial",
@@ -897,14 +804,11 @@
       ],
       "targetPage": "/lab-test",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-02-26",
+      "status": "scheduled",
+      "publishAt": "2027-02-24",
       "week": 11,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
       "id": "topic_pharmaqo-lab-test-results_informational",
@@ -926,14 +830,12 @@
       ],
       "targetPage": "/lab-test",
       "priority": 1,
-      "status": "quarantined",
-      "publishAt": "2027-03-01",
-      "week": 12,
+      "status": "scheduled",
+      "publishAt": "2027-02-26",
+      "week": 11,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": [],
+      "wordCount": 702
     },
     {
       "id": "topic_pharmaqo-lab-test-results_guide",
@@ -955,338 +857,287 @@
       ],
       "targetPage": "/lab-test",
       "priority": 1,
-      "status": "quarantined",
+      "status": "scheduled",
+      "publishAt": "2027-03-01",
+      "week": 12,
+      "url": null,
+      "quarantineReasons": []
+    },
+    {
+      "id": "topic_pharmaqo-sarms-uk_commercial",
+      "keyword": "Pharmaqo SARMs UK",
+      "secondaryKeywords": ["buy SARMs capsules UK", "lab-tested SARMs range", "SARMs catalog UK"],
+      "intent": "commercial",
+      "slotType": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Pharmaqo SARMs UK: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for Pharmaqo SARMs UK.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering Pharmaqo SARMs UK?",
+        "How do automatic 5% to 15% bulk discounts apply to Pharmaqo SARMs UK?",
+        "What are the UK, EU, and worldwide shipping options for Pharmaqo SARMs UK?"
+      ],
+      "targetPage": "/category/sarms",
+      "priority": 1,
+      "status": "scheduled",
       "publishAt": "2027-03-03",
       "week": 12,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
-      "id": "topic_50-mg-anavar_commercial",
-      "keyword": "50 mg Anavar",
-      "secondaryKeywords": ["Anavar 50mg UK", "Pharmaqo Anavar 50mg", "Oxandrolone 50mg tablets"],
-      "intent": "transactional",
-      "slotType": "commercial",
-      "contentType": "buying-guide",
-      "workingTitle": "50 mg Anavar: UK Catalog Specs, Lab Verification & Bulk Pricing",
-      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for 50 mg Anavar.",
+      "id": "topic_pharmaqo-sarms-uk_informational",
+      "keyword": "Pharmaqo SARMs UK",
+      "secondaryKeywords": ["buy SARMs capsules UK", "lab-tested SARMs range", "SARMs catalog UK"],
+      "intent": "commercial",
+      "slotType": "informational",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Pharmaqo SARMs UK Batch Reports & Authenticity in the UK",
+      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for Pharmaqo SARMs UK.",
       "questionsToAnswer": [
-        "What should UK buyers verify before ordering 50 mg Anavar?",
-        "How do automatic 5% to 15% bulk discounts apply to 50 mg Anavar?",
-        "What are the UK, EU, and worldwide shipping options for 50 mg Anavar?"
+        "What should UK buyers verify before ordering Pharmaqo SARMs UK?",
+        "How do automatic 5% to 15% bulk discounts apply to Pharmaqo SARMs UK?",
+        "What are the UK, EU, and worldwide shipping options for Pharmaqo SARMs UK?"
       ],
-      "targetPage": "/product/anavar-50mg-pharmaqo-labs",
-      "priority": 2,
-      "status": "quarantined",
+      "targetPage": "/category/sarms",
+      "priority": 1,
+      "status": "scheduled",
       "publishAt": "2027-03-05",
       "week": 12,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
-      "id": "topic_50-mg-anavar_informational",
-      "keyword": "50 mg Anavar",
-      "secondaryKeywords": ["Anavar 50mg UK", "Pharmaqo Anavar 50mg", "Oxandrolone 50mg tablets"],
-      "intent": "transactional",
-      "slotType": "informational",
-      "contentType": "how-to-verify",
-      "workingTitle": "How to Verify 50 mg Anavar Batch Reports & Authenticity in the UK",
-      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for 50 mg Anavar.",
+      "id": "topic_pharmaqo-sarms-uk_guide",
+      "keyword": "Pharmaqo SARMs UK",
+      "secondaryKeywords": ["buy SARMs capsules UK", "lab-tested SARMs range", "SARMs catalog UK"],
+      "intent": "commercial",
+      "slotType": "guide",
+      "contentType": "comparison-faq",
+      "workingTitle": "Pharmaqo SARMs UK UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for Pharmaqo SARMs UK.",
       "questionsToAnswer": [
-        "What should UK buyers verify before ordering 50 mg Anavar?",
-        "How do automatic 5% to 15% bulk discounts apply to 50 mg Anavar?",
-        "What are the UK, EU, and worldwide shipping options for 50 mg Anavar?"
+        "What should UK buyers verify before ordering Pharmaqo SARMs UK?",
+        "How do automatic 5% to 15% bulk discounts apply to Pharmaqo SARMs UK?",
+        "What are the UK, EU, and worldwide shipping options for Pharmaqo SARMs UK?"
       ],
-      "targetPage": "/product/anavar-50mg-pharmaqo-labs",
-      "priority": 2,
-      "status": "quarantined",
+      "targetPage": "/category/sarms",
+      "priority": 1,
+      "status": "scheduled",
       "publishAt": "2027-03-08",
       "week": 13,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
-      "id": "topic_50-mg-anavar_guide",
-      "keyword": "50 mg Anavar",
-      "secondaryKeywords": ["Anavar 50mg UK", "Pharmaqo Anavar 50mg", "Oxandrolone 50mg tablets"],
-      "intent": "transactional",
-      "slotType": "guide",
-      "contentType": "comparison-faq",
-      "workingTitle": "50 mg Anavar UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
-      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for 50 mg Anavar.",
-      "questionsToAnswer": [
-        "What should UK buyers verify before ordering 50 mg Anavar?",
-        "How do automatic 5% to 15% bulk discounts apply to 50 mg Anavar?",
-        "What are the UK, EU, and worldwide shipping options for 50 mg Anavar?"
+      "id": "topic_testosterone-range-uk_commercial",
+      "keyword": "testosterone range UK",
+      "secondaryKeywords": [
+        "Pharmaqo testosterone",
+        "Pharmaqo testosterone catalog",
+        "testosterone esters UK"
       ],
-      "targetPage": "/product/anavar-50mg-pharmaqo-labs",
-      "priority": 2,
-      "status": "quarantined",
+      "intent": "commercial",
+      "slotType": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "testosterone range UK: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for testosterone range UK.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering testosterone range UK?",
+        "How do automatic 5% to 15% bulk discounts apply to testosterone range UK?",
+        "What are the UK, EU, and worldwide shipping options for testosterone range UK?"
+      ],
+      "targetPage": "/category/testosterone",
+      "priority": 1,
+      "status": "scheduled",
       "publishAt": "2027-03-10",
       "week": 13,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
-      "id": "topic_primobolan_commercial",
-      "keyword": "Primobolan",
-      "secondaryKeywords": ["Primobolan Depot UK", "Pharmaqo Primobolan", "Primobolan 100mg/ml"],
-      "intent": "transactional",
-      "slotType": "commercial",
-      "contentType": "buying-guide",
-      "workingTitle": "Primobolan: UK Catalog Specs, Lab Verification & Bulk Pricing",
-      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for Primobolan.",
-      "questionsToAnswer": [
-        "What should UK buyers verify before ordering Primobolan?",
-        "How do automatic 5% to 15% bulk discounts apply to Primobolan?",
-        "What are the UK, EU, and worldwide shipping options for Primobolan?"
+      "id": "topic_testosterone-range-uk_informational",
+      "keyword": "testosterone range UK",
+      "secondaryKeywords": [
+        "Pharmaqo testosterone",
+        "Pharmaqo testosterone catalog",
+        "testosterone esters UK"
       ],
-      "targetPage": "/product/primobolan-depot-pharmaqo-labs",
-      "priority": 2,
-      "status": "quarantined",
+      "intent": "commercial",
+      "slotType": "informational",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify testosterone range UK Batch Reports & Authenticity in the UK",
+      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for testosterone range UK.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering testosterone range UK?",
+        "How do automatic 5% to 15% bulk discounts apply to testosterone range UK?",
+        "What are the UK, EU, and worldwide shipping options for testosterone range UK?"
+      ],
+      "targetPage": "/category/testosterone",
+      "priority": 1,
+      "status": "scheduled",
       "publishAt": "2027-03-12",
       "week": 13,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
-      "id": "topic_primobolan_informational",
-      "keyword": "Primobolan",
-      "secondaryKeywords": ["Primobolan Depot UK", "Pharmaqo Primobolan", "Primobolan 100mg/ml"],
-      "intent": "transactional",
-      "slotType": "informational",
-      "contentType": "how-to-verify",
-      "workingTitle": "How to Verify Primobolan Batch Reports & Authenticity in the UK",
-      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for Primobolan.",
-      "questionsToAnswer": [
-        "What should UK buyers verify before ordering Primobolan?",
-        "How do automatic 5% to 15% bulk discounts apply to Primobolan?",
-        "What are the UK, EU, and worldwide shipping options for Primobolan?"
+      "id": "topic_testosterone-range-uk_guide",
+      "keyword": "testosterone range UK",
+      "secondaryKeywords": [
+        "Pharmaqo testosterone",
+        "Pharmaqo testosterone catalog",
+        "testosterone esters UK"
       ],
-      "targetPage": "/product/primobolan-depot-pharmaqo-labs",
-      "priority": 2,
-      "status": "quarantined",
+      "intent": "commercial",
+      "slotType": "guide",
+      "contentType": "comparison-faq",
+      "workingTitle": "testosterone range UK UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for testosterone range UK.",
+      "questionsToAnswer": [
+        "What should UK buyers verify before ordering testosterone range UK?",
+        "How do automatic 5% to 15% bulk discounts apply to testosterone range UK?",
+        "What are the UK, EU, and worldwide shipping options for testosterone range UK?"
+      ],
+      "targetPage": "/category/testosterone",
+      "priority": 1,
+      "status": "scheduled",
       "publishAt": "2027-03-15",
       "week": 14,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
-      "id": "topic_primobolan_guide",
-      "keyword": "Primobolan",
-      "secondaryKeywords": ["Primobolan Depot UK", "Pharmaqo Primobolan", "Primobolan 100mg/ml"],
-      "intent": "transactional",
-      "slotType": "guide",
-      "contentType": "comparison-faq",
-      "workingTitle": "Primobolan UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
-      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for Primobolan.",
+      "id": "topic_sustanon-catalog-uk_commercial",
+      "keyword": "Sustanon catalog UK",
+      "secondaryKeywords": ["buy Sustanon UK", "Sustanon 250 UK", "Pharmaqo Sustanon range"],
+      "intent": "commercial",
+      "slotType": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Sustanon catalog UK: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for Sustanon catalog UK.",
       "questionsToAnswer": [
-        "What should UK buyers verify before ordering Primobolan?",
-        "How do automatic 5% to 15% bulk discounts apply to Primobolan?",
-        "What are the UK, EU, and worldwide shipping options for Primobolan?"
+        "What should UK buyers verify before ordering Sustanon catalog UK?",
+        "How do automatic 5% to 15% bulk discounts apply to Sustanon catalog UK?",
+        "What are the UK, EU, and worldwide shipping options for Sustanon catalog UK?"
       ],
-      "targetPage": "/product/primobolan-depot-pharmaqo-labs",
-      "priority": 2,
-      "status": "quarantined",
+      "targetPage": "/category/sustanon",
+      "priority": 1,
+      "status": "scheduled",
       "publishAt": "2027-03-17",
       "week": 14,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
-      "id": "topic_testosterone-e-300_commercial",
-      "keyword": "Testosterone E 300",
-      "secondaryKeywords": [
-        "Testosterone E 300mg amps",
-        "Pharmaqo Test E 300",
-        "Testosterone Enanthate 300mg"
-      ],
-      "intent": "transactional",
-      "slotType": "commercial",
-      "contentType": "buying-guide",
-      "workingTitle": "Testosterone E 300: UK Catalog Specs, Lab Verification & Bulk Pricing",
-      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for Testosterone E 300.",
+      "id": "topic_sustanon-catalog-uk_informational",
+      "keyword": "Sustanon catalog UK",
+      "secondaryKeywords": ["buy Sustanon UK", "Sustanon 250 UK", "Pharmaqo Sustanon range"],
+      "intent": "commercial",
+      "slotType": "informational",
+      "contentType": "how-to-verify",
+      "workingTitle": "How to Verify Sustanon catalog UK Batch Reports & Authenticity in the UK",
+      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for Sustanon catalog UK.",
       "questionsToAnswer": [
-        "What should UK buyers verify before ordering Testosterone E 300?",
-        "How do automatic 5% to 15% bulk discounts apply to Testosterone E 300?",
-        "What are the UK, EU, and worldwide shipping options for Testosterone E 300?"
+        "What should UK buyers verify before ordering Sustanon catalog UK?",
+        "How do automatic 5% to 15% bulk discounts apply to Sustanon catalog UK?",
+        "What are the UK, EU, and worldwide shipping options for Sustanon catalog UK?"
       ],
-      "targetPage": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
-      "priority": 2,
-      "status": "quarantined",
+      "targetPage": "/category/sustanon",
+      "priority": 1,
+      "status": "scheduled",
       "publishAt": "2027-03-19",
       "week": 14,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
-      "id": "topic_testosterone-e-300_informational",
-      "keyword": "Testosterone E 300",
-      "secondaryKeywords": [
-        "Testosterone E 300mg amps",
-        "Pharmaqo Test E 300",
-        "Testosterone Enanthate 300mg"
-      ],
-      "intent": "transactional",
-      "slotType": "informational",
-      "contentType": "how-to-verify",
-      "workingTitle": "How to Verify Testosterone E 300 Batch Reports & Authenticity in the UK",
-      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for Testosterone E 300.",
+      "id": "topic_sustanon-catalog-uk_guide",
+      "keyword": "Sustanon catalog UK",
+      "secondaryKeywords": ["buy Sustanon UK", "Sustanon 250 UK", "Pharmaqo Sustanon range"],
+      "intent": "commercial",
+      "slotType": "guide",
+      "contentType": "comparison-faq",
+      "workingTitle": "Sustanon catalog UK UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for Sustanon catalog UK.",
       "questionsToAnswer": [
-        "What should UK buyers verify before ordering Testosterone E 300?",
-        "How do automatic 5% to 15% bulk discounts apply to Testosterone E 300?",
-        "What are the UK, EU, and worldwide shipping options for Testosterone E 300?"
+        "What should UK buyers verify before ordering Sustanon catalog UK?",
+        "How do automatic 5% to 15% bulk discounts apply to Sustanon catalog UK?",
+        "What are the UK, EU, and worldwide shipping options for Sustanon catalog UK?"
       ],
-      "targetPage": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
-      "priority": 2,
-      "status": "quarantined",
+      "targetPage": "/category/sustanon",
+      "priority": 1,
+      "status": "scheduled",
       "publishAt": "2027-03-22",
       "week": 15,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
-      "id": "topic_testosterone-e-300_guide",
-      "keyword": "Testosterone E 300",
-      "secondaryKeywords": [
-        "Testosterone E 300mg amps",
-        "Pharmaqo Test E 300",
-        "Testosterone Enanthate 300mg"
-      ],
-      "intent": "transactional",
-      "slotType": "guide",
-      "contentType": "comparison-faq",
-      "workingTitle": "Testosterone E 300 UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
-      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for Testosterone E 300.",
-      "questionsToAnswer": [
-        "What should UK buyers verify before ordering Testosterone E 300?",
-        "How do automatic 5% to 15% bulk discounts apply to Testosterone E 300?",
-        "What are the UK, EU, and worldwide shipping options for Testosterone E 300?"
-      ],
-      "targetPage": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
-      "priority": 2,
-      "status": "quarantined",
-      "publishAt": "2027-03-24",
-      "week": 15,
-      "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
-    },
-    {
-      "id": "topic_test-200_commercial",
-      "keyword": "Test 200",
-      "secondaryKeywords": [
-        "Testosterone C 200mg amps",
-        "Pharmaqo Test C 200",
-        "Testosterone Cypionate 200mg"
-      ],
+      "id": "topic_buy-clomid-online-uk_commercial",
+      "keyword": "buy Clomid online UK",
+      "secondaryKeywords": ["Clomid 50mg UK", "Pharmaqo Clomid 50mg", "Clomiphene 50mg tablets"],
       "intent": "transactional",
       "slotType": "commercial",
       "contentType": "buying-guide",
-      "workingTitle": "Test 200: UK Catalog Specs, Lab Verification & Bulk Pricing",
-      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for Test 200.",
+      "workingTitle": "buy Clomid online UK: UK Catalog Specs, Lab Verification & Bulk Pricing",
+      "angle": "Verified UK catalog specifications, automatic 5–15% bulk tier discounts, and tracked shipping details for buy Clomid online UK.",
       "questionsToAnswer": [
-        "What should UK buyers verify before ordering Test 200?",
-        "How do automatic 5% to 15% bulk discounts apply to Test 200?",
-        "What are the UK, EU, and worldwide shipping options for Test 200?"
+        "What should UK buyers verify before ordering buy Clomid online UK?",
+        "How do automatic 5% to 15% bulk discounts apply to buy Clomid online UK?",
+        "What are the UK, EU, and worldwide shipping options for buy Clomid online UK?"
       ],
-      "targetPage": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
-      "priority": 2,
-      "status": "quarantined",
-      "publishAt": "2027-03-26",
+      "targetPage": "/product/clomid-50mg-pharmaqo-labs",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-03-24",
       "week": 15,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
-      "id": "topic_test-200_informational",
-      "keyword": "Test 200",
-      "secondaryKeywords": [
-        "Testosterone C 200mg amps",
-        "Pharmaqo Test C 200",
-        "Testosterone Cypionate 200mg"
-      ],
+      "id": "topic_buy-clomid-online-uk_informational",
+      "keyword": "buy Clomid online UK",
+      "secondaryKeywords": ["Clomid 50mg UK", "Pharmaqo Clomid 50mg", "Clomiphene 50mg tablets"],
       "intent": "transactional",
       "slotType": "informational",
       "contentType": "how-to-verify",
-      "workingTitle": "How to Verify Test 200 Batch Reports & Authenticity in the UK",
-      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for Test 200.",
+      "workingTitle": "How to Verify buy Clomid online UK Batch Reports & Authenticity in the UK",
+      "angle": "Step-by-step guide to checking UKAS ISO 17025 lab certificates, tub batch codes, and packaging transparency for buy Clomid online UK.",
       "questionsToAnswer": [
-        "What should UK buyers verify before ordering Test 200?",
-        "How do automatic 5% to 15% bulk discounts apply to Test 200?",
-        "What are the UK, EU, and worldwide shipping options for Test 200?"
+        "What should UK buyers verify before ordering buy Clomid online UK?",
+        "How do automatic 5% to 15% bulk discounts apply to buy Clomid online UK?",
+        "What are the UK, EU, and worldwide shipping options for buy Clomid online UK?"
       ],
-      "targetPage": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
-      "priority": 2,
-      "status": "quarantined",
-      "publishAt": "2027-03-29",
-      "week": 16,
+      "targetPage": "/product/clomid-50mg-pharmaqo-labs",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-03-26",
+      "week": 15,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     },
     {
-      "id": "topic_test-200_guide",
-      "keyword": "Test 200",
-      "secondaryKeywords": [
-        "Testosterone C 200mg amps",
-        "Pharmaqo Test C 200",
-        "Testosterone Cypionate 200mg"
-      ],
+      "id": "topic_buy-clomid-online-uk_guide",
+      "keyword": "buy Clomid online UK",
+      "secondaryKeywords": ["Clomid 50mg UK", "Pharmaqo Clomid 50mg", "Clomiphene 50mg tablets"],
       "intent": "transactional",
       "slotType": "guide",
       "contentType": "comparison-faq",
-      "workingTitle": "Test 200 UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
-      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for Test 200.",
+      "workingTitle": "buy Clomid online UK UK Guide: Retail vs Bulk Pricing, Shipping & FAQ",
+      "angle": "Structured comparison of single-unit vs 10+/50+/100+ bulk tiers, UK/EU courier options, and payment methods for buy Clomid online UK.",
       "questionsToAnswer": [
-        "What should UK buyers verify before ordering Test 200?",
-        "How do automatic 5% to 15% bulk discounts apply to Test 200?",
-        "What are the UK, EU, and worldwide shipping options for Test 200?"
+        "What should UK buyers verify before ordering buy Clomid online UK?",
+        "How do automatic 5% to 15% bulk discounts apply to buy Clomid online UK?",
+        "What are the UK, EU, and worldwide shipping options for buy Clomid online UK?"
       ],
-      "targetPage": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
-      "priority": 2,
-      "status": "quarantined",
-      "publishAt": "2027-03-31",
+      "targetPage": "/product/clomid-50mg-pharmaqo-labs",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-03-29",
       "week": 16,
       "url": null,
-      "gateResult": "failed",
-      "quarantineReasons": [
-        "Gate 4 (Originality): Similarity 0.99 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-      ]
+      "quarantineReasons": []
     }
   ],
   "archivedTopics": []

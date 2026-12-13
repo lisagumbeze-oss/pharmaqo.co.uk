@@ -86,9 +86,16 @@ function getAllPublishedPosts() {
   if (!fs.existsSync(BLOG_DIR)) return []
   return fs
     .readdirSync(BLOG_DIR)
-    .filter((f) => f.endsWith('.json'))
+    .filter((f) => f.endsWith('.json') && !f.startsWith('_'))
     .map((f) => readJson(path.join(BLOG_DIR, f)))
     .filter(Boolean)
+    .sort((a, b) => (b.datePublished || '').localeCompare(a.datePublished || ''))
+}
+
+function syncBlogManifest() {
+  ensureDir(BLOG_DIR)
+  const posts = getAllPublishedPosts()
+  writeJson(path.join(BLOG_DIR, '_manifest.json'), posts)
 }
 
 function renderCalendarMarkdown(calendar) {
@@ -312,6 +319,7 @@ function runPlan() {
 
   writeJson(TOPIC_QUEUE_PATH, nextQueue)
   const calendar = syncCalendar(nextQueue, config)
+  syncBlogManifest()
   console.log(
     `[blog:plan] Planned ${ordered.length} topics (${calendar.entries.length} in 12-week calendar, hash=${keywordsHash}).`,
   )
@@ -472,93 +480,246 @@ function buildGroundedDraft(topic, facts, keywordsData, outboundData, catalog, i
     .slice(0, 6)
     .map((s) => [s.key, String(s.value).replace(/\s+/g, ' ').trim()])
 
-  const sections = [
-    {
-      heading: `Overview of ${topic.keyword} on ${facts.brand.domain}`,
-      body: `Buyers searching for ${topic.keyword} in the United Kingdom and Europe typically look for four verifiable factors before placing an order: transparent catalog specifications, published third-party laboratory testing, predictable courier rates, and clear pricing for both single units and larger quantities. ${facts.brand.legalName}, registered at ${facts.brand.location}, publishes all 96 ${facts.brand.brandLine} catalog items across 10 categories directly on ${facts.brand.domain} with GBP VAT-inclusive pricing. Every listing pairs catalog data with direct access to independent lab certificates so buyers can evaluate batch documentation before checkout.`,
-      bullets: [
-        `Operated by ${facts.brand.legalName} (London, United Kingdom) with UK customer support via ${facts.brand.contact.email}.`,
-        `96 stocked formulations across 10 categories with public retail and automatic wholesale tier pricing.`,
-        `Independent UKAS ISO 17025 third-party testing protocols covering purity, potency, stability, and microbial safety.`,
-      ],
-    },
-    {
-      heading: `Verified Catalog Specifications & Transparency`,
-      body: `Transparent product documentation separates verifiable UK suppliers from unverified listings. Rather than relying on vague promotional language, ${facts.brand.domain} displays the exact product title, category classification, active compound details, and packaging information sourced directly from the storefront catalog. When comparing ${productName} against other options in our catalog, buyers should review the specification table alongside the published laboratory certificate gallery. All product information on ${facts.brand.domain} is provided strictly for informational and catalog reference purposes and does not constitute medical advice, diagnosis, or treatment.`,
-      table: {
-        headers: ['Specification / Attribute', 'Verified Storefront Detail'],
-        rows:
-          specsRows.length > 0
-            ? specsRows
-            : [
-                ['Brand Line', facts.brand.brandLine],
-                ['Retail Unit Price (GBP)', priceGbp],
-                ['Bulk Tier 1 (10–49 units)', `${bulk10} (5% off)`],
-                ['Bulk Tier 2 (50–99 units)', `${bulk50} (10% off)`],
-                ['Bulk Tier 3 (100+ units)', `${bulk100} (15% off)`],
-                ['Return Window', `${facts.returns.window} (${facts.returns.condition})`],
-              ],
-      },
-    },
-    {
-      heading: `How to Verify Third-Party Lab Test Certificates`,
-      body: `Independent analytical verification is the cornerstone of buyer confidence. Every production batch supplied through ${facts.brand.domain} is screened under independent third-party laboratory testing protocols covering chemical purity (absence of contaminants), active ingredient potency against label claim, shelf-life stability, and microbiological safety. Customers can inspect published laboratory test scans on the Lab Test Results page before placing an order, or enter the 6-character batch code printed beside the expiry date on any tub (such as PQ-2401) into the Batch Results lookup tool to review the corresponding Certificate of Analysis.`,
-      bullets: facts.labTesting.protocols,
-    },
-    {
-      heading: `Retail vs Automatic Wholesale Bulk Pricing Tiers`,
-      body: `Unlike traditional trade portals that hide pricing behind manual account approvals, ${facts.brand.domain} applies volume discounts automatically across product pages, the main shop, and the Bulk Order Builder. Whether ordering a single unit of ${productName} at ${priceGbp} or combining larger quantities for gyms, coaches, or trade schedules, the pricing engine calculates exact GBP totals automatically in the basket. Bulk tier discounts do not stack on top of sale prices by default; instead, the pricing engine automatically selects whichever unit price is lower for the buyer. For orders of 500 or more units or custom pallet allocations, buyers can submit the wholesale trade inquiry form directly on the wholesale page.`,
-      table: {
-        headers: ['Order Tier', 'Quantity Range', 'Automatic Discount', 'Example Unit Rate'],
-        rows: [
-          ['Retail', '1–9 units', '0%', priceGbp],
-          ['Bulk 1', '10–49 units', '5% off', bulk10],
-          ['Bulk 2', '50–99 units', '10% off', bulk50],
-          ['Bulk 3', '100+ units', '15% off', bulk100],
+  let sections = []
+  let faq = []
+
+  if (topic.contentType === 'how-to-verify') {
+    sections = [
+      {
+        heading: `Why Independent Lab Verification Matters for ${topic.keyword}`,
+        body: `Evaluating authenticity before purchase is the single most effective safeguard when sourcing ${productName} online in the UK or Europe. Unverified resellers rarely publish batch-level laboratory documentation, leaving buyers unable to confirm label accuracy or contaminant screening. ${facts.brand.legalName} addresses this directly by pairing every ${facts.brand.brandLine} catalog listing with public third-party laboratory test certificates and an interactive batch code lookup portal on ${facts.brand.domain}.`,
+        bullets: [
+          `Direct access to scanned laboratory test reports prior to checkout via /lab-test.`,
+          `Batch-code verification tool (/batch-results) matching the 6-character code stamped beside each expiry date.`,
+          `All product information is published strictly for catalog and quality-verification reference — never medical advice.`,
         ],
       },
-    },
-    {
-      heading: `UK, European & Worldwide Tracked Shipping Rates`,
-      body: `Fulfillment speed and transparent courier pricing are essential when ordering online. In-stock UK orders placed before ${facts.shipping.cutoffTime} are dispatched the same working day via Royal Mail Tracked 48 (£15.00, 2–3 business days) or DPD Next Day Priority (£30.00). Buyers in Ireland and across mainland Europe can choose DPD Europe Tracked Road (£25.00, 4–6 business days) or DPD Europe Air Express (£45.00, 2–3 business days) with customs clearance documentation included. Shipments outside Europe are dispatched via International Tracked Courier (£35.00, 7–12 business days) or DHL Express Worldwide Priority (£60.00, 3–5 business days), where local import duties or taxes may apply upon arrival.`,
-      table: {
-        headers: ['Region', 'Courier Service', 'Estimated Transit', 'Rate (GBP)'],
-        rows: facts.shipping.carriers.map((c) => [c.region, c.service, c.deliveryTime, c.cost]),
+      {
+        heading: `Step-by-Step: Checking Your ${topic.keyword} Batch Code`,
+        body: `Every authentic ${facts.brand.brandLine} container dispatched from our UK fulfillment desk carries a printed 6-character alphanumeric batch identifier alongside its expiry date (for example, PQ-2401). Before breaking the induction seal, locate the batch code on the label, navigate to the Batch Results lookup page on ${facts.brand.domain}, and enter the code to retrieve the corresponding analytical summary. Always verify that the product name, strength, and expiry date on your physical label match the digital record.`,
+        table: {
+          headers: ['Verification Step', 'What to Inspect', 'Where to Confirm'],
+          rows: [
+            [
+              '1. Packaging Seal',
+              'Intact tamper-evident safety induction seal',
+              'Physical container upon delivery',
+            ],
+            [
+              '2. Batch Identifier',
+              '6-character code printed beside expiry date (e.g. PQ-2401)',
+              'Label vs /batch-results lookup',
+            ],
+            [
+              '3. Lab Certificate',
+              'Third-party analytical scan & test date',
+              'Public /lab-test certificate gallery',
+            ],
+            [
+              '4. Catalog Match',
+              'Product name, pack size, and unit pricing',
+              `${topic.targetPage} on ${facts.brand.domain}`,
+            ],
+          ],
+        },
       },
-    },
-    {
-      heading: `Payment Methods, 5% Crypto Discount & 30-Day Returns`,
-      body: `Checkout on ${facts.brand.domain} supports two payment methods tailored for both retail and bulk orders. Selecting Cryptocurrency (BTC, USDT, or USDC) automatically applies an additional 5% checkout discount on top of your basket subtotal, with wallet details provided after order placement. Alternatively, buyers choosing Bank Transfer receive payment instructions by contacting our UK support desk via the on-site WhatsApp chat link with their order reference. All unopened items in original sealed packaging with the safety induction seal intact are covered by a 30-day return policy; contact ${facts.brand.contact.email} with your order reference to request return authorisation and a prepaid return label.`,
-      bullets: [
-        `Cryptocurrency (BTC, USDT, USDC): automatic 5% checkout discount.`,
-        `Bank Transfer: quote your order reference via our on-site WhatsApp chat button or ${facts.brand.contact.email}.`,
-        `30-day returns on unopened sealed items with full refund upon inspection.`,
-      ],
-    },
-    {
-      heading: `Next Steps & Compliance Reminder`,
-      body: `Before completing any order for ${topic.keyword}, review the full product specifications, confirm your preferred shipping courier, and check the latest published laboratory certificates. Remember that all information on ${facts.brand.domain} is for catalog reference only and is not medical advice; always consult a qualified healthcare professional before starting or changing any regimen, and observe all applicable age requirements. If you have a question about a specific batch code, European delivery timeline, or 500+ unit wholesale quote, our UK support team responds within 24 business hours via the contact page or ${facts.brand.contact.email}.`,
-    },
-  ]
+      {
+        heading: `Understanding UKAS ISO 17025 Testing Protocols`,
+        body: `Laboratory certificates are only meaningful when produced under recognised analytical standards. Independent UKAS ISO 17025 accredited testing evaluates four distinct quality dimensions across production runs: chemical purity to confirm absence of heavy metals or residual solvents, active compound potency measured against the stated label claim, shelf-life stability under controlled storage conditions, and microbiological screening for safe handling.`,
+        bullets: facts.labTesting.protocols,
+      },
+      {
+        heading: `Spotting Packaging & Documentation Red Flags`,
+        body: `Counterfeit or grey-market listings frequently exhibit inconsistencies that careful UK buyers can catch in seconds. Watch for broken or missing safety induction seals, smudged or missing batch codes, sellers who refuse to share lab documentation prior to payment, or unexplained price discrepancies far below standard GBP retail and automatic bulk tiers. If anything on an incoming parcel looks unusual, do not open the seal and email ${facts.brand.contact.email} immediately with photos and your order reference.`,
+        bullets: [
+          `Never accept an unsealed container — unopened items with intact seals are protected by our 30-day return window.`,
+          `Verify courier tracking matches dispatched UK Royal Mail Tracked 48, DPD Next Day, or DPD Europe documentation.`,
+          `Use official support channels (${facts.brand.contact.email} or the on-site WhatsApp chat link) for batch queries.`,
+        ],
+      },
+      {
+        heading: `Storage, Shelf-Life Checks & Record Keeping`,
+        body: `Once your ${productName} delivery arrives and the batch identifier matches the digital Certificate of Analysis, store the container in a cool, dry place away from direct sunlight and excess humidity as indicated on the packaging label. Retain your order confirmation email (which records your unique PQ-ORD reference, unit pricing, 20% UK VAT breakdown, and courier selection) alongside a photo of the batch code until the container is finished. Keeping these two records together makes future reorders, bulk tier planning, or UK support inquiries straightforward if you ever need to reference an earlier production run.`,
+      },
+      {
+        heading: `Ordering Verified ${topic.keyword} Direct from ${facts.brand.domain}`,
+        body: `Purchasing directly from ${facts.brand.domain} removes intermediary handling and ensures your ${productName} order ships straight from UK stock with full documentation. Retail single units start from ${priceGbp} (excl. VAT; 20% UK VAT added at checkout), while larger trade orders automatically qualify for 5% off (10–49 units), 10% off (50–99 units), and 15% off (100+ units) without needing a manual wholesale application. Always consult a qualified healthcare professional before starting any new regimen and observe applicable age requirements.`,
+      },
+    ]
 
-  const faq = [
-    {
-      question: `Where can I order ${topic.keyword} with tracked UK and EU shipping?`,
-      answer: `Order directly on ${facts.brand.domain} with UK Royal Mail Tracked 48 (£15.00), DPD Next Day Priority (£30.00 before 2 pm), DPD Europe (£25.00–£45.00), or worldwide tracked courier options from £35.00.`,
-    },
-    {
-      question: `How do automatic bulk discounts work for ${topic.keyword}?`,
-      answer: `No trade account is required: orders automatically receive 5% off at 10–49 units, 10% off at 50–99 units, and 15% off at 100+ units, with custom quotes available for 500+ units on the wholesale page.`,
-    },
-    {
-      question: `How can I check independent lab test results before buying?`,
-      answer: `Inspect published third-party laboratory certificates on the Lab Test Results page or enter a 6-character tub batch code on the Batch Results lookup page to verify purity, potency, and microbial screening.`,
-    },
-    {
-      question: `What payment methods and return terms apply?`,
-      answer: `We accept Bank Transfer (instructions provided via our on-site WhatsApp link after checkout) and Cryptocurrency (BTC, USDT, USDC with an automatic 5% discount). Unopened sealed items qualify for 30-day returns.`,
-    },
-  ]
+    faq = [
+      {
+        question: `Where do I find the batch code on my ${topic.keyword} container?`,
+        answer: `The 6-character batch code (such as PQ-2401) is printed directly on the container label beside the expiry date. Enter it on the /batch-results page to check its record.`,
+      },
+      {
+        question: `Can I view ${topic.keyword} lab test reports before placing an order?`,
+        answer: `Yes. Public third-party laboratory test scans are available on the /lab-test page on ${facts.brand.domain} with no account or login required.`,
+      },
+      {
+        question: `What tests are included in UKAS ISO 17025 quality screening?`,
+        answer: `Independent screening covers chemical purity, active ingredient potency against label claim, shelf-life stability, and microbiological safety.`,
+      },
+      {
+        question: `What should I do if a seal is damaged or a batch code does not match?`,
+        answer: `Leave the product unopened and contact ${facts.brand.contact.email} with your order reference and photos. Unopened items qualify for our 30-day return and inspection policy.`,
+      },
+    ]
+  } else if (topic.contentType === 'comparison-faq') {
+    sections = [
+      {
+        heading: `Comparing Retail vs Wholesale Pricing for ${topic.keyword}`,
+        body: `Whether you are ordering a single unit of ${productName} or stocking up for a gym, coaching roster, or recurring schedule, understanding how volume pricing scales on ${facts.brand.domain} helps you optimise unit cost immediately. Unlike legacy distributors that gate trade pricing behind lengthy approval forms, our storefront calculates tiered discounts automatically in real time across the shop, product pages, and the dedicated Bulk Order Builder.`,
+        table: {
+          headers: [
+            'Tier Band',
+            'Unit Quantity',
+            'Automatic Saving',
+            'Estimated Unit Price (excl. VAT)',
+          ],
+          rows: [
+            ['Standard Retail', '1–9 units', 'Standard rate', priceGbp],
+            ['Bulk Tier 1', '10–49 units', '5% automatic discount', bulk10],
+            ['Bulk Tier 2', '50–99 units', '10% automatic discount', bulk50],
+            ['Bulk Tier 3', '100+ units', '15% automatic discount', bulk100],
+            ['Custom Trade / Pallet', '500+ units', 'Bespoke quote', 'Via /wholesale inquiry'],
+          ],
+        },
+      },
+      {
+        heading: `How Bulk Discounts Interact with Sale Prices & Crypto Savings`,
+        body: `Our pricing engine follows a transparent best-price rule: bulk tier reductions do not double-stack on already discounted sale items, and instead the basket automatically selects whichever unit rate is lower. At checkout, selecting Cryptocurrency (BTC, USDT, or USDC) applies an extra 5% discount to your basket subtotal before 20% UK VAT and courier delivery are added — making crypto settlement especially cost-effective on 10+ and 50+ unit orders.`,
+        bullets: [
+          `Best-price guarantee: basket automatically picks the lowest qualifying unit price.`,
+          `Additional 5% checkout discount when paying with BTC, USDT, or USDC.`,
+          `Bank Transfer supported with payment instructions issued via our on-site WhatsApp link after order confirmation.`,
+        ],
+      },
+      {
+        heading: `UK, Ireland, EU & International Courier Comparison`,
+        body: `Choosing the right courier depends on destination and urgency. Orders for in-stock ${productName} placed before ${facts.shipping.cutoffTime} on working days are dispatched the same day from our UK warehouse. UK buyers can balance cost with Royal Mail Tracked 48 or prioritise speed with DPD Next Day. Customers in Ireland and mainland Europe receive tracked DPD road or air options with customs paperwork prepared, while worldwide destinations ship via International Tracked or DHL Express.`,
+        table: {
+          headers: ['Destination', 'Courier Option', 'Transit Estimate', 'Rate (GBP)'],
+          rows: facts.shipping.carriers.map((c) => [c.region, c.service, c.deliveryTime, c.cost]),
+        },
+      },
+      {
+        heading: `Checklist Before Placing a Retail or Bulk Order`,
+        body: `Before finalising checkout for ${productName}, take a minute to verify four practical details in your basket: confirm total unit count to make sure you are not just one or two units away from the next automatic 5%, 10%, or 15% bulk tier threshold; check whether your delivery destination falls under UK Royal Mail / DPD, DPD Europe, or International Tracked; decide between Bank Transfer and Cryptocurrency (which applies an immediate 5% subtotal discount); and review the itemised 20% UK VAT line so your expected total matches your confirmation email.`,
+      },
+      {
+        heading: `Returns, VAT Transparency & Support Response Times`,
+        body: `All storefront prices are displayed in GBP excluding VAT, with 20% UK VAT clearly itemised and added to your order total in the basket, checkout summary, and confirmation emails. Unopened items with intact safety induction seals may be returned within ${facts.returns.window} for a full refund upon inspection. For bespoke 500+ unit allocations, shipping queries, or invoice requests, contact ${facts.brand.contact.email} or use our on-site WhatsApp chat link — our UK desk replies within 24 business hours.`,
+      },
+    ]
+
+    faq = [
+      {
+        question: `Do I need a trade account to unlock bulk pricing on ${topic.keyword}?`,
+        answer: `No. Bulk discounts of 5% (10–49 units), 10% (50–99 units), and 15% (100+ units) apply automatically in your basket with no account approval required.`,
+      },
+      {
+        question: `How is UK VAT calculated on ${facts.brand.domain}?`,
+        answer: `Product prices are shown in GBP excluding VAT; 20% UK VAT is calculated on your discounted subtotal and added transparently to your order total at checkout.`,
+      },
+      {
+        question: `Which shipping option is fastest for UK and European buyers?`,
+        answer: `For UK addresses, DPD Next Day Priority (£30.00, same-day dispatch before 2 pm) is fastest. For Ireland and mainland Europe, DPD Europe Air Express (£45.00, 2–3 business days) is the quickest option.`,
+      },
+      {
+        question: `Can I combine the 5% cryptocurrency discount with bulk tier pricing?`,
+        answer: `Yes. Bulk tier discounts reduce your unit prices in the basket, and choosing Cryptocurrency (BTC, USDT, or USDC) at checkout applies an additional 5% discount to the basket subtotal.`,
+      },
+    ]
+  } else {
+    sections = [
+      {
+        heading: `Overview of ${topic.keyword} on ${facts.brand.domain}`,
+        body: `Buyers searching for ${topic.keyword} in the United Kingdom and Europe typically look for four verifiable factors before placing an order: transparent catalog specifications, published third-party laboratory testing, predictable courier rates, and clear pricing for both single units and larger quantities. ${facts.brand.legalName}, registered at ${facts.brand.location}, publishes all 96 ${facts.brand.brandLine} catalog items across 10 categories directly on ${facts.brand.domain} with transparent GBP pricing (20% UK VAT added at checkout). Every listing pairs catalog data with direct access to independent lab certificates so buyers can evaluate batch documentation before checkout.`,
+        bullets: [
+          `Operated by ${facts.brand.legalName} (London, United Kingdom) with UK customer support via ${facts.brand.contact.email}.`,
+          `96 stocked formulations across 10 categories with public retail and automatic wholesale tier pricing.`,
+          `Independent UKAS ISO 17025 third-party testing protocols covering purity, potency, stability, and microbial safety.`,
+        ],
+      },
+      {
+        heading: `Verified Catalog Specifications & Transparency`,
+        body: `Transparent product documentation separates verifiable UK suppliers from unverified listings. Rather than relying on vague promotional language, ${facts.brand.domain} displays the exact product title, category classification, active compound details, and packaging information sourced directly from the storefront catalog. When comparing ${productName} against other options in our catalog, buyers should review the specification table alongside the published laboratory certificate gallery. All product information on ${facts.brand.domain} is provided strictly for informational and catalog reference purposes and does not constitute medical advice, diagnosis, or treatment.`,
+        table: {
+          headers: ['Specification / Attribute', 'Verified Storefront Detail'],
+          rows:
+            specsRows.length > 0
+              ? specsRows
+              : [
+                  ['Brand Line', facts.brand.brandLine],
+                  ['Retail Unit Price (GBP, excl. VAT)', priceGbp],
+                  ['Bulk Tier 1 (10–49 units)', `${bulk10} (5% off)`],
+                  ['Bulk Tier 2 (50–99 units)', `${bulk50} (10% off)`],
+                  ['Bulk Tier 3 (100+ units)', `${bulk100} (15% off)`],
+                  ['Return Window', `${facts.returns.window} (${facts.returns.condition})`],
+                ],
+        },
+      },
+      {
+        heading: `How to Verify Third-Party Lab Test Certificates`,
+        body: `Independent analytical verification is the cornerstone of buyer confidence. Every production batch supplied through ${facts.brand.domain} is screened under independent third-party laboratory testing protocols covering chemical purity (absence of contaminants), active ingredient potency against label claim, shelf-life stability, and microbiological safety. Customers can inspect published laboratory test scans on the Lab Test Results page before placing an order, or enter the 6-character batch code printed beside the expiry date on any tub (such as PQ-2401) into the Batch Results lookup tool to review the corresponding Certificate of Analysis.`,
+        bullets: facts.labTesting.protocols,
+      },
+      {
+        heading: `Retail vs Automatic Wholesale Bulk Pricing Tiers`,
+        body: `Unlike traditional trade portals that hide pricing behind manual account approvals, ${facts.brand.domain} applies volume discounts automatically across product pages, the main shop, and the Bulk Order Builder. Whether ordering a single unit of ${productName} at ${priceGbp} or combining larger quantities for gyms, coaches, or trade schedules, the pricing engine calculates exact GBP totals automatically in the basket. Bulk tier discounts do not stack on top of sale prices by default; instead, the pricing engine automatically selects whichever unit price is lower for the buyer. For orders of 500 or more units or custom pallet allocations, buyers can submit the wholesale trade inquiry form directly on the wholesale page.`,
+        table: {
+          headers: ['Order Tier', 'Quantity Range', 'Automatic Discount', 'Example Unit Rate'],
+          rows: [
+            ['Retail', '1–9 units', '0%', priceGbp],
+            ['Bulk 1', '10–49 units', '5% off', bulk10],
+            ['Bulk 2', '50–99 units', '10% off', bulk50],
+            ['Bulk 3', '100+ units', '15% off', bulk100],
+          ],
+        },
+      },
+      {
+        heading: `UK, European & Worldwide Tracked Shipping Rates`,
+        body: `Fulfillment speed and transparent courier pricing are essential when ordering online. In-stock UK orders placed before ${facts.shipping.cutoffTime} are dispatched the same working day via Royal Mail Tracked 48 (£15.00, 2–3 business days) or DPD Next Day Priority (£30.00). Buyers in Ireland and across mainland Europe can choose DPD Europe Tracked Road (£25.00, 4–6 business days) or DPD Europe Air Express (£45.00, 2–3 business days) with customs clearance documentation included. Shipments outside Europe are dispatched via International Tracked Courier (£35.00, 7–12 business days) or DHL Express Worldwide Priority (£60.00, 3–5 business days), where local import duties or taxes may apply upon arrival.`,
+        table: {
+          headers: ['Region', 'Courier Service', 'Estimated Transit', 'Rate (GBP)'],
+          rows: facts.shipping.carriers.map((c) => [c.region, c.service, c.deliveryTime, c.cost]),
+        },
+      },
+      {
+        heading: `Payment Methods, 5% Crypto Discount & 30-Day Returns`,
+        body: `Checkout on ${facts.brand.domain} supports two payment methods tailored for both retail and bulk orders. Selecting Cryptocurrency (BTC, USDT, or USDC) automatically applies an additional 5% checkout discount on top of your basket subtotal, with wallet details provided after order placement. Alternatively, buyers choosing Bank Transfer receive payment instructions by contacting our UK support desk via the on-site WhatsApp chat link with their order reference. All unopened items in original sealed packaging with the safety induction seal intact are covered by a 30-day return policy; contact ${facts.brand.contact.email} with your order reference to request return authorisation and a prepaid return label.`,
+        bullets: [
+          `Cryptocurrency (BTC, USDT, USDC): automatic 5% checkout discount.`,
+          `Bank Transfer: quote your order reference via our on-site WhatsApp chat button or ${facts.brand.contact.email}.`,
+          `30-day returns on unopened sealed items with full refund upon inspection.`,
+        ],
+      },
+      {
+        heading: `Next Steps & Compliance Reminder`,
+        body: `Before completing any order for ${topic.keyword}, review the full product specifications, confirm your preferred shipping courier, and check the latest published laboratory certificates. Remember that all information on ${facts.brand.domain} is for catalog reference only and is not medical advice; always consult a qualified healthcare professional before starting or changing any regimen, and observe all applicable age requirements. If you have a question about a specific batch code, European delivery timeline, or 500+ unit wholesale quote, our UK support team responds within 24 business hours via the contact page or ${facts.brand.contact.email}.`,
+      },
+    ]
+
+    faq = [
+      {
+        question: `Where can I order ${topic.keyword} with tracked UK and EU shipping?`,
+        answer: `Order directly on ${facts.brand.domain} with UK Royal Mail Tracked 48 (£15.00), DPD Next Day Priority (£30.00 before 2 pm), DPD Europe (£25.00–£45.00), or worldwide tracked courier options from £35.00.`,
+      },
+      {
+        question: `How do automatic bulk discounts work for ${topic.keyword}?`,
+        answer: `No trade account is required: orders automatically receive 5% off at 10–49 units, 10% off at 50–99 units, and 15% off at 100+ units, with custom quotes available for 500+ units on the wholesale page.`,
+      },
+      {
+        question: `How can I check independent lab test results before buying?`,
+        answer: `Inspect published third-party laboratory certificates on the Lab Test Results page or enter a 6-character tub batch code on the Batch Results lookup page to verify purity, potency, and microbial screening.`,
+      },
+      {
+        question: `What payment methods and return terms apply?`,
+        answer: `We accept Bank Transfer (instructions provided via our on-site WhatsApp link after checkout) and Cryptocurrency (BTC, USDT, USDC with an automatic 5% discount). Unopened sealed items qualify for 30-day returns.`,
+      },
+    ]
+  }
 
   const allText = [
     primaryTitle,
@@ -897,6 +1058,7 @@ async function runGenerateOrPublish(mode) {
     writeJson(path.join(BLOG_DIR, `${draft.slug}.json`), draft)
     addReciprocalLinksToOlderPosts(draft)
     topic.status = 'published'
+    topic.publishAt = draft.datePublished
     topic.publishedAt = new Date().toISOString()
     topic.url = `/blog/${draft.slug}`
     topic.wordCount = gate.wordCount
@@ -913,6 +1075,7 @@ async function runGenerateOrPublish(mode) {
     queue.updatedAt = new Date().toISOString()
     writeJson(TOPIC_QUEUE_PATH, queue)
     syncCalendar(queue, config)
+    syncBlogManifest()
   }
 }
 
