@@ -74,12 +74,6 @@ export default async function BlogIndexPage({
               bulk pricing tiers, and tracked UK, Ireland &amp; EU shipping.
             </p>
           </div>
-          <a
-            href="/blog/rss.xml"
-            className="inline-flex items-center min-h-[40px] px-4 rounded-md border border-[#CFCDC5] bg-white text-xs font-bold uppercase tracking-wider text-[#0E1116] hover:border-accent"
-          >
-            RSS Feed
-          </a>
         </div>
 
         {visiblePosts.length === 0 ? (
