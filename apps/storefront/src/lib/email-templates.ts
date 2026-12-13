@@ -1064,15 +1064,6 @@ export function buildNewsletterAdminEmail(
 function buildInvoiceLineItemsHtml(invoice: WholesaleInvoiceData): string {
   const rows = invoice.lines
     .map((line) => {
-      const specsList = [
-        `SKU: ${line.handle}`,
-        `Category: ${line.category}`,
-        line.servingSize ? `Format/Strength: ${line.servingSize}` : '',
-        ...line.specs.slice(0, 3).map((s) => `${s.key}: ${s.value}`),
-      ]
-        .filter(Boolean)
-        .join(' · ')
-
       return `
       <tr>
         <td style="padding:12px 10px;border-bottom:1px solid ${brand.colors.border};vertical-align:top;">
@@ -1087,8 +1078,8 @@ function buildInvoiceLineItemsHtml(invoice: WholesaleInvoiceData): string {
                 : ''
             }
           </div>
-          <div style="font-size:11px;color:${brand.colors.muted};margin-top:4px;line-height:1.45;">
-            ${escapeHtml(specsList)}
+          <div style="font-size:11px;color:${brand.colors.muted};margin-top:3px;">
+            SKU: ${escapeHtml(line.handle)} &middot; Category: ${escapeHtml(line.category)}
           </div>
         </td>
         <td align="right" style="padding:12px 10px;border-bottom:1px solid ${brand.colors.border};vertical-align:top;font-size:13px;font-weight:700;color:${brand.colors.ink};white-space:nowrap;">
@@ -1148,15 +1139,12 @@ function buildInvoiceLineItemsHtml(invoice: WholesaleInvoiceData): string {
 function formatInvoiceLinesText(invoice: WholesaleInvoiceData): string {
   return invoice.lines
     .map((line, idx) => {
-      const specsSummary = [
+      const meta = [
         `Size/Pack: ${line.variant}`,
-        line.servingSize ? `Format/Strength: ${line.servingSize}` : '',
         `Category: ${line.category}`,
         `SKU: ${line.handle}`,
-      ]
-        .filter(Boolean)
-        .join(' | ')
-      return `${idx + 1}. ${line.productName} (${specsSummary})\n   Qty: ${line.quantity} x ${formatInvoiceCurrency(line.unitPriceMinor, invoice)} (${line.tierLabel}, -${line.discountPercent}%) = ${formatInvoiceCurrency(line.lineTotalMinor, invoice)}`
+      ].join(' | ')
+      return `${idx + 1}. ${line.productName} (${meta})\n   Qty: ${line.quantity} x ${formatInvoiceCurrency(line.unitPriceMinor, invoice)} (${line.tierLabel}, -${line.discountPercent}%) = ${formatInvoiceCurrency(line.lineTotalMinor, invoice)}`
     })
     .join('\n')
 }

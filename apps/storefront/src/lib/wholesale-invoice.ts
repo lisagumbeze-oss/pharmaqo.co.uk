@@ -393,7 +393,7 @@ export function buildWholesaleInvoicePdfBytes(invoice: WholesaleInvoiceData): Ui
     cmds.push(`${MARGIN_X} ${(y - rowH).toFixed(2)} ${CONTENT_W.toFixed(2)} ${rowH} re f`)
     const textY = y - 14.5
     cmds.push(pdfText('#', MARGIN_X + 6, textY, 8, 'F2', C_WHITE))
-    cmds.push(pdfText('PRODUCT, SKU & SPECIFICATIONS', MARGIN_X + 24, textY, 8, 'F2', C_WHITE))
+    cmds.push(pdfText('PRODUCT & SKU', MARGIN_X + 24, textY, 8, 'F2', C_WHITE))
     cmds.push(pdfText('SIZE / PACK', MARGIN_X + 265, textY, 8, 'F2', C_WHITE))
     cmds.push(pdfText('QTY', MARGIN_X + 332, textY, 8, 'F2', C_WHITE, 26))
     cmds.push(pdfText('RETAIL', MARGIN_X + 364, textY, 8, 'F2', C_WHITE, 46))
@@ -491,17 +491,9 @@ export function buildWholesaleInvoicePdfBytes(invoice: WholesaleInvoiceData): Ui
   invoice.lines.forEach((line, idx) => {
     const nameLines = wrapTextLines(line.productName, 232, 9, true)
     const skuCatLine = `SKU: ${line.handle} | Category: ${line.category}`
-    const specSummaryParts = [
-      line.servingSize ? `Format/Strength: ${line.servingSize}` : '',
-      ...line.specs.slice(0, 3).map((s) => `${s.key}: ${s.value}`),
-    ].filter(Boolean)
-    const specLines = wrapTextLines(specSummaryParts.join(' · '), 232, 7.2, false).slice(0, 3)
-    const descLines = line.description
-      ? wrapTextLines(line.description.slice(0, 220), 232, 7, false).slice(0, 2)
-      : []
 
-    const textBlockLines = nameLines.length + 1 + specLines.length + descLines.length
-    const rowH = Math.max(38, 14 + textBlockLines * 10.5)
+    const textBlockLines = nameLines.length + 1
+    const rowH = Math.max(32, 12 + textBlockLines * 10.5)
 
     if (y - rowH < BOTTOM_SAFE_Y) {
       startNewPage(true)
@@ -522,24 +514,10 @@ export function buildWholesaleInvoicePdfBytes(invoice: WholesaleInvoiceData): Ui
       cy -= 10.5
     }
     cmds.push(pdfText(skuCatLine, MARGIN_X + 24, cy, 7.2, 'F1', C_ACCENT))
-    cy -= 10
-
-    for (const sl of specLines) {
-      cmds.push(pdfText(sl, MARGIN_X + 24, cy, 7.2, 'F1', C_MUTED))
-      cy -= 9.8
-    }
-    for (const dl of descLines) {
-      cmds.push(pdfText(dl, MARGIN_X + 24, cy, 7, 'F1', [115, 122, 132]))
-      cy -= 9.2
-    }
 
     const rowTopY = y - 13
     const sizeText = wrapTextLines(`${line.variant}`, 62, 8, true)[0] || line.variant
     cmds.push(pdfText(sizeText, MARGIN_X + 265, rowTopY, 8, 'F2', C_INK))
-    if (line.servingSize && line.servingSize !== line.variant) {
-      const subSize = wrapTextLines(line.servingSize, 62, 6.8, false)[0] || ''
-      if (subSize) cmds.push(pdfText(subSize, MARGIN_X + 265, rowTopY - 10, 6.8, 'F1', C_MUTED))
-    }
 
     cmds.push(pdfText(String(line.quantity), MARGIN_X + 332, rowTopY, 8.5, 'F2', C_INK, 26))
     cmds.push(
