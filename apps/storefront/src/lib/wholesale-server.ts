@@ -41,7 +41,15 @@ import {
   buildOrderStatusCustomerEmail,
   buildWholesaleInquiryAdminEmail,
   buildWholesaleInquiryCustomerEmail,
+  buildWholesaleInvoiceAdminEmail,
+  buildWholesaleInvoiceCustomerEmail,
 } from './email-templates'
+import {
+  buildWholesaleInvoiceData,
+  buildWholesaleInvoicePdfBytes,
+  formatInvoiceCurrency,
+  type WholesaleInvoiceData,
+} from './wholesale-invoice'
 
 export interface WholesaleInquiryRecord {
   id: string
@@ -1342,4 +1350,111 @@ export async function updateOrderStatusServer(
 ): Promise<WholesaleOrderRecord | null> {
   const result = await updateOrderServer(id, { status })
   return result.ok ? result.order : null
+}
+
+export interface SendWholesaleInvoiceEmailInput {
+  recipientEmail: string
+  customerName?: string
+  companyName?: string
+  notes?: string
+  items: { productId: string; variant?: string; quantity: number }[]
+}
+
+export async function sendWholesaleInvoiceEmailServer(
+  input: SendWholesaleInvoiceEmailInput,
+): Promise<
+  | {
+      ok: true
+      invoice: WholesaleInvoiceData
+      delivery: DualEmailDeliveryResult
+    }
+  | { ok: false; error: string }
+> {
+  const settings = await getWholesaleSettingsServer()
+  const pricingConfig = getStorefrontWholesaleConfig(settings)
+
+  const resolvedItems: { product: (typeof products)[number]; variant: string; quantity: number }[] =
+    []
+
+  for (const rawItem of input.items) {
+    if (!rawItem || typeof rawItem.productId !== 'string') continue
+    const qty = Math.floor(Number(rawItem.quantity) || 0)
+    if (qty <= 0) continue
+
+    const prod =
+      getProductByHandle(rawItem.productId) || products.find((p) => p.id === rawItem.productId)
+    if (!prod) {
+      return { ok: false, error: `Product not found: ${rawItem.productId}` }
+    }
+    resolvedItems.push({
+      product: prod,
+      variant: sanitizePlainText(rawItem.variant || 'Standard', 60) || 'Standard',
+      quantity: qty,
+    })
+  }
+
+  if (resolvedItems.length === 0) {
+    return { ok: false, error: 'Select at least one product with quantity > 0.' }
+  }
+
+  const cleanEmail = sanitizePlainText(input.recipientEmail, 160)
+  const cleanName = sanitizePlainText(input.customerName || '', 120)
+  const cleanCompany = sanitizePlainText(input.companyName || '', 120)
+  const cleanNotes = sanitizePlainText(input.notes || '', 600)
+
+  const reference = `PQ-INV-${crypto.randomInt(10000, 99999)}`
+  const invoice = buildWholesaleInvoiceData({
+    items: resolvedItems,
+    config: pricingConfig,
+    reference,
+    customerName: cleanName || undefined,
+    companyName: cleanCompany || undefined,
+    customerEmail: cleanEmail,
+    notes: cleanNotes || undefined,
+  })
+
+  const pdfBytes = buildWholesaleInvoicePdfBytes(invoice)
+  const pdfBase64 = Buffer.from(pdfBytes).toString('base64')
+  const filename = `Pharmaqo-Wholesale-Invoice-${invoice.reference}.pdf`
+
+  const adminEmail = getAdminNotificationEmail(settings.notificationEmail)
+  const customerTemplate = buildWholesaleInvoiceCustomerEmail(invoice, settings)
+  const adminTemplate = buildWholesaleInvoiceAdminEmail(invoice)
+
+  const delivery = await sendDualNotifications({
+    customer: {
+      to: cleanEmail,
+      replyTo: adminEmail,
+      subject: customerTemplate.subject,
+      html: customerTemplate.html,
+      text: customerTemplate.text,
+      attachments: [{ filename, content: pdfBase64 }],
+      tags: [{ name: 'category', value: 'wholesale_invoice_customer' }],
+    },
+    admin: {
+      to: adminEmail,
+      replyTo: cleanEmail,
+      subject: adminTemplate.subject,
+      html: adminTemplate.html,
+      text: adminTemplate.text,
+      attachments: [{ filename, content: pdfBase64 }],
+      tags: [{ name: 'category', value: 'wholesale_invoice_admin' }],
+    },
+    webhookEvent: {
+      type: 'wholesale_inquiry',
+      data: { notifyEmail: adminEmail, invoice },
+    },
+  })
+
+  const totalFormatted = formatInvoiceCurrency(invoice.totalWithVatMinor, invoice)
+  await createAdminNotificationServer({
+    type: 'inquiry',
+    title: `Wholesale Invoice ${invoice.reference} · ${totalFormatted}`,
+    summary: `${cleanCompany || cleanName || cleanEmail} (${cleanEmail}) · ${invoice.skuCount} SKUs / ${invoice.totalUnits} units`,
+    reference: invoice.reference,
+    targetTab: 'inquiries',
+    emailDelivery: summarizeEmailDelivery(delivery),
+  })
+
+  return { ok: true, invoice, delivery }
 }

@@ -3,6 +3,7 @@ import { brand } from './brand'
 import { getCountryName, getShippingDetails } from './countries'
 import { getBrandLogoUrl, getPublicSiteUrl } from './email-service'
 import { formatWholesalePrice } from './wholesale'
+import { formatInvoiceCurrency, type WholesaleInvoiceData } from './wholesale-invoice'
 import type {
   ContactMessageRecord,
   NewsletterSubscriberRecord,
@@ -1054,6 +1055,262 @@ export function buildNewsletterAdminEmail(
       badgeVariant: 'admin',
       title: 'New Newsletter Signup',
       subtitle: `${subscriber.email} joined the storefront mailing list`,
+      bodyHtml,
+    }),
+    text,
+  }
+}
+
+function buildInvoiceLineItemsHtml(invoice: WholesaleInvoiceData): string {
+  const rows = invoice.lines
+    .map((line) => {
+      const specsList = [
+        `SKU: ${line.handle}`,
+        `Category: ${line.category}`,
+        line.servingSize ? `Format/Strength: ${line.servingSize}` : '',
+        ...line.specs.slice(0, 3).map((s) => `${s.key}: ${s.value}`),
+      ]
+        .filter(Boolean)
+        .join(' · ')
+
+      return `
+      <tr>
+        <td style="padding:12px 10px;border-bottom:1px solid ${brand.colors.border};vertical-align:top;">
+          <div style="font-size:13px;font-weight:700;color:${brand.colors.ink};line-height:1.35;">
+            ${escapeHtml(line.productName)}
+          </div>
+          <div style="font-size:11px;color:#5D0261;font-weight:600;margin-top:2px;">
+            Size / Pack: ${escapeHtml(line.variant)} &middot; Qty: ${line.quantity} &times; ${escapeHtml(formatInvoiceCurrency(line.unitPriceMinor, invoice))}
+            ${
+              line.discountPercent > 0
+                ? `<span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background-color:#F5EAF8;color:#5D0261;font-weight:700;font-size:10px;">${escapeHtml(line.tierLabel)} (-${line.discountPercent}%)</span>`
+                : ''
+            }
+          </div>
+          <div style="font-size:11px;color:${brand.colors.muted};margin-top:4px;line-height:1.45;">
+            ${escapeHtml(specsList)}
+          </div>
+        </td>
+        <td align="right" style="padding:12px 10px;border-bottom:1px solid ${brand.colors.border};vertical-align:top;font-size:13px;font-weight:700;color:${brand.colors.ink};white-space:nowrap;">
+          ${escapeHtml(formatInvoiceCurrency(line.lineTotalMinor, invoice))}
+        </td>
+      </tr>`
+    })
+    .join('')
+
+  return `
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid ${brand.colors.border};border-radius:12px;overflow:hidden;margin-bottom:18px;">
+    <tr style="background-color:${brand.colors.ink};">
+      <td style="padding:10px 12px;font-family:${DISPLAY_FONT_STACK};font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#FFFFFF;">
+        Selected Items (${invoice.skuCount} SKUs · ${invoice.totalUnits} Units)
+      </td>
+      <td align="right" style="padding:10px 12px;font-family:${DISPLAY_FONT_STACK};font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#D98CE6;">
+        Line Total
+      </td>
+    </tr>
+    ${rows}
+  </table>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:${brand.colors.paper};border:1px solid ${brand.colors.border};border-radius:12px;padding:6px 14px;margin-bottom:20px;">
+    <tr>
+      <td style="padding:8px 0;font-size:12px;color:${brand.colors.muted};">Retail Value (excl. VAT)</td>
+      <td align="right" style="padding:8px 0;font-size:12px;color:${brand.colors.muted};text-decoration:line-through;">${escapeHtml(formatInvoiceCurrency(invoice.retailTotalMinor, invoice))}</td>
+    </tr>
+    ${
+      invoice.savingsMinor > 0
+        ? `
+    <tr>
+      <td style="padding:6px 0;font-size:12px;font-weight:700;color:#5D0261;">Wholesale Tier Savings</td>
+      <td align="right" style="padding:6px 0;font-size:12px;font-weight:700;color:#5D0261;">-${escapeHtml(formatInvoiceCurrency(invoice.savingsMinor, invoice))}</td>
+    </tr>`
+        : ''
+    }
+    <tr>
+      <td style="padding:8px 0;font-size:12px;color:${brand.colors.muted};">Order Subtotal (excl. VAT)</td>
+      <td align="right" style="padding:8px 0;font-size:12px;font-weight:700;color:${brand.colors.ink};">${escapeHtml(formatInvoiceCurrency(invoice.subtotalMinor, invoice))}</td>
+    </tr>
+    <tr>
+      <td style="padding:6px 0 10px 0;font-size:12px;color:${brand.colors.muted};border-bottom:1px solid ${brand.colors.border};">UK VAT (20%)</td>
+      <td align="right" style="padding:6px 0 10px 0;font-size:12px;font-weight:600;color:${brand.colors.ink};border-bottom:1px solid ${brand.colors.border};">${escapeHtml(formatInvoiceCurrency(invoice.vatMinor, invoice))}</td>
+    </tr>
+    <tr>
+      <td style="padding:12px 0 6px 0;font-family:${DISPLAY_FONT_STACK};font-size:16px;font-weight:700;text-transform:uppercase;color:${brand.colors.ink};">Estimated Total (incl. VAT)</td>
+      <td align="right" style="padding:12px 0 6px 0;font-family:${DISPLAY_FONT_STACK};font-size:22px;font-weight:700;color:${brand.colors.ink};">${escapeHtml(formatInvoiceCurrency(invoice.totalWithVatMinor, invoice))}</td>
+    </tr>
+    <tr>
+      <td colspan="2" style="padding:4px 0 6px 0;font-size:11px;color:${brand.colors.muted};">
+        Delivery (UK Royal Mail £15 / DPD £30 / Europe £25–£45) calculated at checkout. Pay via Cryptocurrency for an extra 5% off subtotal (${escapeHtml(formatInvoiceCurrency(invoice.cryptoTotalWithVatMinor, invoice))} est. incl. VAT).
+      </td>
+    </tr>
+  </table>`
+}
+
+function formatInvoiceLinesText(invoice: WholesaleInvoiceData): string {
+  return invoice.lines
+    .map((line, idx) => {
+      const specsSummary = [
+        `Size/Pack: ${line.variant}`,
+        line.servingSize ? `Format/Strength: ${line.servingSize}` : '',
+        `Category: ${line.category}`,
+        `SKU: ${line.handle}`,
+      ]
+        .filter(Boolean)
+        .join(' | ')
+      return `${idx + 1}. ${line.productName} (${specsSummary})\n   Qty: ${line.quantity} x ${formatInvoiceCurrency(line.unitPriceMinor, invoice)} (${line.tierLabel}, -${line.discountPercent}%) = ${formatInvoiceCurrency(line.lineTotalMinor, invoice)}`
+    })
+    .join('\n')
+}
+
+export function buildWholesaleInvoiceCustomerEmail(
+  invoice: WholesaleInvoiceData,
+  config: WholesaleConfig,
+): RenderedEmailTemplate {
+  const siteUrl = getPublicSiteUrl()
+  const totalFormatted = formatInvoiceCurrency(invoice.totalWithVatMinor, invoice)
+  const greetingName = invoice.customerName || invoice.companyName || 'there'
+  const waHref = getWhatsAppHref(
+    config.whatsappNumber,
+    `Hello Pharmaqo, I'm reviewing Wholesale Pro-Forma Invoice ${invoice.reference} (${totalFormatted} incl. VAT, ${invoice.totalUnits} units). Could you assist me?`,
+  )
+
+  const buyerMetaRows = [
+    { label: 'Invoice Reference', valueHtml: escapeHtml(invoice.reference) },
+    { label: 'Issued (UK)', valueHtml: escapeHtml(formatUkDateTime(invoice.issuedAtIso)) },
+    ...(invoice.companyName
+      ? [{ label: 'Company / Organisation', valueHtml: escapeHtml(invoice.companyName) }]
+      : []),
+    ...(invoice.customerName
+      ? [{ label: 'Prepared For', valueHtml: escapeHtml(invoice.customerName) }]
+      : []),
+    {
+      label: 'PDF Attachment',
+      valueHtml: escapeHtml(`Pharmaqo-Wholesale-Invoice-${invoice.reference}.pdf`),
+    },
+  ]
+
+  const bodyHtml = `
+    <p style="margin:0 0 18px 0;font-size:15px;line-height:1.6;color:${brand.colors.ink};">
+      Hi ${escapeHtml(greetingName)}, please find your itemized <strong>Pharmaqo Wholesale Pro-Forma Invoice</strong> attached as a PDF and summarized below. All pricing, tier discounts, pack sizes, and 20% UK VAT are calculated directly from our live catalog.
+    </p>
+
+    ${renderKeyValueCard(buyerMetaRows)}
+
+    ${
+      invoice.notes
+        ? `<div style="margin-bottom:18px;padding:12px 14px;border-radius:10px;border:1px solid ${brand.colors.border};background-color:${brand.colors.paper};font-size:12px;color:${brand.colors.ink};"><strong>Notes:</strong> ${escapeHtml(invoice.notes)}</div>`
+        : ''
+    }
+
+    ${buildInvoiceLineItemsHtml(invoice)}
+
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:8px;">
+      <tr>
+        <td style="padding-right:10px;padding-bottom:8px;">
+          ${renderButton('Continue to Bulk Builder / Checkout →', `${siteUrl}/wholesale#bulk-order-builder`, 'accent')}
+        </td>
+        ${
+          waHref
+            ? `<td style="padding-bottom:8px;">${renderButton('Discuss on WhatsApp', waHref, 'dark')}</td>`
+            : ''
+        }
+      </tr>
+    </table>`
+
+  const text = [
+    `PHARMAQO WHOLESALE PRO-FORMA INVOICE — ${invoice.reference}`,
+    `==========================================================`,
+    `Issued: ${formatUkDateTime(invoice.issuedAtIso)}`,
+    invoice.companyName ? `Company: ${invoice.companyName}` : '',
+    invoice.customerName ? `Prepared For: ${invoice.customerName}` : '',
+    `Attached PDF: Pharmaqo-Wholesale-Invoice-${invoice.reference}.pdf`,
+    invoice.notes ? `Notes: ${invoice.notes}` : '',
+    ``,
+    `SELECTED PRODUCTS (${invoice.skuCount} SKUs, ${invoice.totalUnits} units):`,
+    formatInvoiceLinesText(invoice),
+    ``,
+    `Retail Value (excl. VAT): ${formatInvoiceCurrency(invoice.retailTotalMinor, invoice)}`,
+    `Wholesale Tier Savings: -${formatInvoiceCurrency(invoice.savingsMinor, invoice)}`,
+    `Subtotal (excl. VAT): ${formatInvoiceCurrency(invoice.subtotalMinor, invoice)}`,
+    `UK VAT (20%): ${formatInvoiceCurrency(invoice.vatMinor, invoice)}`,
+    `ESTIMATED TOTAL (INCL. VAT): ${totalFormatted}`,
+    `Est. Total with 5% Crypto Discount: ${formatInvoiceCurrency(invoice.cryptoTotalWithVatMinor, invoice)}`,
+    ``,
+    `Continue on Storefront: ${siteUrl}/wholesale#bulk-order-builder`,
+    waHref ? `WhatsApp Support: ${waHref}` : `Email Support: ${brand.support.email}`,
+  ]
+    .filter(Boolean)
+    .join('\n')
+
+  return {
+    subject: `Pharmaqo Wholesale Invoice ${invoice.reference} — ${totalFormatted} (${invoice.totalUnits} units)`,
+    html: renderEmailLayout({
+      preheader: `Your Pharmaqo wholesale pro-forma invoice ${invoice.reference} (${totalFormatted} incl. VAT) is attached.`,
+      badgeText: 'Pro-Forma Invoice',
+      badgeVariant: 'customer',
+      title: `Invoice ${invoice.reference}`,
+      subtitle: `${invoice.skuCount} selected products · ${invoice.totalUnits} units · ${totalFormatted} incl. VAT`,
+      bodyHtml,
+      footerNote: `Pro-forma invoice ${invoice.reference} issued by ${brand.legalName} (VAT GB389201842).`,
+    }),
+    text,
+  }
+}
+
+export function buildWholesaleInvoiceAdminEmail(
+  invoice: WholesaleInvoiceData,
+): RenderedEmailTemplate {
+  const siteUrl = getPublicSiteUrl()
+  const totalFormatted = formatInvoiceCurrency(invoice.totalWithVatMinor, invoice)
+
+  const bodyHtml = `
+    <p style="margin:0 0 18px 0;font-size:14px;line-height:1.6;color:${brand.colors.ink};">
+      A customer generated and emailed a <strong>Wholesale Pro-Forma Invoice</strong> from the Bulk Order Builder. Full PDF attached for reference.
+    </p>
+
+    ${renderKeyValueCard([
+      { label: 'Invoice Ref', valueHtml: escapeHtml(invoice.reference) },
+      {
+        label: 'Recipient Email',
+        valueHtml: `<a href="mailto:${escapeHtml(invoice.customerEmail || '')}" style="color:#5D0261;text-decoration:none;">${escapeHtml(invoice.customerEmail || '—')}</a>`,
+      },
+      {
+        label: 'Buyer / Company',
+        valueHtml: escapeHtml(
+          [invoice.companyName, invoice.customerName].filter(Boolean).join(' — ') ||
+            'Not specified',
+        ),
+      },
+      {
+        label: 'Selected Volume',
+        valueHtml: `${invoice.skuCount} SKUs · ${invoice.totalUnits} units`,
+      },
+      { label: 'Estimated Total (incl. VAT)', valueHtml: escapeHtml(totalFormatted) },
+    ])}
+
+    ${buildInvoiceLineItemsHtml(invoice)}
+
+    ${renderButton('Open Admin Dashboard →', `${siteUrl}/admin?tab=inquiries`, 'dark')}`
+
+  const text = [
+    `[ADMIN ALERT] WHOLESALE INVOICE EMAILED — ${invoice.reference}`,
+    `Recipient: ${invoice.customerEmail || '—'}`,
+    `Buyer/Company: ${[invoice.companyName, invoice.customerName].filter(Boolean).join(' — ') || 'Not specified'}`,
+    `Volume: ${invoice.skuCount} SKUs / ${invoice.totalUnits} units`,
+    `Total (incl. VAT): ${totalFormatted}`,
+    ``,
+    formatInvoiceLinesText(invoice),
+    ``,
+    `Admin Dashboard: ${siteUrl}/admin?tab=inquiries`,
+  ].join('\n')
+
+  return {
+    subject: `[Wholesale Invoice] ${invoice.reference} · ${totalFormatted} · ${invoice.customerEmail || 'Buyer'}`,
+    html: renderEmailLayout({
+      preheader: `Wholesale invoice ${invoice.reference} (${totalFormatted}) emailed to ${invoice.customerEmail || 'buyer'}.`,
+      badgeText: 'Admin Copy',
+      badgeVariant: 'admin',
+      title: `Wholesale Invoice ${invoice.reference}`,
+      subtitle: `${invoice.totalUnits} units · ${totalFormatted} · ${invoice.customerEmail || ''}`,
       bodyHtml,
     }),
     text,

@@ -3,6 +3,8 @@
 import React, { useMemo, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
+import { Download, Mail, ShoppingBag } from 'lucide-react'
 import { useCart } from '@/context/cart-context'
 import { categories, products } from '@/lib/data'
 import {
@@ -10,18 +12,31 @@ import {
   getProductLineTotal,
   getProductNextTier,
   isWholesaleProduct,
+  resolveVariantBasePriceMinor,
+  STOREFRONT_SIZES,
 } from '@/lib/wholesale'
+import { buildWholesaleInvoiceData, buildWholesaleInvoicePdfBytes } from '@/lib/wholesale-invoice'
 import { TubGraphic } from '@pharmaqo/ui'
 
 export default function BulkOrderBuilder() {
-  const { addManyItems, wholesaleConfig } = useCart()
+  const router = useRouter()
+  const { addManyItems, itemCount, wholesaleConfig } = useCart()
   const [search, setSearch] = useState('')
   const [activeCategory, setActiveCategory] = useState<string>('all')
   const [quantities, setQuantities] = useState<Record<string, number>>({})
+  const [variants, setVariants] = useState<Record<string, string>>({})
   const [showCsvPanel, setShowCsvPanel] = useState(false)
   const [csvInput, setCsvInput] = useState('')
   const [csvMessage, setCsvMessage] = useState<string | null>(null)
   const [addedFeedback, setAddedFeedback] = useState<string | null>(null)
+  const [invoiceFeedback, setInvoiceFeedback] = useState<string | null>(null)
+  const [showEmailPanel, setShowEmailPanel] = useState(false)
+  const [recipientEmail, setRecipientEmail] = useState('')
+  const [buyerName, setBuyerName] = useState('')
+  const [companyName, setCompanyName] = useState('')
+  const [invoiceNotes, setInvoiceNotes] = useState('')
+  const [sendingEmail, setSendingEmail] = useState(false)
+  const [emailStatus, setEmailStatus] = useState<{ type: 'ok' | 'err'; text: string } | null>(null)
 
   const eligibleProducts = useMemo(
     () => products.filter((p) => isWholesaleProduct(p, wholesaleConfig)),
@@ -59,35 +74,49 @@ export default function BulkOrderBuilder() {
     })
   }
 
+  const setProductVariant = (id: string, variant: string) => {
+    setVariants((prev) => ({ ...prev, [id]: variant }))
+  }
+
   const summary = useMemo(() => {
     let totalUnits = 0
     let retailTotalMinor = 0
     let discountedTotalMinor = 0
     const selectedLines: {
       product: (typeof products)[number]
+      variant: string
       quantity: number
+      baseMinor: number
       line: ReturnType<typeof getProductLineTotal>
     }[] = []
 
     for (const product of products) {
       const qty = quantities[product.id] || 0
       if (qty <= 0) continue
-      const line = getProductLineTotal(product, qty, wholesaleConfig)
+      const variant = variants[product.id] || 'Standard'
+      const baseMinor = resolveVariantBasePriceMinor(product, variant)
+      const pricedProd = { ...product, price: baseMinor }
+      const line = getProductLineTotal(pricedProd, qty, wholesaleConfig)
       totalUnits += qty
       retailTotalMinor += line.retailTotalMinor
       discountedTotalMinor += line.lineTotalMinor
-      selectedLines.push({ product, quantity: qty, line })
+      selectedLines.push({ product, variant, quantity: qty, baseMinor, line })
     }
+
+    const vatMinor = Math.round(discountedTotalMinor * 0.2)
+    const totalWithVatMinor = discountedTotalMinor + vatMinor
 
     return {
       totalUnits,
       skuCount: selectedLines.length,
       retailTotalMinor,
       discountedTotalMinor,
+      vatMinor,
+      totalWithVatMinor,
       savingsMinor: Math.max(0, retailTotalMinor - discountedTotalMinor),
       selectedLines,
     }
-  }, [quantities, wholesaleConfig])
+  }, [quantities, variants, wholesaleConfig])
 
   const handleApplyCsv = () => {
     const lines = csvInput
@@ -144,12 +173,12 @@ export default function BulkOrderBuilder() {
   const handleAddAllToCart = () => {
     if (summary.selectedLines.length === 0) return
     addManyItems(
-      summary.selectedLines.map(({ product, quantity, line }) => ({
+      summary.selectedLines.map(({ product, variant, quantity, baseMinor, line }) => ({
         id: product.id,
         name: product.name,
-        variant: 'Standard',
+        variant,
         price: line.unitPriceMinor,
-        baseUnitPrice: product.price,
+        baseUnitPrice: baseMinor,
         quantity,
         image: product.image,
       })),
@@ -158,6 +187,107 @@ export default function BulkOrderBuilder() {
       `Added ${summary.totalUnits} units across ${summary.skuCount} product(s) to your basket.`,
     )
     setQuantities({})
+  }
+
+  const handleDownloadInvoice = () => {
+    if (summary.selectedLines.length === 0) return
+    setInvoiceFeedback(null)
+    const invoice = buildWholesaleInvoiceData({
+      items: summary.selectedLines.map(({ product, variant, quantity }) => ({
+        product,
+        variant,
+        quantity,
+      })),
+      config: wholesaleConfig,
+      customerName: buyerName || undefined,
+      companyName: companyName || undefined,
+      customerEmail: recipientEmail || undefined,
+      notes: invoiceNotes || undefined,
+    })
+    const pdfBytes = buildWholesaleInvoicePdfBytes(invoice)
+    const pdfBuffer = new ArrayBuffer(pdfBytes.byteLength)
+    new Uint8Array(pdfBuffer).set(pdfBytes)
+    const blob = new Blob([pdfBuffer], { type: 'application/pdf' })
+    const url = URL.createObjectURL(blob)
+    const filename = `Pharmaqo-Wholesale-Invoice-${invoice.reference}.pdf`
+    const anchor = document.createElement('a')
+    anchor.href = url
+    anchor.download = filename
+    document.body.appendChild(anchor)
+    anchor.click()
+    document.body.removeChild(anchor)
+    window.setTimeout(() => URL.revokeObjectURL(url), 4000)
+    setInvoiceFeedback(
+      `Downloaded ${filename} (${invoice.skuCount} SKU${invoice.skuCount === 1 ? '' : 's'}, ${invoice.totalUnits} units).`,
+    )
+  }
+
+  const handleSendInvoiceEmail = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (summary.selectedLines.length === 0 || sendingEmail) return
+    setEmailStatus(null)
+    setSendingEmail(true)
+    try {
+      const res = await fetch('/api/wholesale/invoice', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          recipientEmail: recipientEmail.trim(),
+          customerName: buyerName.trim(),
+          companyName: companyName.trim(),
+          notes: invoiceNotes.trim(),
+          items: summary.selectedLines.map(({ product, variant, quantity }) => ({
+            productId: product.id,
+            variant,
+            quantity,
+          })),
+        }),
+      })
+      const data = (await res.json()) as {
+        ok?: boolean
+        error?: string
+        reference?: string
+        delivery?: { customer?: { sent?: boolean; error?: string } }
+      }
+      if (!res.ok || !data.ok) {
+        setEmailStatus({
+          type: 'err',
+          text: data.error || 'Could not send invoice email. Please check your email address.',
+        })
+      } else if (data.delivery?.customer?.sent) {
+        setEmailStatus({
+          type: 'ok',
+          text: `Invoice ${data.reference} (with PDF attached) emailed to ${recipientEmail.trim()}.`,
+        })
+      } else {
+        setEmailStatus({
+          type: 'ok',
+          text: `Invoice ${data.reference} generated for ${recipientEmail.trim()} (${data.delivery?.customer?.error || 'admin copy logged'}).`,
+        })
+      }
+    } catch {
+      setEmailStatus({ type: 'err', text: 'Network error while emailing invoice. Please retry.' })
+    } finally {
+      setSendingEmail(false)
+    }
+  }
+
+  const handleProceedToCheckout = () => {
+    if (summary.selectedLines.length > 0) {
+      addManyItems(
+        summary.selectedLines.map(({ product, variant, quantity, baseMinor, line }) => ({
+          id: product.id,
+          name: product.name,
+          variant,
+          price: line.unitPriceMinor,
+          baseUnitPrice: baseMinor,
+          quantity,
+          image: product.image,
+        })),
+      )
+      setQuantities({})
+    }
+    router.push('/checkout')
   }
 
   return (
@@ -294,9 +424,12 @@ export default function BulkOrderBuilder() {
                 <tbody className="divide-y divide-[#E3E1DA]">
                   {filteredProducts.map((product) => {
                     const qty = quantities[product.id] || 0
+                    const selectedVariant = variants[product.id] || 'Standard'
+                    const baseMinor = resolveVariantBasePriceMinor(product, selectedVariant)
+                    const pricedProd = { ...product, price: baseMinor }
                     const effectiveQty = qty > 0 ? qty : 1
-                    const line = getProductLineTotal(product, effectiveQty, wholesaleConfig)
-                    const nextTier = getProductNextTier(product, effectiveQty, wholesaleConfig)
+                    const line = getProductLineTotal(pricedProd, effectiveQty, wholesaleConfig)
+                    const nextTier = getProductNextTier(pricedProd, effectiveQty, wholesaleConfig)
                     return (
                       <tr
                         key={product.id}
@@ -321,13 +454,33 @@ export default function BulkOrderBuilder() {
                             <div className="min-w-0">
                               <Link
                                 href={`/product/${product.handle}`}
-                                className="font-semibold text-sm text-[#0E1116] hover:text-accent block truncate max-w-[240px]"
+                                className="font-semibold text-sm text-[#0E1116] hover:text-accent block truncate max-w-[230px]"
                               >
                                 {product.name}
                               </Link>
-                              <span className="text-[11px] text-[#5B6470] block">
-                                {product.category} · SKU: {product.handle}
+                              <span className="text-[11px] text-[#5B6470] block truncate max-w-[230px]">
+                                {product.category} · {product.servingSize}
                               </span>
+                              <div className="mt-1 flex items-center gap-1.5">
+                                <label
+                                  htmlFor={`size-desktop-${product.id}`}
+                                  className="text-[10px] font-bold uppercase text-[#5B6470]"
+                                >
+                                  Size:
+                                </label>
+                                <select
+                                  id={`size-desktop-${product.id}`}
+                                  value={selectedVariant}
+                                  onChange={(e) => setProductVariant(product.id, e.target.value)}
+                                  className="h-6 rounded border border-[#CFCDC5] bg-white px-1.5 text-[11px] font-semibold text-[#0E1116] focus:border-accent focus:outline-none"
+                                >
+                                  {STOREFRONT_SIZES.map((sz) => (
+                                    <option key={sz.label} value={sz.label}>
+                                      {sz.label}
+                                    </option>
+                                  ))}
+                                </select>
+                              </div>
                             </div>
                           </div>
                         </td>
@@ -371,7 +524,7 @@ export default function BulkOrderBuilder() {
                           </div>
                           {qty > 0 && line.unitResult.isBulkApplied && (
                             <div className="text-[11px] text-[#5B6470] line-through">
-                              {formatWholesalePrice(product.price, wholesaleConfig)}
+                              {formatWholesalePrice(baseMinor, wholesaleConfig)}
                             </div>
                           )}
                         </td>
@@ -407,7 +560,10 @@ export default function BulkOrderBuilder() {
           <div className="flex flex-col gap-3 md:hidden">
             {filteredProducts.map((product) => {
               const qty = quantities[product.id] || 0
-              const line = getProductLineTotal(product, Math.max(1, qty), wholesaleConfig)
+              const selectedVariant = variants[product.id] || 'Standard'
+              const baseMinor = resolveVariantBasePriceMinor(product, selectedVariant)
+              const pricedProd = { ...product, price: baseMinor }
+              const line = getProductLineTotal(pricedProd, Math.max(1, qty), wholesaleConfig)
               return (
                 <div
                   key={product.id}
@@ -423,7 +579,29 @@ export default function BulkOrderBuilder() {
                       >
                         {product.name}
                       </Link>
-                      <p className="text-[11px] text-[#5B6470]">{product.category}</p>
+                      <p className="text-[11px] text-[#5B6470]">
+                        {product.category} · {product.servingSize}
+                      </p>
+                      <div className="mt-1.5 flex items-center gap-1.5">
+                        <label
+                          htmlFor={`size-mobile-${product.id}`}
+                          className="text-[10px] font-bold uppercase text-[#5B6470]"
+                        >
+                          Size:
+                        </label>
+                        <select
+                          id={`size-mobile-${product.id}`}
+                          value={selectedVariant}
+                          onChange={(e) => setProductVariant(product.id, e.target.value)}
+                          className="h-7 rounded border border-[#CFCDC5] bg-white px-2 text-xs font-semibold text-[#0E1116]"
+                        >
+                          {STOREFRONT_SIZES.map((sz) => (
+                            <option key={sz.label} value={sz.label}>
+                              {sz.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
                     </div>
                     <span className="font-bold text-sm text-[#0E1116] shrink-0">
                       {formatWholesalePrice(line.unitPriceMinor, wholesaleConfig)}
@@ -496,7 +674,42 @@ export default function BulkOrderBuilder() {
             Bulk Order Summary
           </h3>
 
-          <div className="space-y-2.5 text-xs text-[#5B6470] border-b border-[#E3E1DA] pb-4">
+          {summary.selectedLines.length > 0 && (
+            <div className="rounded-xl border border-[#E3E1DA] bg-paper/50 p-3 max-h-48 overflow-y-auto space-y-2">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#5B6470]">
+                Selected Products ({summary.skuCount})
+              </div>
+              {summary.selectedLines.map(({ product, variant, quantity, line }) => (
+                <div
+                  key={product.id}
+                  className="flex items-start justify-between gap-2 text-[11px] border-t border-[#E3E1DA] pt-1.5"
+                >
+                  <div className="min-w-0">
+                    <div className="font-semibold text-[#0E1116] truncate">{product.name}</div>
+                    <div className="text-[#5B6470]">
+                      {variant} · {quantity} ×{' '}
+                      {formatWholesalePrice(line.unitPriceMinor, wholesaleConfig)}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="font-bold text-[#0E1116]">
+                      {formatWholesalePrice(line.lineTotalMinor, wholesaleConfig)}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setProductQty(product.id, 0)}
+                      aria-label={`Remove ${product.name}`}
+                      className="text-[#5B6470] hover:text-error px-1 font-bold"
+                    >
+                      ×
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="space-y-2 text-xs text-[#5B6470] border-b border-[#E3E1DA] pb-4">
             <div className="flex justify-between">
               <span>Selected SKUs</span>
               <span className="font-bold text-[#0E1116]">{summary.skuCount}</span>
@@ -515,25 +728,143 @@ export default function BulkOrderBuilder() {
               <span>Tier savings</span>
               <span>−{formatWholesalePrice(summary.savingsMinor, wholesaleConfig)}</span>
             </div>
+            <div className="flex justify-between">
+              <span>Order Subtotal (excl. VAT)</span>
+              <span className="font-bold text-[#0E1116]">
+                {formatWholesalePrice(summary.discountedTotalMinor, wholesaleConfig)}
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span>UK VAT (20%)</span>
+              <span className="font-semibold text-[#0E1116]">
+                {formatWholesalePrice(summary.vatMinor, wholesaleConfig)}
+              </span>
+            </div>
           </div>
 
           <div className="flex justify-between items-baseline">
             <span className="font-display font-bold text-base uppercase text-[#0E1116]">
-              Order Subtotal
+              Est. Total (incl. VAT)
             </span>
             <span className="font-display font-bold text-2xl text-[#0E1116]">
-              {formatWholesalePrice(summary.discountedTotalMinor, wholesaleConfig)}
+              {formatWholesalePrice(summary.totalWithVatMinor, wholesaleConfig)}
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={handleAddAllToCart}
-            disabled={summary.selectedLines.length === 0}
-            className="w-full min-h-[52px] px-4 rounded-md bg-accent text-white font-display font-bold text-sm uppercase tracking-wider hover:bg-accent-hover transition-colors shadow-sm disabled:opacity-50"
-          >
-            Add all to cart ({summary.totalUnits} units)
-          </button>
+          {/* Pre-checkout Actions: Add to Cart, Download your invoice, Email invoice, Checkout */}
+          <div className="flex flex-col gap-2.5">
+            <button
+              type="button"
+              onClick={handleAddAllToCart}
+              disabled={summary.selectedLines.length === 0}
+              className="w-full min-h-[46px] px-4 rounded-md border border-[#0E1116] bg-white text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider hover:bg-paper transition-colors disabled:opacity-45 flex items-center justify-center gap-2"
+            >
+              <ShoppingBag size={15} aria-hidden="true" />
+              Add all to cart ({summary.totalUnits} units)
+            </button>
+
+            <button
+              type="button"
+              onClick={handleDownloadInvoice}
+              disabled={summary.selectedLines.length === 0}
+              className="w-full min-h-[48px] px-4 rounded-md bg-[#0E1116] text-[#F6F5F1] font-display font-bold text-xs uppercase tracking-wider hover:bg-black transition-colors shadow-sm disabled:opacity-45 flex items-center justify-center gap-2"
+            >
+              <Download size={15} aria-hidden="true" />
+              Download your invoice
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowEmailPanel((prev) => !prev)}
+              disabled={summary.selectedLines.length === 0}
+              className="w-full min-h-[44px] px-4 rounded-md border border-[#5D0261]/40 bg-[#F5EAF8] text-[#5D0261] font-display font-bold text-xs uppercase tracking-wider hover:bg-[#5D0261] hover:text-white transition-colors disabled:opacity-45 flex items-center justify-center gap-2"
+            >
+              <Mail size={15} aria-hidden="true" />
+              {showEmailPanel ? 'Hide Email Invoice Form' : 'Send invoice via email'}
+            </button>
+
+            {showEmailPanel && summary.selectedLines.length > 0 && (
+              <form
+                onSubmit={handleSendInvoiceEmail}
+                className="rounded-xl border border-[#5D0261]/30 bg-paper/60 p-3.5 flex flex-col gap-2.5 text-xs"
+              >
+                <div className="font-display font-bold uppercase tracking-wider text-[#5D0261] text-[11px]">
+                  Email Pro-Forma PDF Invoice
+                </div>
+                <input
+                  type="email"
+                  required
+                  value={recipientEmail}
+                  onChange={(e) => setRecipientEmail(e.target.value)}
+                  placeholder="Recipient email *"
+                  aria-label="Recipient email for invoice"
+                  className="h-10 rounded border border-[#CFCDC5] bg-white px-3 text-xs text-[#0E1116] focus:border-accent focus:outline-none"
+                />
+                <input
+                  type="text"
+                  value={buyerName}
+                  onChange={(e) => setBuyerName(e.target.value)}
+                  placeholder="Your name (optional)"
+                  aria-label="Your name"
+                  className="h-9 rounded border border-[#CFCDC5] bg-white px-3 text-xs text-[#0E1116] focus:border-accent focus:outline-none"
+                />
+                <input
+                  type="text"
+                  value={companyName}
+                  onChange={(e) => setCompanyName(e.target.value)}
+                  placeholder="Company / Gym name (optional)"
+                  aria-label="Company or organisation name"
+                  className="h-9 rounded border border-[#CFCDC5] bg-white px-3 text-xs text-[#0E1116] focus:border-accent focus:outline-none"
+                />
+                <input
+                  type="text"
+                  value={invoiceNotes}
+                  onChange={(e) => setInvoiceNotes(e.target.value)}
+                  placeholder="PO / delivery note (optional)"
+                  aria-label="Invoice notes"
+                  className="h-9 rounded border border-[#CFCDC5] bg-white px-3 text-xs text-[#0E1116] focus:border-accent focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={sendingEmail}
+                  className="min-h-[42px] px-4 rounded-md bg-accent text-white font-display font-bold text-xs uppercase tracking-wider hover:bg-accent-hover transition-colors disabled:opacity-50"
+                >
+                  {sendingEmail ? 'Sending PDF Invoice...' : 'Email PDF Invoice Now'}
+                </button>
+              </form>
+            )}
+
+            <button
+              type="button"
+              onClick={handleProceedToCheckout}
+              disabled={summary.selectedLines.length === 0 && itemCount === 0}
+              className="w-full min-h-[52px] px-4 rounded-md bg-accent text-white font-display font-bold text-sm uppercase tracking-wider hover:bg-accent-hover transition-colors shadow-sm disabled:opacity-45"
+            >
+              {summary.selectedLines.length > 0
+                ? `Checkout (${summary.totalUnits} units)`
+                : `Checkout (${itemCount} in cart)`}
+            </button>
+          </div>
+
+          {invoiceFeedback && (
+            <p className="text-xs font-semibold text-[#0E1116] bg-[#DCFCE7] border border-[#166534]/20 rounded-md p-3">
+              ✓ {invoiceFeedback}
+            </p>
+          )}
+
+          {emailStatus && (
+            <p
+              role="status"
+              className={`text-xs font-semibold rounded-md p-3 border ${
+                emailStatus.type === 'ok'
+                  ? 'bg-[#DCFCE7] text-[#166534] border-[#166534]/25'
+                  : 'bg-[#FEE2E2] text-[#991B1B] border-[#991B1B]/25'
+              }`}
+            >
+              {emailStatus.type === 'ok' ? '✓ ' : '⚠ '}
+              {emailStatus.text}
+            </p>
+          )}
 
           {addedFeedback && (
             <p className="text-xs font-semibold text-[#5D0261] bg-[#F5EAF8] rounded-md p-3">
@@ -542,8 +873,8 @@ export default function BulkOrderBuilder() {
           )}
 
           <p className="text-[11px] text-[#5B6470] leading-relaxed">
-            Quantities also recalculate dynamically inside your basket across variants, with
-            server-side tier validation at checkout.
+            Invoices include only your selected products with sizes, specifications, tier savings
+            &amp; 20% UK VAT. Delivery and 5% Crypto discount apply at Checkout.
           </p>
         </aside>
       </div>
