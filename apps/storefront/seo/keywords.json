@@ -1,6 +1,6 @@
 {
   "mode": "provided",
-  "updatedAt": "2026-12-10T06:00:00Z",
+  "updatedAt": "2026-12-13T16:25:00Z",
   "notes": "Single source of truth for internal anchor linking on pharmaqo.co.uk. Populated from provided UK/IE/PK SEMrush organic position exports and US broad-match keyword export plus storefront category and core hub targets. Edit this file and run `pnpm --filter storefront links:build` to regenerate seo/link-plan.json.",
   "excludedUnrelatedTerms": [
     {
@@ -69,13 +69,18 @@
     },
     {
       "keyword": "Clenbolic",
-      "variants": ["Clenbuterol 40mcg UK", "Pharmaqo Clenbuterol", "Clenbuterol 40mcg tablets"],
+      "variants": [
+        "Clenbuterol 40mcg tablets UK",
+        "buy Clenbuterol UK",
+        "Clen pills UK",
+        "Pharmaqo Clenbuterol"
+      ],
       "priority": 1,
       "intent": "transactional",
       "target": "/product/clenbuterol-pharmaqo-labs",
       "pages": [],
       "source": "provided",
-      "notes": "UK 140/mo, current pos #9."
+      "notes": "UK 1,600/mo 'clen pills' pos #11, 140/mo 'clenbolic' pos #9, 291 GSC impressions (Dec 2026)."
     },
     {
       "keyword": "MT2",
@@ -356,13 +361,13 @@
     },
     {
       "keyword": "Pharmaqo SARMs UK",
-      "variants": ["lab-tested SARMs range", "SARMs catalog UK"],
-      "priority": 2,
+      "variants": ["buy SARMs capsules UK", "lab-tested SARMs range", "SARMs catalog UK"],
+      "priority": 1,
       "intent": "commercial",
       "target": "/category/sarms",
       "pages": [],
       "source": "provided",
-      "notes": "Category hub (5 SKUs)."
+      "notes": "Category hub (5 SKUs); 35 GSC impressions for 'buy sarms capsules' (Dec 2026)."
     },
     {
       "keyword": "growth hormone range",
@@ -386,13 +391,17 @@
     },
     {
       "keyword": "testosterone range UK",
-      "variants": ["Pharmaqo testosterone catalog", "testosterone esters UK"],
-      "priority": 2,
+      "variants": [
+        "Pharmaqo testosterone",
+        "Pharmaqo testosterone catalog",
+        "testosterone esters UK"
+      ],
+      "priority": 1,
       "intent": "commercial",
       "target": "/category/testosterone",
       "pages": [],
       "source": "provided",
-      "notes": "Category hub."
+      "notes": "Category hub; 18 GSC impressions, 6 clicks (33.3% CTR, pos 6.33) in Dec 2026."
     },
     {
       "keyword": "needles and syringes UK",
@@ -406,13 +415,85 @@
     },
     {
       "keyword": "Sustanon catalog UK",
-      "variants": ["Pharmaqo Sustanon range", "Sustanon blends UK"],
-      "priority": 2,
+      "variants": ["buy Sustanon UK", "Sustanon 250 UK", "Pharmaqo Sustanon range"],
+      "priority": 1,
       "intent": "commercial",
       "target": "/category/sustanon",
       "pages": [],
       "source": "provided",
-      "notes": "Category hub."
+      "notes": "Category hub; 117 GSC impressions for 'buy sustanon' / 'sustanon uk' (Dec 2026)."
+    },
+    {
+      "keyword": "buy Clomid online UK",
+      "variants": ["Clomid 50mg UK", "Pharmaqo Clomid 50mg", "Clomiphene 50mg tablets"],
+      "priority": 1,
+      "intent": "transactional",
+      "target": "/product/clomid-50mg-pharmaqo-labs",
+      "pages": [],
+      "source": "provided",
+      "notes": "UK SEMrush pos #5 for 'clomid buy online' (110/mo, KD 0) + 27 GSC impressions (pos 11.7)."
+    },
+    {
+      "keyword": "buy Nolvadex 20mg UK",
+      "variants": ["Tamoxifen 20mg UK", "Pharmaqo Nolvadex 20mg", "Tamoxifen Nolvadex tablets"],
+      "priority": 1,
+      "intent": "transactional",
+      "target": "/product/tamoxifen-nolvadex-20mg-pharmaqo-labs",
+      "pages": [],
+      "source": "provided",
+      "notes": "49 GSC impressions (pos 26.7) in Dec 2026."
+    },
+    {
+      "keyword": "buy Halotestin UK",
+      "variants": ["Halotestin 10mg tablets price", "Halotestin 60 tabs UK", "Pharmaqo Halotestin"],
+      "priority": 1,
+      "intent": "transactional",
+      "target": "/product/halotestin-pharmaqo-labs-10mg-60tabs",
+      "pages": [],
+      "source": "provided",
+      "notes": "53 GSC impressions ('halotestin tablets price', 'buy halotestin uk') in Dec 2026."
+    },
+    {
+      "keyword": "Winstrol 100 injection UK",
+      "variants": [
+        "Winstrol injection price UK",
+        "Pharmaqo Winstrol 100",
+        "Stanozolol 100mg injectable"
+      ],
+      "priority": 2,
+      "intent": "transactional",
+      "target": "/product/winstrol-100-inject-pharmaqo-labs",
+      "pages": [],
+      "source": "provided",
+      "notes": "31 GSC impressions ('winstrol injection price', pos 23.5) in Dec 2026."
+    },
+    {
+      "keyword": "DHB 1-Testosterone Cypionate",
+      "variants": [
+        "DHB 1-Testosterone Cypionate UK",
+        "Pharmaqo DHB Test Cyp",
+        "1-Testosterone Cypionate"
+      ],
+      "priority": 2,
+      "intent": "transactional",
+      "target": "/product/dhb-1-testosterone-cypionate-test-cyp-dhb-pharmaqo-labs",
+      "pages": [],
+      "source": "provided",
+      "notes": "27 GSC impressions ('dhb 1-testosterone cypionate', pos 34.2) in Dec 2026."
+    },
+    {
+      "keyword": "buy Masteron UK",
+      "variants": [
+        "Masteron Propionate 100mg amps",
+        "Drostanolone Propionate UK",
+        "Pharmaqo Masteron"
+      ],
+      "priority": 2,
+      "intent": "transactional",
+      "target": "/product/masteron-drostanolone-propionate-100mg-pharmaqo-labs-amps",
+      "pages": [],
+      "source": "provided",
+      "notes": "33 GSC impressions ('buy masteron uk') + US SEMrush pos #67 for 'masteron uk' in Dec 2026."
     }
   ]
 }

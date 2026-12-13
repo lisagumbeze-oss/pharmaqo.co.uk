@@ -1,12 +1,12 @@
 {
   "version": 1,
   "mode": "provided",
-  "inputHash": "e0791aaeb78e1340",
+  "inputHash": "2021ce65d95054f3",
   "generatedFrom": {
     "keywordsFile": "seo/keywords.json",
     "outboundFile": "seo/outbound-sources.json",
     "totalPages": 118,
-    "totalKeywords": 34,
+    "totalKeywords": 40,
     "totalOutboundSources": 12
   },
   "excludedPaths": ["/cart", "/checkout", "/admin", "/styleguide"],
@@ -52,7 +52,7 @@
         },
         {
           "href": "/product/clenbuterol-pharmaqo-labs",
-          "anchor": "Clenbuterol 40mcg UK",
+          "anchor": "Clenbuterol 40mcg tablets UK",
           "anchorType": "variant",
           "keyword": "Clenbolic"
         },
@@ -157,7 +157,7 @@
         },
         {
           "href": "/category/sarms",
-          "anchor": "lab-tested SARMs range",
+          "anchor": "buy SARMs capsules UK",
           "anchorType": "variant",
           "keyword": "Pharmaqo SARMs UK"
         },
@@ -244,7 +244,7 @@
         },
         {
           "href": "/product/clenbuterol-pharmaqo-labs",
-          "anchor": "Pharmaqo Clenbuterol",
+          "anchor": "buy Clenbuterol UK",
           "anchorType": "variant",
           "keyword": "Clenbolic"
         }
@@ -363,7 +363,7 @@
         },
         {
           "href": "/category/testosterone",
-          "anchor": "Pharmaqo testosterone catalog",
+          "anchor": "Pharmaqo testosterone",
           "anchorType": "variant",
           "keyword": "testosterone range UK"
         }
@@ -549,7 +549,7 @@
         },
         {
           "href": "/category/sustanon",
-          "anchor": "Pharmaqo Sustanon range",
+          "anchor": "buy Sustanon UK",
           "anchorType": "variant",
           "keyword": "Sustanon catalog UK"
         }
@@ -641,10 +641,10 @@
           "keyword": "injectable steroids UK"
         },
         {
-          "href": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
-          "anchor": "Testosterone E 300mg amps",
+          "href": "/product/halotestin-pharmaqo-labs-10mg-60tabs",
+          "anchor": "Halotestin 10mg tablets price",
           "anchorType": "variant",
-          "keyword": "Testosterone E 300"
+          "keyword": "buy Halotestin UK"
         }
       ],
       "outboundLinks": [
@@ -702,10 +702,10 @@
           "keyword": "testosterone range UK"
         },
         {
-          "href": "/product/anavar-50mg-pharmaqo-labs",
-          "anchor": "Anavar 50mg UK",
+          "href": "/product/clomid-50mg-pharmaqo-labs",
+          "anchor": "Clomid 50mg UK",
           "anchorType": "variant",
-          "keyword": "50 mg Anavar"
+          "keyword": "buy Clomid online UK"
         }
       ],
       "relatedLinks": [
@@ -734,10 +734,10 @@
           "keyword": "oral steroids UK"
         },
         {
-          "href": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
-          "anchor": "Testosterone C 200mg amps",
+          "href": "/product/anavar-50mg-pharmaqo-labs",
+          "anchor": "Anavar 50mg UK",
           "anchorType": "variant",
-          "keyword": "Test 200"
+          "keyword": "50 mg Anavar"
         }
       ],
       "outboundLinks": [
@@ -789,10 +789,10 @@
           "keyword": "needles and syringes UK"
         },
         {
-          "href": "/product/primobolan-depot-pharmaqo-labs",
-          "anchor": "Primobolan Depot UK",
+          "href": "/product/tamoxifen-nolvadex-20mg-pharmaqo-labs",
+          "anchor": "Tamoxifen 20mg UK",
           "anchorType": "variant",
-          "keyword": "Primobolan"
+          "keyword": "buy Nolvadex 20mg UK"
         }
       ],
       "relatedLinks": [
@@ -821,10 +821,10 @@
           "keyword": "Pharmaqo bundle deals"
         },
         {
-          "href": "/product/yk11-5mg-pharmaqo-labs",
-          "anchor": "YK-11 5mg UK",
+          "href": "/product/primobolan-depot-pharmaqo-labs",
+          "anchor": "Primobolan Depot UK",
           "anchorType": "variant",
-          "keyword": "YK 11"
+          "keyword": "Primobolan"
         }
       ],
       "outboundLinks": [
@@ -882,10 +882,10 @@
           "keyword": "Sustanon catalog UK"
         },
         {
-          "href": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
-          "anchor": "Testosterone E 300",
+          "href": "/product/halotestin-pharmaqo-labs-10mg-60tabs",
+          "anchor": "buy Halotestin UK",
           "anchorType": "primary",
-          "keyword": "Testosterone E 300"
+          "keyword": "buy Halotestin UK"
         }
       ],
       "relatedLinks": [
@@ -909,15 +909,15 @@
         },
         {
           "href": "/category/sarms",
-          "anchor": "SARMs catalog UK",
+          "anchor": "lab-tested SARMs range",
           "anchorType": "variant",
           "keyword": "Pharmaqo SARMs UK"
         },
         {
-          "href": "/product/proviron-pharmaqo-labs-50tab-25mg",
-          "anchor": "Pharmaqo Proviron 25mg",
+          "href": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
+          "anchor": "Testosterone E 300mg amps",
           "anchorType": "variant",
-          "keyword": "Proviron"
+          "keyword": "Testosterone E 300"
         }
       ],
       "outboundLinks": [
@@ -969,10 +969,10 @@
           "keyword": "injectable steroids UK"
         },
         {
-          "href": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
-          "anchor": "Test 200",
+          "href": "/product/anavar-50mg-pharmaqo-labs",
+          "anchor": "50 mg Anavar",
           "anchorType": "primary",
-          "keyword": "Test 200"
+          "keyword": "50 mg Anavar"
         }
       ],
       "relatedLinks": [
@@ -1056,10 +1056,10 @@
           "keyword": "oral steroids UK"
         },
         {
-          "href": "/product/yk11-5mg-pharmaqo-labs",
-          "anchor": "YK 11",
+          "href": "/product/primobolan-depot-pharmaqo-labs",
+          "anchor": "Primobolan",
           "anchorType": "primary",
-          "keyword": "YK 11"
+          "keyword": "Primobolan"
         }
       ],
       "relatedLinks": [
@@ -1158,15 +1158,15 @@
       "relatedLinks": [
         {
           "href": "/product/primobolan-depot-pharmaqo-labs",
-          "anchor": "Primobolan",
-          "anchorType": "primary",
+          "anchor": "Pharmaqo Primobolan",
+          "anchorType": "variant",
           "keyword": "Primobolan"
         },
         {
-          "href": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
-          "anchor": "MT2",
-          "anchorType": "primary",
-          "keyword": "MT2"
+          "href": "/product/dhb-1-testosterone-cypionate-test-cyp-dhb-pharmaqo-labs",
+          "anchor": "DHB 1-Testosterone Cypionate UK",
+          "anchorType": "variant",
+          "keyword": "DHB 1-Testosterone Cypionate"
         },
         {
           "href": "/category/oral-steroids",
@@ -1176,7 +1176,7 @@
         },
         {
           "href": "/category/sustanon",
-          "anchor": "Sustanon blends UK",
+          "anchor": "Sustanon 250 UK",
           "anchorType": "variant",
           "keyword": "Sustanon catalog UK"
         },
@@ -1243,8 +1243,8 @@
         },
         {
           "href": "/product/anavar-50mg-pharmaqo-labs",
-          "anchor": "50 mg Anavar",
-          "anchorType": "primary",
+          "anchor": "Pharmaqo Anavar 50mg",
+          "anchorType": "variant",
           "keyword": "50 mg Anavar"
         }
       ],
@@ -1256,10 +1256,10 @@
           "keyword": "Clenbolic"
         },
         {
-          "href": "/product/proviron-pharmaqo-labs-50tab-25mg",
-          "anchor": "Proviron",
+          "href": "/product/tamoxifen-nolvadex-20mg-pharmaqo-labs",
+          "anchor": "buy Nolvadex 20mg UK",
           "anchorType": "primary",
-          "keyword": "Proviron"
+          "keyword": "buy Nolvadex 20mg UK"
         },
         {
           "href": "/category/bundle-deals",
@@ -1423,7 +1423,7 @@
         },
         {
           "href": "/product/yk11-5mg-pharmaqo-labs",
-          "anchor": "Pharmaqo YK-11",
+          "anchor": "YK-11 5mg UK",
           "anchorType": "variant",
           "keyword": "YK 11"
         },
@@ -1536,7 +1536,7 @@
         },
         {
           "href": "/category/sarms",
-          "anchor": "lab-tested SARMs range",
+          "anchor": "SARMs catalog UK",
           "anchorType": "variant",
           "keyword": "Pharmaqo SARMs UK"
         },
@@ -1686,7 +1686,7 @@
       "relatedLinks": [
         {
           "href": "/category/testosterone",
-          "anchor": "testosterone esters UK",
+          "anchor": "Pharmaqo testosterone catalog",
           "anchorType": "variant",
           "keyword": "testosterone range UK"
         },
@@ -1753,7 +1753,7 @@
         },
         {
           "href": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
-          "anchor": "Pharmaqo Test C 200",
+          "anchor": "Testosterone C 200mg amps",
           "anchorType": "variant",
           "keyword": "Test 200"
         }
@@ -1978,7 +1978,7 @@
         },
         {
           "href": "/product/proviron-pharmaqo-labs-50tab-25mg",
-          "anchor": "Mesterolone 25mg tablets",
+          "anchor": "Pharmaqo Proviron 25mg",
           "anchorType": "variant",
           "keyword": "Proviron"
         }
@@ -2073,13 +2073,13 @@
       "relatedLinks": [
         {
           "href": "/product/anavar-50mg-pharmaqo-labs",
-          "anchor": "Pharmaqo Anavar 50mg",
-          "anchorType": "variant",
+          "anchor": "50 mg Anavar",
+          "anchorType": "primary",
           "keyword": "50 mg Anavar"
         },
         {
           "href": "/product/clenbuterol-pharmaqo-labs",
-          "anchor": "Clenbuterol 40mcg tablets",
+          "anchor": "Clen pills UK",
           "anchorType": "variant",
           "keyword": "Clenbolic"
         },
@@ -2152,7 +2152,7 @@
         },
         {
           "href": "/product/clenbuterol-pharmaqo-labs",
-          "anchor": "Clenbuterol 40mcg UK",
+          "anchor": "Pharmaqo Clenbuterol",
           "anchorType": "variant",
           "keyword": "Clenbolic"
         }
@@ -2166,9 +2166,9 @@
         },
         {
           "href": "/product/tamoxifen-nolvadex-20mg-pharmaqo-labs",
-          "anchor": "Tamoxifen / Nolvadex 20mg",
-          "anchorType": "product_name",
-          "keyword": "Tamoxifen / Nolvadex 20mg"
+          "anchor": "Pharmaqo Nolvadex 20mg",
+          "anchorType": "variant",
+          "keyword": "buy Nolvadex 20mg UK"
         },
         {
           "href": "/faq",
@@ -2233,8 +2233,8 @@
         },
         {
           "href": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
-          "anchor": "Pharmaqo MT-2 10mg",
-          "anchorType": "variant",
+          "anchor": "MT2",
+          "anchorType": "primary",
           "keyword": "MT2"
         }
       ],
@@ -2508,9 +2508,9 @@
         },
         {
           "href": "/product/tamoxifen-nolvadex-20mg-pharmaqo-labs",
-          "anchor": "Tamoxifen / Nolvadex 20mg",
-          "anchorType": "product_name",
-          "keyword": "Tamoxifen / Nolvadex 20mg"
+          "anchor": "buy Nolvadex 20mg UK",
+          "anchorType": "primary",
+          "keyword": "buy Nolvadex 20mg UK"
         },
         {
           "href": "/product/winstrol-50mg-pharmaqo-labs",
@@ -2580,10 +2580,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/anavar-50mg-pharmaqo-labs",
-          "anchor": "50 mg Anavar",
+          "href": "/product/clomid-50mg-pharmaqo-labs",
+          "anchor": "buy Clomid online UK",
           "anchorType": "primary",
-          "keyword": "50 mg Anavar"
+          "keyword": "buy Clomid online UK"
         }
       ],
       "relatedLinks": [
@@ -2667,19 +2667,13 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/primobolan-depot-pharmaqo-labs",
-          "anchor": "Pharmaqo Primobolan",
+          "href": "/product/tamoxifen-nolvadex-20mg-pharmaqo-labs",
+          "anchor": "Tamoxifen Nolvadex tablets",
           "anchorType": "variant",
-          "keyword": "Primobolan"
+          "keyword": "buy Nolvadex 20mg UK"
         }
       ],
       "relatedLinks": [
-        {
-          "href": "/product/tamoxifen-nolvadex-20mg-pharmaqo-labs",
-          "anchor": "Tamoxifen / Nolvadex 20mg",
-          "anchorType": "product_name",
-          "keyword": "Tamoxifen / Nolvadex 20mg"
-        },
         {
           "href": "/product/winstrol-50mg-pharmaqo-labs",
           "anchor": "Winstrol 50mg",
@@ -2754,10 +2748,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
-          "anchor": "Pharmaqo Test E 300",
+          "href": "/product/halotestin-pharmaqo-labs-10mg-60tabs",
+          "anchor": "Halotestin 60 tabs UK",
           "anchorType": "variant",
-          "keyword": "Testosterone E 300"
+          "keyword": "buy Halotestin UK"
         }
       ],
       "relatedLinks": [
@@ -2841,10 +2835,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
-          "anchor": "Test 200",
-          "anchorType": "primary",
-          "keyword": "Test 200"
+          "href": "/product/anavar-50mg-pharmaqo-labs",
+          "anchor": "Oxandrolone 50mg tablets",
+          "anchorType": "variant",
+          "keyword": "50 mg Anavar"
         }
       ],
       "relatedLinks": [
@@ -2928,10 +2922,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/yk11-5mg-pharmaqo-labs",
-          "anchor": "YK 11",
+          "href": "/product/primobolan-depot-pharmaqo-labs",
+          "anchor": "Primobolan",
           "anchorType": "primary",
-          "keyword": "YK 11"
+          "keyword": "Primobolan"
         }
       ],
       "relatedLinks": [
@@ -3015,10 +3009,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/proviron-pharmaqo-labs-50tab-25mg",
-          "anchor": "Proviron 25mg",
-          "anchorType": "variant",
-          "keyword": "Proviron"
+          "href": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
+          "anchor": "Testosterone E 300",
+          "anchorType": "primary",
+          "keyword": "Testosterone E 300"
         }
       ],
       "relatedLinks": [
@@ -3102,10 +3096,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/hcg-5000iu-pharmaqo-labs",
-          "anchor": "lab-tested HCG 5000iu",
-          "anchorType": "variant",
-          "keyword": "order HCG"
+          "href": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
+          "anchor": "Test 200",
+          "anchorType": "primary",
+          "keyword": "Test 200"
         }
       ],
       "relatedLinks": [
@@ -3189,10 +3183,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/clenbuterol-pharmaqo-labs",
-          "anchor": "Clenbolic",
+          "href": "/product/yk11-5mg-pharmaqo-labs",
+          "anchor": "YK 11",
           "anchorType": "primary",
-          "keyword": "Clenbolic"
+          "keyword": "YK 11"
         }
       ],
       "relatedLinks": [
@@ -3210,7 +3204,7 @@
         },
         {
           "href": "/product/hcg-5000iu-pharmaqo-labs",
-          "anchor": "HCG 5000iu UK",
+          "anchor": "lab-tested HCG 5000iu",
           "anchorType": "variant",
           "keyword": "order HCG"
         },
@@ -3276,10 +3270,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
-          "anchor": "MT-2 Melanotan 2",
+          "href": "/product/winstrol-100-inject-pharmaqo-labs",
+          "anchor": "Winstrol injection price UK",
           "anchorType": "variant",
-          "keyword": "MT2"
+          "keyword": "Winstrol 100 injection UK"
         }
       ],
       "relatedLinks": [
@@ -3291,8 +3285,8 @@
         },
         {
           "href": "/product/hcg-5000iu-pharmaqo-labs",
-          "anchor": "order HCG",
-          "anchorType": "primary",
+          "anchor": "HCG 5000iu UK",
+          "anchorType": "variant",
           "keyword": "order HCG"
         },
         {
@@ -3363,10 +3357,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/tri-ester-test-400-pharmaqo-labs",
-          "anchor": "Test 400 steroid",
-          "anchorType": "variant",
-          "keyword": "Test 400 UK"
+          "href": "/product/dhb-1-testosterone-cypionate-test-cyp-dhb-pharmaqo-labs",
+          "anchor": "DHB 1-Testosterone Cypionate",
+          "anchorType": "primary",
+          "keyword": "DHB 1-Testosterone Cypionate"
         }
       ],
       "relatedLinks": [
@@ -3450,10 +3444,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/anavar-10mg-pharmaqo-labs",
-          "anchor": "Anavar in UK",
-          "anchorType": "primary",
-          "keyword": "Anavar in UK"
+          "href": "/product/masteron-drostanolone-propionate-100mg-pharmaqo-labs-amps",
+          "anchor": "Masteron Propionate 100mg amps",
+          "anchorType": "variant",
+          "keyword": "buy Masteron UK"
         }
       ],
       "relatedLinks": [
@@ -3537,17 +3531,17 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
-          "anchor": "Pharmaqo Caber 1mg",
-          "anchorType": "variant",
-          "keyword": "buy Cabergoline"
+          "href": "/product/proviron-pharmaqo-labs-50tab-25mg",
+          "anchor": "Proviron",
+          "anchorType": "primary",
+          "keyword": "Proviron"
         }
       ],
       "relatedLinks": [
         {
           "href": "/product/hcg-5000iu-pharmaqo-labs",
-          "anchor": "Pharmaqo HCG 5000iu",
-          "anchorType": "variant",
+          "anchor": "order HCG",
+          "anchorType": "primary",
           "keyword": "order HCG"
         },
         {
@@ -3622,12 +3616,6 @@
           "anchor": "full Pharmaqo catalog",
           "anchorType": "variant",
           "keyword": "Pharmaqo UK shop"
-        },
-        {
-          "href": "/product/anavar-50mg-pharmaqo-labs",
-          "anchor": "Oxandrolone 50mg tablets",
-          "anchorType": "variant",
-          "keyword": "50 mg Anavar"
         }
       ],
       "relatedLinks": [
@@ -3711,10 +3699,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/primobolan-depot-pharmaqo-labs",
-          "anchor": "Primobolan",
+          "href": "/product/clenbuterol-pharmaqo-labs",
+          "anchor": "Clenbolic",
           "anchorType": "primary",
-          "keyword": "Primobolan"
+          "keyword": "Clenbolic"
         }
       ],
       "relatedLinks": [
@@ -3732,8 +3720,8 @@
         },
         {
           "href": "/product/proviron-pharmaqo-labs-50tab-25mg",
-          "anchor": "Proviron",
-          "anchorType": "primary",
+          "anchor": "Mesterolone 25mg tablets",
+          "anchorType": "variant",
           "keyword": "Proviron"
         },
         {
@@ -3775,7 +3763,7 @@
         },
         {
           "href": "/category/sarms",
-          "anchor": "SARMs catalog UK",
+          "anchor": "buy SARMs capsules UK",
           "anchorType": "variant",
           "keyword": "Pharmaqo SARMs UK"
         },
@@ -3798,10 +3786,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
-          "anchor": "Testosterone E 300",
-          "anchorType": "primary",
-          "keyword": "Testosterone E 300"
+          "href": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
+          "anchor": "Pharmaqo MT-2 10mg",
+          "anchorType": "variant",
+          "keyword": "MT2"
         }
       ],
       "relatedLinks": [
@@ -3813,7 +3801,7 @@
         },
         {
           "href": "/product/yk11-5mg-pharmaqo-labs",
-          "anchor": "YK-11 SARM 5mg",
+          "anchor": "Pharmaqo YK-11",
           "anchorType": "variant",
           "keyword": "YK 11"
         },
@@ -3885,10 +3873,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
-          "anchor": "Testosterone Cypionate 200mg",
+          "href": "/product/tri-ester-test-400-pharmaqo-labs",
+          "anchor": "Test 400 steroid",
           "anchorType": "variant",
-          "keyword": "Test 200"
+          "keyword": "Test 400 UK"
         }
       ],
       "relatedLinks": [
@@ -3900,7 +3888,7 @@
         },
         {
           "href": "/product/proviron-pharmaqo-labs-50tab-25mg",
-          "anchor": "Pharmaqo Proviron 25mg",
+          "anchor": "Proviron 25mg",
           "anchorType": "variant",
           "keyword": "Proviron"
         },
@@ -3972,10 +3960,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/yk11-5mg-pharmaqo-labs",
-          "anchor": "YK-11 5mg UK",
-          "anchorType": "variant",
-          "keyword": "YK 11"
+          "href": "/product/anavar-10mg-pharmaqo-labs",
+          "anchor": "Anavar in UK",
+          "anchorType": "primary",
+          "keyword": "Anavar in UK"
         }
       ],
       "relatedLinks": [
@@ -4059,10 +4047,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/proviron-pharmaqo-labs-50tab-25mg",
-          "anchor": "Proviron",
-          "anchorType": "primary",
-          "keyword": "Proviron"
+          "href": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
+          "anchor": "Pharmaqo Caber 1mg",
+          "anchorType": "variant",
+          "keyword": "buy Cabergoline"
         }
       ],
       "relatedLinks": [
@@ -4146,10 +4134,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/hcg-5000iu-pharmaqo-labs",
-          "anchor": "order HCG",
-          "anchorType": "primary",
-          "keyword": "order HCG"
+          "href": "/product/clomid-50mg-pharmaqo-labs",
+          "anchor": "Pharmaqo Clomid 50mg",
+          "anchorType": "variant",
+          "keyword": "buy Clomid online UK"
         }
       ],
       "relatedLinks": [
@@ -4233,17 +4221,17 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/clenbuterol-pharmaqo-labs",
-          "anchor": "Pharmaqo Clenbuterol",
+          "href": "/product/tamoxifen-nolvadex-20mg-pharmaqo-labs",
+          "anchor": "Tamoxifen 20mg UK",
           "anchorType": "variant",
-          "keyword": "Clenbolic"
+          "keyword": "buy Nolvadex 20mg UK"
         }
       ],
       "relatedLinks": [
         {
           "href": "/product/proviron-pharmaqo-labs-50tab-25mg",
-          "anchor": "Mesterolone 25mg tablets",
-          "anchorType": "variant",
+          "anchor": "Proviron",
+          "anchorType": "primary",
           "keyword": "Proviron"
         },
         {
@@ -4320,10 +4308,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
-          "anchor": "MT2",
+          "href": "/product/halotestin-pharmaqo-labs-10mg-60tabs",
+          "anchor": "buy Halotestin UK",
           "anchorType": "primary",
-          "keyword": "MT2"
+          "keyword": "buy Halotestin UK"
         }
       ],
       "relatedLinks": [
@@ -4407,10 +4395,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/tri-ester-test-400-pharmaqo-labs",
-          "anchor": "Test 400 UK",
-          "anchorType": "primary",
-          "keyword": "Test 400 UK"
+          "href": "/product/anavar-50mg-pharmaqo-labs",
+          "anchor": "Anavar 50mg UK",
+          "anchorType": "variant",
+          "keyword": "50 mg Anavar"
         }
       ],
       "relatedLinks": [
@@ -4494,10 +4482,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/anavar-10mg-pharmaqo-labs",
-          "anchor": "Pharmaqo Anavar 10mg",
+          "href": "/product/primobolan-depot-pharmaqo-labs",
+          "anchor": "Primobolan 100mg/ml",
           "anchorType": "variant",
-          "keyword": "Anavar in UK"
+          "keyword": "Primobolan"
         }
       ],
       "relatedLinks": [
@@ -4581,10 +4569,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
-          "anchor": "buy Cabergoline",
-          "anchorType": "primary",
-          "keyword": "buy Cabergoline"
+          "href": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
+          "anchor": "Pharmaqo Test E 300",
+          "anchorType": "variant",
+          "keyword": "Testosterone E 300"
         }
       ],
       "relatedLinks": [
@@ -4668,10 +4656,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/anavar-50mg-pharmaqo-labs",
-          "anchor": "Anavar 50mg UK",
+          "href": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
+          "anchor": "Pharmaqo Test C 200",
           "anchorType": "variant",
-          "keyword": "50 mg Anavar"
+          "keyword": "Test 200"
         }
       ],
       "relatedLinks": [
@@ -4755,10 +4743,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/primobolan-depot-pharmaqo-labs",
-          "anchor": "Primobolan 100mg/ml",
+          "href": "/product/yk11-5mg-pharmaqo-labs",
+          "anchor": "YK-11 SARM 5mg",
           "anchorType": "variant",
-          "keyword": "Primobolan"
+          "keyword": "YK 11"
         }
       ],
       "relatedLinks": [
@@ -4842,10 +4830,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
-          "anchor": "Testosterone Enanthate 300mg",
-          "anchorType": "variant",
-          "keyword": "Testosterone E 300"
+          "href": "/product/winstrol-100-inject-pharmaqo-labs",
+          "anchor": "Winstrol 100 injection UK",
+          "anchorType": "primary",
+          "keyword": "Winstrol 100 injection UK"
         }
       ],
       "relatedLinks": [
@@ -4929,10 +4917,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
-          "anchor": "Testosterone C 200mg amps",
+          "href": "/product/dhb-1-testosterone-cypionate-test-cyp-dhb-pharmaqo-labs",
+          "anchor": "Pharmaqo DHB Test Cyp",
           "anchorType": "variant",
-          "keyword": "Test 200"
+          "keyword": "DHB 1-Testosterone Cypionate"
         }
       ],
       "relatedLinks": [
@@ -5016,10 +5004,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/yk11-5mg-pharmaqo-labs",
-          "anchor": "Pharmaqo YK-11",
-          "anchorType": "variant",
-          "keyword": "YK 11"
+          "href": "/product/masteron-drostanolone-propionate-100mg-pharmaqo-labs-amps",
+          "anchor": "buy Masteron UK",
+          "anchorType": "primary",
+          "keyword": "buy Masteron UK"
         }
       ],
       "relatedLinks": [
@@ -5104,7 +5092,7 @@
         },
         {
           "href": "/product/proviron-pharmaqo-labs-50tab-25mg",
-          "anchor": "Proviron 25mg",
+          "anchor": "Pharmaqo Proviron 25mg",
           "anchorType": "variant",
           "keyword": "Proviron"
         }
@@ -5191,7 +5179,7 @@
         },
         {
           "href": "/product/hcg-5000iu-pharmaqo-labs",
-          "anchor": "lab-tested HCG 5000iu",
+          "anchor": "Pharmaqo HCG 5000iu",
           "anchorType": "variant",
           "keyword": "order HCG"
         }
@@ -5278,8 +5266,8 @@
         },
         {
           "href": "/product/clenbuterol-pharmaqo-labs",
-          "anchor": "Clenbolic",
-          "anchorType": "primary",
+          "anchor": "Clenbuterol 40mcg tablets UK",
+          "anchorType": "variant",
           "keyword": "Clenbolic"
         }
       ],
@@ -5298,9 +5286,9 @@
         },
         {
           "href": "/product/halotestin-pharmaqo-labs-10mg-60tabs",
-          "anchor": "Halotestin – Pharmaqo Labs [10mg/60tabs]",
-          "anchorType": "product_name",
-          "keyword": "Halotestin – Pharmaqo Labs [10mg/60tabs]"
+          "anchor": "Pharmaqo Halotestin",
+          "anchorType": "variant",
+          "keyword": "buy Halotestin UK"
         },
         {
           "href": "/faq",
@@ -5365,7 +5353,7 @@
         },
         {
           "href": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
-          "anchor": "Melanotan 2 10mg UK & Ireland",
+          "anchor": "MT-2 Melanotan 2",
           "anchorType": "variant",
           "keyword": "MT2"
         }
@@ -5452,8 +5440,8 @@
         },
         {
           "href": "/product/tri-ester-test-400-pharmaqo-labs",
-          "anchor": "Tri-Ester Test 400",
-          "anchorType": "variant",
+          "anchor": "Test 400 UK",
+          "anchorType": "primary",
           "keyword": "Test 400 UK"
         }
       ],
@@ -5466,9 +5454,9 @@
         },
         {
           "href": "/product/halotestin-pharmaqo-labs-10mg-60tabs",
-          "anchor": "Halotestin – Pharmaqo Labs [10mg/60tabs]",
-          "anchorType": "product_name",
-          "keyword": "Halotestin – Pharmaqo Labs [10mg/60tabs]"
+          "anchor": "Halotestin 10mg tablets price",
+          "anchorType": "variant",
+          "keyword": "buy Halotestin UK"
         },
         {
           "href": "/product/dapoxetine-60mg-pharmaqo-labs-60mg-x-50-pills",
@@ -5539,7 +5527,7 @@
         },
         {
           "href": "/product/anavar-10mg-pharmaqo-labs",
-          "anchor": "10 mg Anavar",
+          "anchor": "Pharmaqo Anavar 10mg",
           "anchorType": "variant",
           "keyword": "Anavar in UK"
         }
@@ -5547,9 +5535,9 @@
       "relatedLinks": [
         {
           "href": "/product/halotestin-pharmaqo-labs-10mg-60tabs",
-          "anchor": "Halotestin – Pharmaqo Labs [10mg/60tabs]",
-          "anchorType": "product_name",
-          "keyword": "Halotestin – Pharmaqo Labs [10mg/60tabs]"
+          "anchor": "buy Halotestin UK",
+          "anchorType": "primary",
+          "keyword": "buy Halotestin UK"
         },
         {
           "href": "/product/dapoxetine-60mg-pharmaqo-labs-60mg-x-50-pills",
@@ -5559,8 +5547,8 @@
         },
         {
           "href": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
-          "anchor": "Cabergoline 10 tablets",
-          "anchorType": "variant",
+          "anchor": "buy Cabergoline",
+          "anchorType": "primary",
           "keyword": "buy Cabergoline"
         },
         {
@@ -5626,7 +5614,7 @@
         },
         {
           "href": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
-          "anchor": "Cabergoline 1mg UK",
+          "anchor": "Cabergoline 10 tablets",
           "anchorType": "variant",
           "keyword": "buy Cabergoline"
         }
@@ -5712,10 +5700,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/anavar-50mg-pharmaqo-labs",
-          "anchor": "50 mg Anavar",
+          "href": "/product/clomid-50mg-pharmaqo-labs",
+          "anchor": "buy Clomid online UK",
           "anchorType": "primary",
-          "keyword": "50 mg Anavar"
+          "keyword": "buy Clomid online UK"
         }
       ],
       "relatedLinks": [
@@ -5727,15 +5715,9 @@
         },
         {
           "href": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
-          "anchor": "buy Cabergoline",
-          "anchorType": "primary",
+          "anchor": "Cabergoline 1mg UK",
+          "anchorType": "variant",
           "keyword": "buy Cabergoline"
-        },
-        {
-          "href": "/product/clomid-50mg-pharmaqo-labs",
-          "anchor": "Clomid 50mg",
-          "anchorType": "product_name",
-          "keyword": "Clomid 50mg"
         },
         {
           "href": "/batch-results",
@@ -5799,10 +5781,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/primobolan-depot-pharmaqo-labs",
-          "anchor": "Primobolan Depot UK",
-          "anchorType": "variant",
-          "keyword": "Primobolan"
+          "href": "/product/tamoxifen-nolvadex-20mg-pharmaqo-labs",
+          "anchor": "buy Nolvadex 20mg UK",
+          "anchorType": "primary",
+          "keyword": "buy Nolvadex 20mg UK"
         }
       ],
       "relatedLinks": [
@@ -5886,24 +5868,24 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
-          "anchor": "Testosterone E 300mg amps",
+          "href": "/product/halotestin-pharmaqo-labs-10mg-60tabs",
+          "anchor": "Halotestin 60 tabs UK",
           "anchorType": "variant",
-          "keyword": "Testosterone E 300"
+          "keyword": "buy Halotestin UK"
         }
       ],
       "relatedLinks": [
         {
           "href": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
-          "anchor": "Pharmaqo Caber 1mg",
-          "anchorType": "variant",
+          "anchor": "buy Cabergoline",
+          "anchorType": "primary",
           "keyword": "buy Cabergoline"
         },
         {
           "href": "/product/clomid-50mg-pharmaqo-labs",
-          "anchor": "Clomid 50mg",
-          "anchorType": "product_name",
-          "keyword": "Clomid 50mg"
+          "anchor": "Clomiphene 50mg tablets",
+          "anchorType": "variant",
+          "keyword": "buy Clomid online UK"
         },
         {
           "href": "/product/superdrol-10mg-100-tabs-pharmaqo-labs",
@@ -5973,10 +5955,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
-          "anchor": "Test 200",
+          "href": "/product/anavar-50mg-pharmaqo-labs",
+          "anchor": "50 mg Anavar",
           "anchorType": "primary",
-          "keyword": "Test 200"
+          "keyword": "50 mg Anavar"
         }
       ],
       "relatedLinks": [
@@ -6060,10 +6042,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/yk11-5mg-pharmaqo-labs",
-          "anchor": "YK 11",
-          "anchorType": "primary",
-          "keyword": "YK 11"
+          "href": "/product/primobolan-depot-pharmaqo-labs",
+          "anchor": "Primobolan Depot UK",
+          "anchorType": "variant",
+          "keyword": "Primobolan"
         }
       ],
       "relatedLinks": [
@@ -6147,10 +6129,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/proviron-pharmaqo-labs-50tab-25mg",
-          "anchor": "Proviron",
+          "href": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
+          "anchor": "Testosterone E 300",
           "anchorType": "primary",
-          "keyword": "Proviron"
+          "keyword": "Testosterone E 300"
         }
       ],
       "relatedLinks": [
@@ -6234,10 +6216,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/hcg-5000iu-pharmaqo-labs",
-          "anchor": "HCG 5000iu UK",
-          "anchorType": "variant",
-          "keyword": "order HCG"
+          "href": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
+          "anchor": "Test 200",
+          "anchorType": "primary",
+          "keyword": "Test 200"
         }
       ],
       "relatedLinks": [
@@ -6321,10 +6303,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/clenbuterol-pharmaqo-labs",
-          "anchor": "Clenbuterol 40mcg tablets",
+          "href": "/product/yk11-5mg-pharmaqo-labs",
+          "anchor": "YK-11 5mg UK",
           "anchorType": "variant",
-          "keyword": "Clenbolic"
+          "keyword": "YK 11"
         }
       ],
       "relatedLinks": [
@@ -6408,10 +6390,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
-          "anchor": "MT2",
-          "anchorType": "primary",
-          "keyword": "MT2"
+          "href": "/product/winstrol-100-inject-pharmaqo-labs",
+          "anchor": "Pharmaqo Winstrol 100",
+          "anchorType": "variant",
+          "keyword": "Winstrol 100 injection UK"
         }
       ],
       "relatedLinks": [
@@ -6495,10 +6477,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/tri-ester-test-400-pharmaqo-labs",
-          "anchor": "Test 400 UK",
+          "href": "/product/dhb-1-testosterone-cypionate-test-cyp-dhb-pharmaqo-labs",
+          "anchor": "DHB 1-Testosterone Cypionate",
           "anchorType": "primary",
-          "keyword": "Test 400 UK"
+          "keyword": "DHB 1-Testosterone Cypionate"
         }
       ],
       "relatedLinks": [
@@ -6582,10 +6564,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/anavar-10mg-pharmaqo-labs",
-          "anchor": "Anavar in UK",
-          "anchorType": "primary",
-          "keyword": "Anavar in UK"
+          "href": "/product/masteron-drostanolone-propionate-100mg-pharmaqo-labs-amps",
+          "anchor": "Drostanolone Propionate UK",
+          "anchorType": "variant",
+          "keyword": "buy Masteron UK"
         }
       ],
       "relatedLinks": [
@@ -6669,10 +6651,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
-          "anchor": "buy Cabergoline",
+          "href": "/product/proviron-pharmaqo-labs-50tab-25mg",
+          "anchor": "Proviron",
           "anchorType": "primary",
-          "keyword": "buy Cabergoline"
+          "keyword": "Proviron"
         }
       ],
       "relatedLinks": [
@@ -6756,10 +6738,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/anavar-50mg-pharmaqo-labs",
-          "anchor": "Pharmaqo Anavar 50mg",
-          "anchorType": "variant",
-          "keyword": "50 mg Anavar"
+          "href": "/product/hcg-5000iu-pharmaqo-labs",
+          "anchor": "order HCG",
+          "anchorType": "primary",
+          "keyword": "order HCG"
         }
       ],
       "relatedLinks": [
@@ -6843,18 +6825,18 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/primobolan-depot-pharmaqo-labs",
-          "anchor": "Primobolan",
+          "href": "/product/clenbuterol-pharmaqo-labs",
+          "anchor": "Clenbolic",
           "anchorType": "primary",
-          "keyword": "Primobolan"
+          "keyword": "Clenbolic"
         }
       ],
       "relatedLinks": [
         {
           "href": "/product/clomid-50mg-pharmaqo-labs",
-          "anchor": "Clomid 50mg",
-          "anchorType": "product_name",
-          "keyword": "Clomid 50mg"
+          "anchor": "Clomid 50mg UK",
+          "anchorType": "variant",
+          "keyword": "buy Clomid online UK"
         },
         {
           "href": "/product/superdrol-10mg-100-tabs-pharmaqo-labs",
@@ -6930,17 +6912,17 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
-          "anchor": "Testosterone E 300",
+          "href": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
+          "anchor": "MT2",
           "anchorType": "primary",
-          "keyword": "Testosterone E 300"
+          "keyword": "MT2"
         }
       ],
       "relatedLinks": [
         {
           "href": "/product/primobolan-depot-pharmaqo-labs",
-          "anchor": "Primobolan 100mg/ml",
-          "anchorType": "variant",
+          "anchor": "Primobolan",
+          "anchorType": "primary",
           "keyword": "Primobolan"
         },
         {
@@ -7017,10 +6999,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
-          "anchor": "Pharmaqo Test C 200",
+          "href": "/product/tri-ester-test-400-pharmaqo-labs",
+          "anchor": "Tri-Ester Test 400",
           "anchorType": "variant",
-          "keyword": "Test 200"
+          "keyword": "Test 400 UK"
         }
       ],
       "relatedLinks": [
@@ -7032,7 +7014,7 @@
         },
         {
           "href": "/product/primobolan-depot-pharmaqo-labs",
-          "anchor": "Primobolan Depot UK",
+          "anchor": "Primobolan 100mg/ml",
           "anchorType": "variant",
           "keyword": "Primobolan"
         },
@@ -7104,10 +7086,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/yk11-5mg-pharmaqo-labs",
-          "anchor": "YK-11 SARM 5mg",
+          "href": "/product/anavar-10mg-pharmaqo-labs",
+          "anchor": "10 mg Anavar",
           "anchorType": "variant",
-          "keyword": "YK 11"
+          "keyword": "Anavar in UK"
         }
       ],
       "relatedLinks": [
@@ -7191,10 +7173,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/proviron-pharmaqo-labs-50tab-25mg",
-          "anchor": "Pharmaqo Proviron 25mg",
+          "href": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
+          "anchor": "Pharmaqo Caber 1mg",
           "anchorType": "variant",
-          "keyword": "Proviron"
+          "keyword": "buy Cabergoline"
         }
       ],
       "relatedLinks": [
@@ -7212,9 +7194,9 @@
         },
         {
           "href": "/product/dhb-1-testosterone-cypionate-test-cyp-dhb-pharmaqo-labs",
-          "anchor": "DHB 1-Testosterone Cypionate (Test Cyp – DHB)",
-          "anchorType": "product_name",
-          "keyword": "DHB 1-Testosterone Cypionate (Test Cyp – DHB)"
+          "anchor": "1-Testosterone Cypionate",
+          "anchorType": "variant",
+          "keyword": "DHB 1-Testosterone Cypionate"
         },
         {
           "href": "/shipping",
@@ -7276,12 +7258,6 @@
           "anchor": "all 96 Pharmaqo products",
           "anchorType": "variant",
           "keyword": "Pharmaqo UK shop"
-        },
-        {
-          "href": "/product/hcg-5000iu-pharmaqo-labs",
-          "anchor": "order HCG",
-          "anchorType": "primary",
-          "keyword": "order HCG"
         }
       ],
       "relatedLinks": [
@@ -7365,10 +7341,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/clenbuterol-pharmaqo-labs",
-          "anchor": "Clenbuterol 40mcg UK",
+          "href": "/product/tamoxifen-nolvadex-20mg-pharmaqo-labs",
+          "anchor": "Pharmaqo Nolvadex 20mg",
           "anchorType": "variant",
-          "keyword": "Clenbolic"
+          "keyword": "buy Nolvadex 20mg UK"
         }
       ],
       "relatedLinks": [
@@ -7380,15 +7356,15 @@
         },
         {
           "href": "/product/dhb-1-testosterone-cypionate-test-cyp-dhb-pharmaqo-labs",
-          "anchor": "DHB 1-Testosterone Cypionate (Test Cyp – DHB)",
-          "anchorType": "product_name",
-          "keyword": "DHB 1-Testosterone Cypionate (Test Cyp – DHB)"
+          "anchor": "DHB 1-Testosterone Cypionate UK",
+          "anchorType": "variant",
+          "keyword": "DHB 1-Testosterone Cypionate"
         },
         {
           "href": "/product/masteron-drostanolone-propionate-100mg-pharmaqo-labs-amps",
-          "anchor": "Masteron – Drostanolone Propionate 100mg – PharmaQo Labs [Amps]",
-          "anchorType": "product_name",
-          "keyword": "Masteron – Drostanolone Propionate 100mg – PharmaQo Labs [Amps]"
+          "anchor": "buy Masteron UK",
+          "anchorType": "primary",
+          "keyword": "buy Masteron UK"
         },
         {
           "href": "/faq",
@@ -7452,24 +7428,30 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
-          "anchor": "Pharmaqo MT-2 10mg",
-          "anchorType": "variant",
-          "keyword": "MT2"
+          "href": "/product/halotestin-pharmaqo-labs-10mg-60tabs",
+          "anchor": "buy Halotestin UK",
+          "anchorType": "primary",
+          "keyword": "buy Halotestin UK"
         }
       ],
       "relatedLinks": [
         {
           "href": "/product/dhb-1-testosterone-cypionate-test-cyp-dhb-pharmaqo-labs",
-          "anchor": "DHB 1-Testosterone Cypionate (Test Cyp – DHB)",
-          "anchorType": "product_name",
-          "keyword": "DHB 1-Testosterone Cypionate (Test Cyp – DHB)"
+          "anchor": "DHB 1-Testosterone Cypionate",
+          "anchorType": "primary",
+          "keyword": "DHB 1-Testosterone Cypionate"
         },
         {
           "href": "/product/masteron-drostanolone-propionate-100mg-pharmaqo-labs-amps",
-          "anchor": "Masteron – Drostanolone Propionate 100mg – PharmaQo Labs [Amps]",
-          "anchorType": "product_name",
-          "keyword": "Masteron – Drostanolone Propionate 100mg – PharmaQo Labs [Amps]"
+          "anchor": "Pharmaqo Masteron",
+          "anchorType": "variant",
+          "keyword": "buy Masteron UK"
+        },
+        {
+          "href": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
+          "anchor": "Melanotan 2 10mg UK & Ireland",
+          "anchorType": "variant",
+          "keyword": "MT2"
         },
         {
           "href": "/shipping",
@@ -7533,23 +7515,23 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/tri-ester-test-400-pharmaqo-labs",
-          "anchor": "Pharmaqo Test 400mg/ml",
+          "href": "/product/anavar-50mg-pharmaqo-labs",
+          "anchor": "Pharmaqo Anavar 50mg",
           "anchorType": "variant",
-          "keyword": "Test 400 UK"
+          "keyword": "50 mg Anavar"
         }
       ],
       "relatedLinks": [
         {
           "href": "/product/masteron-drostanolone-propionate-100mg-pharmaqo-labs-amps",
-          "anchor": "Masteron – Drostanolone Propionate 100mg – PharmaQo Labs [Amps]",
-          "anchorType": "product_name",
-          "keyword": "Masteron – Drostanolone Propionate 100mg – PharmaQo Labs [Amps]"
+          "anchor": "Masteron Propionate 100mg amps",
+          "anchorType": "variant",
+          "keyword": "buy Masteron UK"
         },
         {
           "href": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
-          "anchor": "MT-2 Melanotan 2",
-          "anchorType": "variant",
+          "anchor": "MT2",
+          "anchorType": "primary",
           "keyword": "MT2"
         },
         {
@@ -7620,10 +7602,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/anavar-10mg-pharmaqo-labs",
-          "anchor": "Anavar 10mg UK",
+          "href": "/product/primobolan-depot-pharmaqo-labs",
+          "anchor": "Primobolan Depot UK",
           "anchorType": "variant",
-          "keyword": "Anavar in UK"
+          "keyword": "Primobolan"
         }
       ],
       "relatedLinks": [
@@ -7707,10 +7689,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
-          "anchor": "Cabergoline 10 tablets",
+          "href": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
+          "anchor": "Testosterone Enanthate 300mg",
           "anchorType": "variant",
-          "keyword": "buy Cabergoline"
+          "keyword": "Testosterone E 300"
         }
       ],
       "relatedLinks": [
@@ -7794,17 +7776,17 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/anavar-50mg-pharmaqo-labs",
-          "anchor": "50 mg Anavar",
-          "anchorType": "primary",
-          "keyword": "50 mg Anavar"
+          "href": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
+          "anchor": "Testosterone Cypionate 200mg",
+          "anchorType": "variant",
+          "keyword": "Test 200"
         }
       ],
       "relatedLinks": [
         {
           "href": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
-          "anchor": "MT2",
-          "anchorType": "primary",
+          "anchor": "Pharmaqo MT-2 10mg",
+          "anchorType": "variant",
           "keyword": "MT2"
         },
         {
@@ -7881,10 +7863,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/primobolan-depot-pharmaqo-labs",
-          "anchor": "Primobolan",
+          "href": "/product/yk11-5mg-pharmaqo-labs",
+          "anchor": "YK 11",
           "anchorType": "primary",
-          "keyword": "Primobolan"
+          "keyword": "YK 11"
         }
       ],
       "relatedLinks": [
@@ -7968,10 +7950,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
-          "anchor": "Pharmaqo Test E 300",
-          "anchorType": "variant",
-          "keyword": "Testosterone E 300"
+          "href": "/product/winstrol-100-inject-pharmaqo-labs",
+          "anchor": "Winstrol 100 injection UK",
+          "anchorType": "primary",
+          "keyword": "Winstrol 100 injection UK"
         }
       ],
       "relatedLinks": [
@@ -8055,10 +8037,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
-          "anchor": "Test 200",
-          "anchorType": "primary",
-          "keyword": "Test 200"
+          "href": "/product/dhb-1-testosterone-cypionate-test-cyp-dhb-pharmaqo-labs",
+          "anchor": "Pharmaqo DHB Test Cyp",
+          "anchorType": "variant",
+          "keyword": "DHB 1-Testosterone Cypionate"
         }
       ],
       "relatedLinks": [
@@ -8142,10 +8124,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/yk11-5mg-pharmaqo-labs",
-          "anchor": "YK-11 5mg UK",
-          "anchorType": "variant",
-          "keyword": "YK 11"
+          "href": "/product/masteron-drostanolone-propionate-100mg-pharmaqo-labs-amps",
+          "anchor": "buy Masteron UK",
+          "anchorType": "primary",
+          "keyword": "buy Masteron UK"
         }
       ],
       "relatedLinks": [
@@ -8230,8 +8212,8 @@
         },
         {
           "href": "/product/proviron-pharmaqo-labs-50tab-25mg",
-          "anchor": "Proviron",
-          "anchorType": "primary",
+          "anchor": "Mesterolone 25mg tablets",
+          "anchorType": "variant",
           "keyword": "Proviron"
         }
       ],
@@ -8317,7 +8299,7 @@
         },
         {
           "href": "/product/hcg-5000iu-pharmaqo-labs",
-          "anchor": "Pharmaqo HCG 5000iu",
+          "anchor": "lab-tested HCG 5000iu",
           "anchorType": "variant",
           "keyword": "order HCG"
         }
@@ -8404,8 +8386,8 @@
         },
         {
           "href": "/product/clenbuterol-pharmaqo-labs",
-          "anchor": "Clenbolic",
-          "anchorType": "primary",
+          "anchor": "buy Clenbuterol UK",
+          "anchorType": "variant",
           "keyword": "Clenbolic"
         }
       ],
@@ -8491,7 +8473,7 @@
         },
         {
           "href": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
-          "anchor": "Melanotan 2 10mg UK & Ireland",
+          "anchor": "MT-2 Melanotan 2",
           "anchorType": "variant",
           "keyword": "MT2"
         }
@@ -8578,8 +8560,8 @@
         },
         {
           "href": "/product/tri-ester-test-400-pharmaqo-labs",
-          "anchor": "Test 400 steroid",
-          "anchorType": "variant",
+          "anchor": "Test 400 UK",
+          "anchorType": "primary",
           "keyword": "Test 400 UK"
         }
       ],
@@ -8592,14 +8574,14 @@
         },
         {
           "href": "/product/anavar-10mg-pharmaqo-labs",
-          "anchor": "Pharmaqo Anavar 10mg",
+          "anchor": "Anavar 10mg UK",
           "anchorType": "variant",
           "keyword": "Anavar in UK"
         },
         {
           "href": "/product/anavar-50mg-pharmaqo-labs",
-          "anchor": "Oxandrolone 50mg tablets",
-          "anchorType": "variant",
+          "anchor": "50 mg Anavar",
+          "anchorType": "primary",
           "keyword": "50 mg Anavar"
         },
         {
@@ -8665,8 +8647,8 @@
         },
         {
           "href": "/product/anavar-10mg-pharmaqo-labs",
-          "anchor": "10 mg Anavar",
-          "anchorType": "variant",
+          "anchor": "Anavar in UK",
+          "anchorType": "primary",
           "keyword": "Anavar in UK"
         }
       ],
@@ -8685,9 +8667,9 @@
         },
         {
           "href": "/product/winstrol-100-inject-pharmaqo-labs",
-          "anchor": "Winstrol 100 (Inject.)",
-          "anchorType": "product_name",
-          "keyword": "Winstrol 100 (Inject.)"
+          "anchor": "Stanozolol 100mg injectable",
+          "anchorType": "variant",
+          "keyword": "Winstrol 100 injection UK"
         },
         {
           "href": "/faq",
@@ -8752,8 +8734,8 @@
         },
         {
           "href": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
-          "anchor": "Cabergoline 1mg UK",
-          "anchorType": "variant",
+          "anchor": "buy Cabergoline",
+          "anchorType": "primary",
           "keyword": "buy Cabergoline"
         }
       ],
@@ -8766,9 +8748,9 @@
         },
         {
           "href": "/product/winstrol-100-inject-pharmaqo-labs",
-          "anchor": "Winstrol 100 (Inject.)",
-          "anchorType": "product_name",
-          "keyword": "Winstrol 100 (Inject.)"
+          "anchor": "Winstrol injection price UK",
+          "anchorType": "variant",
+          "keyword": "Winstrol 100 injection UK"
         },
         {
           "href": "/product/eq-test-500mg-pharmaqo-labs",
@@ -8838,18 +8820,18 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/anavar-50mg-pharmaqo-labs",
-          "anchor": "Anavar 50mg UK",
-          "anchorType": "variant",
-          "keyword": "50 mg Anavar"
+          "href": "/product/clomid-50mg-pharmaqo-labs",
+          "anchor": "buy Clomid online UK",
+          "anchorType": "primary",
+          "keyword": "buy Clomid online UK"
         }
       ],
       "relatedLinks": [
         {
           "href": "/product/winstrol-100-inject-pharmaqo-labs",
-          "anchor": "Winstrol 100 (Inject.)",
-          "anchorType": "product_name",
-          "keyword": "Winstrol 100 (Inject.)"
+          "anchor": "Winstrol 100 injection UK",
+          "anchorType": "primary",
+          "keyword": "Winstrol 100 injection UK"
         },
         {
           "href": "/product/eq-test-500mg-pharmaqo-labs",
@@ -8925,10 +8907,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/primobolan-depot-pharmaqo-labs",
-          "anchor": "Pharmaqo Primobolan",
-          "anchorType": "variant",
-          "keyword": "Primobolan"
+          "href": "/product/tamoxifen-nolvadex-20mg-pharmaqo-labs",
+          "anchor": "buy Nolvadex 20mg UK",
+          "anchorType": "primary",
+          "keyword": "buy Nolvadex 20mg UK"
         }
       ],
       "relatedLinks": [
@@ -8946,8 +8928,8 @@
         },
         {
           "href": "/product/yk11-5mg-pharmaqo-labs",
-          "anchor": "YK 11",
-          "anchorType": "primary",
+          "anchor": "Pharmaqo YK-11",
+          "anchorType": "variant",
           "keyword": "YK 11"
         },
         {
@@ -9012,10 +8994,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
-          "anchor": "Testosterone E 300",
-          "anchorType": "primary",
-          "keyword": "Testosterone E 300"
+          "href": "/product/halotestin-pharmaqo-labs-10mg-60tabs",
+          "anchor": "Pharmaqo Halotestin",
+          "anchorType": "variant",
+          "keyword": "buy Halotestin UK"
         }
       ],
       "relatedLinks": [
@@ -9076,7 +9058,7 @@
         },
         {
           "href": "/category/testosterone",
-          "anchor": "Pharmaqo testosterone catalog",
+          "anchor": "testosterone esters UK",
           "anchorType": "variant",
           "keyword": "testosterone range UK"
         },
@@ -9097,6 +9079,12 @@
           "anchor": "Pharmaqo UK shop",
           "anchorType": "primary",
           "keyword": "Pharmaqo UK shop"
+        },
+        {
+          "href": "/product/anavar-50mg-pharmaqo-labs",
+          "anchor": "Oxandrolone 50mg tablets",
+          "anchorType": "variant",
+          "keyword": "50 mg Anavar"
         }
       ],
       "relatedLinks": [
@@ -9180,10 +9168,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/yk11-5mg-pharmaqo-labs",
-          "anchor": "Pharmaqo YK-11",
-          "anchorType": "variant",
-          "keyword": "YK 11"
+          "href": "/product/primobolan-depot-pharmaqo-labs",
+          "anchor": "Primobolan",
+          "anchorType": "primary",
+          "keyword": "Primobolan"
         }
       ],
       "relatedLinks": [
@@ -9267,10 +9255,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/proviron-pharmaqo-labs-50tab-25mg",
-          "anchor": "Mesterolone 25mg tablets",
+          "href": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
+          "anchor": "Testosterone E 300mg amps",
           "anchorType": "variant",
-          "keyword": "Proviron"
+          "keyword": "Testosterone E 300"
         }
       ],
       "relatedLinks": [
@@ -9354,28 +9342,28 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/hcg-5000iu-pharmaqo-labs",
-          "anchor": "order HCG",
-          "anchorType": "primary",
-          "keyword": "order HCG"
+          "href": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
+          "anchor": "Testosterone C 200mg amps",
+          "anchorType": "variant",
+          "keyword": "Test 200"
         }
       ],
       "relatedLinks": [
         {
           "href": "/product/anavar-10mg-pharmaqo-labs",
-          "anchor": "Anavar in UK",
-          "anchorType": "primary",
+          "anchor": "Pharmaqo Anavar 10mg",
+          "anchorType": "variant",
           "keyword": "Anavar in UK"
         },
         {
           "href": "/product/anavar-50mg-pharmaqo-labs",
-          "anchor": "50 mg Anavar",
-          "anchorType": "primary",
+          "anchor": "Anavar 50mg UK",
+          "anchorType": "variant",
           "keyword": "50 mg Anavar"
         },
         {
           "href": "/product/clenbuterol-pharmaqo-labs",
-          "anchor": "Pharmaqo Clenbuterol",
+          "anchor": "Clen pills UK",
           "anchorType": "variant",
           "keyword": "Clenbolic"
         },
@@ -9441,10 +9429,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/clenbuterol-pharmaqo-labs",
-          "anchor": "Clenbolic",
+          "href": "/product/yk11-5mg-pharmaqo-labs",
+          "anchor": "YK 11",
           "anchorType": "primary",
-          "keyword": "Clenbolic"
+          "keyword": "YK 11"
         }
       ],
       "relatedLinks": [
@@ -9528,10 +9516,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
-          "anchor": "MT2",
-          "anchorType": "primary",
-          "keyword": "MT2"
+          "href": "/product/winstrol-100-inject-pharmaqo-labs",
+          "anchor": "Pharmaqo Winstrol 100",
+          "anchorType": "variant",
+          "keyword": "Winstrol 100 injection UK"
         }
       ],
       "relatedLinks": [
@@ -9549,8 +9537,8 @@
         },
         {
           "href": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
-          "anchor": "Testosterone Enanthate 300mg",
-          "anchorType": "variant",
+          "anchor": "Testosterone E 300",
+          "anchorType": "primary",
           "keyword": "Testosterone E 300"
         },
         {
@@ -9615,10 +9603,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/tri-ester-test-400-pharmaqo-labs",
-          "anchor": "Test 400 UK",
+          "href": "/product/dhb-1-testosterone-cypionate-test-cyp-dhb-pharmaqo-labs",
+          "anchor": "DHB 1-Testosterone Cypionate",
           "anchorType": "primary",
-          "keyword": "Test 400 UK"
+          "keyword": "DHB 1-Testosterone Cypionate"
         }
       ],
       "relatedLinks": [
@@ -9702,10 +9690,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/anavar-10mg-pharmaqo-labs",
-          "anchor": "Anavar 10mg UK",
+          "href": "/product/masteron-drostanolone-propionate-100mg-pharmaqo-labs-amps",
+          "anchor": "Drostanolone Propionate UK",
           "anchorType": "variant",
-          "keyword": "Anavar in UK"
+          "keyword": "buy Masteron UK"
         }
       ],
       "relatedLinks": [
@@ -9717,7 +9705,7 @@
         },
         {
           "href": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
-          "anchor": "Testosterone E 300mg amps",
+          "anchor": "Pharmaqo Test E 300",
           "anchorType": "variant",
           "keyword": "Testosterone E 300"
         },
@@ -9789,10 +9777,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/caber-cabergoline-pharmaqo-labs-10tab1mg",
-          "anchor": "buy Cabergoline",
-          "anchorType": "primary",
-          "keyword": "buy Cabergoline"
+          "href": "/product/proviron-pharmaqo-labs-50tab-25mg",
+          "anchor": "Proviron 25mg",
+          "anchorType": "variant",
+          "keyword": "Proviron"
         }
       ],
       "relatedLinks": [
@@ -9876,10 +9864,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/anavar-50mg-pharmaqo-labs",
-          "anchor": "Pharmaqo Anavar 50mg",
+          "href": "/product/hcg-5000iu-pharmaqo-labs",
+          "anchor": "HCG 5000iu UK",
           "anchorType": "variant",
-          "keyword": "50 mg Anavar"
+          "keyword": "order HCG"
         }
       ],
       "relatedLinks": [
@@ -9963,10 +9951,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/primobolan-depot-pharmaqo-labs",
-          "anchor": "Primobolan",
+          "href": "/product/clenbuterol-pharmaqo-labs",
+          "anchor": "Clenbolic",
           "anchorType": "primary",
-          "keyword": "Primobolan"
+          "keyword": "Clenbolic"
         }
       ],
       "relatedLinks": [
@@ -9984,7 +9972,7 @@
         },
         {
           "href": "/product/tri-ester-test-400-pharmaqo-labs",
-          "anchor": "Tri-Ester Test 400",
+          "anchor": "Pharmaqo Test 400mg/ml",
           "anchorType": "variant",
           "keyword": "Test 400 UK"
         },
@@ -10050,10 +10038,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/testosterone-e-300mg-pharmaqo-labs-amps",
-          "anchor": "Pharmaqo Test E 300",
-          "anchorType": "variant",
-          "keyword": "Testosterone E 300"
+          "href": "/product/mt-2-melanotan-10mg-pharmaqo-labs",
+          "anchor": "MT2",
+          "anchorType": "primary",
+          "keyword": "MT2"
         }
       ],
       "relatedLinks": [
@@ -10137,10 +10125,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/testosterone-c-200mg-pharmaqo-labs-amps",
-          "anchor": "Testosterone Cypionate 200mg",
+          "href": "/product/tri-ester-test-400-pharmaqo-labs",
+          "anchor": "Test 400 steroid",
           "anchorType": "variant",
-          "keyword": "Test 200"
+          "keyword": "Test 400 UK"
         }
       ],
       "relatedLinks": [
@@ -10158,8 +10146,8 @@
         },
         {
           "href": "/product/anavar-10mg-pharmaqo-labs",
-          "anchor": "Anavar in UK",
-          "anchorType": "primary",
+          "anchor": "10 mg Anavar",
+          "anchorType": "variant",
           "keyword": "Anavar in UK"
         },
         {
@@ -10224,10 +10212,10 @@
           "keyword": "Pharmaqo UK shop"
         },
         {
-          "href": "/product/yk11-5mg-pharmaqo-labs",
-          "anchor": "YK 11",
+          "href": "/product/anavar-10mg-pharmaqo-labs",
+          "anchor": "Anavar in UK",
           "anchorType": "primary",
-          "keyword": "YK 11"
+          "keyword": "Anavar in UK"
         }
       ],
       "relatedLinks": [

@@ -226,9 +226,9 @@ export const PRODUCT_SEO_OVERRIDES: Record<string, ProductSeoOverride> = {
       'Order Pharmaqo Labs HCG 5000iu online in the UK with tracked Royal Mail or DPD Next Day delivery, independent lab verification, and up to 15% bulk savings.',
   },
   'clenbuterol-pharmaqo-labs': {
-    title: 'Clenbuterol 40mcg (Clenbolic) — Pharmaqo Labs UK',
+    title: 'Buy Clenbuterol 40mcg Tablets UK (Clenbolic) — Pharmaqo',
     description:
-      'Shop Pharmaqo Labs Clenbuterol 40mcg (Clenbolic) in the UK. Independently batch tested with tracked UK & EU delivery and automatic wholesale tier savings.',
+      'Buy Pharmaqo Labs Clenbuterol 40mcg tablets (Clenbolic / Clen pills) online in the UK. Independently batch tested with tracked UK & EU delivery and up to 15% bulk savings.',
   },
   'proviron-pharmaqo-labs-50tab-25mg': {
     title: 'Proviron 25mg (50 Tabs) — Pharmaqo Labs UK',
@@ -279,5 +279,58 @@ export const PRODUCT_SEO_OVERRIDES: Record<string, ProductSeoOverride> = {
     title: 'YK-11 (5mg) SARMs UK — Pharmaqo Labs',
     description:
       'Order Pharmaqo Labs YK-11 5mg online in the UK. Lab-verified SARM formulation with tracked UK & EU shipping and automatic 5–15% wholesale tier discounts.',
+  },
+  'clomid-50mg-pharmaqo-labs': {
+    title: 'Buy Clomid 50mg Online UK (Clomiphene) — Pharmaqo Labs',
+    description:
+      'Buy authentic Pharmaqo Labs Clomid 50mg tablets online in the UK. Independently batch tested for purity and potency with tracked UK & EU delivery and 5–15% bulk savings.',
+  },
+  'tamoxifen-nolvadex-20mg-pharmaqo-labs': {
+    title: 'Buy Nolvadex 20mg UK (Tamoxifen) — Pharmaqo Labs',
+    description:
+      'Order lab-tested Pharmaqo Labs Tamoxifen (Nolvadex) 20mg tablets online in the UK. Public batch lab reports, tracked UK & EU courier dispatch, and automatic wholesale tiers.',
+  },
+  'halotestin-pharmaqo-labs-10mg-60tabs': {
+    title: 'Buy Halotestin 10mg Tablets UK (60 Tabs) — Pharmaqo',
+    description:
+      'Check Pharmaqo Labs Halotestin 10mg (60 tablets) UK price and order online with independent lab verification, tracked UK & EU delivery, and automatic 5–15% bulk discounts.',
+  },
+  'winstrol-100-inject-pharmaqo-labs': {
+    title: 'Winstrol 100 Injection UK Price — Pharmaqo Labs',
+    description:
+      'Order Pharmaqo Labs Winstrol 100mg/ml injectable online in the UK. Transparent GBP retail and bulk tier pricing, UKAS ISO 17025 lab testing, and tracked UK & EU dispatch.',
+  },
+  'dhb-1-testosterone-cypionate-test-cyp-dhb-pharmaqo-labs': {
+    title: 'DHB 1-Testosterone Cypionate UK — Pharmaqo Labs',
+    description:
+      'Shop Pharmaqo Labs DHB 1-Testosterone Cypionate online in the UK. Independently batch verified with tracked Royal Mail & DPD delivery and automatic bulk discounts up to 15%.',
+  },
+  'masteron-drostanolone-propionate-100mg-pharmaqo-labs-amps': {
+    title: 'Buy Masteron Propionate 100mg Amps UK — Pharmaqo Labs',
+    description:
+      'Buy Pharmaqo Labs Masteron (Drostanolone Propionate 100mg/ml ampoules) online in the UK. Independent lab certificates, tracked UK & EU delivery, and up to 15% bulk savings.',
+  },
+}
+
+export const CATEGORY_SEO_OVERRIDES: Record<string, ProductSeoOverride> = {
+  pct: {
+    title: 'PCT Supplements & Post Cycle Support UK — Pharmaqo Labs',
+    description:
+      'Shop lab-tested Pharmaqo Labs PCT supplements and post-cycle support products in the UK with public batch reports, tracked UK & EU delivery, and up to 15% bulk savings.',
+  },
+  sustanon: {
+    title: 'Buy Sustanon 250 UK — Lab-Tested Pharmaqo Labs',
+    description:
+      'Buy authentic Pharmaqo Labs Sustanon online in the UK. Independently lab tested with tracked Royal Mail & DPD Next Day delivery and automatic 5–15% bulk tier discounts.',
+  },
+  sarms: {
+    title: 'Buy SARMs Capsules UK — Lab-Tested Pharmaqo Labs',
+    description:
+      'Shop Pharmaqo Labs SARMs capsules online in the UK (including YK-11, MK-677 and more). Public third-party lab verification, tracked UK & EU shipping, and up to 15% bulk savings.',
+  },
+  testosterone: {
+    title: 'Pharmaqo Testosterone UK — Lab-Tested Formulations',
+    description:
+      'Order authentic Pharmaqo Labs Testosterone formulations online in the UK with independent batch certificates, tracked UK & EU courier dispatch, and automatic bulk savings.',
   },
 }
