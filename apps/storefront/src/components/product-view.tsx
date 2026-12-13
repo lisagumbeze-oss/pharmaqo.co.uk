@@ -368,7 +368,7 @@ export default function ProductView({ product, related }: ProductViewProps) {
                   </span>
                 </>
               )}
-              <span className="text-[11px]">/ unit incl. VAT</span>
+              <span className="text-[11px]">/ unit excl. VAT</span>
             </div>
           </div>
 

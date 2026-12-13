@@ -1039,12 +1039,19 @@ export async function createValidatedWholesaleOrderServer(input: CreateServerOrd
   const deliveryMethod = input.deliveryMethod === 'express' ? 'express' : 'standard'
   const shippingDetails = getShippingDetails(countryCode)
   const paymentMethod = input.paymentMethod === 'crypto' ? 'crypto' : 'bank_transfer'
+  if (paymentMethod === 'bank_transfer' && priced.subtotalMinor < 10000) {
+    return {
+      ok: false,
+      error:
+        'Bank Transfer is only available on orders of £100.00 or more. Please select Cryptocurrency for orders under £100.00.',
+    }
+  }
   const cryptoDiscountMinor =
     paymentMethod === 'crypto' ? Math.round(priced.subtotalMinor * 0.05) : 0
   const discountedSubtotalMinor = priced.subtotalMinor - cryptoDiscountMinor
   const deliveryCostMinor = shippingDetails.methods[deliveryMethod].priceMinor
-  const vatMinor = Math.round((discountedSubtotalMinor * 20) / 120)
-  const totalMinor = discountedSubtotalMinor + deliveryCostMinor
+  const vatMinor = Math.round(discountedSubtotalMinor * 0.2)
+  const totalMinor = discountedSubtotalMinor + deliveryCostMinor + vatMinor
 
   const reference = `PQ-ORD-${crypto.randomInt(10000, 99999)}`
   const order: WholesaleOrderRecord = {
@@ -1241,8 +1248,8 @@ export async function updateOrderServer(
       nextPaymentMethod === 'crypto' ? Math.round(priced.subtotalMinor * 0.05) : 0
     const discountedSubtotalMinor = priced.subtotalMinor - cryptoDiscountMinor
     const deliveryCostMinor = shippingDetails.methods[nextDeliveryMethod].priceMinor
-    const vatMinor = Math.round((discountedSubtotalMinor * 20) / 120)
-    const totalMinor = discountedSubtotalMinor + deliveryCostMinor
+    const vatMinor = Math.round(discountedSubtotalMinor * 0.2)
+    const totalMinor = discountedSubtotalMinor + deliveryCostMinor + vatMinor
 
     updated = {
       ...existingOrder,

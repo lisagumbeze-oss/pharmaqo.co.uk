@@ -9,6 +9,8 @@ import { formatWholesalePrice } from '@/lib/wholesale'
 import { CHECKOUT_COUNTRIES, getShippingDetails } from '@/lib/countries'
 import type { WholesaleOrderRecord } from '@/lib/wholesale-server'
 
+const BANK_TRANSFER_MIN_SUBTOTAL_MINOR = 10000 // £100.00
+
 export default function CheckoutPage() {
   const {
     items,
@@ -22,7 +24,7 @@ export default function CheckoutPage() {
   } = useCart()
 
   const [deliveryMethod, setDeliveryMethod] = useState<'standard' | 'express'>('standard')
-  const [paymentMethod, setPaymentMethod] = useState<'bank_transfer' | 'crypto'>('bank_transfer')
+  const [paymentMethod, setPaymentMethod] = useState<'bank_transfer' | 'crypto'>('crypto')
   const [customerEmail, setCustomerEmail] = useState('')
   const [fullName, setFullName] = useState('')
   const [customerPhone, setCustomerPhone] = useState('')
@@ -41,13 +43,24 @@ export default function CheckoutPage() {
     }
   }, [confirmedOrder])
 
+  const isBankTransferEligible = subtotal >= BANK_TRANSFER_MIN_SUBTOTAL_MINOR
+  const effectivePaymentMethod: 'bank_transfer' | 'crypto' = isBankTransferEligible
+    ? paymentMethod
+    : 'crypto'
+
+  useEffect(() => {
+    if (!isBankTransferEligible && paymentMethod === 'bank_transfer') {
+      setPaymentMethod('crypto')
+    }
+  }, [isBankTransferEligible, paymentMethod])
+
   const shippingDetails = getShippingDetails(country)
   const selectedDelivery = shippingDetails.methods[deliveryMethod]
-  const cryptoDiscountPence = paymentMethod === 'crypto' ? Math.round(subtotal * 0.05) : 0
+  const cryptoDiscountPence = effectivePaymentMethod === 'crypto' ? Math.round(subtotal * 0.05) : 0
   const discountedSubtotalPence = subtotal - cryptoDiscountPence
   const deliveryCostPence = selectedDelivery.priceMinor
-  const vatPence = Math.round((discountedSubtotalPence * 20) / 120)
-  const totalPence = discountedSubtotalPence + deliveryCostPence
+  const vatPence = Math.round(discountedSubtotalPence * 0.2)
+  const totalPence = discountedSubtotalPence + deliveryCostPence + vatPence
 
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -67,7 +80,7 @@ export default function CheckoutPage() {
           postcode,
           country,
           deliveryMethod,
-          paymentMethod,
+          paymentMethod: effectivePaymentMethod,
           items: items.map((it) => ({
             productId: it.id,
             variant: it.variant || 'Standard',
@@ -183,6 +196,12 @@ export default function CheckoutPage() {
               </span>
               <span className="font-bold text-[#0E1116]">
                 {formatWholesalePrice(confirmedOrder.deliveryCostMinor, wholesaleConfig)}
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span>VAT (20%)</span>
+              <span className="font-bold text-[#0E1116]">
+                {formatWholesalePrice(confirmedOrder.vatMinor, wholesaleConfig)}
               </span>
             </div>
             <div className="flex justify-between text-base font-bold text-[#0E1116] pt-2 border-t border-[#E3E1DA]">
@@ -506,39 +525,41 @@ export default function CheckoutPage() {
                   4. Payment options
                 </h2>
                 <div className="border border-[#E3E1DA] rounded-lg overflow-hidden divide-y divide-[#E3E1DA]">
-                  {/* Bank Transfer */}
-                  <label
-                    className={`block p-4 cursor-pointer transition-colors ${
-                      paymentMethod === 'bank_transfer'
-                        ? 'ring-1 ring-inset ring-[#0E1116] bg-paper/40'
-                        : 'bg-white hover:bg-paper/20'
-                    }`}
-                    onClick={() => setPaymentMethod('bank_transfer')}
-                  >
-                    <div className="flex items-center gap-3">
-                      <input
-                        type="radio"
-                        name="payment-method"
-                        checked={paymentMethod === 'bank_transfer'}
-                        onChange={() => setPaymentMethod('bank_transfer')}
-                        className="h-4 w-4 accent-[#0E1116]"
-                      />
-                      <span className="text-sm font-semibold uppercase tracking-wide text-[#0E1116]">
-                        BANK TRANSFER
-                      </span>
-                    </div>
-                    {paymentMethod === 'bank_transfer' && (
-                      <p className="mt-3 pl-7 text-xs sm:text-sm uppercase leading-relaxed text-[#3D4650]">
-                        KINDLY CONTACT US VIA WHATSAPP FOR BANK TRANSFER DETAILS AFTER PLACING YOUR
-                        ORDER.
-                      </p>
-                    )}
-                  </label>
+                  {/* Bank Transfer (only available for orders >= £100.00) */}
+                  {isBankTransferEligible && (
+                    <label
+                      className={`block p-4 cursor-pointer transition-colors ${
+                        effectivePaymentMethod === 'bank_transfer'
+                          ? 'ring-1 ring-inset ring-[#0E1116] bg-paper/40'
+                          : 'bg-white hover:bg-paper/20'
+                      }`}
+                      onClick={() => setPaymentMethod('bank_transfer')}
+                    >
+                      <div className="flex items-center gap-3">
+                        <input
+                          type="radio"
+                          name="payment-method"
+                          checked={effectivePaymentMethod === 'bank_transfer'}
+                          onChange={() => setPaymentMethod('bank_transfer')}
+                          className="h-4 w-4 accent-[#0E1116]"
+                        />
+                        <span className="text-sm font-semibold uppercase tracking-wide text-[#0E1116]">
+                          BANK TRANSFER
+                        </span>
+                      </div>
+                      {effectivePaymentMethod === 'bank_transfer' && (
+                        <p className="mt-3 pl-7 text-xs sm:text-sm uppercase leading-relaxed text-[#3D4650]">
+                          KINDLY CONTACT US VIA WHATSAPP FOR BANK TRANSFER DETAILS AFTER PLACING
+                          YOUR ORDER.
+                        </p>
+                      )}
+                    </label>
+                  )}
 
                   {/* Cryptocurrency */}
                   <label
                     className={`block p-4 cursor-pointer transition-colors ${
-                      paymentMethod === 'crypto'
+                      effectivePaymentMethod === 'crypto'
                         ? 'ring-1 ring-inset ring-[#0E1116] bg-paper/40'
                         : 'bg-white hover:bg-paper/20'
                     }`}
@@ -548,7 +569,7 @@ export default function CheckoutPage() {
                       <input
                         type="radio"
                         name="payment-method"
-                        checked={paymentMethod === 'crypto'}
+                        checked={effectivePaymentMethod === 'crypto'}
                         onChange={() => setPaymentMethod('crypto')}
                         className="h-4 w-4 accent-[#0E1116]"
                       />
@@ -557,7 +578,7 @@ export default function CheckoutPage() {
                         5% OFF
                       </span>
                     </div>
-                    {paymentMethod === 'crypto' && (
+                    {effectivePaymentMethod === 'crypto' && (
                       <p className="mt-3 pl-7 text-xs sm:text-sm leading-relaxed text-[#3D4650]">
                         Save <strong className="text-[#5D0261]">5%</strong> ( −
                         {formatWholesalePrice(Math.round(subtotal * 0.05), wholesaleConfig)}) when
@@ -567,6 +588,12 @@ export default function CheckoutPage() {
                     )}
                   </label>
                 </div>
+                {!isBankTransferEligible && (
+                  <p className="mt-3 text-xs text-[#5B6470]">
+                    Orders under £100.00 are payable by Cryptocurrency only. Bank Transfer becomes
+                    available on orders of £100.00 or more.
+                  </p>
+                )}
               </div>
 
               {submitError && (
@@ -672,7 +699,7 @@ export default function CheckoutPage() {
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span>VAT (20% included)</span>
+                  <span>VAT (20%)</span>
                   <span className="font-bold text-ink">
                     {formatWholesalePrice(vatPence, wholesaleConfig)}
                   </span>

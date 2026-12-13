@@ -117,7 +117,7 @@ export default function ProductCard({ product, showFromTierPrice = false }: Prod
                 <span className="text-[11px] font-normal text-[#5B6470] ml-1">/ unit</span>
               </div>
               <div className="text-[11px] text-[#5B6470]">
-                Retail {formatWholesalePrice(product.price, wholesaleConfig)} · incl. VAT
+                Retail {formatWholesalePrice(product.price, wholesaleConfig)} · excl. VAT
               </div>
             </>
           ) : (
@@ -141,7 +141,7 @@ export default function ProductCard({ product, showFromTierPrice = false }: Prod
                     {unitPricing.tier.label} (−{unitPricing.effectiveDiscountPercent}%)
                   </span>
                 ) : (
-                  'incl. VAT'
+                  'excl. VAT'
                 )}
               </div>
             </>

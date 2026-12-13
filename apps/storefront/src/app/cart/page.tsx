@@ -24,7 +24,8 @@ export default function CartPage() {
   const differencePence = freeDeliveryThreshold - subtotal
   const isFreeDelivery = differencePence <= 0
   const deliveryPence = isFreeDelivery ? 0 : 399
-  const totalPence = subtotal + deliveryPence
+  const vatPence = Math.round(subtotal * 0.2)
+  const totalPence = subtotal + deliveryPence + vatPence
 
   return (
     <div className="w-full bg-[#F6F5F1] py-10 sm:py-14 min-h-screen">
@@ -291,9 +292,9 @@ export default function CartPage() {
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span>VAT (included)</span>
+                  <span>VAT (20%)</span>
                   <span className="font-bold text-ink">
-                    {formatWholesalePrice(Math.round((subtotal * 20) / 120), wholesaleConfig)}
+                    {formatWholesalePrice(vatPence, wholesaleConfig)}
                   </span>
                 </div>
               </div>

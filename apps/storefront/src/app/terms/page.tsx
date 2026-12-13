@@ -7,7 +7,7 @@ import InternalLinkHub from '@/components/internal-link-hub'
 
 const TERMS_TITLE = 'Terms of Service'
 const TERMS_DESC =
-  'Terms of Service for Pharmaqo Supplements Ltd (pharmaqo.co.uk): UK GBP VAT-inclusive pricing, compliance, age restrictions, and governing law of England and Wales.'
+  'Terms of Service for Pharmaqo Supplements Ltd (pharmaqo.co.uk): UK GBP pricing with 20% VAT added at checkout, compliance, age restrictions, and governing law of England and Wales.'
 
 export const metadata = buildPageMetadata({
   title: TERMS_TITLE,
@@ -82,8 +82,9 @@ export default function TermsPage() {
             4. Pricing and Governing Law
           </h2>
           <p>
-            All prices are quoted in GBP (£) inclusive of UK Value Added Tax (VAT) at the prevailing
-            rate. Contracts for purchase are governed exclusively by the laws of England and Wales.
+            All prices are quoted in GBP (£) excluding UK Value Added Tax (VAT); 20% UK VAT is
+            calculated and added to the order total at checkout. Contracts for purchase are governed
+            exclusively by the laws of England and Wales.
           </p>
         </div>
       </div>

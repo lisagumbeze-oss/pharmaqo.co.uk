@@ -336,7 +336,7 @@ function buildOrderLineItemsHtml(order: WholesaleOrderRecord, config: WholesaleC
       <td align="right" style="padding:6px 0;font-size:12px;font-weight:700;color:${brand.colors.ink};">${escapeHtml(formatWholesalePrice(order.deliveryCostMinor, config))}</td>
     </tr>
     <tr>
-      <td style="padding:6px 0 10px 0;font-size:12px;color:${brand.colors.muted};border-bottom:1px solid ${brand.colors.border};">VAT (20% included)</td>
+      <td style="padding:6px 0 10px 0;font-size:12px;color:${brand.colors.muted};border-bottom:1px solid ${brand.colors.border};">VAT (20%)</td>
       <td align="right" style="padding:6px 0 10px 0;font-size:12px;font-weight:600;color:${brand.colors.ink};border-bottom:1px solid ${brand.colors.border};">${escapeHtml(formatWholesalePrice(order.vatMinor, config))}</td>
     </tr>
     <tr>
@@ -464,7 +464,7 @@ export function buildOrderCustomerEmail(
       ? `Crypto 5% Discount: -${formatWholesalePrice(order.cryptoDiscountMinor, config)}`
       : '',
     `Delivery: ${formatWholesalePrice(order.deliveryCostMinor, config)}`,
-    `VAT (20% included): ${formatWholesalePrice(order.vatMinor, config)}`,
+    `VAT (20%): ${formatWholesalePrice(order.vatMinor, config)}`,
     `TOTAL: ${totalFormatted}`,
     ``,
     `SHIPPING TO:`,
@@ -560,6 +560,7 @@ export function buildOrderAdminEmail(
       ? `Crypto 5% Discount: -${formatWholesalePrice(order.cryptoDiscountMinor, config)}`
       : '',
     `Shipping: ${formatWholesalePrice(order.deliveryCostMinor, config)}`,
+    `VAT (20%): ${formatWholesalePrice(order.vatMinor, config)}`,
     `TOTAL: ${totalFormatted}`,
     ``,
     `Manage in Admin: ${siteUrl}/admin?tab=orders`,
