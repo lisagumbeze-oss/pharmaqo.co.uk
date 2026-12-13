@@ -6,6 +6,8 @@ import Image from 'next/image'
 import { useCart } from '@/context/cart-context'
 import { TubGraphic } from '@pharmaqo/ui'
 import { formatWholesalePrice } from '@/lib/wholesale'
+import { getProductByHandle, products } from '@/lib/data'
+import WholesaleInvoiceActions from '@/components/wholesale-invoice-actions'
 
 export default function CartPage() {
   const {
@@ -308,9 +310,25 @@ export default function CartPage() {
                 </span>
               </div>
 
+              <WholesaleInvoiceActions
+                items={items
+                  .map((it) => {
+                    const product =
+                      getProductByHandle(it.id) || products.find((p) => p.id === it.id)
+                    if (!product || it.quantity <= 0) return null
+                    return {
+                      product,
+                      variant: it.variant || 'Standard',
+                      quantity: it.quantity,
+                    }
+                  })
+                  .filter((entry): entry is NonNullable<typeof entry> => entry !== null)}
+                config={wholesaleConfig}
+              />
+
               <Link
                 href="/checkout"
-                className="w-full min-h-[48px] bg-accent text-white font-display font-bold text-sm uppercase tracking-wider rounded-md hover:bg-accent-hover flex items-center justify-center transition-colors shadow-md mt-2"
+                className="w-full min-h-[48px] bg-accent text-white font-display font-bold text-sm uppercase tracking-wider rounded-md hover:bg-accent-hover flex items-center justify-center transition-colors shadow-md"
               >
                 Proceed to Checkout
               </Link>
