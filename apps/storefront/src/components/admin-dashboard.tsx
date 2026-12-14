@@ -8,6 +8,7 @@ import { useCart } from '@/context/cart-context'
 import type { WholesaleConfig, WholesaleTierRule } from '@pharmaqo/config'
 import { categories, products } from '@/lib/data'
 import { formatWholesalePrice } from '@/lib/wholesale'
+import { getSeasonalPromoConfig, isSeasonalPromoActive } from '@/lib/promo'
 import type {
   AdminNotificationRecord,
   ContactMessageRecord,
@@ -1505,281 +1506,336 @@ export default function AdminDashboard({
         )}
 
         {/* ── TAB 3: WHOLESALE SETTINGS ──────────────────── */}
-        {activeTab === 'wholesale' && settings && (
-          <form
-            onSubmit={handleSaveSettings}
-            className="bg-white border border-[#E3E1DA] rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col gap-8"
-          >
-            {/* Global Controls */}
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              <label className="flex items-center justify-between p-4 rounded-xl border border-[#E3E1DA] bg-paper/50 cursor-pointer">
-                <div>
-                  <span className="font-bold text-sm text-[#0E1116] block">
-                    Wholesale Pricing Enabled
-                  </span>
-                  <span className="text-xs text-[#5B6470]">Master switch across storefront</span>
+        {activeTab === 'wholesale' &&
+          settings &&
+          (() => {
+            const seasonalPromo = getSeasonalPromoConfig()
+            const seasonalActive = isSeasonalPromoActive(seasonalPromo)
+            return (
+              <div className="flex flex-col gap-6">
+                <div className="bg-white border border-[#E3E1DA] rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <span
+                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${
+                          seasonalActive
+                            ? 'bg-[#EEFBF7] text-[#0B5D4E] border border-[#19C3A6]/40'
+                            : 'bg-[#F3F4F6] text-[#4B5563] border border-[#D1D5DB]'
+                        }`}
+                      >
+                        {seasonalActive ? 'Promo Live' : 'Promo Inactive'}
+                      </span>
+                      <span className="text-xs font-mono text-[#5B6470]">{seasonalPromo.id}</span>
+                    </div>
+                    <h3 className="font-display text-lg font-bold text-[#0E1116]">
+                      {seasonalPromo.name}
+                    </h3>
+                    <p className="text-xs text-[#5B6470] mt-1">
+                      {seasonalPromo.startAt} → {seasonalPromo.endAt} · Spend &amp; Save (£12 off
+                      £120+, £25 off £200+) + Free UK Delivery at £180+. Kill switch:{' '}
+                      <code className="px-1.5 py-0.5 rounded bg-paper text-[#0E1116]">
+                        SEASONAL_PROMO_ENABLED=false
+                      </code>
+                    </p>
+                  </div>
+                  <Link
+                    href="/deals"
+                    target="_blank"
+                    className="shrink-0 inline-flex items-center justify-center px-4 py-2 rounded-lg border border-[#E3E1DA] text-xs font-bold uppercase tracking-wider text-[#0E1116] hover:border-accent hover:text-accent transition-colors"
+                  >
+                    View /deals ↗
+                  </Link>
                 </div>
-                <input
-                  type="checkbox"
-                  checked={settings.enabled}
-                  onChange={(e) => setSettings({ ...settings, enabled: e.target.checked })}
-                  className="h-5 w-5 accent-accent"
-                />
-              </label>
-
-              <label className="flex items-center justify-between p-4 rounded-xl border border-[#E3E1DA] bg-paper/50 cursor-pointer">
-                <div>
-                  <span className="font-bold text-sm text-[#0E1116] block">
-                    Count Across Variants
-                  </span>
-                  <span className="text-xs text-[#5B6470]">Sum quantities across SKU packs</span>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={settings.countAcrossVariants}
-                  onChange={(e) =>
-                    setSettings({ ...settings, countAcrossVariants: e.target.checked })
-                  }
-                  className="h-5 w-5 accent-accent"
-                />
-              </label>
-
-              <label className="flex items-center justify-between p-4 rounded-xl border border-[#E3E1DA] bg-paper/50 cursor-pointer">
-                <div>
-                  <span className="font-bold text-sm text-[#0E1116] block">
-                    Stack With Sale Prices
-                  </span>
-                  <span className="text-xs text-[#5B6470]">
-                    Off = whichever price is lower (recommended)
-                  </span>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={settings.stackWithSale}
-                  onChange={(e) => setSettings({ ...settings, stackWithSale: e.target.checked })}
-                  className="h-5 w-5 accent-accent"
-                />
-              </label>
-
-              <div>
-                <label
-                  htmlFor="admin-moq"
-                  className="block text-xs font-semibold text-[#0E1116] mb-1.5"
+                <form
+                  onSubmit={handleSaveSettings}
+                  className="bg-white border border-[#E3E1DA] rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col gap-8"
                 >
-                  Minimum Order Quantity (MOQ)
-                </label>
-                <input
-                  id="admin-moq"
-                  type="number"
-                  min={1}
-                  value={settings.moq}
-                  onChange={(e) =>
-                    setSettings({
-                      ...settings,
-                      moq: Math.max(1, Number.parseInt(e.target.value, 10) || 10),
-                    })
-                  }
-                  className="w-full h-11 rounded-md border border-[#CFCDC5] px-3 text-sm"
-                />
-              </div>
+                  {/* Global Controls */}
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <label className="flex items-center justify-between p-4 rounded-xl border border-[#E3E1DA] bg-paper/50 cursor-pointer">
+                      <div>
+                        <span className="font-bold text-sm text-[#0E1116] block">
+                          Wholesale Pricing Enabled
+                        </span>
+                        <span className="text-xs text-[#5B6470]">
+                          Master switch across storefront
+                        </span>
+                      </div>
+                      <input
+                        type="checkbox"
+                        checked={settings.enabled}
+                        onChange={(e) => setSettings({ ...settings, enabled: e.target.checked })}
+                        className="h-5 w-5 accent-accent"
+                      />
+                    </label>
 
-              <div>
-                <label
-                  htmlFor="admin-email-notify"
-                  className="block text-xs font-semibold text-[#0E1116] mb-1.5"
-                >
-                  Inquiry Notification Email
-                </label>
-                <input
-                  id="admin-email-notify"
-                  type="email"
-                  value={settings.notificationEmail}
-                  onChange={(e) => setSettings({ ...settings, notificationEmail: e.target.value })}
-                  className="w-full h-11 rounded-md border border-[#CFCDC5] px-3 text-sm"
-                />
-              </div>
+                    <label className="flex items-center justify-between p-4 rounded-xl border border-[#E3E1DA] bg-paper/50 cursor-pointer">
+                      <div>
+                        <span className="font-bold text-sm text-[#0E1116] block">
+                          Count Across Variants
+                        </span>
+                        <span className="text-xs text-[#5B6470]">
+                          Sum quantities across SKU packs
+                        </span>
+                      </div>
+                      <input
+                        type="checkbox"
+                        checked={settings.countAcrossVariants}
+                        onChange={(e) =>
+                          setSettings({ ...settings, countAcrossVariants: e.target.checked })
+                        }
+                        className="h-5 w-5 accent-accent"
+                      />
+                    </label>
 
-              <div>
-                <label
-                  htmlFor="admin-wa"
-                  className="block text-xs font-semibold text-[#0E1116] mb-1.5"
-                >
-                  WhatsApp Number (digits only)
-                </label>
-                <input
-                  id="admin-wa"
-                  type="text"
-                  placeholder="447447412559"
-                  value={settings.whatsappNumber}
-                  onChange={(e) => setSettings({ ...settings, whatsappNumber: e.target.value })}
-                  className="w-full h-11 rounded-md border border-[#CFCDC5] px-3 text-sm"
-                />
-              </div>
-            </div>
+                    <label className="flex items-center justify-between p-4 rounded-xl border border-[#E3E1DA] bg-paper/50 cursor-pointer">
+                      <div>
+                        <span className="font-bold text-sm text-[#0E1116] block">
+                          Stack With Sale Prices
+                        </span>
+                        <span className="text-xs text-[#5B6470]">
+                          Off = whichever price is lower (recommended)
+                        </span>
+                      </div>
+                      <input
+                        type="checkbox"
+                        checked={settings.stackWithSale}
+                        onChange={(e) =>
+                          setSettings({ ...settings, stackWithSale: e.target.checked })
+                        }
+                        className="h-5 w-5 accent-accent"
+                      />
+                    </label>
 
-            {/* Tiers Table */}
-            <div>
-              <h2 className="font-display font-bold text-xl uppercase text-[#0E1116] mb-3">
-                Quantity Tier Rules
-              </h2>
-              <div className="overflow-x-auto border border-[#E3E1DA] rounded-xl">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-paper text-[#0E1116] font-display uppercase tracking-wider border-b border-[#E3E1DA]">
-                    <tr>
-                      <th scope="col" className="px-4 py-3">
-                        Label
-                      </th>
-                      <th scope="col" className="px-4 py-3">
-                        Min Qty
-                      </th>
-                      <th scope="col" className="px-4 py-3">
-                        Max Qty (blank = ∞)
-                      </th>
-                      <th scope="col" className="px-4 py-3">
-                        Discount %
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#E3E1DA]">
-                    {settings.tiers.map((tier, idx) => (
-                      <tr key={tier.id}>
-                        <td className="px-4 py-2.5">
-                          <input
-                            type="text"
-                            value={tier.label}
-                            onChange={(e) => updateTier(idx, { label: e.target.value })}
-                            className="h-9 w-full rounded border border-[#CFCDC5] px-2.5 text-xs"
-                          />
-                        </td>
-                        <td className="px-4 py-2.5">
-                          <input
-                            type="number"
-                            min={1}
-                            value={tier.minQty}
-                            onChange={(e) =>
-                              updateTier(idx, {
-                                minQty: Math.max(1, Number.parseInt(e.target.value, 10) || 1),
-                              })
-                            }
-                            className="h-9 w-24 rounded border border-[#CFCDC5] px-2.5 text-xs"
-                          />
-                        </td>
-                        <td className="px-4 py-2.5">
-                          <input
-                            type="number"
-                            min={1}
-                            placeholder="Unlimited"
-                            value={tier.maxQty ?? ''}
-                            onChange={(e) =>
-                              updateTier(idx, {
-                                maxQty:
-                                  e.target.value === ''
-                                    ? null
-                                    : Math.max(1, Number.parseInt(e.target.value, 10) || 1),
-                              })
-                            }
-                            className="h-9 w-28 rounded border border-[#CFCDC5] px-2.5 text-xs"
-                          />
-                        </td>
-                        <td className="px-4 py-2.5">
-                          <input
-                            type="number"
-                            min={0}
-                            max={90}
-                            value={tier.discountPercent}
-                            onChange={(e) =>
-                              updateTier(idx, {
-                                discountPercent: Math.max(
-                                  0,
-                                  Math.min(90, Number.parseInt(e.target.value, 10) || 0),
-                                ),
-                              })
-                            }
-                            className="h-9 w-24 rounded border border-[#CFCDC5] px-2.5 text-xs font-bold"
-                          />
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
+                    <div>
+                      <label
+                        htmlFor="admin-moq"
+                        className="block text-xs font-semibold text-[#0E1116] mb-1.5"
+                      >
+                        Minimum Order Quantity (MOQ)
+                      </label>
+                      <input
+                        id="admin-moq"
+                        type="number"
+                        min={1}
+                        value={settings.moq}
+                        onChange={(e) =>
+                          setSettings({
+                            ...settings,
+                            moq: Math.max(1, Number.parseInt(e.target.value, 10) || 10),
+                          })
+                        }
+                        className="w-full h-11 rounded-md border border-[#CFCDC5] px-3 text-sm"
+                      />
+                    </div>
 
-            {/* Category & Product Opt-Outs */}
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="border border-[#E3E1DA] rounded-xl p-4 flex flex-col gap-3">
-                <h3 className="font-display font-bold text-base uppercase text-[#0E1116]">
-                  Category Wholesale Opt-Out
-                </h3>
-                <div className="flex gap-2">
-                  <select
-                    value={overrideCategorySlug}
-                    onChange={(e) => setOverrideCategorySlug(e.target.value)}
-                    className="flex-1 h-11 rounded-md border border-[#CFCDC5] px-3 text-xs bg-white"
-                  >
-                    {categories.map((c) => (
-                      <option key={c.slug} value={c.slug}>
-                        {c.name}{' '}
-                        {settings.categoryRules[c.slug]?.optOut ? '(Opted Out)' : '(Eligible)'}
-                      </option>
-                    ))}
-                  </select>
-                  <button
-                    type="button"
-                    onClick={() => toggleCategoryOptOut(overrideCategorySlug)}
-                    className="h-11 px-4 rounded-md border border-[#0E1116] text-xs font-bold"
-                  >
-                    {settings.categoryRules[overrideCategorySlug]?.optOut
-                      ? 'Enable Wholesale'
-                      : 'Opt Out'}
-                  </button>
-                </div>
-              </div>
+                    <div>
+                      <label
+                        htmlFor="admin-email-notify"
+                        className="block text-xs font-semibold text-[#0E1116] mb-1.5"
+                      >
+                        Inquiry Notification Email
+                      </label>
+                      <input
+                        id="admin-email-notify"
+                        type="email"
+                        value={settings.notificationEmail}
+                        onChange={(e) =>
+                          setSettings({ ...settings, notificationEmail: e.target.value })
+                        }
+                        className="w-full h-11 rounded-md border border-[#CFCDC5] px-3 text-sm"
+                      />
+                    </div>
 
-              <div className="border border-[#E3E1DA] rounded-xl p-4 flex flex-col gap-3">
-                <h3 className="font-display font-bold text-base uppercase text-[#0E1116]">
-                  Product Wholesale Opt-Out
-                </h3>
-                <div className="flex gap-2">
-                  <select
-                    value={overrideProductId}
-                    onChange={(e) => setOverrideProductId(e.target.value)}
-                    className="flex-1 h-11 rounded-md border border-[#CFCDC5] px-3 text-xs bg-white"
-                  >
-                    {products.map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.name}{' '}
-                        {settings.productOverrides[p.id]?.optOut ? '(Opted Out)' : '(Eligible)'}
-                      </option>
-                    ))}
-                  </select>
-                  <button
-                    type="button"
-                    onClick={() => toggleProductOptOut(overrideProductId)}
-                    className="h-11 px-4 rounded-md border border-[#0E1116] text-xs font-bold"
-                  >
-                    {settings.productOverrides[overrideProductId]?.optOut
-                      ? 'Enable Wholesale'
-                      : 'Opt Out'}
-                  </button>
-                </div>
-              </div>
-            </div>
+                    <div>
+                      <label
+                        htmlFor="admin-wa"
+                        className="block text-xs font-semibold text-[#0E1116] mb-1.5"
+                      >
+                        WhatsApp Number (digits only)
+                      </label>
+                      <input
+                        id="admin-wa"
+                        type="text"
+                        placeholder="447447412559"
+                        value={settings.whatsappNumber}
+                        onChange={(e) =>
+                          setSettings({ ...settings, whatsappNumber: e.target.value })
+                        }
+                        className="w-full h-11 rounded-md border border-[#CFCDC5] px-3 text-sm"
+                      />
+                    </div>
+                  </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-              {saveMessage && (
-                <span className="text-xs font-semibold text-[#5D0261]">✓ {saveMessage}</span>
-              )}
-              <button
-                type="submit"
-                disabled={savingSettings}
-                className="ml-auto min-h-[48px] px-7 rounded-md bg-accent text-white font-display text-xs font-bold uppercase tracking-wider hover:bg-accent-hover"
-              >
-                {savingSettings ? 'Saving...' : 'Save Wholesale Settings'}
-              </button>
-            </div>
-          </form>
-        )}
+                  {/* Tiers Table */}
+                  <div>
+                    <h2 className="font-display font-bold text-xl uppercase text-[#0E1116] mb-3">
+                      Quantity Tier Rules
+                    </h2>
+                    <div className="overflow-x-auto border border-[#E3E1DA] rounded-xl">
+                      <table className="w-full text-left text-xs">
+                        <thead className="bg-paper text-[#0E1116] font-display uppercase tracking-wider border-b border-[#E3E1DA]">
+                          <tr>
+                            <th scope="col" className="px-4 py-3">
+                              Label
+                            </th>
+                            <th scope="col" className="px-4 py-3">
+                              Min Qty
+                            </th>
+                            <th scope="col" className="px-4 py-3">
+                              Max Qty (blank = ∞)
+                            </th>
+                            <th scope="col" className="px-4 py-3">
+                              Discount %
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#E3E1DA]">
+                          {settings.tiers.map((tier, idx) => (
+                            <tr key={tier.id}>
+                              <td className="px-4 py-2.5">
+                                <input
+                                  type="text"
+                                  value={tier.label}
+                                  onChange={(e) => updateTier(idx, { label: e.target.value })}
+                                  className="h-9 w-full rounded border border-[#CFCDC5] px-2.5 text-xs"
+                                />
+                              </td>
+                              <td className="px-4 py-2.5">
+                                <input
+                                  type="number"
+                                  min={1}
+                                  value={tier.minQty}
+                                  onChange={(e) =>
+                                    updateTier(idx, {
+                                      minQty: Math.max(1, Number.parseInt(e.target.value, 10) || 1),
+                                    })
+                                  }
+                                  className="h-9 w-24 rounded border border-[#CFCDC5] px-2.5 text-xs"
+                                />
+                              </td>
+                              <td className="px-4 py-2.5">
+                                <input
+                                  type="number"
+                                  min={1}
+                                  placeholder="Unlimited"
+                                  value={tier.maxQty ?? ''}
+                                  onChange={(e) =>
+                                    updateTier(idx, {
+                                      maxQty:
+                                        e.target.value === ''
+                                          ? null
+                                          : Math.max(1, Number.parseInt(e.target.value, 10) || 1),
+                                    })
+                                  }
+                                  className="h-9 w-28 rounded border border-[#CFCDC5] px-2.5 text-xs"
+                                />
+                              </td>
+                              <td className="px-4 py-2.5">
+                                <input
+                                  type="number"
+                                  min={0}
+                                  max={90}
+                                  value={tier.discountPercent}
+                                  onChange={(e) =>
+                                    updateTier(idx, {
+                                      discountPercent: Math.max(
+                                        0,
+                                        Math.min(90, Number.parseInt(e.target.value, 10) || 0),
+                                      ),
+                                    })
+                                  }
+                                  className="h-9 w-24 rounded border border-[#CFCDC5] px-2.5 text-xs font-bold"
+                                />
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  {/* Category & Product Opt-Outs */}
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="border border-[#E3E1DA] rounded-xl p-4 flex flex-col gap-3">
+                      <h3 className="font-display font-bold text-base uppercase text-[#0E1116]">
+                        Category Wholesale Opt-Out
+                      </h3>
+                      <div className="flex gap-2">
+                        <select
+                          value={overrideCategorySlug}
+                          onChange={(e) => setOverrideCategorySlug(e.target.value)}
+                          className="flex-1 h-11 rounded-md border border-[#CFCDC5] px-3 text-xs bg-white"
+                        >
+                          {categories.map((c) => (
+                            <option key={c.slug} value={c.slug}>
+                              {c.name}{' '}
+                              {settings.categoryRules[c.slug]?.optOut
+                                ? '(Opted Out)'
+                                : '(Eligible)'}
+                            </option>
+                          ))}
+                        </select>
+                        <button
+                          type="button"
+                          onClick={() => toggleCategoryOptOut(overrideCategorySlug)}
+                          className="h-11 px-4 rounded-md border border-[#0E1116] text-xs font-bold"
+                        >
+                          {settings.categoryRules[overrideCategorySlug]?.optOut
+                            ? 'Enable Wholesale'
+                            : 'Opt Out'}
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="border border-[#E3E1DA] rounded-xl p-4 flex flex-col gap-3">
+                      <h3 className="font-display font-bold text-base uppercase text-[#0E1116]">
+                        Product Wholesale Opt-Out
+                      </h3>
+                      <div className="flex gap-2">
+                        <select
+                          value={overrideProductId}
+                          onChange={(e) => setOverrideProductId(e.target.value)}
+                          className="flex-1 h-11 rounded-md border border-[#CFCDC5] px-3 text-xs bg-white"
+                        >
+                          {products.map((p) => (
+                            <option key={p.id} value={p.id}>
+                              {p.name}{' '}
+                              {settings.productOverrides[p.id]?.optOut
+                                ? '(Opted Out)'
+                                : '(Eligible)'}
+                            </option>
+                          ))}
+                        </select>
+                        <button
+                          type="button"
+                          onClick={() => toggleProductOptOut(overrideProductId)}
+                          className="h-11 px-4 rounded-md border border-[#0E1116] text-xs font-bold"
+                        >
+                          {settings.productOverrides[overrideProductId]?.optOut
+                            ? 'Enable Wholesale'
+                            : 'Opt Out'}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    {saveMessage && (
+                      <span className="text-xs font-semibold text-[#5D0261]">✓ {saveMessage}</span>
+                    )}
+                    <button
+                      type="submit"
+                      disabled={savingSettings}
+                      className="ml-auto min-h-[48px] px-7 rounded-md bg-accent text-white font-display text-xs font-bold uppercase tracking-wider hover:bg-accent-hover"
+                    >
+                      {savingSettings ? 'Saving...' : 'Save Wholesale Settings'}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            )
+          })()}
 
         {/* ── TAB 4: CATALOG & LAB QA ────────────────────── */}
         {activeTab === 'catalog' && (

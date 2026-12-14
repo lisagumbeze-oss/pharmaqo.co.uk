@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "campaigns": [
+    {
+      "id": "winter-spend-save-2026",
+      "name": "Winter Spend & Save",
+      "status": "active",
+      "occasion": "Winter Peak / Christmas / Boxing Day / New Year",
+      "startAt": "2026-12-14T00:00:00Z",
+      "endAt": "2027-01-05T23:59:59Z",
+      "heroMechanic": "Spend £120+ -> £12 off; Spend £200+ -> £25 off (no code, best-of rule vs bulk)",
+      "supportingMechanic": "Free UK Royal Mail Tracked 48 (£15.00 waived) at £180+ net subtotal",
+      "landingPage": "/deals",
+      "creativesDir": "/promos/winter-2026/"
+    }
+  ]
+}

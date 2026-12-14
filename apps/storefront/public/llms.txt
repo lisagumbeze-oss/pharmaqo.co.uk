@@ -5,6 +5,7 @@
 ## Core Pages
 - [Home](https://pharmaqo.co.uk/): Overview of catalog, categories, wholesale tiers, batch check, and newsletter.
 - [Shop All Products](https://pharmaqo.co.uk/shop): Full 101-product catalog filterable by category and price with live retail and wholesale tier pricing.
+- [Seasonal Deals & Offers](https://pharmaqo.co.uk/deals): Active seasonal Spend & Save cart tiers and free UK delivery thresholds (Winter Spend & Save: £12 off £120+, £25 off £200+, Free UK Royal Mail Tracked 48 at £180+).
 - [Wholesale & Bulk Orders](https://pharmaqo.co.uk/wholesale): Public bulk order builder with automatic 5% off at 10+ units, 10% off at 50+ units, and 15% off at 100+ units, plus custom 500+ unit trade quotes.
 - [Lab Test Results](https://pharmaqo.co.uk/lab-test): Published third-party laboratory test certificates covering purity, potency, stability, and microbial testing.
 - [Batch Results Lookup](https://pharmaqo.co.uk/batch-results): Certificate of Analysis lookup by tub batch code.

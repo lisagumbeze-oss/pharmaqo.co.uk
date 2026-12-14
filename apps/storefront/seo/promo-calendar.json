@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-14T18:55:00Z",
+  "storeTimezone": "Europe/London",
+  "primaryMarket": "GB",
+  "secondaryMarkets": ["IE", "EU", "US"],
+  "baseline": {
+    "catalogProducts": 101,
+    "categories": 11,
+    "realAvgSubtotalMinor": 13433,
+    "realAvgTotalMinor": 15689,
+    "ukStandardShippingMinor": 1500,
+    "ukExpressShippingMinor": 3000,
+    "euStandardShippingMinor": 2500
+  },
+  "occasions": [
+    {
+      "id": "uk-dec-payday-christmas-cutoff-2026",
+      "name": "Winter Peak & Pre-Christmas Dispatch Week",
+      "startDate": "2026-12-14",
+      "endDate": "2026-12-23",
+      "type": "shopping_and_payday",
+      "relevance": "high",
+      "leadTimeDays": 0,
+      "notes": "Immediate UK pre-Christmas Royal Mail & DPD dispatch window before Christmas Eve/Day closures."
+    },
+    {
+      "id": "boxing-day-bank-holiday-2026",
+      "name": "Boxing Day & Winter Conditioning Event",
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-31",
+      "type": "public_holiday_shopping",
+      "relevance": "high",
+      "leadTimeDays": 3,
+      "notes": "Boxing Day (26 Dec) + UK substitute bank holiday (28 Dec 2026); peak online spend-and-save week."
+    },
+    {
+      "id": "new-year-resolution-2027",
+      "name": "New Year Training & 2027 Resolution Kickoff",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-18",
+      "type": "seasonal_fitness",
+      "relevance": "highest",
+      "leadTimeDays": 5,
+      "notes": "New Year's Day (1 Jan 2027 UK bank holiday; 4 Jan Scotland) — strongest annual fitness/gym demand surge."
+    },
+    {
+      "id": "january-payday-2027",
+      "name": "January Payday Bulk Replenishment",
+      "startDate": "2027-01-25",
+      "endDate": "2027-01-31",
+      "type": "payday",
+      "relevance": "medium_high",
+      "leadTimeDays": 3,
+      "notes": "First full UK/EU salary week after Christmas/New Year spend."
+    },
+    {
+      "id": "lunar-new-year-2027",
+      "name": "Lunar New Year 2027 (Year of the Goat)",
+      "startDate": "2027-02-06",
+      "endDate": "2027-02-12",
+      "type": "cultural",
+      "relevance": "low_medium",
+      "leadTimeDays": 4,
+      "notes": "6 February 2027; optional global dispatch celebration for international shoppers."
+    },
+    {
+      "id": "valentines-couples-training-2027",
+      "name": "February Training & Partner Stacks",
+      "startDate": "2027-02-10",
+      "endDate": "2027-02-15",
+      "type": "seasonal_relationship",
+      "relevance": "medium",
+      "leadTimeDays": 5,
+      "notes": "Valentine's Day (14 Feb 2027); suits 2-unit bundle deals rather than classic gifting clichés."
+    },
+    {
+      "id": "spring-cut-prep-mothers-day-uk-2027",
+      "name": "Spring Conditioning Prep & UK March Campaign",
+      "startDate": "2027-03-01",
+      "endDate": "2027-03-14",
+      "type": "seasonal_transition",
+      "relevance": "high",
+      "leadTimeDays": 5,
+      "notes": "Covers UK Mothering Sunday (7 Mar 2027) and transition toward spring cutting/fat-loss training blocks."
+    }
+  ]
+}

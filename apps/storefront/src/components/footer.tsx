@@ -45,6 +45,12 @@ export default function Footer() {
               All Products
             </Link>
             <Link
+              href="/deals"
+              className="text-accent-on-dark font-semibold hover:underline transition-colors"
+            >
+              Seasonal Deals
+            </Link>
+            <Link
               href="/wholesale"
               className="text-accent-on-dark font-semibold hover:underline transition-colors"
             >

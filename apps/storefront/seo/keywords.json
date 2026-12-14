@@ -508,6 +508,20 @@
       "pages": [],
       "source": "provided",
       "notes": "Featured PHARMAGRADE category hub (5 cycle stacks priced in GBP)."
+    },
+    {
+      "keyword": "Pharmaqo UK Deals",
+      "variants": [
+        "Pharmaqo UK seasonal offers",
+        "Pharmaqo Winter Spend and Save",
+        "Pharmaqo free UK delivery"
+      ],
+      "priority": 1,
+      "intent": "transactional",
+      "target": "/deals",
+      "pages": [],
+      "source": "provided",
+      "notes": "Permanent seasonal deals & spend-and-save landing page."
     }
   ]
 }

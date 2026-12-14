@@ -71,6 +71,11 @@ const nextConfig: NextConfig = {
         destination: '/category/pharmagrade',
         permanent: true,
       },
+      {
+        source: '/winter-sale',
+        destination: '/deals',
+        permanent: false,
+      },
     ]
   },
   async rewrites() {

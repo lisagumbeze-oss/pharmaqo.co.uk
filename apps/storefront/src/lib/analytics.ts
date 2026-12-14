@@ -11,6 +11,14 @@ export type WholesaleAnalyticsEvent =
   | 'social_proof_dismiss'
   | 'social_proof_opt_out'
   | 'social_proof_purchase_attributed'
+  | 'promo_view'
+  | 'promo_click'
+  | 'select_promotion'
+  | 'offer_applied'
+  | 'free_shipping_threshold_reached'
+  | 'promo_add_to_cart'
+  | 'promo_purchase'
+  | 'promo_signup'
 
 export function trackWholesaleEvent(
   event: WholesaleAnalyticsEvent,

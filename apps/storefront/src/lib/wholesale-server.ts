@@ -57,6 +57,7 @@ import {
   type SocialProofConfig,
   type SocialProofFeedResult,
 } from './social-proof'
+import { evaluateSeasonalPromo, resolveShippingCostWithPromo } from './promo'
 
 export interface WholesaleInquiryRecord {
   id: string
@@ -101,6 +102,9 @@ export interface WholesaleOrderRecord {
   vatMinor: number
   retailSubtotalMinor: number
   subtotalMinor: number
+  promoDiscountMinor?: number
+  promoLabel?: string
+  promoCampaignId?: string
   cryptoDiscountMinor: number
   savingsMinor: number
   totalMinor: number
@@ -1056,7 +1060,24 @@ export async function createValidatedWholesaleOrderServer(input: CreateServerOrd
   const deliveryMethod = input.deliveryMethod === 'express' ? 'express' : 'standard'
   const shippingDetails = getShippingDetails(countryCode)
   const paymentMethod = input.paymentMethod === 'crypto' ? 'crypto' : 'bank_transfer'
-  if (paymentMethod === 'bank_transfer' && priced.subtotalMinor < 10000) {
+
+  const promoEval = evaluateSeasonalPromo({
+    lines: priced.lines.map((line) => {
+      const prod =
+        getProductByHandle(line.productId) || products.find((p) => p.id === line.productId)
+      return {
+        productId: line.productId,
+        categorySlug: prod?.categorySlug || '',
+        lineTotalMinor: line.lineTotalMinor,
+        isBulkApplied: line.snapshot.effectiveDiscountPercent > 0,
+      }
+    }),
+    cartSubtotalMinor: priced.subtotalMinor,
+  })
+  const promoDiscountMinor = promoEval.promoDiscountMinor
+  const afterPromoSubtotalMinor = Math.max(0, priced.subtotalMinor - promoDiscountMinor)
+
+  if (paymentMethod === 'bank_transfer' && afterPromoSubtotalMinor < 10000) {
     return {
       ok: false,
       error:
@@ -1064,9 +1085,17 @@ export async function createValidatedWholesaleOrderServer(input: CreateServerOrd
     }
   }
   const cryptoDiscountMinor =
-    paymentMethod === 'crypto' ? Math.round(priced.subtotalMinor * 0.05) : 0
-  const discountedSubtotalMinor = priced.subtotalMinor - cryptoDiscountMinor
-  const deliveryCostMinor = shippingDetails.methods[deliveryMethod].priceMinor
+    paymentMethod === 'crypto' ? Math.round(afterPromoSubtotalMinor * 0.05) : 0
+  const discountedSubtotalMinor = afterPromoSubtotalMinor - cryptoDiscountMinor
+  const baseDeliveryCostMinor = shippingDetails.methods[deliveryMethod].priceMinor
+  const { effectiveCostMinor: deliveryCostMinor } = resolveShippingCostWithPromo({
+    countryCode,
+    deliveryMethod,
+    baseDeliveryCostMinor,
+    netSubtotalAfterPromoMinor: afterPromoSubtotalMinor,
+    promoActive: promoEval.active,
+    freeUkShippingThresholdMinor: promoEval.freeUkShippingThresholdMinor,
+  })
   const vatMinor = Math.round(discountedSubtotalMinor * 0.2)
   const totalMinor = discountedSubtotalMinor + deliveryCostMinor + vatMinor
 
@@ -1088,6 +1117,13 @@ export async function createValidatedWholesaleOrderServer(input: CreateServerOrd
     vatMinor,
     retailSubtotalMinor: priced.retailSubtotalMinor,
     subtotalMinor: priced.subtotalMinor,
+    ...(promoDiscountMinor > 0
+      ? {
+          promoDiscountMinor,
+          promoLabel: promoEval.appliedTier?.label || promoEval.campaignName,
+          promoCampaignId: promoEval.campaignId,
+        }
+      : {}),
     cryptoDiscountMinor,
     savingsMinor: priced.totalSavingsMinor,
     totalMinor,
@@ -1262,10 +1298,32 @@ export async function updateOrderServer(
 
     const priced = priceStorefrontCart(normalizedLines, pricingConfig)
     const shippingDetails = getShippingDetails(nextCountry)
+    const promoEval = evaluateSeasonalPromo({
+      lines: priced.lines.map((line) => {
+        const prod =
+          getProductByHandle(line.productId) || products.find((p) => p.id === line.productId)
+        return {
+          productId: line.productId,
+          categorySlug: prod?.categorySlug || '',
+          lineTotalMinor: line.lineTotalMinor,
+          isBulkApplied: line.snapshot.effectiveDiscountPercent > 0,
+        }
+      }),
+      cartSubtotalMinor: priced.subtotalMinor,
+    })
+    const promoDiscountMinor = promoEval.promoDiscountMinor
+    const afterPromoSubtotalMinor = Math.max(0, priced.subtotalMinor - promoDiscountMinor)
     const cryptoDiscountMinor =
-      nextPaymentMethod === 'crypto' ? Math.round(priced.subtotalMinor * 0.05) : 0
-    const discountedSubtotalMinor = priced.subtotalMinor - cryptoDiscountMinor
-    const deliveryCostMinor = shippingDetails.methods[nextDeliveryMethod].priceMinor
+      nextPaymentMethod === 'crypto' ? Math.round(afterPromoSubtotalMinor * 0.05) : 0
+    const discountedSubtotalMinor = afterPromoSubtotalMinor - cryptoDiscountMinor
+    const { effectiveCostMinor: deliveryCostMinor } = resolveShippingCostWithPromo({
+      countryCode: nextCountry,
+      deliveryMethod: nextDeliveryMethod,
+      baseDeliveryCostMinor: shippingDetails.methods[nextDeliveryMethod].priceMinor,
+      netSubtotalAfterPromoMinor: afterPromoSubtotalMinor,
+      promoActive: promoEval.active,
+      freeUkShippingThresholdMinor: promoEval.freeUkShippingThresholdMinor,
+    })
     const vatMinor = Math.round(discountedSubtotalMinor * 0.2)
     const totalMinor = discountedSubtotalMinor + deliveryCostMinor + vatMinor
 

@@ -1,12 +1,12 @@
 {
   "version": 1,
   "mode": "provided",
-  "inputHash": "cca7bf725178dd0e",
+  "inputHash": "a78ce1c503059cf1",
   "generatedFrom": {
     "keywordsFile": "seo/keywords.json",
     "outboundFile": "seo/outbound-sources.json",
     "totalPages": 124,
-    "totalKeywords": 41,
+    "totalKeywords": 42,
     "totalOutboundSources": 12
   },
   "excludedPaths": ["/cart", "/checkout", "/admin", "/styleguide"],

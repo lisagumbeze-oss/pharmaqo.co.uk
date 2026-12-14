@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-label="PharmaQo UK Winter Spend and Save Square Graphic">
+  <defs>
+    <linearGradient id="sqBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E1116" />
+      <stop offset="60%" stop-color="#191020" />
+      <stop offset="100%" stop-color="#3B033E" />
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1080" fill="url(#sqBg)" />
+  <circle cx="920" cy="140" r="240" fill="#5D0261" opacity="0.25" />
+  <rect x="72" y="72" width="340" height="44" rx="22" fill="#19C3A6" opacity="0.16" stroke="#19C3A6" stroke-width="1.5" />
+  <text x="98" y="100" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="2" fill="#19C3A6">PHARMAQO UK · WINTER 2026</text>
+  <text x="72" y="210" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="800" fill="#F6F5F1">WINTER</text>
+  <text x="72" y="290" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="800" fill="#19C3A6">SPEND &amp; SAVE</text>
+  <text x="72" y="346" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#D1D5DB">Automatic savings · No coupon code needed</text>
+  <rect x="72" y="400" width="936" height="150" rx="20" fill="#161B24" stroke="#374151" stroke-width="2" />
+  <text x="112" y="458" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#9CA3AF">SPEND £120+ ON ELIGIBLE CATALOG</text>
+  <text x="112" y="514" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="800" fill="#19C3A6">£12 OFF YOUR ORDER</text>
+  <rect x="72" y="576" width="936" height="150" rx="20" fill="#161B24" stroke="#5D0261" stroke-width="2.5" />
+  <text x="112" y="634" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#E9D5FF">SPEND £200+ ON ELIGIBLE CATALOG</text>
+  <text x="112" y="690" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="800" fill="#F6F5F1">£25 OFF YOUR ORDER</text>
+  <rect x="72" y="752" width="936" height="140" rx="20" fill="#102521" stroke="#19C3A6" stroke-width="2" />
+  <text x="112" y="808" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#19C3A6">FREE UK ROYAL MAIL TRACKED 48</text>
+  <text x="112" y="860" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" fill="#F6F5F1">£15 DELIVERY WAIVED AT £180+ NET</text>
+  <text x="72" y="968" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#F6F5F1">pharmaqo.co.uk/deals</text>
+  <text x="72" y="1008" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#9CA3AF">14 Dec 2026 – 5 Jan 2027 (23:59 GMT) · Excludes Needles &amp; Syringes</text>
+</svg>

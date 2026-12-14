@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { useCart } from '@/context/cart-context'
 import { TubGraphic } from '@pharmaqo/ui'
 import { formatWholesalePrice } from '@/lib/wholesale'
+import { resolveShippingCostWithPromo } from '@/lib/promo'
 import { CHECKOUT_COUNTRIES, getShippingDetails } from '@/lib/countries'
 import type { WholesaleOrderRecord } from '@/lib/wholesale-server'
 import { trackWholesaleEvent } from '@/lib/analytics'
@@ -20,6 +21,8 @@ export default function CheckoutPage() {
     subtotal,
     retailSubtotal,
     totalSavings,
+    promoEvaluation,
+    promoDiscountMinor,
     clearCart,
     wholesaleConfig,
   } = useCart()
@@ -45,7 +48,9 @@ export default function CheckoutPage() {
     }
   }, [confirmedOrder])
 
-  const isBankTransferEligible = subtotal >= BANK_TRANSFER_MIN_SUBTOTAL_MINOR
+  const promoDiscountPence = promoDiscountMinor
+  const afterPromoSubtotalPence = Math.max(0, subtotal - promoDiscountPence)
+  const isBankTransferEligible = afterPromoSubtotalPence >= BANK_TRANSFER_MIN_SUBTOTAL_MINOR
   const effectivePaymentMethod: 'bank_transfer' | 'crypto' = isBankTransferEligible
     ? paymentMethod
     : 'crypto'
@@ -58,9 +63,18 @@ export default function CheckoutPage() {
 
   const shippingDetails = getShippingDetails(country)
   const selectedDelivery = shippingDetails.methods[deliveryMethod]
-  const cryptoDiscountPence = effectivePaymentMethod === 'crypto' ? Math.round(subtotal * 0.05) : 0
-  const discountedSubtotalPence = subtotal - cryptoDiscountPence
-  const deliveryCostPence = selectedDelivery.priceMinor
+  const cryptoDiscountPence =
+    effectivePaymentMethod === 'crypto' ? Math.round(afterPromoSubtotalPence * 0.05) : 0
+  const discountedSubtotalPence = afterPromoSubtotalPence - cryptoDiscountPence
+  const { effectiveCostMinor: deliveryCostPence, freeShippingApplied } =
+    resolveShippingCostWithPromo({
+      countryCode: country,
+      deliveryMethod,
+      baseDeliveryCostMinor: selectedDelivery.priceMinor,
+      netSubtotalAfterPromoMinor: afterPromoSubtotalPence,
+      promoActive: promoEvaluation.active,
+      freeUkShippingThresholdMinor: promoEvaluation.freeUkShippingThresholdMinor,
+    })
   const vatPence = Math.round(discountedSubtotalPence * 0.2)
   const totalPence = discountedSubtotalPence + deliveryCostPence + vatPence
 
@@ -101,6 +115,13 @@ export default function CheckoutPage() {
       } else {
         setConfirmedOrder(data.order)
         setCustomerEmailSent(Boolean(data.notified?.customer?.sent))
+        if ((data.order.promoDiscountMinor || 0) > 0 || data.order.deliveryCostMinor === 0) {
+          trackWholesaleEvent('promo_purchase', {
+            campaign_id: data.order.promoCampaignId || promoEvaluation.campaignId,
+            promo_discount_minor: data.order.promoDiscountMinor || 0,
+            order_reference: data.order.reference,
+          })
+        }
         try {
           const spAttribution = window.sessionStorage.getItem('pq_social_proof_click')
           if (spAttribution) {
@@ -186,6 +207,14 @@ export default function CheckoutPage() {
                 {formatWholesalePrice(confirmedOrder.subtotalMinor, wholesaleConfig)}
               </span>
             </div>
+            {(confirmedOrder.promoDiscountMinor || 0) > 0 && (
+              <div className="flex justify-between text-[#0B6B5B] font-bold">
+                <span>{confirmedOrder.promoLabel || 'Seasonal Offer'}</span>
+                <span>
+                  −{formatWholesalePrice(confirmedOrder.promoDiscountMinor || 0, wholesaleConfig)}
+                </span>
+              </div>
+            )}
             {confirmedOrder.cryptoDiscountMinor > 0 && (
               <div className="flex justify-between text-[#5D0261] font-bold">
                 <span>Cryptocurrency Discount (5% off)</span>
@@ -210,7 +239,9 @@ export default function CheckoutPage() {
                 )
               </span>
               <span className="font-bold text-[#0E1116]">
-                {formatWholesalePrice(confirmedOrder.deliveryCostMinor, wholesaleConfig)}
+                {confirmedOrder.deliveryCostMinor === 0
+                  ? 'Free'
+                  : formatWholesalePrice(confirmedOrder.deliveryCostMinor, wholesaleConfig)}
               </span>
             </div>
             <div className="flex justify-between">
@@ -714,6 +745,12 @@ export default function CheckoutPage() {
                     {formatWholesalePrice(subtotal, wholesaleConfig)}
                   </span>
                 </div>
+                {promoDiscountPence > 0 && (
+                  <div className="flex justify-between text-[#0B6B5B] font-bold">
+                    <span>{promoEvaluation.appliedTier?.label || 'Winter Offer'}</span>
+                    <span>−{formatWholesalePrice(promoDiscountPence, wholesaleConfig)}</span>
+                  </div>
+                )}
                 {cryptoDiscountPence > 0 && (
                   <div className="flex justify-between text-[#5D0261] font-bold">
                     <span>Cryptocurrency Discount (5% off)</span>
@@ -723,7 +760,9 @@ export default function CheckoutPage() {
                 <div className="flex justify-between">
                   <span>Delivery ({selectedDelivery.shortName})</span>
                   <span className="font-bold text-ink">
-                    {formatWholesalePrice(deliveryCostPence, wholesaleConfig)}
+                    {freeShippingApplied
+                      ? 'Free (£15 saved)'
+                      : formatWholesalePrice(deliveryCostPence, wholesaleConfig)}
                   </span>
                 </div>
                 <div className="flex justify-between">

@@ -7,6 +7,8 @@ import { categories, products, getProductsByCategory } from '@/lib/data'
 import ProductCard from '@/components/product-card'
 import Hero from '@/components/hero'
 import QuickAnswer from '@/components/quick-answer'
+import PromoCountdown from '@/components/promo-countdown'
+import { getSeasonalPromoConfig, isSeasonalPromoActive } from '@/lib/promo'
 import FaqSection from '@/components/faq-section'
 import InternalLinkHub from '@/components/internal-link-hub'
 import { TubGraphic } from '@pharmaqo/ui'
@@ -81,6 +83,8 @@ export default function HomePage() {
   }
 
   // 4 Featured Pharmaqo Best Sellers & Pharmagrade Collection
+  const promoConfig = getSeasonalPromoConfig()
+  const promoActive = isSeasonalPromoActive(promoConfig)
   const pharmagradeProducts = getProductsByCategory('pharmagrade')
   const bestSellers = products
     .filter((p) => Boolean(p.image) && p.categorySlug !== 'pharmagrade')
@@ -209,6 +213,43 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ── 2b. Winter Seasonal Promo Strip ──────────── */}
+      {promoActive && (
+        <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 pt-10">
+          <div className="rounded-2xl bg-gradient-to-r from-[#0E1116] via-[#1B1024] to-[#0E1116] text-[#F6F5F1] border border-[#5D0261]/50 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 shadow-md">
+            <div className="flex flex-col gap-2.5 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="px-2.5 py-0.5 rounded-full bg-accent text-white font-display text-[11px] font-bold uppercase tracking-wider">
+                  {promoConfig.badge}
+                </span>
+                <PromoCountdown endAtIso={promoConfig.endAt} />
+              </div>
+              <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-[0.02em] text-white">
+                Save £12 on £120+ · £25 on £200+ &amp; Free UK Delivery £180+
+              </h2>
+              <p className="text-xs sm:text-sm text-[#C9CDD2] leading-relaxed">
+                Automatic savings on eligible retail items through 5 Jan 2027 (23:59 GMT) — no code
+                required. Excludes Needles &amp; Syringes; bulk 10+ orders retain bulk tier rates.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <Link
+                href="/deals"
+                className="inline-flex items-center justify-center min-h-[48px] px-6 bg-[#19C3A6] text-[#0E1116] font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-white transition-colors"
+              >
+                Shop Winter Deals →
+              </Link>
+              <Link
+                href="/shop"
+                className="inline-flex items-center justify-center min-h-[48px] px-5 border border-white/35 text-white font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-white/10 transition-colors"
+              >
+                All Products
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── 3. Shop by Category ───────────────────────── */}
       <section className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 py-16 sm:py-20 flex flex-col gap-9">

@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react'
 import { brand } from '@/lib/brand'
 import { useCart } from '@/context/cart-context'
 import { trackWholesaleEvent } from '@/lib/analytics'
+import { isSeasonalPromoActive } from '@/lib/promo'
 
 const ANNOUNCEMENT_DISMISSED_KEY = 'pharmaqo_wholesale_announcement_dismissed_v1'
 
@@ -36,6 +37,7 @@ export default function Header() {
   }
 
   const maxDiscount = wholesaleConfig.tiers.reduce((m, t) => Math.max(m, t.discountPercent), 0)
+  const promoActive = isSeasonalPromoActive()
 
   const navLinkClass = (active: boolean) =>
     `transition-colors ${active ? 'text-[#5D0261] font-semibold' : 'text-[#0E1116] hover:text-accent'}`
@@ -44,7 +46,22 @@ export default function Header() {
     <div className="sticky top-0 z-40 w-full flex flex-col">
       {/* Announcement bar (fixed min-h prevents CLS) */}
       <div className="bg-[#0E1116] text-[#F6F5F1] text-xs font-medium min-h-[36px] flex items-center justify-center px-10 relative tracking-wide">
-        {wholesaleConfig.enabled && !bannerDismissed ? (
+        {promoActive && !bannerDismissed ? (
+          <>
+            <Link href="/deals" className="hover:text-accent-on-dark transition-colors text-center">
+              Winter Sale: Save up to <strong className="text-accent-on-dark">£25</strong> + Free UK
+              Delivery at £180 — <span className="underline">View seasonal deals</span>
+            </Link>
+            <button
+              type="button"
+              onClick={handleDismissBanner}
+              aria-label="Dismiss seasonal offer announcement"
+              className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[#9CA3AF] hover:text-white rounded"
+            >
+              ✕
+            </button>
+          </>
+        ) : wholesaleConfig.enabled && !bannerDismissed ? (
           <>
             <Link
               href="/wholesale"
@@ -119,6 +136,18 @@ export default function Header() {
               />
               PHARMAGRADE
             </Link>
+            {promoActive && (
+              <Link
+                href="/deals"
+                className={`inline-flex items-center px-3 py-1 rounded-full border font-semibold text-sm transition-colors ${
+                  pathname.startsWith('/deals')
+                    ? 'bg-accent text-white border-accent shadow-sm'
+                    : 'bg-[#EEFBF7] border-[#19C3A6]/50 text-[#0B5D4E] hover:bg-[#19C3A6] hover:text-[#0E1116]'
+                }`}
+              >
+                Deals
+              </Link>
+            )}
             {wholesaleConfig.enabled && (
               <Link
                 href="/wholesale"
@@ -233,6 +262,16 @@ export default function Header() {
             aria-label="Mobile menu"
             className="md:hidden border-t border-[#E3E1DA] bg-white px-6 py-4 flex flex-col gap-2.5 font-display uppercase tracking-wider font-semibold text-sm"
           >
+            {promoActive && (
+              <Link
+                href="/deals"
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex items-center justify-between min-h-[44px] px-3 rounded-lg bg-[#EEFBF7] text-[#0B5D4E] border border-[#19C3A6]/50"
+              >
+                <span>Winter Deals (Save up to £25)</span>
+                <span>→</span>
+              </Link>
+            )}
             {wholesaleConfig.enabled && (
               <Link
                 href="/wholesale"

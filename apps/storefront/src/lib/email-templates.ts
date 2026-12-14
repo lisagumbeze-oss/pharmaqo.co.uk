@@ -324,6 +324,15 @@ function buildOrderLineItemsHtml(order: WholesaleOrderRecord, config: WholesaleC
       <td align="right" style="padding:8px 0;font-size:12px;font-weight:700;color:${brand.colors.ink};">${escapeHtml(formatWholesalePrice(order.subtotalMinor, config))}</td>
     </tr>
     ${
+      (order.promoDiscountMinor || 0) > 0
+        ? `
+        <tr>
+          <td style="padding:6px 0;font-size:12px;font-weight:700;color:#0B6B5B;">${escapeHtml(order.promoLabel || 'Seasonal Offer')}</td>
+          <td align="right" style="padding:6px 0;font-size:12px;font-weight:700;color:#0B6B5B;">-${escapeHtml(formatWholesalePrice(order.promoDiscountMinor || 0, config))}</td>
+        </tr>`
+        : ''
+    }
+    ${
       order.cryptoDiscountMinor > 0
         ? `
         <tr>
@@ -461,6 +470,9 @@ export function buildOrderCustomerEmail(
     formatOrderLinesText(order, config),
     ``,
     `Subtotal: ${formatWholesalePrice(order.subtotalMinor, config)}`,
+    (order.promoDiscountMinor || 0) > 0
+      ? `${order.promoLabel || 'Seasonal Offer'}: -${formatWholesalePrice(order.promoDiscountMinor || 0, config)}`
+      : '',
     order.cryptoDiscountMinor > 0
       ? `Crypto 5% Discount: -${formatWholesalePrice(order.cryptoDiscountMinor, config)}`
       : '',
@@ -556,6 +568,9 @@ export function buildOrderAdminEmail(
     `Subtotal: ${formatWholesalePrice(order.subtotalMinor, config)}`,
     order.savingsMinor > 0
       ? `Wholesale Tier Savings: -${formatWholesalePrice(order.savingsMinor, config)}`
+      : '',
+    (order.promoDiscountMinor || 0) > 0
+      ? `${order.promoLabel || 'Seasonal Offer'}: -${formatWholesalePrice(order.promoDiscountMinor || 0, config)}`
       : '',
     order.cryptoDiscountMinor > 0
       ? `Crypto 5% Discount: -${formatWholesalePrice(order.cryptoDiscountMinor, config)}`

@@ -1,0 +1,24 @@
+{
+  "campaignId": "winter-spend-save-2026",
+  "title": "Winter Spend & Save + Free UK Delivery",
+  "startAt": "2026-12-14T00:00:00Z",
+  "endAt": "2027-01-05T23:59:59Z",
+  "landingUrl": "https://pharmaqo.co.uk/deals",
+  "assets": [
+    {
+      "name": "og-1200x630.svg",
+      "dimensions": "1200x630",
+      "usage": "Open Graph / X / LinkedIn / Email Header"
+    },
+    {
+      "name": "post-1080x1080.svg",
+      "dimensions": "1080x1080",
+      "usage": "Instagram / Telegram / Community Square Post"
+    },
+    {
+      "name": "story-1080x1920.svg",
+      "dimensions": "1080x1920",
+      "usage": "Instagram / WhatsApp Status / Story Vertical"
+    }
+  ]
+}

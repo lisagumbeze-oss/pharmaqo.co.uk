@@ -18,6 +18,8 @@ export default function CartDrawerShell() {
     updateQuantity,
     subtotal,
     totalSavings,
+    promoEvaluation,
+    promoDiscountMinor,
     itemCount,
     freeDeliveryThreshold,
     wholesaleConfig,
@@ -26,9 +28,10 @@ export default function CartDrawerShell() {
 
   if (!isOpen) return null
 
-  const differencePence = freeDeliveryThreshold - subtotal
-  const isFreeDelivery = differencePence <= 0
-  const progressPercent = Math.min(100, Math.round((subtotal / freeDeliveryThreshold) * 100))
+  const netSubtotal = Math.max(0, subtotal - promoDiscountMinor)
+  const differencePence = Math.max(0, freeDeliveryThreshold - netSubtotal)
+  const isFreeDelivery = promoEvaluation.freeUkShippingUnlocked
+  const progressPercent = Math.min(100, Math.round((netSubtotal / freeDeliveryThreshold) * 100))
 
   const crossSell = products[0]
 
@@ -279,15 +282,23 @@ export default function CartDrawerShell() {
               <span>−{formatWholesalePrice(totalSavings, wholesaleConfig)}</span>
             </div>
           )}
+          {promoDiscountMinor > 0 && (
+            <div className="flex justify-between text-xs font-bold text-[#0B6B5B] mb-1">
+              <span>{promoEvaluation.appliedTier?.label || 'Winter Offer'}</span>
+              <span>−{formatWholesalePrice(promoDiscountMinor, wholesaleConfig)}</span>
+            </div>
+          )}
           <div className="flex justify-between text-base font-bold text-ink">
             <span>Subtotal</span>
-            <span>{formatWholesalePrice(subtotal, wholesaleConfig)}</span>
+            <span>{formatWholesalePrice(netSubtotal, wholesaleConfig)}</span>
           </div>
           <p className="mt-1 text-xs text-[#5D0261] font-semibold">
             Save 5% when paying with Cryptocurrency at checkout.
           </p>
           <p className="mt-0.5 text-xs text-ink-muted">
-            VAT (20%) &amp; delivery (Royal Mail £15 / DPD £30) calculated at checkout.
+            VAT (20%) &amp; delivery (
+            {isFreeDelivery ? 'Free UK Royal Mail' : 'Royal Mail £15 / DPD £30'}) calculated at
+            checkout.
           </p>
 
           <div className="mt-4 flex flex-col gap-2">

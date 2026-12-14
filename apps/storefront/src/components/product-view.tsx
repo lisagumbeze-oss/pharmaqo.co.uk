@@ -17,6 +17,7 @@ import {
   STOREFRONT_SIZES,
 } from '@/lib/wholesale'
 import { trackWholesaleEvent } from '@/lib/analytics'
+import { getSeasonalPromoConfig, isSeasonalPromoActive } from '@/lib/promo'
 
 interface ProductViewProps {
   product: Product
@@ -565,6 +566,18 @@ export default function ProductView({ product, related }: ProductViewProps) {
 
           {/* Guarantees */}
           <div className="flex flex-col gap-2 text-xs text-[#3D4650] border-t border-[#E3E1DA] pt-4">
+            {isSeasonalPromoActive() &&
+              !getSeasonalPromoConfig().excludeCategories.includes(
+                (product.categorySlug || '').toLowerCase(),
+              ) && (
+                <div className="rounded-lg border border-[#0B6B5B]/30 bg-[#E6F8F4] px-3 py-2 text-[#0B6B5B] font-semibold">
+                  ✓ Winter Offer: Spend £120+ for £12 off · £200+ for £25 off · Free UK Royal Mail
+                  Delivery at £180+{' '}
+                  <Link href="/deals" className="underline ml-1">
+                    See /deals
+                  </Link>
+                </div>
+              )}
             <div>✓ Royal Mail Tracked 48 (£15) &amp; DPD Next Day (£30)</div>
             <div>
               ✓ EU delivery available · Bank Transfer &amp; Cryptocurrency (5% off) accepted
