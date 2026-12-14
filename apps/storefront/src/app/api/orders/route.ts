@@ -124,6 +124,7 @@ interface OrderPayload {
   country?: string
   deliveryMethod?: 'standard' | 'express'
   paymentMethod?: 'bank_transfer' | 'crypto'
+  socialProofOptOut?: boolean
   items?: { productId: string; variant?: string; quantity: number }[]
 }
 
@@ -160,6 +161,7 @@ export async function POST(req: Request) {
       country: body.country || 'GB',
       deliveryMethod: body.deliveryMethod === 'express' ? 'express' : 'standard',
       paymentMethod: body.paymentMethod === 'crypto' ? 'crypto' : 'bank_transfer',
+      socialProofOptOut: Boolean(body.socialProofOptOut),
       items: Array.isArray(body.items) ? body.items : [],
     })
 

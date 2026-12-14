@@ -11,6 +11,7 @@ import BackToTop from '@/components/back-to-top'
 import ScrollToTopOnLoad from '@/components/scroll-to-top'
 import { CartProvider } from '@/context/cart-context'
 import CartDrawerShell from '@/components/cart-drawer-shell'
+import LivePurchaseToast from '@/components/live-purchase-toast'
 import JsonLd from '@/components/json-ld'
 import './globals.css'
 
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <MobileBottomNav />
           <BackToTop />
           <CartDrawerShell />
+          <LivePurchaseToast />
         </CartProvider>
         {/* Smartsupp Live Chat script */}
         <Script id="smartsupp-live-chat" strategy="afterInteractive">

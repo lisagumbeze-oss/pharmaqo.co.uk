@@ -1,0 +1,40 @@
+{
+  "enabled": true,
+  "displaySeconds": 4,
+  "startDelaySeconds": 9,
+  "intervalSeconds": 30,
+  "maxPerSession": 4,
+  "dataWindowDays": 14,
+  "kWindowDays": 30,
+  "minimumDelayMinutes": 15,
+  "minOrdersToEnablePurchases": 5,
+  "kThreshold": 3,
+  "locationGranularityByCountry": {
+    "US": "state",
+    "GB": "city_or_region",
+    "CA": "province",
+    "AU": "state",
+    "NG": "state_or_city",
+    "EU": "country",
+    "DEFAULT": "country"
+  },
+  "productKindsEnabled": {
+    "retail": true,
+    "wholesale": true,
+    "promo": true
+  },
+  "showQuantity": false,
+  "excludeCategories": ["needles-and-syringes", "pct"],
+  "excludeProducts": [],
+  "excludePages": ["/cart", "/checkout", "/admin", "/privacy", "/terms", "/404", "/not-found"],
+  "fallbackTypesEnabled": {
+    "aggregatePurchases": true,
+    "bestseller": true,
+    "newArrival": true,
+    "lowStock": false,
+    "deliveryInfo": true
+  },
+  "position": "bottom-left",
+  "theme": "brand",
+  "previewMode": false
+}

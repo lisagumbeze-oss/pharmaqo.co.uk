@@ -6,6 +6,11 @@ export type WholesaleAnalyticsEvent =
   | 'bulk_add_to_cart'
   | 'wholesale_inquiry_submit'
   | 'wholesale_nav_click'
+  | 'social_proof_view'
+  | 'social_proof_click'
+  | 'social_proof_dismiss'
+  | 'social_proof_opt_out'
+  | 'social_proof_purchase_attributed'
 
 export function trackWholesaleEvent(
   event: WholesaleAnalyticsEvent,

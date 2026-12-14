@@ -50,6 +50,13 @@ import {
   formatInvoiceCurrency,
   type WholesaleInvoiceData,
 } from './wholesale-invoice'
+import {
+  buildSocialProofFeed,
+  getDefaultSocialProofConfig,
+  sanitizeSocialProofConfig,
+  type SocialProofConfig,
+  type SocialProofFeedResult,
+} from './social-proof'
 
 export interface WholesaleInquiryRecord {
   id: string
@@ -99,6 +106,7 @@ export interface WholesaleOrderRecord {
   totalMinor: number
   currency: string
   lines: WholesaleOrderLineRecord[]
+  socialProofOptOut?: boolean
   createdAt: string
 }
 
@@ -1001,6 +1009,7 @@ export interface CreateServerOrderInput {
   country: string
   deliveryMethod: 'standard' | 'express'
   paymentMethod?: 'bank_transfer' | 'crypto'
+  socialProofOptOut?: boolean
   items: { productId: string; variant?: string; quantity: number }[]
 }
 
@@ -1083,6 +1092,7 @@ export async function createValidatedWholesaleOrderServer(input: CreateServerOrd
     savingsMinor: priced.totalSavingsMinor,
     totalMinor,
     currency: priced.currency,
+    socialProofOptOut: Boolean(input.socialProofOptOut),
     lines: priced.lines.map((line) => ({
       productId: line.productId,
       productName: line.productName,
@@ -1325,6 +1335,8 @@ export async function updateOrderServer(
     },
   )
 
+  invalidateSocialProofCache()
+
   return { ok: true, order: updated, statusChanged }
 }
 
@@ -1457,4 +1469,99 @@ export async function sendWholesaleInvoiceEmailServer(
   })
 
   return { ok: true, invoice, delivery }
+}
+
+// ── SOCIAL PROOF CONFIG & CACHE ─────────────────────────────────────────────
+let socialProofFeedCache: { expiresAt: number; data: SocialProofFeedResult } | null = null
+
+export function invalidateSocialProofCache(): void {
+  socialProofFeedCache = null
+}
+
+function getSocialProofConfigFilePath(): string {
+  const storefrontSubdir = path.join(process.cwd(), 'apps', 'storefront')
+  const baseDir = fs.existsSync(storefrontSubdir) ? storefrontSubdir : process.cwd()
+  return path.join(baseDir, 'seo', 'social-proof.config.json')
+}
+
+export async function getSocialProofConfigServer(): Promise<SocialProofConfig> {
+  const defaults = getDefaultSocialProofConfig()
+  return withPg(
+    async (pool) => {
+      const res = await pool.query<{ payload: Partial<SocialProofConfig> }>(
+        `SELECT payload FROM storefront_settings WHERE id = 'social_proof' LIMIT 1`,
+      )
+      if (res.rows[0]?.payload) {
+        return sanitizeSocialProofConfig(defaults, res.rows[0].payload)
+      }
+      return defaults
+    },
+    () => {
+      try {
+        const filePath = getSocialProofConfigFilePath()
+        if (fs.existsSync(filePath)) {
+          const parsed = JSON.parse(
+            fs.readFileSync(filePath, 'utf-8'),
+          ) as Partial<SocialProofConfig>
+          return sanitizeSocialProofConfig(defaults, parsed)
+        }
+      } catch {
+        // Fallback cleanly to imported JSON defaults
+      }
+      return defaults
+    },
+  )
+}
+
+export async function saveSocialProofConfigServer(
+  patch: Partial<SocialProofConfig>,
+): Promise<SocialProofConfig> {
+  const current = await getSocialProofConfigServer()
+  const next = sanitizeSocialProofConfig(current, patch)
+  invalidateSocialProofCache()
+
+  try {
+    const filePath = getSocialProofConfigFilePath()
+    if (fs.existsSync(path.dirname(filePath))) {
+      fs.writeFileSync(filePath, JSON.stringify(next, null, 2) + '\n', 'utf-8')
+    }
+  } catch {
+    // Ignore read-only serverless filesystem when persisting in Postgres
+  }
+
+  return withPg(
+    async (pool) => {
+      await pool.query(
+        `INSERT INTO storefront_settings (id, payload, updated_at)
+         VALUES ('social_proof', $1::jsonb, NOW())
+         ON CONFLICT (id) DO UPDATE SET payload = EXCLUDED.payload, updated_at = NOW()`,
+        [JSON.stringify(next)],
+      )
+      return next
+    },
+    () => next,
+  )
+}
+
+export async function getPublicSocialProofFeedServer(
+  bypassCache = false,
+): Promise<SocialProofFeedResult> {
+  const nowMs = Date.now()
+  if (!bypassCache && socialProofFeedCache && socialProofFeedCache.expiresAt > nowMs) {
+    return socialProofFeedCache.data
+  }
+
+  const [config, orders] = await Promise.all([getSocialProofConfigServer(), listOrdersServer()])
+  const feed = buildSocialProofFeed({
+    orders,
+    catalogProducts: products,
+    config,
+    nowMs,
+  })
+
+  socialProofFeedCache = {
+    expiresAt: nowMs + 180_000, // 3 minute server cache
+    data: feed,
+  }
+  return feed
 }

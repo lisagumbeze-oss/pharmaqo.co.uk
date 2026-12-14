@@ -8,6 +8,7 @@ import { TubGraphic } from '@pharmaqo/ui'
 import { formatWholesalePrice } from '@/lib/wholesale'
 import { CHECKOUT_COUNTRIES, getShippingDetails } from '@/lib/countries'
 import type { WholesaleOrderRecord } from '@/lib/wholesale-server'
+import { trackWholesaleEvent } from '@/lib/analytics'
 
 const BANK_TRANSFER_MIN_SUBTOTAL_MINOR = 10000 // £100.00
 
@@ -32,6 +33,7 @@ export default function CheckoutPage() {
   const [city, setCity] = useState('')
   const [postcode, setPostcode] = useState('')
   const [country, setCountry] = useState('GB')
+  const [socialProofOptOut, setSocialProofOptOut] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [confirmedOrder, setConfirmedOrder] = useState<WholesaleOrderRecord | null>(null)
@@ -81,6 +83,7 @@ export default function CheckoutPage() {
           country,
           deliveryMethod,
           paymentMethod: effectivePaymentMethod,
+          socialProofOptOut,
           items: items.map((it) => ({
             productId: it.id,
             variant: it.variant || 'Standard',
@@ -98,6 +101,18 @@ export default function CheckoutPage() {
       } else {
         setConfirmedOrder(data.order)
         setCustomerEmailSent(Boolean(data.notified?.customer?.sent))
+        try {
+          const spAttribution = window.sessionStorage.getItem('pq_social_proof_click')
+          if (spAttribution) {
+            trackWholesaleEvent('social_proof_purchase_attributed', {
+              product_id: spAttribution,
+              order_reference: data.order.reference,
+            })
+            window.sessionStorage.removeItem('pq_social_proof_click')
+          }
+        } catch {
+          // Ignore storage access errors
+        }
         clearCart()
       }
     } catch {
@@ -604,6 +619,19 @@ export default function CheckoutPage() {
                   {submitError}
                 </div>
               )}
+
+              <label className="flex items-start gap-2.5 text-xs text-[#5B6470] cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={socialProofOptOut}
+                  onChange={(e) => setSocialProofOptOut(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 rounded border-[#CFCDC5] accent-accent shrink-0"
+                />
+                <span>
+                  Do not include my purchase in public recent-order notices (we only ever show
+                  anonymized general location and product).
+                </span>
+              </label>
 
               <button
                 type="submit"

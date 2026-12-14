@@ -1,4 +1,23 @@
 import type { NextConfig } from 'next'
+import fs from 'node:fs'
+import path from 'node:path'
+
+// Build-time guard: never allow non-production previewMode in production builds
+if (process.env.NODE_ENV === 'production') {
+  try {
+    const spCfgPath = path.resolve(process.cwd(), 'seo', 'social-proof.config.json')
+    if (fs.existsSync(spCfgPath)) {
+      const spCfg = JSON.parse(fs.readFileSync(spCfgPath, 'utf-8')) as { previewMode?: boolean }
+      if (spCfg.previewMode === true) {
+        throw new Error(
+          '[build-guard] seo/social-proof.config.json has previewMode=true, which is blocked in production builds.',
+        )
+      }
+    }
+  } catch (err) {
+    if (err instanceof Error && err.message.includes('[build-guard]')) throw err
+  }
+}
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,

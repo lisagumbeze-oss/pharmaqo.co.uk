@@ -74,6 +74,17 @@ export default function PrivacyPage() {
             </li>
           </ul>
 
+          <h2 className="font-display font-bold text-lg uppercase text-[#0E1116]">
+            Recent Purchase &amp; Social Proof Notices
+          </h2>
+          <p>
+            We display anonymized notices of recent purchases (product and general location only,
+            such as region or country). No personal information (names, emails, telephone numbers,
+            street addresses, postcodes, or order IDs) is ever shown. Customers can opt out directly
+            during checkout via the privacy checkbox, and any visitor may dismiss or turn off
+            notices for their browsing session at any time.
+          </p>
+
           <h2 className="font-display font-bold text-lg uppercase text-[#0E1116]">Cookie Policy</h2>
           <p>
             We only load non-essential analytical cookies after you have provided explicit opt-in

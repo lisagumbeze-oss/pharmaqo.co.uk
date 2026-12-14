@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import AdminBlogPanel from '@/components/admin-blog-panel'
+import AdminSocialProofPanel from '@/components/admin-social-proof-panel'
 import { useCart } from '@/context/cart-context'
 import type { WholesaleConfig, WholesaleTierRule } from '@pharmaqo/config'
 import { categories, products } from '@/lib/data'
@@ -16,7 +17,8 @@ import type {
   WholesaleOrderRecord,
 } from '@/lib/wholesale-server'
 
-export type AdminTab = 'orders' | 'inquiries' | 'messages' | 'wholesale' | 'catalog' | 'blog'
+export type AdminTab =
+  'orders' | 'inquiries' | 'messages' | 'wholesale' | 'catalog' | 'blog' | 'social-proof'
 
 interface AdminDashboardProps {
   initialAuthenticated: boolean
@@ -860,6 +862,7 @@ export default function AdminDashboard({
               { id: 'wholesale', label: 'Wholesale Settings', unread: 0 },
               { id: 'catalog', label: `Catalog & Lab QA (${products.length})`, unread: 0 },
               { id: 'blog', label: 'Blog & Calendar', unread: 0 },
+              { id: 'social-proof', label: 'Social Proof', unread: 0 },
             ] as const
           ).map((tab) => (
             <button
@@ -1881,6 +1884,9 @@ export default function AdminDashboard({
 
         {/* ── TAB 5: AUTO BLOG & CONTENT CALENDAR ────────── */}
         {activeTab === 'blog' && <AdminBlogPanel />}
+
+        {/* ── TAB 6: LIVE SOCIAL PROOF CONTROLS ──────────── */}
+        {activeTab === 'social-proof' && <AdminSocialProofPanel />}
       </div>
     </div>
   )

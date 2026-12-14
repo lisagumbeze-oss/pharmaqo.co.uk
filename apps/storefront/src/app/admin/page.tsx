@@ -20,6 +20,7 @@ const VALID_TABS = new Set<AdminTab>([
   'wholesale',
   'catalog',
   'blog',
+  'social-proof',
 ])
 
 export default async function AdminPage({
