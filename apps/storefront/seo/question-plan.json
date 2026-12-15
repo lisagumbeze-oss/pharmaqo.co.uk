@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-13T17:11:36.915Z",
-  "inputHash": "f5f94537c01e1055",
+  "generatedAt": "2026-12-15T09:40:41.135Z",
+  "inputHash": "a7f9f02089f01a79",
   "stats": {
     "bankTotal": 52,
     "bankReady": 42,
@@ -17,8 +17,8 @@
       "when": 4,
       "is": 2
     },
-    "pagesCovered": 117,
-    "totalRenderedFaqs": 598
+    "pagesCovered": 118,
+    "totalRenderedFaqs": 603
   },
   "pages": {
     "/": {
@@ -443,7 +443,7 @@
           "id": "q-0016",
           "type": "how",
           "question": "How do I choose the right Injectable Steroids product from Pharmaqo?",
-          "answer": "Compare the 52 UK-stocked Injectable Steroids formulations in this collection by reviewing each product's listed active ingredients, pack specifications, and independent batch certificates. Always consult a qualified healthcare professional before selecting any compound.",
+          "answer": "Compare the 53 UK-stocked Injectable Steroids formulations in this collection by reviewing each product's listed active ingredients, pack specifications, and independent batch certificates. Always consult a qualified healthcare professional before selecting any compound.",
           "answerSource": "catalog.category + facts.labTesting + facts.compliance",
           "links": [
             {
@@ -469,7 +469,7 @@
           "id": "q-0018",
           "type": "how",
           "question": "How much do Injectable Steroids products cost and are bulk discounts available?",
-          "answer": "Injectable Steroids retail prices range from £32.90 to £250.00 per unit across 52 stocked items. Automatic wholesale tiers apply without a trade account: 5% off at 10+ units, 10% off at 50+ units, and 15% off at 100+ units.",
+          "answer": "Injectable Steroids retail prices range from £32.90 to £250.00 per unit across 53 stocked items. Automatic wholesale tiers apply without a trade account: 5% off at 10+ units, 10% off at 50+ units, and 15% off at 100+ units.",
           "answerSource": "catalog.category + facts.wholesale",
           "links": [
             {
@@ -482,7 +482,7 @@
           "id": "q-0019",
           "type": "what",
           "question": "What Injectable Steroids products are currently stocked in this collection?",
-          "answer": "This Injectable Steroids category currently stocks 52 formulations, including Testosterone-E 300 – Test E, Tri Ester Test 400, Supersus 400, Masteron-E 200, and more. Use the sort and search controls above to filter by price, name, or wholesale eligibility.",
+          "answer": "This Injectable Steroids category currently stocks 53 formulations, including Testosterone-E 300 – Test E, Testosterone-E 250 – Test E, Tri Ester Test 400, Supersus 400, and more. Use the sort and search controls above to filter by price, name, or wholesale eligibility.",
           "answerSource": "catalog.category"
         },
         {
@@ -1276,6 +1276,92 @@
           "type": "how",
           "question": "How much does Testosterone-E 300 – Test E cost and how do bulk discounts work?",
           "answer": "Testosterone-E 300 – Test E is priced at £41.99 for single retail units (1–9 units), with automatic wholesale tier discounts starting at 10 units. Automatic tiers reduce the unit price to £39.89 (5% off at 10–49 units), £37.79 (10% off at 50–99 units), and £35.69 (15% off at 100+ units).",
+          "answerSource": "catalog.product.price_gbp + facts.wholesale.tiers"
+        }
+      ]
+    },
+    "/product/testosterone-e-250-test-e-pharmaqo-labs": {
+      "path": "/product/testosterone-e-250-test-e-pharmaqo-labs",
+      "pageType": "product",
+      "heading": "Questions & Answers About Testosterone-E 250 – Test E",
+      "faqs": [
+        {
+          "id": "q-0002",
+          "type": "where",
+          "question": "Where to buy Testosterone-E 250 – Test E in the UK and Europe?",
+          "answer": "UK and EU buyers can order Testosterone-E 250 – Test E directly from pharmaqo.co.uk at £35.00 per unit with tracked courier delivery. UK parcels ship via Royal Mail Tracked 48 (£15.00, 2–3 business days) or DPD Next Day Priority (£30.00), while European orders travel via DPD Europe (£25.00 road / £45.00 air).",
+          "answerSource": "facts.brand + facts.shipping + catalog.product",
+          "links": [
+            {
+              "label": "Full UK & EU Shipping Table",
+              "href": "/shipping"
+            }
+          ]
+        },
+        {
+          "id": "q-0003",
+          "type": "how",
+          "question": "How much does Testosterone-E 250 – Test E cost and how do bulk discounts work?",
+          "answer": "Testosterone-E 250 – Test E is priced at £35.00 for single retail units (1–9 units), with automatic wholesale tier discounts starting at 10 units. Automatic tiers reduce the unit price to £33.25 (5% off at 10–49 units), £31.50 (10% off at 50–99 units), and £29.75 (15% off at 100+ units).",
+          "answerSource": "catalog.product.price_gbp + facts.wholesale.tiers",
+          "links": [
+            {
+              "label": "Wholesale Bulk Order Builder",
+              "href": "/wholesale"
+            }
+          ]
+        },
+        {
+          "id": "q-0005",
+          "type": "what",
+          "question": "What are the verified specifications and active ingredients of Testosterone-E 250 – Test E?",
+          "answer": "Catalog specifications listed for Testosterone-E 250 – Test E (Injectable Steroids) include active ingredient: Testosterone Enanthate (250 mg/mL); form: Injectable steroid (10 mL multiple dose vial, 2,500 mg total); half-life: 5-7 days. All specification details are provided for reference only—consult a qualified healthcare professional before use.",
+          "answerSource": "catalog.product.specs",
+          "links": [
+            {
+              "label": "View Lab Testing Protocols",
+              "href": "/lab-test"
+            }
+          ]
+        },
+        {
+          "id": "q-0007",
+          "type": "how",
+          "question": "How is Testosterone-E 250 – Test E packaged and what form does it come in?",
+          "answer": "Testosterone-E 250 – Test E (Injectable Steroids) is supplied as form: Injectable steroid (10 mL multiple dose vial, 2,500 mg total) by Pharmaqo Labs. Each unit is priced at £35.00 with automatic bulk savings starting at 10+ units.",
+          "answerSource": "catalog.product.specs.Form+Packaging"
+        },
+        {
+          "id": "q-0004",
+          "type": "how",
+          "question": "How do I verify the lab test results for Testosterone-E 250 – Test E?",
+          "answer": "Every Testosterone-E 250 – Test E batch carries a 6-character batch code printed beside the expiry date so you can verify its third-party UKAS ISO 17025 Certificate of Analysis. Enter your code on our Batch Results page or browse published purity, potency, stability, and microbial screening certificates on the Lab Test Results page.",
+          "answerSource": "facts.labTesting",
+          "links": [
+            {
+              "label": "Lab Test Results",
+              "href": "/lab-test"
+            },
+            {
+              "label": "Batch Results Lookup",
+              "href": "/batch-results"
+            }
+          ]
+        }
+      ],
+      "descriptionQa": [
+        {
+          "id": "q-0005",
+          "type": "what",
+          "question": "What are the verified specifications and active ingredients of Testosterone-E 250 – Test E?",
+          "answer": "Catalog specifications listed for Testosterone-E 250 – Test E (Injectable Steroids) include active ingredient: Testosterone Enanthate (250 mg/mL); form: Injectable steroid (10 mL multiple dose vial, 2,500 mg total); half-life: 5-7 days. All specification details are provided for reference only—consult a qualified healthcare professional before use.",
+          "answerSource": "catalog.product.specs"
+        },
+        {
+          "id": "q-0003",
+          "type": "how",
+          "question": "How much does Testosterone-E 250 – Test E cost and how do bulk discounts work?",
+          "answer": "Testosterone-E 250 – Test E is priced at £35.00 for single retail units (1–9 units), with automatic wholesale tier discounts starting at 10 units. Automatic tiers reduce the unit price to £33.25 (5% off at 10–49 units), £31.50 (10% off at 50–99 units), and £29.75 (15% off at 100+ units).",
           "answerSource": "catalog.product.price_gbp + facts.wholesale.tiers"
         }
       ]

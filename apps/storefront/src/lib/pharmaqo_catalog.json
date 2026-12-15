@@ -2,7 +2,7 @@
   "meta": {
     "source": "https://supremesteroids.co.uk/product-brand/pharmaqo-labs",
     "brand": "Pharmaqo Labs",
-    "total_products": 101,
+    "total_products": 102,
     "scraped_at": "2026-12-13T17:08:16.358Z",
     "categories": [
       {
@@ -13,7 +13,7 @@
       {
         "name": "Injectable Steroids",
         "slug": "injectable-steroids",
-        "count": 52
+        "count": 53
       },
       {
         "name": "Oral Steroids",
@@ -117,6 +117,59 @@
         "trenabolone-ace-pharmaqo-labs"
       ],
       "scraped_at": "2026-10-30T23:48:03.957Z"
+    },
+    {
+      "slug": "testosterone-e-250-test-e-pharmaqo-labs",
+      "url": "https://pharmaqo.co.uk/product/testosterone-e-250-test-e-pharmaqo-labs",
+      "title": "Testosterone-E 250 – Test E – Pharmaqo Labs",
+      "price_gbp": 3500,
+      "price_raw": "£35.00",
+      "thumbnail": "/images/products/testosterone-e-250-test-e-pharmaqo-labs.jpg",
+      "images": ["/images/products/testosterone-e-250-test-e-pharmaqo-labs.jpg"],
+      "source_id": "847-250",
+      "category_breadcrumb": ["Injectable Steroids"],
+      "short_description": "Testosterone-E 250 (Testosterone Enanthate 250 mg/mL, 10 mL multiple dose vial, 2,500 mg total) by Pharmaqo Labs — slow-release intramuscular depot formulation.",
+      "description_html": "<div dir=\"ltr\" align=\"left\">\n<table style=\"border-collapse: collapse; border-width: 1px;\" border=\"1\"><colgroup><col style=\"width: 21.1382%;\" width=\"130\"><col style=\"width: 78.6992%;\" width=\"484\"></colgroup>\n<tbody>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\"><strong>Category</strong></p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\"><strong>Details</strong></p>\n</td>\n</tr>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Product Name</p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Testosterone-E 250</p>\n</td>\n</tr>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Type</p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Injectable steroid (10 mL multiple dose vial, 2,500 mg total)</p>\n</td>\n</tr>\n<tr style=\"height: 90.5625px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Active Ingredient</p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Testosterone Enanthate (250 mg/mL)</p>\n</td>\n</tr>\n<tr style=\"height: 167.344px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Main Uses</p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<ul>\n<li dir=\"ltr\" aria-level=\"1\">\n<p dir=\"ltr\" role=\"presentation\">Testosterone replacement therapy in men diagnosed with hypogonadism</p>\n</li>\n<li dir=\"ltr\" aria-level=\"1\">\n<p dir=\"ltr\" role=\"presentation\">Lean muscle mass development and strength progression</p>\n</li>\n<li dir=\"ltr\" aria-level=\"1\">\n<p dir=\"ltr\" role=\"presentation\">Gender-affirming hormone therapy for transgender men to support masculinization</p>\n</li>\n</ul>\n</td>\n</tr>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Administration</p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Intramuscular injection, slow-release depot (USP grade carrier oil, benzyl alcohol, benzyl benzoate)</p>\n</td>\n</tr>\n<tr style=\"height: 68.1719px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Half-life</p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">5-7 days</p>\n</td>\n</tr>\n<tr style=\"height: 90.5625px;\">\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Manufacturer Information</p>\n</td>\n<td style=\"border-width: 1px; padding: 2px;\">\n<p dir=\"ltr\">Pharmaqo Labs</p>\n</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>&nbsp;</p>",
+      "specs": [
+        {
+          "key": "Product Name",
+          "value": "Testosterone-E 250"
+        },
+        {
+          "key": "Type",
+          "value": "Injectable steroid (10 mL multiple dose vial, 2,500 mg total)"
+        },
+        {
+          "key": "Active Ingredient",
+          "value": "Testosterone Enanthate (250 mg/mL)"
+        },
+        {
+          "key": "Main Uses",
+          "value": "Testosterone replacement therapy in men diagnosed with hypogonadism\n\n\nLean muscle mass development and strength progression\n\n\nGender-affirming hormone therapy for transgender men to support masculinization"
+        },
+        {
+          "key": "Administration",
+          "value": "Intramuscular injection, slow-release depot (USP grade carrier oil, benzyl alcohol, benzyl benzoate)"
+        },
+        {
+          "key": "Half-life",
+          "value": "5-7 days"
+        },
+        {
+          "key": "Manufacturer Information",
+          "value": "Pharmaqo Labs"
+        }
+      ],
+      "related_product_slugs": [
+        "testosterone-e-300-test-e-pharmaqo-labs",
+        "anavar-10mg-pharmaqo-labs",
+        "anavar-50mg-pharmaqo-labs",
+        "tri-ester-test-400-pharmaqo-labs",
+        "supersus-400-pharmaqo-labs",
+        "masteron-e-200-pharmaqo-labs",
+        "trenabolone-ace-pharmaqo-labs"
+      ],
+      "scraped_at": "2026-12-15T09:30:00.000Z"
     },
     {
       "slug": "anavar-10mg-pharmaqo-labs",
