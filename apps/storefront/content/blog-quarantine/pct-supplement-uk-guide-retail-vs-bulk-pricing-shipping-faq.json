@@ -18,10 +18,10 @@
     "url": "/about"
   },
   "aiAssistedDisclosure": true,
-  "datePublished": "2026-12-12",
-  "dateModified": "2026-12-12",
-  "wordCount": 1033,
-  "readingTimeMinutes": 5,
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "wordCount": 669,
+  "readingTimeMinutes": 4,
   "images": {
     "featured": {
       "src": "/images/blog/pct-supplement-uk-guide-retail-vs-bulk-pricing-shipping-faq-featured.svg",
@@ -42,60 +42,38 @@
   },
   "sections": [
     {
-      "heading": "Overview of PCT supplement on pharmaqo.co.uk",
-      "body": "Buyers searching for PCT supplement in the United Kingdom and Europe typically look for four verifiable factors before placing an order: transparent catalog specifications, published third-party laboratory testing, predictable courier rates, and clear pricing for both single units and larger quantities. Pharmaqo Supplements Ltd, registered at 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom, publishes all 96 Pharmaqo Labs catalog items across 10 categories directly on pharmaqo.co.uk with GBP VAT-inclusive pricing. Every listing pairs catalog data with direct access to independent lab certificates so buyers can evaluate batch documentation before checkout.",
-      "bullets": [
-        "Operated by Pharmaqo Supplements Ltd (London, United Kingdom) with UK customer support via info@pharmaqo.co.uk.",
-        "96 stocked formulations across 10 categories with public retail and automatic wholesale tier pricing.",
-        "Independent UKAS ISO 17025 third-party testing protocols covering purity, potency, stability, and microbial safety."
-      ]
-    },
-    {
-      "heading": "Verified Catalog Specifications & Transparency",
-      "body": "Transparent product documentation separates verifiable UK suppliers from unverified listings. Rather than relying on vague promotional language, pharmaqo.co.uk displays the exact product title, category classification, active compound details, and packaging information sourced directly from the storefront catalog. When comparing PCT supplement against other options in our catalog, buyers should review the specification table alongside the published laboratory certificate gallery. All product information on pharmaqo.co.uk is provided strictly for informational and catalog reference purposes and does not constitute medical advice, diagnosis, or treatment.",
+      "heading": "Comparing Retail vs Wholesale Pricing for PCT supplement",
+      "body": "Whether you are ordering a single unit of PCT supplement or stocking up for a gym, coaching roster, or recurring schedule, understanding how volume pricing scales on pharmaqo.co.uk helps you optimise unit cost immediately. Unlike legacy distributors that gate trade pricing behind lengthy approval forms, our storefront calculates tiered discounts automatically in real time across the shop, product pages, and the dedicated Bulk Order Builder.",
       "table": {
-        "headers": ["Specification / Attribute", "Verified Storefront Detail"],
+        "headers": [
+          "Tier Band",
+          "Unit Quantity",
+          "Automatic Saving",
+          "Estimated Unit Price (excl. VAT)"
+        ],
         "rows": [
-          ["Brand Line", "Pharmaqo Labs"],
-          ["Retail Unit Price (GBP)", "£35.00+"],
-          ["Bulk Tier 1 (10–49 units)", "5% off (5% off)"],
-          ["Bulk Tier 2 (50–99 units)", "10% off (10% off)"],
-          ["Bulk Tier 3 (100+ units)", "15% off (15% off)"],
-          [
-            "Return Window",
-            "30 days from receipt (Unopened items in original sealed packaging with safety induction seal intact)"
-          ]
+          ["Standard Retail", "1–9 units", "Standard rate", "£35.00+"],
+          ["Bulk Tier 1", "10–49 units", "5% automatic discount", "5% off"],
+          ["Bulk Tier 2", "50–99 units", "10% automatic discount", "10% off"],
+          ["Bulk Tier 3", "100+ units", "15% automatic discount", "15% off"],
+          ["Custom Trade / Pallet", "500+ units", "Bespoke quote", "Via /wholesale inquiry"]
         ]
       }
     },
     {
-      "heading": "How to Verify Third-Party Lab Test Certificates",
-      "body": "Independent analytical verification is the cornerstone of buyer confidence. Every production batch supplied through pharmaqo.co.uk is screened under independent third-party laboratory testing protocols covering chemical purity (absence of contaminants), active ingredient potency against label claim, shelf-life stability, and microbiological safety. Customers can inspect published laboratory test scans on the Lab Test Results page before placing an order, or enter the 6-character batch code printed beside the expiry date on any tub (such as PQ-2401) into the Batch Results lookup tool to review the corresponding Certificate of Analysis.",
+      "heading": "How Bulk Discounts Interact with Sale Prices & Crypto Savings",
+      "body": "Our pricing engine follows a transparent best-price rule: bulk tier reductions do not double-stack on already discounted sale items, and instead the basket automatically selects whichever unit rate is lower. At checkout, selecting Cryptocurrency (BTC, USDT, or USDC) applies an extra 5% discount to your basket subtotal before 20% UK VAT and courier delivery are added — making crypto settlement especially cost-effective on 10+ and 50+ unit orders.",
       "bullets": [
-        "Chemical purity testing (absence of contaminants)",
-        "Active ingredient potency testing against label claim",
-        "Stability testing across shelf life",
-        "Microbiological safety screening"
+        "Best-price guarantee: basket automatically picks the lowest qualifying unit price.",
+        "Additional 5% checkout discount when paying with BTC, USDT, or USDC.",
+        "Bank Transfer supported with payment instructions issued via our on-site WhatsApp link after order confirmation."
       ]
     },
     {
-      "heading": "Retail vs Automatic Wholesale Bulk Pricing Tiers",
-      "body": "Unlike traditional trade portals that hide pricing behind manual account approvals, pharmaqo.co.uk applies volume discounts automatically across product pages, the main shop, and the Bulk Order Builder. Whether ordering a single unit of PCT supplement at £35.00+ or combining larger quantities for gyms, coaches, or trade schedules, the pricing engine calculates exact GBP totals automatically in the basket. Bulk tier discounts do not stack on top of sale prices by default; instead, the pricing engine automatically selects whichever unit price is lower for the buyer. For orders of 500 or more units or custom pallet allocations, buyers can submit the wholesale trade inquiry form directly on the wholesale page.",
+      "heading": "UK, Ireland, EU & International Courier Comparison",
+      "body": "Choosing the right courier depends on destination and urgency. Orders for in-stock PCT supplement placed before 2:00 pm UK time (same working day dispatch for in-stock UK orders) on working days are dispatched the same day from our UK warehouse. UK buyers can balance cost with Royal Mail Tracked 48 or prioritise speed with DPD Next Day. Customers in Ireland and mainland Europe receive tracked DPD road or air options with customs paperwork prepared, while worldwide destinations ship via International Tracked or DHL Express.",
       "table": {
-        "headers": ["Order Tier", "Quantity Range", "Automatic Discount", "Example Unit Rate"],
-        "rows": [
-          ["Retail", "1–9 units", "0%", "£35.00+"],
-          ["Bulk 1", "10–49 units", "5% off", "5% off"],
-          ["Bulk 2", "50–99 units", "10% off", "10% off"],
-          ["Bulk 3", "100+ units", "15% off", "15% off"]
-        ]
-      }
-    },
-    {
-      "heading": "UK, European & Worldwide Tracked Shipping Rates",
-      "body": "Fulfillment speed and transparent courier pricing are essential when ordering online. In-stock UK orders placed before 2:00 pm UK time (same working day dispatch for in-stock UK orders) are dispatched the same working day via Royal Mail Tracked 48 (£15.00, 2–3 business days) or DPD Next Day Priority (£30.00). Buyers in Ireland and across mainland Europe can choose DPD Europe Tracked Road (£25.00, 4–6 business days) or DPD Europe Air Express (£45.00, 2–3 business days) with customs clearance documentation included. Shipments outside Europe are dispatched via International Tracked Courier (£35.00, 7–12 business days) or DHL Express Worldwide Priority (£60.00, 3–5 business days), where local import duties or taxes may apply upon arrival.",
-      "table": {
-        "headers": ["Region", "Courier Service", "Estimated Transit", "Rate (GBP)"],
+        "headers": ["Destination", "Courier Option", "Transit Estimate", "Rate (GBP)"],
         "rows": [
           ["UK", "Royal Mail Tracked 48", "2–3 business days", "£15.00"],
           ["UK", "DPD Next Day Priority", "Next working day (when ordered before 2 pm)", "£30.00"],
@@ -127,35 +105,30 @@
       }
     },
     {
-      "heading": "Payment Methods, 5% Crypto Discount & 30-Day Returns",
-      "body": "Checkout on pharmaqo.co.uk supports two payment methods tailored for both retail and bulk orders. Selecting Cryptocurrency (BTC, USDT, or USDC) automatically applies an additional 5% checkout discount on top of your basket subtotal, with wallet details provided after order placement. Alternatively, buyers choosing Bank Transfer receive payment instructions by contacting our UK support desk via the on-site WhatsApp chat link with their order reference. All unopened items in original sealed packaging with the safety induction seal intact are covered by a 30-day return policy; contact info@pharmaqo.co.uk with your order reference to request return authorisation and a prepaid return label.",
-      "bullets": [
-        "Cryptocurrency (BTC, USDT, USDC): automatic 5% checkout discount.",
-        "Bank Transfer: quote your order reference via our on-site WhatsApp chat button or info@pharmaqo.co.uk.",
-        "30-day returns on unopened sealed items with full refund upon inspection."
-      ]
+      "heading": "Checklist Before Placing a Retail or Bulk Order",
+      "body": "Before finalising checkout for PCT supplement, take a minute to verify four practical details in your basket: confirm total unit count to make sure you are not just one or two units away from the next automatic 5%, 10%, or 15% bulk tier threshold; check whether your delivery destination falls under UK Royal Mail / DPD, DPD Europe, or International Tracked; decide between Bank Transfer and Cryptocurrency (which applies an immediate 5% subtotal discount); and review the itemised 20% UK VAT line so your expected total matches your confirmation email."
     },
     {
-      "heading": "Next Steps & Compliance Reminder",
-      "body": "Before completing any order for PCT supplement, review the full product specifications, confirm your preferred shipping courier, and check the latest published laboratory certificates. Remember that all information on pharmaqo.co.uk is for catalog reference only and is not medical advice; always consult a qualified healthcare professional before starting or changing any regimen, and observe all applicable age requirements. If you have a question about a specific batch code, European delivery timeline, or 500+ unit wholesale quote, our UK support team responds within 24 business hours via the contact page or info@pharmaqo.co.uk."
+      "heading": "Returns, VAT Transparency & Support Response Times",
+      "body": "All storefront prices are displayed in GBP excluding VAT, with 20% UK VAT clearly itemised and added to your order total in the basket, checkout summary, and confirmation emails. Unopened items with intact safety induction seals may be returned within 30 days from receipt for a full refund upon inspection. For bespoke 500+ unit allocations, shipping queries, or invoice requests, contact info@pharmaqo.co.uk or use our on-site WhatsApp chat link — our UK desk replies within 24 business hours."
     }
   ],
   "faq": [
     {
-      "question": "Where can I order PCT supplement with tracked UK and EU shipping?",
-      "answer": "Order directly on pharmaqo.co.uk with UK Royal Mail Tracked 48 (£15.00), DPD Next Day Priority (£30.00 before 2 pm), DPD Europe (£25.00–£45.00), or worldwide tracked courier options from £35.00."
+      "question": "Do I need a trade account to unlock bulk pricing on PCT supplement?",
+      "answer": "No. Bulk discounts of 5% (10–49 units), 10% (50–99 units), and 15% (100+ units) apply automatically in your basket with no account approval required."
     },
     {
-      "question": "How do automatic bulk discounts work for PCT supplement?",
-      "answer": "No trade account is required: orders automatically receive 5% off at 10–49 units, 10% off at 50–99 units, and 15% off at 100+ units, with custom quotes available for 500+ units on the wholesale page."
+      "question": "How is UK VAT calculated on pharmaqo.co.uk?",
+      "answer": "Product prices are shown in GBP excluding VAT; 20% UK VAT is calculated on your discounted subtotal and added transparently to your order total at checkout."
     },
     {
-      "question": "How can I check independent lab test results before buying?",
-      "answer": "Inspect published third-party laboratory certificates on the Lab Test Results page or enter a 6-character tub batch code on the Batch Results lookup page to verify purity, potency, and microbial screening."
+      "question": "Which shipping option is fastest for UK and European buyers?",
+      "answer": "For UK addresses, DPD Next Day Priority (£30.00, same-day dispatch before 2 pm) is fastest. For Ireland and mainland Europe, DPD Europe Air Express (£45.00, 2–3 business days) is the quickest option."
     },
     {
-      "question": "What payment methods and return terms apply?",
-      "answer": "We accept Bank Transfer (instructions provided via our on-site WhatsApp link after checkout) and Cryptocurrency (BTC, USDT, USDC with an automatic 5% discount). Unopened sealed items qualify for 30-day returns."
+      "question": "Can I combine the 5% cryptocurrency discount with bulk tier pricing?",
+      "answer": "Yes. Bulk tier discounts reduce your unit prices in the basket, and choosing Cryptocurrency (BTC, USDT, or USDC) at checkout applies an additional 5% discount to the basket subtotal."
     }
   ],
   "internalLinks": [
@@ -207,8 +180,6 @@
   ],
   "reciprocalLinks": [],
   "claimsToVerify": [],
-  "quarantinedAt": "2026-12-12T02:19:36.144Z",
-  "failures": [
-    "Gate 4 (Originality): Similarity 1.00 vs pharmaqo-uk-catalog-specs-lab-verification-bulk-pricing exceeds 0.72."
-  ]
+  "quarantinedAt": "2026-12-15T06:24:43.170Z",
+  "failures": ["Gate 5 (SEO): Word count 669 outside acceptable bounds [700..2000]."]
 }
