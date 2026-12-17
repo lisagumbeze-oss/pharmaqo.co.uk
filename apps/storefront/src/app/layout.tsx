@@ -87,16 +87,23 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* Smartsupp Live Chat script */}
         <Script id="smartsupp-live-chat" strategy="afterInteractive">
           {`
-            var _smartsupp = _smartsupp || {};
-            _smartsupp.key = '0bdb3fb9e0920fff6f5fa54237b5821e00ff112f';
-            _smartsupp.orientation = 'right';
-            _smartsupp.offsetY = window.innerWidth < 768 ? 78 : 20;
-            window.smartsupp||(function(d) {
-              var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
-              s=d.getElementsByTagName('script')[0];c=d.createElement('script');
-              c.type='text/javascript';c.charset='utf-8';c.async=true;
-              c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
-            })(document);
+            window._smartsupp = window._smartsupp || {};
+            window._smartsupp.key = '0bdb3fb9e0920fff6f5fa54237b5821e00ff112f';
+            window._smartsupp.orientation = 'right';
+            window._smartsupp.offsetY = window.innerWidth < 768 ? 78 : 20;
+            if (!window.smartsupp) {
+              (function(d) {
+                var s, c, o = window.smartsupp = function() { o._.push(arguments); };
+                o._ = [];
+                s = d.getElementsByTagName('script')[0];
+                c = d.createElement('script');
+                c.type = 'text/javascript';
+                c.charset = 'utf-8';
+                c.async = true;
+                c.src = 'https://www.smartsuppchat.com/loader.js?';
+                s.parentNode.insertBefore(c, s);
+              })(document);
+            }
           `}
         </Script>
         <noscript>
