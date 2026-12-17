@@ -112,7 +112,7 @@ function main() {
     if (a.includes('...') || a.includes('…')) {
       errors.push(`${url}: ellipsis/truncation detected in answer`)
     }
-    if (a.includes('7447')) {
+    if (a.includes('7447') || a.includes('7456')) {
       errors.push(`${url}: raw WhatsApp phone number leaked into answer text`)
     }
     if (/\b(100% genuine|guaranteed results|best in the world)\b/i.test(a)) {

@@ -827,7 +827,7 @@ function evaluateQualityGates(draft, { config, keywordsData, outboundData, exist
       'Gate 3 (Sensitive Claims): Medical/dosing advice or unsupported health outcome claim detected.',
     )
   }
-  if (fullText.includes('7447')) {
+  if (fullText.includes('7447') || fullText.includes('7456')) {
     failures.push('Gate 3 (Privacy): Raw WhatsApp phone number leaked in draft body.')
   }
 
