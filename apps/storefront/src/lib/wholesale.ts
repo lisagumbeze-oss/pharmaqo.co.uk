@@ -31,6 +31,8 @@ export type {
   WholesaleProductInput,
 }
 
+export const MIN_ORDER_SUBTOTAL_MINOR = 10000 // £100.00 minimum order subtotal
+
 export const STOREFRONT_SIZES = [
   { label: 'Standard', bps: 10000, servings: 'Standard pack' },
   { label: '500 g', bps: 6000, servings: '16 servings' },

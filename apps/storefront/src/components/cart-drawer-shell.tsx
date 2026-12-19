@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useCart } from '@/context/cart-context'
 import { TubGraphic } from '@pharmaqo/ui'
-import { formatWholesalePrice } from '@/lib/wholesale'
+import { formatWholesalePrice, MIN_ORDER_SUBTOTAL_MINOR } from '@/lib/wholesale'
 import { products } from '@/lib/data'
 
 export default function CartDrawerShell() {
@@ -32,6 +32,8 @@ export default function CartDrawerShell() {
   const differencePence = Math.max(0, freeDeliveryThreshold - netSubtotal)
   const isFreeDelivery = promoEvaluation.freeUkShippingUnlocked
   const progressPercent = Math.min(100, Math.round((netSubtotal / freeDeliveryThreshold) * 100))
+  const meetsMinimumOrder = subtotal >= MIN_ORDER_SUBTOTAL_MINOR
+  const minOrderShortfallPence = Math.max(0, MIN_ORDER_SUBTOTAL_MINOR - subtotal)
 
   const crossSell = products[0]
 
@@ -301,14 +303,31 @@ export default function CartDrawerShell() {
             checkout.
           </p>
 
+          {!meetsMinimumOrder && (
+            <div className="mt-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900">
+              Minimum order amount is £100.00. Add{' '}
+              {formatWholesalePrice(minOrderShortfallPence, wholesaleConfig)} more to checkout.
+            </div>
+          )}
+
           <div className="mt-4 flex flex-col gap-2">
-            <Link
-              href="/checkout"
-              onClick={closeCart}
-              className="flex h-12 w-full items-center justify-center rounded-md bg-accent font-display text-sm font-bold uppercase tracking-wider text-white transition-all hover:bg-accent-hover hover:shadow-md"
-            >
-              Checkout
-            </Link>
+            {meetsMinimumOrder ? (
+              <Link
+                href="/checkout"
+                onClick={closeCart}
+                className="flex h-12 w-full items-center justify-center rounded-md bg-accent font-display text-sm font-bold uppercase tracking-wider text-white transition-all hover:bg-accent-hover hover:shadow-md"
+              >
+                Checkout
+              </Link>
+            ) : (
+              <button
+                type="button"
+                disabled
+                className="flex h-12 w-full items-center justify-center rounded-md bg-[#E3E1DA] font-display text-sm font-bold uppercase tracking-wider text-[#5B6470] cursor-not-allowed"
+              >
+                Minimum Order £100.00
+              </button>
+            )}
             <div className="flex items-center justify-between gap-2">
               <Link
                 href="/cart"

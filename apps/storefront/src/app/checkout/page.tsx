@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useCart } from '@/context/cart-context'
 import { TubGraphic } from '@pharmaqo/ui'
-import { formatWholesalePrice } from '@/lib/wholesale'
+import { formatWholesalePrice, MIN_ORDER_SUBTOTAL_MINOR } from '@/lib/wholesale'
 import { resolveShippingCostWithPromo } from '@/lib/promo'
 import { CHECKOUT_COUNTRIES, getShippingDetails } from '@/lib/countries'
 import type { WholesaleOrderRecord } from '@/lib/wholesale-server'
@@ -50,6 +50,8 @@ export default function CheckoutPage() {
 
   const promoDiscountPence = promoDiscountMinor
   const afterPromoSubtotalPence = Math.max(0, subtotal - promoDiscountPence)
+  const meetsMinimumOrder = subtotal >= MIN_ORDER_SUBTOTAL_MINOR
+  const minOrderShortfallPence = Math.max(0, MIN_ORDER_SUBTOTAL_MINOR - subtotal)
   const isBankTransferEligible = afterPromoSubtotalPence >= BANK_TRANSFER_MIN_SUBTOTAL_MINOR
   const effectivePaymentMethod: 'bank_transfer' | 'crypto' = isBankTransferEligible
     ? paymentMethod
@@ -664,9 +666,25 @@ export default function CheckoutPage() {
                 </span>
               </label>
 
+              {!meetsMinimumOrder && (
+                <div
+                  role="alert"
+                  className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-xs font-semibold text-amber-900 flex flex-wrap items-center justify-between gap-2"
+                >
+                  <span>
+                    Minimum order amount is £100.00. Add{' '}
+                    {formatWholesalePrice(minOrderShortfallPence, wholesaleConfig)} more to place
+                    your order.
+                  </span>
+                  <Link href="/shop" className="underline font-bold text-[#5D0261]">
+                    Add more products →
+                  </Link>
+                </div>
+              )}
+
               <button
                 type="submit"
-                disabled={submitting || pricedCart.stockErrors.length > 0}
+                disabled={submitting || !meetsMinimumOrder || pricedCart.stockErrors.length > 0}
                 className="w-full h-14 bg-accent text-white font-display font-bold text-base uppercase tracking-wider rounded-md hover:bg-accent-hover transition-all shadow-md disabled:opacity-50"
               >
                 {submitting

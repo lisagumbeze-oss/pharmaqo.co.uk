@@ -13,6 +13,7 @@ import type { OrderLineTierSnapshot, WholesalePricingConfig } from '@pharmaqo/ca
 import { products, getProductByHandle } from './data'
 import { getShippingDetails } from './countries'
 import {
+  MIN_ORDER_SUBTOTAL_MINOR,
   getStorefrontWholesaleConfig,
   priceStorefrontCart,
   resolveVariantBasePriceMinor,
@@ -1076,6 +1077,14 @@ export async function createValidatedWholesaleOrderServer(input: CreateServerOrd
   })
   const promoDiscountMinor = promoEval.promoDiscountMinor
   const afterPromoSubtotalMinor = Math.max(0, priced.subtotalMinor - promoDiscountMinor)
+
+  if (priced.subtotalMinor < MIN_ORDER_SUBTOTAL_MINOR) {
+    return {
+      ok: false,
+      error:
+        'Minimum order amount is £100.00 (excluding delivery and VAT). Please add more items to your basket.',
+    }
+  }
 
   if (paymentMethod === 'bank_transfer' && afterPromoSubtotalMinor < 10000) {
     return {

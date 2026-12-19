@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useCart } from '@/context/cart-context'
 import { TubGraphic } from '@pharmaqo/ui'
-import { formatWholesalePrice } from '@/lib/wholesale'
+import { formatWholesalePrice, MIN_ORDER_SUBTOTAL_MINOR } from '@/lib/wholesale'
 import { getProductByHandle, products } from '@/lib/data'
 import WholesaleInvoiceActions from '@/components/wholesale-invoice-actions'
 
@@ -31,6 +31,8 @@ export default function CartPage() {
   const deliveryPence = isFreeDelivery ? 0 : 1500
   const vatPence = Math.round(netSubtotalPence * 0.2)
   const totalPence = netSubtotalPence + deliveryPence + vatPence
+  const meetsMinimumOrder = subtotal >= MIN_ORDER_SUBTOTAL_MINOR
+  const minOrderShortfallPence = Math.max(0, MIN_ORDER_SUBTOTAL_MINOR - subtotal)
 
   return (
     <div className="w-full bg-[#F6F5F1] py-10 sm:py-14 min-h-screen">
@@ -354,12 +356,33 @@ export default function CartPage() {
                 config={wholesaleConfig}
               />
 
-              <Link
-                href="/checkout"
-                className="w-full min-h-[48px] bg-accent text-white font-display font-bold text-sm uppercase tracking-wider rounded-md hover:bg-accent-hover flex items-center justify-center transition-colors shadow-md"
-              >
-                Proceed to Checkout
-              </Link>
+              {!meetsMinimumOrder && (
+                <div
+                  role="alert"
+                  className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs font-semibold text-amber-900"
+                >
+                  Minimum order amount is £100.00. Add{' '}
+                  {formatWholesalePrice(minOrderShortfallPence, wholesaleConfig)} more to proceed to
+                  checkout.
+                </div>
+              )}
+
+              {meetsMinimumOrder ? (
+                <Link
+                  href="/checkout"
+                  className="w-full min-h-[48px] bg-accent text-white font-display font-bold text-sm uppercase tracking-wider rounded-md hover:bg-accent-hover flex items-center justify-center transition-colors shadow-md"
+                >
+                  Proceed to Checkout
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  className="w-full min-h-[48px] bg-[#E3E1DA] text-[#5B6470] font-display font-bold text-sm uppercase tracking-wider rounded-md flex items-center justify-center cursor-not-allowed"
+                >
+                  Minimum Order £100.00
+                </button>
+              )}
             </div>
           </div>
         )}
