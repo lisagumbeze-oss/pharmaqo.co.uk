@@ -328,11 +328,30 @@ export async function loadAdminDashboardSnapshotServer(): Promise<AdminDashboard
   )
 }
 
+function isLegacyDefaultTiers(tiers?: WholesaleTierRule[] | null): boolean {
+  if (!Array.isArray(tiers) || tiers.length !== 4) return false
+  return (
+    tiers[0]?.minQty === 1 &&
+    tiers[0]?.discountPercent === 0 &&
+    tiers[1]?.minQty === 10 &&
+    tiers[1]?.discountPercent === 5 &&
+    tiers[2]?.minQty === 50 &&
+    tiers[2]?.discountPercent === 10 &&
+    tiers[3]?.minQty === 100 &&
+    tiers[3]?.discountPercent === 15
+  )
+}
+
 function normalizeSettings(raw?: Partial<WholesaleConfig> | null): WholesaleConfig {
+  const legacyDefaults = isLegacyDefaultTiers(raw?.tiers)
   return {
     ...defaultWholesaleConfig,
     ...(raw || {}),
-    tiers: raw?.tiers && raw.tiers.length > 0 ? raw.tiers : defaultWholesaleConfig.tiers,
+    moq: legacyDefaults ? defaultWholesaleConfig.moq : (raw?.moq ?? defaultWholesaleConfig.moq),
+    tiers:
+      raw?.tiers && raw.tiers.length > 0 && !legacyDefaults
+        ? raw.tiers
+        : defaultWholesaleConfig.tiers,
     categoryRules: raw?.categoryRules ?? defaultWholesaleConfig.categoryRules,
     productOverrides: raw?.productOverrides ?? defaultWholesaleConfig.productOverrides,
   }
