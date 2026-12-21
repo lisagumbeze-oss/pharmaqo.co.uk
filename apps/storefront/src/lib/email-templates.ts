@@ -986,7 +986,7 @@ export function buildNewsletterCustomerEmail(
           </div>
           <div style="font-size:13px;line-height:1.75;color:${brand.colors.ink};">
             &bull; <strong>96 Formulations:</strong> Shop verified UK inventory with fast tracked delivery<br />
-            &bull; <strong>Wholesale Tiers:</strong> Automatic 5–15% bulk discounts from 10+ units<br />
+            &bull; <strong>Wholesale Tiers:</strong> Automatic 10–30% bulk discounts from 6+ units<br />
             &bull; <strong>Lab Verified:</strong> Inspect certificate scans &amp; batch HPLC reports online
           </div>
         </td>

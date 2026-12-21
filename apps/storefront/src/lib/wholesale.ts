@@ -51,6 +51,7 @@ export function getStorefrontWholesaleConfig(
     stackWithSale: defaultWholesaleConfig.stackWithSale,
     stackWithCoupon: defaultWholesaleConfig.stackWithCoupon,
     countAcrossVariants: defaultWholesaleConfig.countAcrossVariants,
+    tierCountingMode: defaultWholesaleConfig.tierCountingMode,
     tiers: defaultWholesaleConfig.tiers,
     categoryRules: defaultWholesaleConfig.categoryRules,
     productOverrides: defaultWholesaleConfig.productOverrides,

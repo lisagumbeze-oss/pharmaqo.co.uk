@@ -31,7 +31,7 @@ const barlowCondensed = Barlow_Condensed({
 
 const DEFAULT_TITLE = 'Pharmaqo Labs UK — Official Storefront, Lab Tests & Bulk'
 const DEFAULT_DESCRIPTION =
-  'Official Pharmaqo Labs UK storefront: browse 96 lab-tested formulations with public batch verification, 5–15% wholesale tier discounts, and tracked UK, Ireland & EU delivery.'
+  'Official Pharmaqo Labs UK storefront: browse 102 lab-tested formulations with public batch verification, 10–30% wholesale tier discounts, and tracked UK, Ireland & EU delivery.'
 
 export const metadata: Metadata = {
   title: {

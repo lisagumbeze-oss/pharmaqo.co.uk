@@ -2,7 +2,7 @@ import { formatMinorCurrency } from '@pharmaqo/calculators'
 import { brand } from './brand'
 import type { Product } from './data'
 import {
-  getProductLineTotal,
+  priceStorefrontCart,
   resolveVariantBasePriceMinor,
   type WholesalePricingConfig,
 } from './wholesale'
@@ -74,19 +74,33 @@ export function buildWholesaleInvoiceData(params: {
   notes?: string
 }): WholesaleInvoiceData {
   const { config } = params
+  const validEntries = params.items
+    .map((entry) => ({
+      entry,
+      qty: Math.max(0, Math.floor(entry.quantity || 0)),
+      variant: (entry.variant || 'Standard').trim() || 'Standard',
+    }))
+    .filter((row) => row.qty > 0)
+
+  const pricedCart = priceStorefrontCart(
+    validEntries.map((row) => ({
+      productId: row.entry.product.id,
+      variantKey: row.variant,
+      quantity: row.qty,
+      variantPriceMinor: resolveVariantBasePriceMinor(row.entry.product, row.variant),
+    })),
+    config,
+  )
+
   const lines: WholesaleInvoiceLine[] = []
   let totalUnits = 0
   let retailTotalMinor = 0
   let subtotalMinor = 0
 
-  for (const entry of params.items) {
-    const qty = Math.max(0, Math.floor(entry.quantity || 0))
-    if (qty <= 0) continue
-
-    const variant = (entry.variant || 'Standard').trim() || 'Standard'
-    const baseMinor = resolveVariantBasePriceMinor(entry.product, variant)
-    const pricedProduct: Product = { ...entry.product, price: baseMinor }
-    const lineResult = getProductLineTotal(pricedProduct, qty, config)
+  for (let i = 0; i < validEntries.length; i++) {
+    const { entry, qty, variant } = validEntries[i]!
+    const lineResult = pricedCart.lines[i]
+    if (!lineResult) continue
 
     totalUnits += qty
     retailTotalMinor += lineResult.retailTotalMinor

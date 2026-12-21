@@ -408,6 +408,12 @@ export async function updateWholesaleSettingsServer(
       typeof patch.countAcrossVariants === 'boolean'
         ? patch.countAcrossVariants
         : currentSettings.countAcrossVariants,
+    tierCountingMode:
+      patch.tierCountingMode === 'perProduct' ||
+      patch.tierCountingMode === 'perCategory' ||
+      patch.tierCountingMode === 'wholeCart'
+        ? patch.tierCountingMode
+        : currentSettings.tierCountingMode || 'wholeCart',
     tiers: sanitizedTiers.length > 0 ? sanitizedTiers : currentSettings.tiers,
     categoryRules,
     productOverrides,

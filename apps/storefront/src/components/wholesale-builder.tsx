@@ -12,6 +12,7 @@ import {
   getProductLineTotal,
   getProductNextTier,
   isWholesaleProduct,
+  priceStorefrontCart,
   resolveVariantBasePriceMinor,
   STOREFRONT_SIZES,
 } from '@/lib/wholesale'
@@ -71,15 +72,11 @@ export default function BulkOrderBuilder() {
   }
 
   const summary = useMemo(() => {
-    let totalUnits = 0
-    let retailTotalMinor = 0
-    let discountedTotalMinor = 0
-    const selectedLines: {
+    const selectedEntries: {
       product: (typeof products)[number]
       variant: string
       quantity: number
       baseMinor: number
-      line: ReturnType<typeof getProductLineTotal>
     }[] = []
 
     for (const product of products) {
@@ -87,14 +84,36 @@ export default function BulkOrderBuilder() {
       if (qty <= 0) continue
       const variant = variants[product.id] || 'Standard'
       const baseMinor = resolveVariantBasePriceMinor(product, variant)
-      const pricedProd = { ...product, price: baseMinor }
-      const line = getProductLineTotal(pricedProd, qty, wholesaleConfig)
-      totalUnits += qty
-      retailTotalMinor += line.retailTotalMinor
-      discountedTotalMinor += line.lineTotalMinor
-      selectedLines.push({ product, variant, quantity: qty, baseMinor, line })
+      selectedEntries.push({ product, variant, quantity: qty, baseMinor })
     }
 
+    const pricedCart = priceStorefrontCart(
+      selectedEntries.map((entry) => ({
+        productId: entry.product.id,
+        variantKey: entry.variant,
+        quantity: entry.quantity,
+        variantPriceMinor: entry.baseMinor,
+      })),
+      wholesaleConfig,
+    )
+
+    const selectedLines = selectedEntries
+      .map((entry, idx) => {
+        const line = pricedCart.lines[idx]
+        if (!line) return null
+        return {
+          product: entry.product,
+          variant: entry.variant,
+          quantity: entry.quantity,
+          baseMinor: entry.baseMinor,
+          line,
+        }
+      })
+      .filter((entry): entry is NonNullable<typeof entry> => entry !== null)
+
+    const totalUnits = pricedCart.totalUnits
+    const retailTotalMinor = pricedCart.retailSubtotalMinor
+    const discountedTotalMinor = pricedCart.subtotalMinor
     const vatMinor = Math.round(discountedTotalMinor * 0.2)
     const totalWithVatMinor = discountedTotalMinor + vatMinor
 

@@ -529,7 +529,9 @@ export default function ProductView({ product, related }: ProductViewProps) {
                 {lineResult.unitResult.effectiveDiscountPercent}% bulk discount applied)
               </span>
             ) : (
-              <span className="text-[#5B6470]">Order 10+ units for automatic bulk savings</span>
+              <span className="text-[#5B6470]">
+                Order {wholesaleConfig.moq}+ units (mix &amp; match) for automatic bulk savings
+              </span>
             )}
             <Link
               href={`/wholesale?product=${encodeURIComponent(product.handle)}#wholesale-inquiry`}
@@ -805,7 +807,7 @@ export default function ProductView({ product, related }: ProductViewProps) {
           <div className="text-[11px] text-[#5D0261] font-semibold truncate">
             {lineResult.unitResult.isBulkApplied
               ? `${lineResult.unitResult.tier.label} (−${lineResult.unitResult.effectiveDiscountPercent}%)`
-              : 'Add 10+ for 5–15% off'}
+              : `Add ${wholesaleConfig.moq}+ for up to ${wholesaleConfig.tiers.reduce((m, t) => Math.max(m, t.discountPercent), 0)}% off`}
           </div>
         </div>
         <button

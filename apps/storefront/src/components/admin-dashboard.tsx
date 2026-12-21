@@ -1622,11 +1622,36 @@ export default function AdminDashboard({
                         onChange={(e) =>
                           setSettings({
                             ...settings,
-                            moq: Math.max(1, Number.parseInt(e.target.value, 10) || 10),
+                            moq: Math.max(1, Number.parseInt(e.target.value, 10) || 6),
                           })
                         }
                         className="w-full h-11 rounded-md border border-[#CFCDC5] px-3 text-sm"
                       />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="admin-counting-mode"
+                        className="block text-xs font-semibold text-[#0E1116] mb-1.5"
+                      >
+                        Tier Counting Mode (Mix &amp; Match)
+                      </label>
+                      <select
+                        id="admin-counting-mode"
+                        value={settings.tierCountingMode || 'wholeCart'}
+                        onChange={(e) =>
+                          setSettings({
+                            ...settings,
+                            tierCountingMode: e.target.value as
+                              'wholeCart' | 'perCategory' | 'perProduct',
+                          })
+                        }
+                        className="w-full h-11 rounded-md border border-[#CFCDC5] px-3 text-sm bg-white"
+                      >
+                        <option value="wholeCart">Whole Cart (Mix &amp; Match across SKUs)</option>
+                        <option value="perCategory">Per Category</option>
+                        <option value="perProduct">Per Product</option>
+                      </select>
                     </div>
 
                     <div>

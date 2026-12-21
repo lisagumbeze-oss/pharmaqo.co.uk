@@ -44,6 +44,8 @@ export interface WholesaleConfig {
   stackWithCoupon: boolean
   /** Count quantity across different variants of the same product when computing tier (default true) */
   countAcrossVariants: boolean
+  /** Mix-and-match tier counting mode: wholeCart (default), perCategory, or perProduct */
+  tierCountingMode: 'perProduct' | 'perCategory' | 'wholeCart'
   /** Default quantity tiers */
   tiers: WholesaleTierRule[]
   /** Per-category custom tier rules keyed by categorySlug */
@@ -57,10 +59,12 @@ export interface WholesaleConfig {
 }
 
 export const DEFAULT_WHOLESALE_TIERS: WholesaleTierRule[] = [
-  { id: 'retail', label: 'Retail', minQty: 1, maxQty: 9, discountPercent: 0 },
-  { id: 'bulk-1', label: 'Bulk 1', minQty: 10, maxQty: 49, discountPercent: 5 },
-  { id: 'bulk-2', label: 'Bulk 2', minQty: 50, maxQty: 99, discountPercent: 10 },
-  { id: 'bulk-3', label: 'Bulk 3', minQty: 100, maxQty: null, discountPercent: 15 },
+  { id: 'retail', label: 'Retail', minQty: 1, maxQty: 5, discountPercent: 0 },
+  { id: 'bulk-1', label: 'Bulk 1', minQty: 6, maxQty: 11, discountPercent: 10 },
+  { id: 'bulk-2', label: 'Bulk 2', minQty: 12, maxQty: 24, discountPercent: 15 },
+  { id: 'bulk-3', label: 'Bulk 3', minQty: 25, maxQty: 49, discountPercent: 20 },
+  { id: 'bulk-4', label: 'Bulk 4', minQty: 50, maxQty: 99, discountPercent: 25 },
+  { id: 'bulk-5', label: 'Bulk 5', minQty: 100, maxQty: null, discountPercent: 30 },
 ]
 
 function parseBoolEnv(value: string | undefined, fallback: boolean): boolean {
@@ -79,7 +83,7 @@ export function getDefaultWholesaleConfig(): WholesaleConfig {
     .process
   const envObj = proc && proc.env ? proc.env : {}
 
-  const moq = parseIntEnv(envObj.NEXT_PUBLIC_WHOLESALE_MOQ ?? envObj.WHOLESALE_MOQ, 10)
+  const moq = parseIntEnv(envObj.NEXT_PUBLIC_WHOLESALE_MOQ ?? envObj.WHOLESALE_MOQ, 6)
   const tiers = DEFAULT_WHOLESALE_TIERS.map((tier, idx) => {
     if (idx === 0) {
       return { ...tier, maxQty: Math.max(1, moq - 1) }
@@ -90,6 +94,12 @@ export function getDefaultWholesaleConfig(): WholesaleConfig {
     return { ...tier }
   })
 
+  const rawCountingMode = envObj.WHOLESALE_TIER_COUNTING_MODE
+  const tierCountingMode: 'perProduct' | 'perCategory' | 'wholeCart' =
+    rawCountingMode === 'perProduct' || rawCountingMode === 'perCategory'
+      ? rawCountingMode
+      : 'wholeCart'
+
   return {
     enabled: parseBoolEnv(envObj.NEXT_PUBLIC_WHOLESALE_ENABLED ?? envObj.WHOLESALE_ENABLED, true),
     moq,
@@ -98,6 +108,7 @@ export function getDefaultWholesaleConfig(): WholesaleConfig {
     stackWithSale: parseBoolEnv(envObj.WHOLESALE_STACK_WITH_SALE, false),
     stackWithCoupon: parseBoolEnv(envObj.WHOLESALE_STACK_WITH_COUPON, false),
     countAcrossVariants: parseBoolEnv(envObj.WHOLESALE_COUNT_ACROSS_VARIANTS, true),
+    tierCountingMode,
     tiers,
     categoryRules: {},
     productOverrides: {},

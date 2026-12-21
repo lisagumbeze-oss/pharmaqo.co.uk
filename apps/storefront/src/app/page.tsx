@@ -391,11 +391,12 @@ export default function HomePage() {
                 Bulk &amp; Wholesale Tiers
               </span>
               <h2 className="font-display font-bold text-xl sm:text-2xl uppercase text-white">
-                Order in Bulk. Save Up to 15%.
+                Order in Bulk. Save Up to 30%.
               </h2>
               <p className="text-sm sm:text-base text-[#C9CDD2] leading-relaxed">
-                No trade application required. Enjoy instant quantity-tier discounts across Pharmaqo
-                Labs stock: 5% off at 10+ units, 10% off at 50+ units, and 15% off at 100+ units.
+                No trade application required. Mix and match across eligible Pharmaqo Labs stock:
+                10% off at 6+ units, 15% off at 12+, 20% off at 25+, 25% off at 50+, and 30% off at
+                100+ units.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 shrink-0">

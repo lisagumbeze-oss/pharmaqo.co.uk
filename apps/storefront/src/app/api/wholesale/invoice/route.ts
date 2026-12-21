@@ -55,12 +55,19 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: result.error }, { status: 400 })
     }
 
-    return NextResponse.json({
-      ok: true,
-      reference: result.invoice.reference,
-      invoice: result.invoice,
-      delivery: result.delivery,
-    })
+    return NextResponse.json(
+      {
+        ok: true,
+        reference: result.invoice.reference,
+        invoice: result.invoice,
+        delivery: result.delivery,
+      },
+      {
+        headers: {
+          'X-Robots-Tag': 'noindex, nofollow',
+        },
+      },
+    )
   } catch {
     return NextResponse.json({ error: 'Failed to generate and email invoice.' }, { status: 400 })
   }

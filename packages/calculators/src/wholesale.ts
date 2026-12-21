@@ -36,6 +36,7 @@ export interface WholesalePricingConfig {
   stackWithSale: boolean
   stackWithCoupon: boolean
   countAcrossVariants: boolean
+  tierCountingMode?: 'perProduct' | 'perCategory' | 'wholeCart'
   tiers: WholesaleTierRule[]
   categoryRules?: Record<string, WholesaleCategoryRule>
   productOverrides?: Record<string, WholesaleProductOverride>
@@ -148,20 +149,23 @@ export interface PricedCartResult {
 }
 
 export const DEFAULT_TIERS: WholesaleTierRule[] = [
-  { id: 'retail', label: 'Retail', minQty: 1, maxQty: 9, discountPercent: 0 },
-  { id: 'bulk-1', label: 'Bulk 1', minQty: 10, maxQty: 49, discountPercent: 5 },
-  { id: 'bulk-2', label: 'Bulk 2', minQty: 50, maxQty: 99, discountPercent: 10 },
-  { id: 'bulk-3', label: 'Bulk 3', minQty: 100, maxQty: null, discountPercent: 15 },
+  { id: 'retail', label: 'Retail', minQty: 1, maxQty: 5, discountPercent: 0 },
+  { id: 'bulk-1', label: 'Bulk 1', minQty: 6, maxQty: 11, discountPercent: 10 },
+  { id: 'bulk-2', label: 'Bulk 2', minQty: 12, maxQty: 24, discountPercent: 15 },
+  { id: 'bulk-3', label: 'Bulk 3', minQty: 25, maxQty: 49, discountPercent: 20 },
+  { id: 'bulk-4', label: 'Bulk 4', minQty: 50, maxQty: 99, discountPercent: 25 },
+  { id: 'bulk-5', label: 'Bulk 5', minQty: 100, maxQty: null, discountPercent: 30 },
 ]
 
 export const DEFAULT_WHOLESALE_CONFIG: WholesalePricingConfig = {
   enabled: true,
-  moq: 10,
+  moq: 6,
   currency: 'GBP',
   locale: 'en-GB',
   stackWithSale: false,
   stackWithCoupon: false,
   countAcrossVariants: true,
+  tierCountingMode: 'wholeCart',
   tiers: DEFAULT_TIERS,
   categoryRules: {},
   productOverrides: {},
@@ -549,12 +553,23 @@ export function priceCart(
   resolveProduct: (productId: string) => WholesaleProductInput | undefined,
   config: WholesalePricingConfig = DEFAULT_WHOLESALE_CONFIG,
 ): PricedCartResult {
+  const countingMode = config.tierCountingMode ?? 'wholeCart'
   const productQuantities = new Map<string, number>()
+  const categoryQuantities = new Map<string, number>()
+  let wholeCartEligibleUnits = 0
 
   for (const line of lines) {
     if (line.quantity <= 0) continue
-    const prev = productQuantities.get(line.productId) ?? 0
-    productQuantities.set(line.productId, prev + Math.floor(line.quantity))
+    const qty = Math.floor(line.quantity)
+    const prevProd = productQuantities.get(line.productId) ?? 0
+    productQuantities.set(line.productId, prevProd + qty)
+
+    const resolved = resolveProduct(line.productId)
+    if (resolved && isProductWholesaleEligible(resolved, config)) {
+      wholeCartEligibleUnits += qty
+      const catKey = resolved.categorySlug || ''
+      categoryQuantities.set(catKey, (categoryQuantities.get(catKey) ?? 0) + qty)
+    }
   }
 
   const pricedLines: PricedCartLine[] = []
@@ -582,9 +597,17 @@ export function priceCart(
         ? { ...baseProduct, price: Math.max(0, Math.round(line.variantPriceMinor)) }
         : baseProduct
 
-    const aggregateQty = config.countAcrossVariants
-      ? (productQuantities.get(line.productId) ?? qty)
-      : qty
+    const eligible = isProductWholesaleEligible(baseProduct, config)
+    let aggregateQty = qty
+    if (eligible) {
+      if (countingMode === 'wholeCart') {
+        aggregateQty = wholeCartEligibleUnits
+      } else if (countingMode === 'perCategory') {
+        aggregateQty = categoryQuantities.get(baseProduct.categorySlug || '') ?? qty
+      } else if (config.countAcrossVariants) {
+        aggregateQty = productQuantities.get(line.productId) ?? qty
+      }
+    }
 
     const lineResult = getLineTotal(productForPricing, qty, config, aggregateQty)
     const nextTier = getNextTier(productForPricing, qty, config, aggregateQty)

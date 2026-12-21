@@ -16,14 +16,14 @@ import { getPageQuickAnswer } from '@/lib/quick-answer'
 const ogImageUrl = products.find((p) => Boolean(p.image))?.image
 
 export const metadata: Metadata = {
-  title: 'Wholesale & Bulk Orders — Save Up to 15%',
+  title: 'Wholesale & Bulk Orders — Save Up to 30%',
   description:
-    'Order Pharmaqo Labs wholesale and bulk UK stock directly. Save 5% at 10+, 10% at 50+, and 15% at 100+ units with instant tier pricing and tracked shipping.',
+    'Order Pharmaqo Labs wholesale and bulk UK stock directly. Mix and match from 6+ units: 10% off at 6+, 15% off at 12+, 20% off at 25+, 25% off at 50+, and 30% off at 100+ units.',
   alternates: {
     canonical: '/wholesale',
   },
   openGraph: {
-    title: `Wholesale & Bulk Orders — Save Up to 15% | ${brand.name}`,
+    title: `Wholesale & Bulk Orders — Save Up to 30% | ${brand.name}`,
     description:
       'Public quantity-tier bulk pricing across 96 Pharmaqo Labs products. No trade login required.',
     url: `${brand.url}/wholesale`,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: `Wholesale & Bulk Orders | ${brand.name}`,
-    description: 'Automatic wholesale quantity discounts up to 15% on Pharmaqo Labs stock in GBP.',
+    description: 'Automatic wholesale quantity discounts up to 30% on Pharmaqo Labs stock in GBP.',
     images: ogImageUrl ? [ogImageUrl] : undefined,
   },
 }
