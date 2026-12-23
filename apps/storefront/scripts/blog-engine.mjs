@@ -280,9 +280,14 @@ function runPlan() {
     }
   }
 
-  // Assign Mon/Wed/Fri schedule slots starting 2026-12-14 for unpublished topics only
+  // Assign upcoming Mon/Wed/Fri schedule slots starting from tomorrow (never reassigning past dates)
   const unpublished = ordered.filter((t) => t.status !== 'published')
-  const slots = computePublishSlots(unpublished.length, new Date('2026-12-14T09:00:00Z'))
+  const nowUtc = new Date()
+  const nextStart = new Date(
+    Date.UTC(nowUtc.getUTCFullYear(), nowUtc.getUTCMonth(), nowUtc.getUTCDate() + 1, 9, 0, 0),
+  )
+  const minStart = new Date('2026-12-14T09:00:00Z')
+  const slots = computePublishSlots(unpublished.length, nextStart > minStart ? nextStart : minStart)
   let slotCursor = 0
   ordered.forEach((topic) => {
     if (topic.status === 'published') {
@@ -426,7 +431,8 @@ function hashTopicSeed(input) {
 function buildGroundedDraft(topic, facts, keywordsData, outboundData, catalog, images) {
   const slug = slugify(topic.workingTitle)
   const seed = hashTopicSeed(`${topic.id}|${topic.keyword}|${topic.targetPage}`)
-  const pickVariant = (arr, offset = 0) => arr[(seed + offset) % arr.length]
+  const pickVariant = (arr, offset = 0) =>
+    arr[Math.abs((seed >>> (offset % 16)) ^ (seed + offset * 31)) % arr.length]
 
   const matchingProduct = catalog.products.find((p) => `/product/${p.slug}` === topic.targetPage)
   const productName = matchingProduct ? cleanTitle(matchingProduct.title) : topic.keyword
@@ -777,7 +783,7 @@ function buildGroundedDraft(topic, facts, keywordsData, outboundData, catalog, i
           `Mix-and-match counting across 102 eligible products: 10% off (6–11), 15% (12–24), 20% (25–49), 25% (50–99), and 30% (100+).`,
           `Downloadable Proforma PDF Invoice and email quote sharing directly in the /wholesale order summary before checkout.`,
           `£100.00 minimum order subtotal with 5% cryptocurrency discount (BTC, USDT, USDC) or Bank Transfer support.`,
-          `All unopened products in sealed original packaging are covered by our 30-day return guarantee with UK support via ${facts.brand.contact.email}.`,
+          `All unopened products in sealed original packaging with intact safety induction seals are covered by our 30-day return guarantee, with dedicated UK desk support via ${facts.brand.contact.email} and our on-site WhatsApp link within 24 business hours.`,
         ],
       },
     ]
@@ -943,7 +949,7 @@ function buildGroundedDraft(topic, facts, keywordsData, outboundData, catalog, i
 
   const wordCount = countWords(allText)
   const readingTimeMinutes = Math.max(4, Math.round(wordCount / 220))
-  const today = new Date().toISOString().slice(0, 10)
+  const publishDate = topic.publishAt || new Date().toISOString().slice(0, 10)
 
   return {
     slug,
@@ -967,8 +973,8 @@ function buildGroundedDraft(topic, facts, keywordsData, outboundData, catalog, i
       url: '/about',
     },
     aiAssistedDisclosure: true,
-    datePublished: today,
-    dateModified: today,
+    datePublished: publishDate,
+    dateModified: publishDate,
     wordCount,
     readingTimeMinutes,
     images,
@@ -1204,8 +1210,10 @@ async function pingIndexNow(url) {
 async function runGenerateOrPublish(mode) {
   const args = process.argv.slice(3)
   const dryRun = args.includes('--dry-run') || mode === 'generate'
+  const dueOnly = args.includes('--due')
   const countIdx = args.indexOf('--count')
-  const count = countIdx !== -1 ? Math.max(1, Number.parseInt(args[countIdx + 1], 10) || 1) : 1
+  const explicitCount =
+    countIdx !== -1 ? Math.max(1, Number.parseInt(args[countIdx + 1], 10) || 1) : null
 
   const config = readJson(CONFIG_PATH)
   if (process.env.BLOG_AUTOMATION_ENABLED === 'false' || config.enabled === false) {
@@ -1222,12 +1230,21 @@ async function runGenerateOrPublish(mode) {
   const outboundData = readJson(OUTBOUND_PATH)
   const catalog = readJson(CATALOG_PATH)
 
-  const candidates = queue.topics.filter((t) => t.status === 'scheduled' || t.status === 'queued')
+  const todayIso = new Date().toISOString().slice(0, 10)
+  const allScheduled = queue.topics.filter((t) => t.status === 'scheduled' || t.status === 'queued')
+  const candidates = dueOnly
+    ? allScheduled.filter((t) => t.publishAt && t.publishAt <= todayIso)
+    : allScheduled
   if (candidates.length === 0) {
-    console.log('[blog] No scheduled topics remaining in seo/topic-queue.json.')
+    console.log(
+      dueOnly
+        ? `[blog] No scheduled topics due on or before ${todayIso}.`
+        : '[blog] No scheduled topics remaining in seo/topic-queue.json.',
+    )
     return
   }
 
+  const count = explicitCount ?? (dueOnly ? candidates.length : 1)
   let processed = 0
   let attempts = 0
   const maxAttempts = Math.max(3, count * 3)

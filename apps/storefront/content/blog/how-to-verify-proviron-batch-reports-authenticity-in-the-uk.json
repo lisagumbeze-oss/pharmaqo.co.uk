@@ -181,6 +181,19 @@
       "domain": "www.gov.uk"
     }
   ],
-  "reciprocalLinks": [],
+  "reciprocalLinks": [
+    {
+      "href": "/blog/proviron-uk-guide-retail-vs-bulk-pricing-shipping-faq",
+      "anchor": "Proviron UK Guide: Retail vs Bulk Pricing, Shipping & FAQ"
+    },
+    {
+      "href": "/blog/order-hcg-uk-catalog-specs-lab-verification-bulk-pricing",
+      "anchor": "order HCG: UK Catalog Specs, Lab Verification & Bulk Pricing"
+    },
+    {
+      "href": "/blog/how-to-verify-clenbolic-batch-reports-authenticity-in-the-uk",
+      "anchor": "How to Verify Clenbolic Batch Reports & Authenticity in the UK"
+    }
+  ],
   "claimsToVerify": []
 }
