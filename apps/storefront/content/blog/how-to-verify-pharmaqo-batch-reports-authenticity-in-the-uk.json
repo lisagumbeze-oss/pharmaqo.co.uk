@@ -164,6 +164,15 @@
       "domain": "www.gov.uk"
     }
   ],
-  "reciprocalLinks": [],
+  "reciprocalLinks": [
+    {
+      "href": "/blog/pharmaqo-uk-guide-retail-vs-bulk-pricing-shipping-faq",
+      "anchor": "Pharmaqo UK Guide: Retail vs Bulk Pricing, Shipping & FAQ"
+    },
+    {
+      "href": "/blog/how-to-verify-order-hcg-batch-reports-authenticity-in-the-uk",
+      "anchor": "How to Verify order HCG Batch Reports & Authenticity in the UK"
+    }
+  ],
   "claimsToVerify": []
 }
