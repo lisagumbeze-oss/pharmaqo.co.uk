@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T16:26:06.780Z",
+  "updatedAt": "2026-12-25T16:23:58.623Z",
   "enabled": true,
   "requireApproval": false,
   "postsPerWeek": 3,
@@ -358,7 +358,7 @@
     },
     {
       "week": 1,
-      "publishAt": "2026-12-25",
+      "publishAt": "2026-12-28",
       "topicId": "topic_anavar-in-uk_commercial",
       "keyword": "Anavar in UK",
       "contentType": "buying-guide",
@@ -377,7 +377,7 @@
     },
     {
       "week": 1,
-      "publishAt": "2026-12-28",
+      "publishAt": "2026-12-30",
       "topicId": "topic_anavar-in-uk_informational",
       "keyword": "Anavar in UK",
       "contentType": "how-to-verify",
@@ -396,7 +396,7 @@
     },
     {
       "week": 1,
-      "publishAt": "2026-12-30",
+      "publishAt": "2027-01-01",
       "topicId": "topic_anavar-in-uk_guide",
       "keyword": "Anavar in UK",
       "contentType": "comparison-faq",
@@ -415,7 +415,7 @@
     },
     {
       "week": 2,
-      "publishAt": "2027-01-01",
+      "publishAt": "2027-01-04",
       "topicId": "topic_buy-cabergoline_commercial",
       "keyword": "buy Cabergoline",
       "contentType": "buying-guide",
@@ -434,7 +434,7 @@
     },
     {
       "week": 2,
-      "publishAt": "2027-01-04",
+      "publishAt": "2027-01-06",
       "topicId": "topic_buy-cabergoline_informational",
       "keyword": "buy Cabergoline",
       "contentType": "how-to-verify",
@@ -453,7 +453,7 @@
     },
     {
       "week": 2,
-      "publishAt": "2027-01-06",
+      "publishAt": "2027-01-08",
       "topicId": "topic_buy-cabergoline_guide",
       "keyword": "buy Cabergoline",
       "contentType": "comparison-faq",
@@ -472,7 +472,7 @@
     },
     {
       "week": 3,
-      "publishAt": "2027-01-08",
+      "publishAt": "2027-01-11",
       "topicId": "topic_pct-supplement_commercial",
       "keyword": "PCT supplement",
       "contentType": "buying-guide",
@@ -491,7 +491,7 @@
     },
     {
       "week": 3,
-      "publishAt": "2027-01-11",
+      "publishAt": "2027-01-13",
       "topicId": "topic_pct-supplement_informational",
       "keyword": "PCT supplement",
       "contentType": "how-to-verify",
@@ -510,7 +510,7 @@
     },
     {
       "week": 3,
-      "publishAt": "2027-01-13",
+      "publishAt": "2027-01-15",
       "topicId": "topic_pct-supplement_guide",
       "keyword": "PCT supplement",
       "contentType": "comparison-faq",
@@ -529,7 +529,7 @@
     },
     {
       "week": 4,
-      "publishAt": "2027-01-15",
+      "publishAt": "2027-01-18",
       "topicId": "topic_pharmaqo-uk-shop_commercial",
       "keyword": "Pharmaqo UK shop",
       "contentType": "buying-guide",
@@ -548,7 +548,7 @@
     },
     {
       "week": 4,
-      "publishAt": "2027-01-18",
+      "publishAt": "2027-01-20",
       "topicId": "topic_pharmaqo-uk-shop_informational",
       "keyword": "Pharmaqo UK shop",
       "contentType": "how-to-verify",
@@ -567,7 +567,7 @@
     },
     {
       "week": 4,
-      "publishAt": "2027-01-20",
+      "publishAt": "2027-01-22",
       "topicId": "topic_pharmaqo-uk-shop_guide",
       "keyword": "Pharmaqo UK shop",
       "contentType": "comparison-faq",
@@ -586,7 +586,7 @@
     },
     {
       "week": 5,
-      "publishAt": "2027-01-22",
+      "publishAt": "2027-01-25",
       "topicId": "topic_pharmaqo-wholesale-bulk_commercial",
       "keyword": "Pharmaqo wholesale bulk",
       "contentType": "buying-guide",
@@ -605,7 +605,7 @@
     },
     {
       "week": 5,
-      "publishAt": "2027-01-25",
+      "publishAt": "2027-01-27",
       "topicId": "topic_pharmaqo-wholesale-bulk_informational",
       "keyword": "Pharmaqo wholesale bulk",
       "contentType": "how-to-verify",
@@ -624,7 +624,7 @@
     },
     {
       "week": 5,
-      "publishAt": "2027-01-27",
+      "publishAt": "2027-01-29",
       "topicId": "topic_pharmaqo-wholesale-bulk_guide",
       "keyword": "Pharmaqo wholesale bulk",
       "contentType": "comparison-faq",
@@ -643,7 +643,7 @@
     },
     {
       "week": 6,
-      "publishAt": "2027-01-29",
+      "publishAt": "2027-02-01",
       "topicId": "topic_pharmaqo-lab-test-results_commercial",
       "keyword": "Pharmaqo lab test results",
       "contentType": "buying-guide",
@@ -662,7 +662,7 @@
     },
     {
       "week": 6,
-      "publishAt": "2027-02-01",
+      "publishAt": "2027-02-03",
       "topicId": "topic_pharmaqo-lab-test-results_informational",
       "keyword": "Pharmaqo lab test results",
       "contentType": "how-to-verify",
@@ -681,7 +681,7 @@
     },
     {
       "week": 6,
-      "publishAt": "2027-02-03",
+      "publishAt": "2027-02-05",
       "topicId": "topic_pharmaqo-lab-test-results_guide",
       "keyword": "Pharmaqo lab test results",
       "contentType": "comparison-faq",
