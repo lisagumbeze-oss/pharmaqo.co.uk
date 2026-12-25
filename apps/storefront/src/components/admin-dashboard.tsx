@@ -4,7 +4,9 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import AdminBlogPanel from '@/components/admin-blog-panel'
 import AdminSocialProofPanel from '@/components/admin-social-proof-panel'
+import OrderUpdateModal from '@/components/order-update-modal'
 import { useCart } from '@/context/cart-context'
+import type { EmailTimelineEntry } from '@/lib/order-updates'
 import type { WholesaleConfig, WholesaleTierRule } from '@pharmaqo/config'
 import { categories, products } from '@/lib/data'
 import { formatWholesalePrice } from '@/lib/wholesale'
@@ -109,6 +111,33 @@ export default function AdminDashboard({
   const [orderActionBusy, setOrderActionBusy] = useState<string | null>(null)
   const [orderActionError, setOrderActionError] = useState<string | null>(null)
   const [confirmDeleteOrderId, setConfirmDeleteOrderId] = useState<string | null>(null)
+  const [updateModalOrder, setUpdateModalOrder] = useState<WholesaleOrderRecord | null>(null)
+  const [timelineOrderId, setTimelineOrderId] = useState<string | null>(null)
+  const [timelinesByOrder, setTimelinesByOrder] = useState<Record<string, EmailTimelineEntry[]>>({})
+  const [loadingTimelineId, setLoadingTimelineId] = useState<string | null>(null)
+  const [viewingEmailEntry, setViewingEmailEntry] = useState<EmailTimelineEntry | null>(null)
+
+  const orderUpdateEmailsEnabled = process.env.NEXT_PUBLIC_ENABLE_ORDER_UPDATE_EMAILS !== 'false'
+
+  const toggleOrderTimeline = async (orderId: string) => {
+    if (timelineOrderId === orderId) {
+      setTimelineOrderId(null)
+      return
+    }
+    setTimelineOrderId(orderId)
+    setLoadingTimelineId(orderId)
+    try {
+      const res = await fetch(`/api/admin/orders/${encodeURIComponent(orderId)}/updates`, {
+        cache: 'no-store',
+      })
+      if (res.ok) {
+        const data = (await res.json()) as { timeline?: EmailTimelineEntry[] }
+        setTimelinesByOrder((prev) => ({ ...prev, [orderId]: data.timeline || [] }))
+      }
+    } finally {
+      setLoadingTimelineId(null)
+    }
+  }
 
   // Wholesale settings editor helpers
   const [savingSettings, setSavingSettings] = useState(false)
@@ -973,6 +1002,26 @@ export default function AdminDashboard({
                               </option>
                             ))}
                           </select>
+                          {orderUpdateEmailsEnabled && (
+                            <button
+                              type="button"
+                              onClick={() => setUpdateModalOrder(ord)}
+                              className="h-9 px-3 rounded-md bg-accent text-white text-xs font-bold hover:bg-accent-hover transition-colors"
+                            >
+                              Send update
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => void toggleOrderTimeline(ord.id)}
+                            className={`h-9 px-3 rounded-md border text-xs font-bold transition-colors ${
+                              timelineOrderId === ord.id
+                                ? 'border-[#0E1116] bg-[#0E1116] text-white'
+                                : 'border-[#CFCDC5] bg-white text-[#0E1116] hover:bg-paper'
+                            }`}
+                          >
+                            Comms
+                          </button>
                           <button
                             type="button"
                             onClick={() =>
@@ -1334,6 +1383,80 @@ export default function AdminDashboard({
                               {formatWholesalePrice(ord.deliveryCostMinor, wholesaleConfig)}
                             </span>
                           </div>
+                          {ord.shipment?.trackingNumber && (
+                            <div className="flex justify-between text-[#0B5D4E] font-semibold pt-1 border-t border-[#E3E1DA]">
+                              <span>Tracking ({ord.shipment.carrier})</span>
+                              <span>{ord.shipment.trackingNumber}</span>
+                            </div>
+                          )}
+                          {ord.emailBounced && (
+                            <div className="text-error font-semibold pt-1 border-t border-[#E3E1DA]">
+                              ⚠ Customer email bounced
+                              {ord.emailBounceReason ? `: ${ord.emailBounceReason}` : ''}. Contact
+                              via WhatsApp or phone.
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                      {timelineOrderId === ord.id && (
+                        <div className="rounded-xl border border-[#E3E1DA] bg-paper/50 p-4 space-y-2.5">
+                          <div className="flex items-center justify-between">
+                            <h3 className="font-display font-bold text-sm uppercase text-[#0E1116]">
+                              Customer Communications ({(timelinesByOrder[ord.id] || []).length})
+                            </h3>
+                            {orderUpdateEmailsEnabled && (
+                              <button
+                                type="button"
+                                onClick={() => setUpdateModalOrder(ord)}
+                                className="text-xs font-bold text-accent underline"
+                              >
+                                + Send Update Email
+                              </button>
+                            )}
+                          </div>
+                          {loadingTimelineId === ord.id ? (
+                            <p className="text-xs text-[#5B6470]">Loading communications...</p>
+                          ) : (timelinesByOrder[ord.id] || []).length === 0 ? (
+                            <p className="text-xs text-[#5B6470]">
+                              No manual or logged status emails recorded for this order yet.
+                            </p>
+                          ) : (
+                            <div className="divide-y divide-[#E3E1DA] rounded-lg border border-[#E3E1DA] bg-white">
+                              {(timelinesByOrder[ord.id] || []).map((entry) => (
+                                <div
+                                  key={entry.id}
+                                  className="px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"
+                                >
+                                  <div className="min-w-0">
+                                    <div className="flex items-center gap-2">
+                                      <span className="font-bold text-[#0E1116] truncate">
+                                        {entry.subject}
+                                      </span>
+                                      <span className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase bg-paper border border-[#E3E1DA]">
+                                        {entry.source} · {entry.status}
+                                      </span>
+                                    </div>
+                                    <p className="text-[11px] text-[#5B6470] mt-0.5">
+                                      To {entry.recipient} ·{' '}
+                                      {new Date(entry.createdAt).toLocaleString('en-GB')}
+                                      {entry.adminUserEmail ? ` · by ${entry.adminUserEmail}` : ''}
+                                      {entry.lastError ? ` · Error: ${entry.lastError}` : ''}
+                                    </p>
+                                  </div>
+                                  {entry.renderedHtml && (
+                                    <button
+                                      type="button"
+                                      onClick={() => setViewingEmailEntry(entry)}
+                                      className="h-8 px-3 rounded-md border border-[#CFCDC5] text-xs font-bold text-[#0E1116] hover:bg-paper"
+                                    >
+                                      View Email
+                                    </button>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          )}
                         </div>
                       )}
                     </div>
@@ -1969,6 +2092,61 @@ export default function AdminDashboard({
         {/* ── TAB 6: LIVE SOCIAL PROOF CONTROLS ──────────── */}
         {activeTab === 'social-proof' && <AdminSocialProofPanel />}
       </div>
+
+      {updateModalOrder && (
+        <OrderUpdateModal
+          order={updateModalOrder}
+          wholesaleConfig={wholesaleConfig}
+          onClose={() => setUpdateModalOrder(null)}
+          onSent={(updatedOrder, newEntry) => {
+            setOrders((prev) => prev.map((o) => (o.id === updatedOrder.id ? updatedOrder : o)))
+            setTimelinesByOrder((prev) => ({
+              ...prev,
+              [updatedOrder.id]: [newEntry, ...(prev[updatedOrder.id] || [])],
+            }))
+            setTimelineOrderId(updatedOrder.id)
+            setUpdateModalOrder(null)
+          }}
+        />
+      )}
+
+      {viewingEmailEntry && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Sent email viewer"
+        >
+          <div className="bg-white border border-[#E3E1DA] rounded-2xl shadow-2xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-[#E3E1DA] bg-paper flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <h3 className="font-bold text-sm text-[#0E1116] truncate">
+                  {viewingEmailEntry.subject}
+                </h3>
+                <p className="text-[11px] text-[#5B6470]">
+                  To {viewingEmailEntry.recipient} ·{' '}
+                  {new Date(viewingEmailEntry.createdAt).toLocaleString('en-GB')}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setViewingEmailEntry(null)}
+                className="h-8 px-3 rounded-md border border-[#CFCDC5] bg-white text-xs font-bold"
+              >
+                Close
+              </button>
+            </div>
+            <div className="p-4 bg-paper flex-1 overflow-auto">
+              <iframe
+                title="Sent email content"
+                sandbox=""
+                srcDoc={viewingEmailEntry.renderedHtml || ''}
+                className="w-full h-[460px] bg-white rounded-lg border border-[#E3E1DA]"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

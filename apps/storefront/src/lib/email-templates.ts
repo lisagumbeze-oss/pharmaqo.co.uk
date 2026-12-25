@@ -18,12 +18,12 @@ export interface RenderedEmailTemplate {
   text: string
 }
 
-const FONT_STACK =
+export const FONT_STACK =
   "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
-const DISPLAY_FONT_STACK =
+export const DISPLAY_FONT_STACK =
   "'Barlow Condensed', 'Arial Narrow', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif"
 
-function escapeHtml(value: unknown): string {
+export function escapeHtml(value: unknown): string {
   const str = typeof value === 'string' ? value : String(value ?? '')
   return str
     .replace(/&/g, '&amp;')
@@ -64,7 +64,7 @@ interface LayoutOptions {
   footerNote?: string
 }
 
-function renderEmailLayout(options: LayoutOptions): string {
+export function renderEmailLayout(options: LayoutOptions): string {
   const siteUrl = getPublicSiteUrl()
   const logoUrl = getBrandLogoUrl()
 
@@ -207,7 +207,7 @@ function renderKeyValueCard(rows: { label: string; valueHtml: string }[]): strin
   </table>`
 }
 
-function renderButton(
+export function renderButton(
   label: string,
   href: string,
   variant: 'accent' | 'dark' | 'outline' = 'accent',
@@ -263,7 +263,10 @@ const ORDER_STATUS_META: Record<
   },
 }
 
-function buildOrderLineItemsHtml(order: WholesaleOrderRecord, config: WholesaleConfig): string {
+export function buildOrderLineItemsHtml(
+  order: WholesaleOrderRecord,
+  config: WholesaleConfig,
+): string {
   const shipping = getShippingDetails(order.country)
   const deliveryInfo = shipping.methods[order.deliveryMethod]
   const totalUnits = order.lines.reduce((sum, l) => sum + l.quantity, 0)
@@ -382,7 +385,7 @@ function buildOrderAddressHtml(order: WholesaleOrderRecord): string {
   </table>`
 }
 
-function formatOrderLinesText(order: WholesaleOrderRecord, config: WholesaleConfig): string {
+export function formatOrderLinesText(order: WholesaleOrderRecord, config: WholesaleConfig): string {
   return order.lines
     .map(
       (l) =>

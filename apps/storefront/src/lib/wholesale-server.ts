@@ -86,6 +86,31 @@ export interface WholesaleOrderLineRecord {
 
 export type OrderStatus = 'pending_payment' | 'paid' | 'processing' | 'shipped' | 'cancelled'
 
+export interface OrderShipmentRecord {
+  carrier: string
+  trackingNumber: string
+  trackingUrl?: string
+  shippedDate?: string
+  estimatedDelivery?: string
+  shippedItemKeys?: string[]
+  pickupLocation?: string
+  pickupHours?: string
+  delayReason?: string
+  updatedAt: string
+}
+
+export interface OrderPaymentInstructionsRecord {
+  paymentMethod: string
+  bankName?: string
+  accountName?: string
+  accountNumber?: string
+  sortCodeOrIban?: string
+  paymentReference: string
+  dueDate?: string
+  instructions?: string
+  sentAt: string
+}
+
 export interface WholesaleOrderRecord {
   id: string
   reference: string
@@ -112,6 +137,10 @@ export interface WholesaleOrderRecord {
   currency: string
   lines: WholesaleOrderLineRecord[]
   socialProofOptOut?: boolean
+  shipment?: OrderShipmentRecord
+  paymentInstructionsSent?: OrderPaymentInstructionsRecord
+  emailBounced?: boolean
+  emailBounceReason?: string
   createdAt: string
 }
 
@@ -740,14 +769,63 @@ export async function notifyOrderParties(
   return delivery
 }
 
+export async function getOrderByIdServer(id: string): Promise<WholesaleOrderRecord | null> {
+  return withPg(
+    async (pool) => {
+      const res = await pool.query<{ payload: WholesaleOrderRecord }>(
+        `SELECT payload FROM storefront_orders WHERE id = $1 LIMIT 1`,
+        [id],
+      )
+      return res.rows[0]?.payload || null
+    },
+    () => readFileStore().orders.find((o) => o.id === id) || null,
+  )
+}
+
+export async function saveOrderRecordServer(order: WholesaleOrderRecord): Promise<void> {
+  await withPg(
+    async (pool) => {
+      await pool.query(
+        `UPDATE storefront_orders SET status = $2, payload = $3::jsonb WHERE id = $1`,
+        [order.id, order.status || 'pending_payment', JSON.stringify(order)],
+      )
+    },
+    () => {
+      const store = readFileStore()
+      const idx = store.orders.findIndex((o) => o.id === order.id)
+      if (idx !== -1) {
+        store.orders[idx] = order
+        writeFileStore(store)
+      }
+    },
+  )
+}
+
 export async function notifyOrderStatusCustomer(
   order: WholesaleOrderRecord,
 ): Promise<EmailDeliveryResult> {
   const settings = await getWholesaleSettingsServer()
   const adminEmail = getAdminNotificationEmail(settings.notificationEmail)
   const template = buildOrderStatusCustomerEmail(order, settings)
+  const status = order.status || 'pending_payment'
+  const uniqueEventKey = `${order.id}:${status}:customer`
 
-  return sendResendEmail({
+  // Suppress automatic duplicate if a linked manual update already sent for this event key
+  const alreadySent = await withPg(
+    async (pool) => {
+      const res = await pool.query<{ id: string }>(
+        `SELECT id FROM storefront_email_logs WHERE unique_event_key = $1 LIMIT 1`,
+        [uniqueEventKey],
+      )
+      return res.rows.length > 0
+    },
+    () => false,
+  )
+  if (alreadySent) {
+    return { sent: false, channel: 'skipped', error: 'Suppressed duplicate for linked update.' }
+  }
+
+  const res = await sendResendEmail({
     to: order.customerEmail,
     replyTo: adminEmail,
     subject: template.subject,
@@ -755,6 +833,37 @@ export async function notifyOrderStatusCustomer(
     text: template.text,
     tags: [{ name: 'category', value: 'order_status_update' }],
   })
+
+  await withPg(
+    async (pool) => {
+      await pool.query(
+        `INSERT INTO storefront_email_logs (id, order_id, unique_event_key, status, resend_email_id, created_at, payload)
+         VALUES ($1, $2, $3, $4, $5, NOW(), $6::jsonb)
+         ON CONFLICT (unique_event_key) DO NOTHING`,
+        [
+          `eml_${crypto.randomBytes(8).toString('hex')}`,
+          order.id,
+          res.sent ? uniqueEventKey : null,
+          res.sent ? 'sent' : 'failed',
+          res.id || null,
+          JSON.stringify({
+            source: 'automatic',
+            type: 'status_change',
+            subtype: status,
+            subject: template.subject,
+            recipient: order.customerEmail,
+            status: res.sent ? 'sent' : 'failed',
+            resendEmailId: res.id || null,
+            lastError: res.error || null,
+            createdAt: new Date().toISOString(),
+          }),
+        ],
+      )
+    },
+    () => {},
+  )
+
+  return res
 }
 
 export async function listContactMessagesServer(): Promise<ContactMessageRecord[]> {
