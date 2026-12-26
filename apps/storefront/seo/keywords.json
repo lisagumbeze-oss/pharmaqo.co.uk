@@ -522,6 +522,16 @@
       "pages": [],
       "source": "provided",
       "notes": "Permanent seasonal deals & spend-and-save landing page."
+    },
+    {
+      "keyword": "Superdrol",
+      "variants": ["Superdrol 25mg UK", "Pharmaqo Superdrol", "buy Superdrol UK"],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/product/superdrol-25-pharmaqo-labs",
+      "pages": [],
+      "source": "provided",
+      "notes": "New UK SEMrush entry on Dec 25, 2026 (1,900 vol, KD 27, pos #91)."
     }
   ]
 }

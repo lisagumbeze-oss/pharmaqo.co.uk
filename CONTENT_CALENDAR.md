@@ -1,6 +1,6 @@
 # Pharmaqo Auto Blog — 12-Week Content Calendar
 
-- **Updated:** 2026-12-25T16:23:58.623Z
+- **Updated:** 2026-12-26T20:54:49.680Z
 - **Cadence:** 3 posts/week (Monday, Wednesday, Friday at 09:00 Europe/London)
 - **Automation Enabled:** `true` | **Require Approval:** `false`
 - **Totals:** 48 topics (18 published, 30 scheduled, 0 quarantined)
