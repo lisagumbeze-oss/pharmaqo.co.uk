@@ -320,6 +320,11 @@ export const PRODUCT_SEO_OVERRIDES: Record<string, ProductSeoOverride> = {
     description:
       'Shop Pharmaqo Labs Testosterone AQ 50 online in the UK. Public third-party lab verification, tracked UK & EU courier dispatch, and automatic 10–30% bulk savings.',
   },
+  'boldenone-300-pharmaqo-labs': {
+    title: 'Boldenone 300 (300mg/ml) UK — Lab-Tested Pharmaqo Labs',
+    description:
+      'Buy Pharmaqo Labs Boldenone 300 (Boldenone Undecylenate 300mg/ml) online in the UK. Independent lab verification, tracked UK & EU delivery, and 10–30% bulk tier discounts.',
+  },
 }
 
 export const CATEGORY_SEO_OVERRIDES: Record<string, ProductSeoOverride> = {

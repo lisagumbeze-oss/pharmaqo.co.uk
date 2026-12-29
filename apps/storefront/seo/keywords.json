@@ -542,6 +542,16 @@
       "pages": [],
       "source": "provided",
       "notes": "New UK SEMrush entry on Dec 26, 2026 (210 vol, pos #70)."
+    },
+    {
+      "keyword": "Boldenone",
+      "variants": ["Boldenone 300mg UK", "Pharmaqo Boldenone 300", "Boldenone Undecylenate UK"],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/product/boldenone-300-pharmaqo-labs",
+      "pages": [],
+      "source": "provided",
+      "notes": "Ranking #16 (880 vol, KD 53) in Dec 2026 SEMrush export — prime Page-1 push target."
     }
   ]
 }
