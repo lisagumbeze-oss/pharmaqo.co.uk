@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { brand } from '@/lib/brand'
 import {
   LAST_UPDATED_ISO,
   buildBreadcrumbSchema,
@@ -14,9 +13,9 @@ import InternalLinkHub from '@/components/internal-link-hub'
 import JsonLd from '@/components/json-ld'
 import { getPageQuickAnswer } from '@/lib/quick-answer'
 
-const LAB_TITLE = 'Pharmaqo Labs Test Results — Quality Review & Lab Verification'
+const LAB_TITLE = 'Pharmaqo Reviews & Lab Test Results — Independent UK Verification'
 const LAB_DESC =
-  'Verify Pharmaqo Labs authenticity and quality with published third-party lab test results covering purity, potency, stability, and microbial safety across UK-stocked batches.'
+  'Independent Pharmaqo Labs reviews and third-party lab test results in the UK: verify purity, potency, stability, and microbial batch certificates before ordering.'
 
 export const metadata: Metadata = buildPageMetadata({
   title: LAB_TITLE,

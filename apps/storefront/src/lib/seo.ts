@@ -315,6 +315,11 @@ export const PRODUCT_SEO_OVERRIDES: Record<string, ProductSeoOverride> = {
     description:
       'Order Pharmaqo Labs Superdrol 25mg online in the UK. Independently batch verified with tracked UK & EU delivery and automatic 10–30% bulk tier discounts from 6+ units.',
   },
+  'testosterone-aq-50-pharmaqo-labs': {
+    title: 'Testosterone AQ 50 (50mg/ml) UK — Lab-Tested Pharmaqo Labs',
+    description:
+      'Shop Pharmaqo Labs Testosterone AQ 50 online in the UK. Public third-party lab verification, tracked UK & EU courier dispatch, and automatic 10–30% bulk savings.',
+  },
 }
 
 export const CATEGORY_SEO_OVERRIDES: Record<string, ProductSeoOverride> = {

@@ -532,6 +532,16 @@
       "pages": [],
       "source": "provided",
       "notes": "New UK SEMrush entry on Dec 25, 2026 (1,900 vol, KD 27, pos #91)."
+    },
+    {
+      "keyword": "Testosterone AQ 50",
+      "variants": ["Pharmaqo Testosterone AQ 50", "Testosterone Suspension UK", "testosterone 500"],
+      "priority": 3,
+      "intent": "informational",
+      "target": "/product/testosterone-aq-50-pharmaqo-labs",
+      "pages": [],
+      "source": "provided",
+      "notes": "New UK SEMrush entry on Dec 26, 2026 (210 vol, pos #70)."
     }
   ]
 }
