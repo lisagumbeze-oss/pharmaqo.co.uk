@@ -19,6 +19,7 @@ export type WholesaleAnalyticsEvent =
   | 'promo_add_to_cart'
   | 'promo_purchase'
   | 'promo_signup'
+  | 'contact_click'
 
 export function trackWholesaleEvent(
   event: WholesaleAnalyticsEvent,

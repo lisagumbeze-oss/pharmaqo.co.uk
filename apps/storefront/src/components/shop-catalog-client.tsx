@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import type { Category, Product } from '@/lib/data'
 import ProductCard from './product-card'
+import ContactChannelIcons from '@/components/contact-channel-icons'
 import { useCart } from '@/context/cart-context'
 import { isWholesaleProduct } from '@/lib/wholesale'
 import { trackWholesaleEvent } from '@/lib/analytics'
@@ -286,13 +287,22 @@ export default function ShopCatalogClient({
 
       {/* Product Grid */}
       {filteredProducts.length === 0 ? (
-        <div className="mt-10 bg-white border border-[#E3E1DA] rounded-xl p-10 text-center">
-          <p className="font-display text-xl font-bold uppercase text-[#0E1116]">
-            No matching products found
-          </p>
-          <p className="mt-1 text-xs text-[#5B6470]">
-            Try clearing your search filter or disabling the bulk-only filter.
-          </p>
+        <div className="mt-10 bg-white border border-[#E3E1DA] rounded-xl p-10 text-center flex flex-col items-center gap-4">
+          <div>
+            <p className="font-display text-xl font-bold uppercase text-[#0E1116]">
+              No matching products found
+            </p>
+            <p className="mt-1 text-xs text-[#5B6470]">
+              Try clearing your search filter, or message our team to check availability.
+            </p>
+          </div>
+          <ContactChannelIcons
+            variant="buttons"
+            location="empty_search"
+            ctx="general"
+            page={activeCategorySlug ? `/category/${activeCategorySlug}` : '/shop'}
+            title={search ? `Product search: ${search}` : 'Product catalog'}
+          />
         </div>
       ) : (
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

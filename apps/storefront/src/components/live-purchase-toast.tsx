@@ -355,8 +355,8 @@ export default function LivePurchaseToast() {
       onMouseLeave={handleResume}
       onFocusCapture={handlePause}
       onBlurCapture={handleResume}
-      className={`fixed z-30 bottom-[calc(8.75rem+env(safe-area-inset-bottom))] left-3 right-3 mx-auto max-w-[360px] md:mx-0 md:bottom-[5.25rem] md:w-[336px] ${
-        isRight ? 'md:left-auto md:right-6' : 'md:left-6 md:right-auto'
+      className={`fixed z-30 bottom-[calc(15.5rem+env(safe-area-inset-bottom))] left-3 right-3 mx-auto max-w-[360px] md:mx-0 md:bottom-6 md:w-[336px] ${
+        isRight ? 'md:left-auto md:right-6' : 'md:left-20 md:right-auto'
       } transition-all duration-200 ease-out motion-reduce:transition-none ${
         visible
           ? 'opacity-100 translate-y-0'

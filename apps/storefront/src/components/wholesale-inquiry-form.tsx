@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react'
 import { useCart } from '@/context/cart-context'
 import { brand } from '@/lib/brand'
 import { trackWholesaleEvent } from '@/lib/analytics'
+import ContactChannelIcons from '@/components/contact-channel-icons'
 
 export default function WholesaleInquiryForm({ initialProduct = '' }: { initialProduct?: string }) {
   const { wholesaleConfig } = useCart()
@@ -64,12 +65,6 @@ export default function WholesaleInquiryForm({ initialProduct = '' }: { initialP
     }
   }
 
-  const whatsappUrl = wholesaleConfig.whatsappNumber
-    ? `https://wa.me/${wholesaleConfig.whatsappNumber}?text=${encodeURIComponent(
-        `Hello Pharmaqo Wholesale team, I'd like a quote for a bulk order${productInterest ? ` (${productInterest})` : ''}.`,
-      )}`
-    : null
-
   return (
     <div
       id="wholesale-inquiry"
@@ -89,16 +84,14 @@ export default function WholesaleInquiryForm({ initialProduct = '' }: { initialP
           </p>
         </div>
 
-        {whatsappUrl && (
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-md bg-[#1F9D55] text-white font-display text-xs font-bold uppercase tracking-wider hover:opacity-90 shrink-0"
-          >
-            Chat on WhatsApp →
-          </a>
-        )}
+        <ContactChannelIcons
+          variant="buttons"
+          location="wholesale"
+          ctx="wholesale"
+          page="/wholesale"
+          title="Wholesale Inquiry"
+          className="shrink-0"
+        />
       </div>
 
       {submittedId ? (

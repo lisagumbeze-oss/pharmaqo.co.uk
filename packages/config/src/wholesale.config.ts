@@ -113,7 +113,7 @@ export function getDefaultWholesaleConfig(): WholesaleConfig {
     categoryRules: {},
     productOverrides: {},
     notificationEmail: envObj.WHOLESALE_NOTIFY_EMAIL || brand.support.email,
-    whatsappNumber: brand.support.whatsapp.replace(/[^\d]/g, ''),
+    whatsappNumber: '',
   }
 }
 

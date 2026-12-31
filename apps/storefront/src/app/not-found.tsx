@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { brand } from '@/lib/brand'
+import ContactChannelIcons from '@/components/contact-channel-icons'
 
 export default function NotFound() {
   return (
@@ -35,6 +36,19 @@ export default function NotFound() {
           >
             Lab Test Results
           </Link>
+        </div>
+
+        <div className="pt-4 flex flex-col items-center gap-2.5">
+          <p className="text-xs font-semibold text-[#5B6470]">
+            Need help finding a product? Reach our team directly:
+          </p>
+          <ContactChannelIcons
+            variant="buttons"
+            location="not_found"
+            ctx="general"
+            page="/404"
+            title="Page Not Found"
+          />
         </div>
       </div>
     </div>

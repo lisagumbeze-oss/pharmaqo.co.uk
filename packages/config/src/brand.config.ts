@@ -22,11 +22,11 @@ export const brand = {
   /** Full base URL */
   url: 'https://pharmaqo.co.uk',
 
-  /** Support contact */
+  /** Support contact (phone/WhatsApp/Telegram are kept server-only via env vars) */
   support: {
     email: 'info@pharmaqo.co.uk',
-    phone: '+44 7456 046099',
-    whatsapp: '447456046099',
+    phone: '',
+    whatsapp: '',
   },
 
   /** Social handles */

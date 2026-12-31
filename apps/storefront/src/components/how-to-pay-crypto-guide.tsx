@@ -14,6 +14,7 @@ import {
   Wallet,
 } from 'lucide-react'
 import { brand } from '@/lib/brand'
+import ContactChannelIcons from '@/components/contact-channel-icons'
 
 type ProviderKey = 'moonpay' | 'bitcoincom' | 'coinbase'
 
@@ -86,10 +87,6 @@ export default function HowToPayCryptoGuide() {
   const [activeProvider, setActiveProvider] = useState<ProviderKey>('moonpay')
   const currentGuide = PROVIDERS.find((p) => p.id === activeProvider) ?? PROVIDERS[0]
 
-  const whatsappUrl = `https://wa.me/${brand.support.whatsapp}?text=${encodeURIComponent(
-    `Hello ${brand.name}, I'm ready to send my completed crypto payment screenshot for my order on ${brand.domain}.`,
-  )}`
-
   const mailtoUrl = `mailto:${brand.support.email}?subject=${encodeURIComponent(
     `Crypto Payment Screenshot — ${brand.name} UK`,
   )}`
@@ -120,15 +117,13 @@ export default function HowToPayCryptoGuide() {
             <span>Shop &amp; Save 5%</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#0E1116] px-5 font-display text-sm font-semibold uppercase tracking-wider text-[#F6F5F1] transition-colors hover:bg-black"
-          >
-            <MessageCircle className="h-4 w-4 text-[#19C3A6]" aria-hidden="true" />
-            <span>Need Help? Chat on WhatsApp</span>
-          </a>
+          <ContactChannelIcons
+            variant="buttons"
+            location="crypto_guide"
+            ctx="general"
+            page="/how-to-pay-with-crypto"
+            title="Crypto Payment Support"
+          />
         </div>
       </section>
 
@@ -259,16 +254,14 @@ export default function HowToPayCryptoGuide() {
             </div>
           </div>
 
-          <div className="flex shrink-0 flex-wrap gap-2.5">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#0E1116] px-5 font-display text-xs font-bold uppercase tracking-wider text-[#F6F5F1] shadow-sm transition-colors hover:bg-black"
-            >
-              <MessageCircle className="h-4 w-4 text-[#19C3A6]" aria-hidden="true" />
-              <span>Send via WhatsApp</span>
-            </a>
+          <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+            <ContactChannelIcons
+              variant="buttons"
+              location="crypto_guide"
+              ctx="general"
+              page="/how-to-pay-with-crypto"
+              title="Crypto Payment Screenshot"
+            />
             <a
               href={mailtoUrl}
               className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#5D0261]/30 bg-white px-5 font-display text-xs font-bold uppercase tracking-wider text-[#5D0261] transition-colors hover:bg-[#5D0261] hover:text-white"

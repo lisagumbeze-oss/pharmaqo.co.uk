@@ -1805,7 +1805,7 @@ export default function AdminDashboard({
                       <input
                         id="admin-wa"
                         type="text"
-                        placeholder="447456046099"
+                        placeholder="Configured via server env"
                         value={settings.whatsappNumber}
                         onChange={(e) =>
                           setSettings({ ...settings, whatsappNumber: e.target.value })

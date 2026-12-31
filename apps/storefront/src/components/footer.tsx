@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { brand } from '@/lib/brand'
+import ContactChannelIcons from '@/components/contact-channel-icons'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -34,6 +35,15 @@ export default function Footer() {
             >
               {brand.support.email}
             </a>
+            <ContactChannelIcons
+              variant="inline"
+              location="footer"
+              ctx="general"
+              page="/"
+              title={brand.name}
+              dark
+              className="pt-1"
+            />
           </div>
 
           {/* Shop */}

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getAdminSession } from '@/lib/admin-auth'
+import { signOrderContactToken } from '@/lib/contact-channels-server'
 import {
   createValidatedWholesaleOrderServer,
   deleteOrderServer,
@@ -170,8 +171,9 @@ export async function POST(req: Request) {
     }
 
     const notified = await notifyOrderParties(result.order)
+    const contactOrderToken = signOrderContactToken(result.order.reference)
 
-    return NextResponse.json({ order: result.order, notified })
+    return NextResponse.json({ order: result.order, notified, contactOrderToken })
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Order validation failed'
     return NextResponse.json({ error: message }, { status: 400 })

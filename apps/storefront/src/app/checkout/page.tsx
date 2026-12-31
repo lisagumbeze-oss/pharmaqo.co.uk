@@ -10,6 +10,7 @@ import { resolveShippingCostWithPromo } from '@/lib/promo'
 import { CHECKOUT_COUNTRIES, getShippingDetails } from '@/lib/countries'
 import type { WholesaleOrderRecord } from '@/lib/wholesale-server'
 import { trackWholesaleEvent } from '@/lib/analytics'
+import ContactChannelIcons from '@/components/contact-channel-icons'
 
 const BANK_TRANSFER_MIN_SUBTOTAL_MINOR = 10000 // £100.00
 
@@ -40,6 +41,7 @@ export default function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [confirmedOrder, setConfirmedOrder] = useState<WholesaleOrderRecord | null>(null)
+  const [contactOrderToken, setContactOrderToken] = useState<string | undefined>(undefined)
   const [customerEmailSent, setCustomerEmailSent] = useState(false)
 
   useEffect(() => {
@@ -111,11 +113,13 @@ export default function CheckoutPage() {
         error?: string
         order?: WholesaleOrderRecord
         notified?: { customer?: { sent?: boolean } }
+        contactOrderToken?: string
       }
       if (!res.ok || !data.order) {
         setSubmitError(data.error || 'Unable to validate and place order.')
       } else {
         setConfirmedOrder(data.order)
+        setContactOrderToken(data.contactOrderToken)
         setCustomerEmailSent(Boolean(data.notified?.customer?.sent))
         if ((data.order.promoDiscountMinor || 0) > 0 || data.order.deliveryCostMinor === 0) {
           trackWholesaleEvent('promo_purchase', {
@@ -280,20 +284,15 @@ export default function CheckoutPage() {
                 </Link>
               </p>
             )}
-            {wholesaleConfig.whatsappNumber && (
-              <a
-                href={`https://wa.me/${wholesaleConfig.whatsappNumber}?text=${encodeURIComponent(
-                  `Hello Pharmaqo, I just placed order ${confirmedOrder.reference} via ${
-                    confirmedOrder.paymentMethod === 'crypto' ? 'Cryptocurrency' : 'Bank Transfer'
-                  } (${formatWholesalePrice(confirmedOrder.totalMinor, wholesaleConfig)}). Please share payment details.`,
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-md bg-[#0E1116] text-[#F6F5F1] font-display font-bold text-xs uppercase tracking-wider hover:bg-black transition-colors"
-              >
-                Contact on WhatsApp →
-              </a>
-            )}
+            <ContactChannelIcons
+              variant="buttons"
+              location="order"
+              ctx="order"
+              orderToken={contactOrderToken}
+              page="/checkout"
+              title="Order Confirmation"
+              className="pt-1"
+            />
           </div>
         </div>
 

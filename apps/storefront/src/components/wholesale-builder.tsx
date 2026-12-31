@@ -1,12 +1,14 @@
 'use client'
 
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { ShoppingBag } from 'lucide-react'
 import { useCart } from '@/context/cart-context'
 import { categories, products } from '@/lib/data'
+import ContactChannelIcons from '@/components/contact-channel-icons'
+import { dispatchDockContext } from '@/lib/contact-channels'
 import {
   formatWholesalePrice,
   getProductLineTotal,
@@ -128,6 +130,21 @@ export default function BulkOrderBuilder() {
       selectedLines,
     }
   }, [quantities, variants, wholesaleConfig])
+
+  // Sync live wholesale bulk selection with the left floating dock
+  useEffect(() => {
+    dispatchDockContext({
+      ctx: 'wholesale',
+      items: summary.selectedLines.map(({ product, variant, quantity }) => ({
+        id: product.handle || product.id,
+        qty: quantity,
+        variant,
+      })),
+      category: activeCategory !== 'all' ? activeCategory : undefined,
+      page: '/wholesale',
+    })
+    return () => dispatchDockContext(null)
+  }, [summary.selectedLines, activeCategory])
 
   const handleApplyCsv = () => {
     const lines = csvInput
@@ -717,6 +734,23 @@ export default function BulkOrderBuilder() {
               ✓ {addedFeedback}
             </p>
           )}
+
+          <div className="pt-3 border-t border-[#E3E1DA]">
+            <ContactChannelIcons
+              variant="inline"
+              location="wholesale"
+              ctx="wholesale"
+              items={summary.selectedLines.map(({ product, variant, quantity }) => ({
+                id: product.handle || product.id,
+                qty: quantity,
+                variant,
+              }))}
+              category={activeCategory !== 'all' ? activeCategory : undefined}
+              page="/wholesale"
+              caption="Need a custom bulk quote?"
+              className="w-full justify-between"
+            />
+          </div>
 
           <p className="text-[11px] text-[#5B6470] leading-relaxed">
             Invoices include only your selected products with sizes, specifications, tier savings

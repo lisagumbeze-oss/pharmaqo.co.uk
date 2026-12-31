@@ -8,6 +8,7 @@ import { TubGraphic } from '@pharmaqo/ui'
 import { formatWholesalePrice, MIN_ORDER_SUBTOTAL_MINOR } from '@/lib/wholesale'
 import { getProductByHandle, products } from '@/lib/data'
 import WholesaleInvoiceActions from '@/components/wholesale-invoice-actions'
+import ContactChannelIcons from '@/components/contact-channel-icons'
 
 export default function CartPage() {
   const {
@@ -383,6 +384,22 @@ export default function CartPage() {
                   Minimum Order £100.00
                 </button>
               )}
+
+              <div className="pt-3 border-t border-[#E3E1DA] flex items-center justify-between gap-2">
+                <ContactChannelIcons
+                  variant="inline"
+                  location="cart"
+                  ctx="cart"
+                  items={items.map((it) => ({
+                    id: it.id,
+                    qty: it.quantity,
+                    variant: it.variant,
+                  }))}
+                  page="/cart"
+                  caption="Need help with your order?"
+                  className="w-full justify-between"
+                />
+              </div>
             </div>
           </div>
         )}

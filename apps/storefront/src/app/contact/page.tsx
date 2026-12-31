@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { brand } from '@/lib/brand'
 import FaqSection from '@/components/faq-section'
+import ContactChannelIcons from '@/components/contact-channel-icons'
 
 interface ContactSubmissionResult {
   reference: string
@@ -213,27 +214,31 @@ export default function ContactPage() {
             </form>
           )}
 
-          <div className="border-t border-[#E3E1DA] pt-6 mt-6 flex flex-wrap gap-6 text-xs text-[#5B6470]">
-            <div>
-              <span className="font-bold text-ink block">Email</span>
-              <a href={`mailto:${brand.support.email}`} className="text-accent underline">
-                {brand.support.email}
-              </a>
+          <div className="border-t border-[#E3E1DA] pt-6 mt-6 flex flex-col gap-5">
+            <div className="flex flex-col gap-2.5">
+              <span className="font-bold text-xs uppercase tracking-wider text-ink">
+                Instant Messaging
+              </span>
+              <ContactChannelIcons
+                variant="buttons"
+                location="contact_page"
+                ctx="general"
+                page="/contact"
+                title="Contact Support"
+              />
             </div>
-            <div>
-              <span className="font-bold text-ink block">WhatsApp</span>
-              <a
-                href={`https://wa.me/${brand.support.whatsapp}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent underline"
-              >
-                Chat on WhatsApp →
-              </a>
-            </div>
-            <div>
-              <span className="font-bold text-ink block">Registered Office</span>
-              <span>71-75 Shelton Street, Covent Garden, London, WC2H 9JQ</span>
+
+            <div className="flex flex-wrap gap-6 text-xs text-[#5B6470]">
+              <div>
+                <span className="font-bold text-ink block">Email</span>
+                <a href={`mailto:${brand.support.email}`} className="text-accent underline">
+                  {brand.support.email}
+                </a>
+              </div>
+              <div>
+                <span className="font-bold text-ink block">Registered Office</span>
+                <span>71-75 Shelton Street, Covent Garden, London, WC2H 9JQ</span>
+              </div>
             </div>
           </div>
         </div>

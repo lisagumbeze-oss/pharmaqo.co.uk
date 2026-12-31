@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "linkMode": "server",
+  "whatsapp": { "enabled": true },
+  "telegram": { "enabled": true },
+  "dock": { "side": "left", "backToTop": true, "showAfterScrollPx": 300 },
+  "iconStyle": "brand",
+  "showPriceInMessage": true,
+  "messageTemplates": {
+    "product": {
+      "en": "Hello {Brand}, I'm interested in this product:\n{ProductName}{VariantLine}{QtyLine}{PriceLine}{SkuLine}\n{Url}\nIs it available?"
+    },
+    "cart": {
+      "en": "Hello {Brand}, I need help with my cart:\n{Items}\nCart total: {Total}"
+    },
+    "wholesale": {
+      "en": "Hello {Brand}, I'd like a bulk/wholesale quote:\n{Selection}"
+    },
+    "order": {
+      "en": "Hello {Brand}, I have a question about my order #{OrderNumber}."
+    },
+    "general": {
+      "en": "Hello {Brand}, I have a question regarding {PageTitle}:\n{Url}"
+    }
+  },
+  "excludePages": ["/admin"],
+  "telegramClipboardFallback": false
+}

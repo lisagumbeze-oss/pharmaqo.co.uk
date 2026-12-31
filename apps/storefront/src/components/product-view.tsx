@@ -1,13 +1,14 @@
 'use client'
 
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useCart } from '@/context/cart-context'
 import { TubGraphic, NutritionTable } from '@pharmaqo/ui'
 import { scaleMinorPriceByBps } from '@pharmaqo/calculators'
 import type { Product } from '@/lib/data'
-import { brand } from '@/lib/brand'
+import ContactChannelIcons from '@/components/contact-channel-icons'
+import { dispatchDockContext } from '@/lib/contact-channels'
 import {
   formatWholesalePrice,
   getProductLineTotal,
@@ -63,15 +64,42 @@ export default function ProductView({ product, related }: ProductViewProps) {
     () => getProductNextTier(productForPricing, quantity, wholesaleConfig),
     [productForPricing, quantity, wholesaleConfig],
   )
-  const whatsappDigits = (wholesaleConfig.whatsappNumber || brand.support.whatsapp || '').replace(
-    /[^\d]/g,
-    '',
-  )
-  const whatsappHref = whatsappDigits
-    ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
-        `Hi, I'm interested in ${product.name} (${selectedSize.label}, Qty: ${quantity}). Could you help me order?`,
-      )}`
-    : null
+
+  const activeVariantLabel =
+    selectedSize.label === 'Standard' && purchaseMode === 'onetime'
+      ? 'Standard'
+      : `${selectedSize.label}${purchaseMode === 'subscribe' ? ' · Subscribe & Save' : ''}`
+
+  // Sync live product, variant, and quantity with the left floating dock
+  useEffect(() => {
+    dispatchDockContext({
+      ctx: 'product',
+      productId: product.handle || product.id,
+      variant: activeVariantLabel,
+      qty: quantity,
+      category: product.categorySlug,
+    })
+    return () => dispatchDockContext(null)
+  }, [product.handle, product.id, product.categorySlug, activeVariantLabel, quantity])
+
+  // Raise mobile floating dock offset above the sticky Add-to-Cart bar on product pages
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const mq = window.matchMedia('(max-width: 767px)')
+    const applyOffset = () => {
+      if (mq.matches) {
+        document.documentElement.style.setProperty('--floating-bottom-offset', '9.25rem')
+      } else {
+        document.documentElement.style.removeProperty('--floating-bottom-offset')
+      }
+    }
+    applyOffset()
+    mq.addEventListener('change', applyOffset)
+    return () => {
+      mq.removeEventListener('change', applyOffset)
+      document.documentElement.style.removeProperty('--floating-bottom-offset')
+    }
+  }, [])
 
   const tubColors: Record<string, string> = {
     protein: '#2B3440',
@@ -496,27 +524,18 @@ export default function ProductView({ product, related }: ProductViewProps) {
             </button>
           </div>
 
-          {/* WhatsApp Direct Inquiry / Order CTA */}
-          {whatsappHref && (
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Order or ask about ${product.name} on WhatsApp`}
-              className="inline-flex items-center justify-center gap-2.5 min-h-[48px] w-full px-4 rounded-md bg-[#25D366] text-white font-display text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-[#20BD5A] transition-colors shadow-sm"
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.43Zm-8.46 18.36h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.9 9.9 0 0 1-1.52-5.3c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 0 1 2.91 7.01c0 5.47-4.46 9.92-9.96 9.89Zm5.44-7.43c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z" />
-              </svg>
-              Order or Ask on WhatsApp
-            </a>
-          )}
+          {/* Product Contact Icons Row (WhatsApp & Telegram, live variant + qty) */}
+          <ContactChannelIcons
+            variant="product"
+            location="product_page"
+            ctx="product"
+            productId={product.handle || product.id}
+            productName={product.name}
+            category={product.categorySlug}
+            variantLabel={activeVariantLabel}
+            qty={quantity}
+            caption="Ask about this product"
+          />
 
           {/* Live Line Summary + Custom 500+ Quote Link */}
           <div
@@ -790,6 +809,14 @@ export default function ProductView({ product, related }: ProductViewProps) {
                     Add
                   </button>
                 </div>
+                <ContactChannelIcons
+                  variant="card"
+                  location="shop_card"
+                  ctx="product"
+                  productId={rel.handle || rel.id}
+                  productName={rel.name}
+                  category={rel.categorySlug}
+                />
               </article>
             ))}
           </div>

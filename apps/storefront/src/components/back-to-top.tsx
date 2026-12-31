@@ -1,64 +1,258 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { brand } from '@/lib/brand'
+import React, { useEffect, useMemo, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { useCart } from '@/context/cart-context'
+import {
+  buildContactHref,
+  contactChannelsConfig,
+  DOCK_CONTEXT_EVENT,
+  getEnabledChannels,
+  isExcludedContactPath,
+  OVERLAY_STATE_EVENT,
+  type ContactChannel,
+  type ContactHrefParams,
+} from '@/lib/contact-channels'
+import { trackWholesaleEvent } from '@/lib/analytics'
 
-const SHOW_AFTER_PX = 400
-
+/**
+ * Left-side floating contact dock + Back to top button (single source of truth).
+ * - Order: WhatsApp, Telegram, Back to top (vertical stack on left side).
+ * - Uses IntersectionObserver on `#page-top-sentinel` (no scroll listener).
+ * - Reserves the Back to top slot so the dock never jumps when scrolling.
+ * - Hides automatically when a modal, cart drawer, or mobile menu is open, or on excluded pages.
+ */
 export default function BackToTop() {
-  const [visible, setVisible] = useState(false)
-  const { wholesaleConfig } = useCart()
-  const whatsappNumber = wholesaleConfig.whatsappNumber || brand.support.whatsapp
+  const pathname = usePathname() || '/'
+  const { isOpen: cartOpen, items: cartItems } = useCart()
+  const [showTop, setShowTop] = useState(false)
+  const [overlayOpen, setOverlayOpen] = useState(false)
+  const [liveContext, setLiveContext] = useState<ContactHrefParams | null>(null)
+  const [pageTitle, setPageTitle] = useState<string>('')
 
+  const channels = getEnabledChannels()
+  const showBackToTop = contactChannelsConfig.dock.backToTop
+  const thresholdPx = contactChannelsConfig.dock.showAfterScrollPx || 300
+  const side = contactChannelsConfig.dock.side || 'left'
+
+  // Reset live page context on route change and capture document title
   useEffect(() => {
-    const onScroll = () => {
-      setVisible(window.scrollY > SHOW_AFTER_PX)
+    setLiveContext(null)
+    if (typeof document !== 'undefined') {
+      setPageTitle(document.title || '')
     }
+  }, [pathname])
 
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+  // Listen for live product / wholesale context updates from active page components
+  useEffect(() => {
+    const onContext = (e: Event) => {
+      const custom = e as CustomEvent<ContactHrefParams | null>
+      setLiveContext(custom.detail ?? null)
+    }
+    const onOverlay = (e: Event) => {
+      const custom = e as CustomEvent<{ open?: boolean }>
+      setOverlayOpen(Boolean(custom.detail?.open))
+    }
+    window.addEventListener(DOCK_CONTEXT_EVENT, onContext)
+    window.addEventListener(OVERLAY_STATE_EVENT, onOverlay)
+    return () => {
+      window.removeEventListener(DOCK_CONTEXT_EVENT, onContext)
+      window.removeEventListener(OVERLAY_STATE_EVENT, onOverlay)
+    }
   }, [])
 
-  return (
-    <div className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] left-4 z-30 flex items-center gap-2.5 md:bottom-6 md:left-6">
-      <a
-        href={`https://wa.me/${whatsappNumber}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-        title="Chat on WhatsApp"
-        className="flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-md transition-transform hover:scale-105 hover:bg-[#20BD5A] focus-visible:outline-2 focus-visible:outline-accent"
-      >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.43Zm-8.46 18.36h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.9 9.9 0 0 1-1.52-5.3c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 0 1 2.91 7.01c0 5.47-4.46 9.92-9.96 9.89Zm5.44-7.43c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z" />
-        </svg>
-      </a>
+  // Detect any aria-modal="true" dialog open in the DOM so dock hides behind modals
+  useEffect(() => {
+    if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') return
+    const checkModals = () => {
+      const hasModal = Boolean(document.querySelector('[aria-modal="true"], dialog[open]'))
+      setOverlayOpen(hasModal)
+    }
+    checkModals()
+    const observer = new MutationObserver(checkModals)
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['aria-modal', 'open'],
+    })
+    return () => observer.disconnect()
+  }, [])
 
-      {visible && (
-        <button
-          type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label="Back to top"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E3E1DA] bg-white text-ink shadow-md transition-colors hover:bg-accent hover:text-white hover:border-accent focus-visible:outline-2 focus-visible:outline-accent"
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+  // IntersectionObserver on a top sentinel (no scroll event listener)
+  useEffect(() => {
+    if (!showBackToTop || typeof IntersectionObserver === 'undefined') return
+    const sentinel = document.getElementById('page-top-sentinel')
+    if (!sentinel) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0]
+        if (entry) {
+          setShowTop(!entry.isIntersecting)
+        }
+      },
+      {
+        root: null,
+        rootMargin: `${thresholdPx}px 0px 0px 0px`,
+        threshold: 0,
+      },
+    )
+    observer.observe(sentinel)
+    return () => observer.disconnect()
+  }, [showBackToTop, thresholdPx])
+
+  // Build page-aware params for WhatsApp & Telegram links
+  const dockParams = useMemo<ContactHrefParams>(() => {
+    if (liveContext) {
+      return { ...liveContext, location: 'dock' }
+    }
+    if (pathname === '/cart' && cartItems.length > 0) {
+      return {
+        ctx: 'cart',
+        items: cartItems.map((it) => ({ id: it.id, qty: it.quantity, variant: it.variant })),
+        page: pathname,
+        location: 'dock',
+      }
+    }
+    if (pathname.startsWith('/wholesale')) {
+      return {
+        ctx: 'wholesale',
+        page: pathname,
+        location: 'dock',
+      }
+    }
+    if (pathname.startsWith('/category/')) {
+      const slug = pathname.replace(/^\/category\//, '').split('/')[0]
+      return {
+        ctx: 'general',
+        category: slug,
+        page: pathname,
+        title: pageTitle,
+        location: 'dock',
+      }
+    }
+    return {
+      ctx: 'general',
+      page: pathname,
+      title: pageTitle,
+      location: 'dock',
+    }
+  }, [liveContext, pathname, cartItems, pageTitle])
+
+  if (!contactChannelsConfig.enabled || isExcludedContactPath(pathname)) {
+    return null
+  }
+  if (channels.length === 0 && !showBackToTop) {
+    return null
+  }
+
+  const isHidden = cartOpen || overlayOpen
+
+  const handleBackToTop = () => {
+    const prefersReduced =
+      typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReduced ? 'auto' : 'smooth',
+    })
+
+    // Return keyboard focus sensibly to the top of the page
+    const topTarget =
+      document.getElementById('page-top-anchor') || document.querySelector('main') || document.body
+    if (topTarget instanceof HTMLElement) {
+      if (!topTarget.hasAttribute('tabindex')) {
+        topTarget.setAttribute('tabindex', '-1')
+      }
+      topTarget.focus({ preventScroll: true })
+    }
+  }
+
+  const handleChannelClick = (channel: ContactChannel) => {
+    trackWholesaleEvent('contact_click', {
+      channel,
+      location: 'dock',
+      product_id: dockParams.productId,
+      category: dockParams.category,
+      page_type: dockParams.ctx || (dockParams.productId ? 'product' : 'general'),
+    })
+  }
+
+  const getButtonStyle = (channel: ContactChannel) => {
+    const style = contactChannelsConfig.iconStyle
+    if (style === 'mono') {
+      return 'bg-[#0E1116] text-white hover:bg-black'
+    }
+    if (style === 'themed') {
+      return 'bg-accent text-white hover:bg-accent-hover'
+    }
+    return channel === 'whatsapp'
+      ? 'bg-[#25D366] text-white hover:bg-[#1FB858]'
+      : 'bg-[#229ED9] text-white hover:bg-[#1B8BC2]'
+  }
+
+  const sideStyle: React.CSSProperties =
+    side === 'right'
+      ? {
+          right: '16px',
+          bottom: 'calc(var(--floating-bottom-offset, 16px) + env(safe-area-inset-bottom))',
+        }
+      : {
+          left: '16px',
+          bottom: 'calc(var(--floating-bottom-offset, 16px) + env(safe-area-inset-bottom))',
+        }
+
+  return (
+    <aside
+      aria-label="Chat with us and back to top"
+      aria-hidden={isHidden || undefined}
+      style={sideStyle}
+      className={`fixed z-30 flex flex-col items-center gap-2.5 transition-opacity duration-150 motion-reduce:transition-none ${
+        isHidden ? 'opacity-0 pointer-events-none' : 'opacity-100'
+      }`}
+    >
+      {channels.map((channel) => {
+        const label = channel === 'whatsapp' ? 'Chat on WhatsApp' : 'Message us on Telegram'
+        return (
+          <a
+            key={channel}
+            href={buildContactHref(channel, dockParams)}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            tabIndex={isHidden ? -1 : undefined}
+            aria-label={label}
+            title={label}
+            onClick={() => handleChannelClick(channel)}
+            className={`flex h-11 w-11 items-center justify-center rounded-full shadow-md transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${getButtonStyle(channel)}`}
           >
-            <path d="M12 19V5" />
-            <path d="m5 12 7-7 7 7" />
-          </svg>
-        </button>
+            <svg width="22" height="22" aria-hidden="true" focusable="false">
+              <use href={channel === 'whatsapp' ? '#icon-whatsapp' : '#icon-telegram'} />
+            </svg>
+          </a>
+        )
+      })}
+
+      {/* Reserved 44px slot for Back to top so dock never jumps */}
+      {showBackToTop && (
+        <div className="h-11 w-11">
+          <button
+            type="button"
+            onClick={handleBackToTop}
+            aria-label="Back to top"
+            title="Back to top"
+            tabIndex={showTop && !isHidden ? 0 : -1}
+            aria-hidden={!showTop || isHidden ? true : undefined}
+            className={`flex h-11 w-11 items-center justify-center rounded-full border border-[#E3E1DA] bg-white text-[#0E1116] shadow-md transition-[opacity,transform] duration-150 hover:-translate-y-0.5 hover:bg-accent hover:text-white hover:border-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              showTop ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+            }`}
+          >
+            <svg width="18" height="18" aria-hidden="true" focusable="false">
+              <use href="#icon-arrow-up" />
+            </svg>
+          </button>
+        </div>
       )}
-    </div>
+    </aside>
   )
 }

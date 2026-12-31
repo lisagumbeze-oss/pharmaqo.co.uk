@@ -8,6 +8,7 @@ import { brand } from '@/lib/brand'
 import { useCart } from '@/context/cart-context'
 import { trackWholesaleEvent } from '@/lib/analytics'
 import { isSeasonalPromoActive } from '@/lib/promo'
+import { dispatchOverlayState } from '@/lib/contact-channels'
 
 const ANNOUNCEMENT_DISMISSED_KEY = 'pharmaqo_wholesale_announcement_dismissed_v1'
 
@@ -16,6 +17,11 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [bannerDismissed, setBannerDismissed] = useState(false)
   const { openCart, itemCount, wholesaleConfig } = useCart()
+
+  useEffect(() => {
+    dispatchOverlayState(mobileOpen)
+    return () => dispatchOverlayState(false)
+  }, [mobileOpen])
 
   useEffect(() => {
     try {

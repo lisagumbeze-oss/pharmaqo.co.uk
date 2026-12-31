@@ -8,6 +8,7 @@ import Header from '@/components/header'
 import Footer from '@/components/footer'
 import MobileBottomNav from '@/components/mobile-bottom-nav'
 import BackToTop from '@/components/back-to-top'
+import ContactIconSprite from '@/components/contact-icon-sprite'
 import ScrollToTopOnLoad from '@/components/scroll-to-top'
 import { CartProvider } from '@/context/cart-context'
 import CartDrawerShell from '@/components/cart-drawer-shell'
@@ -73,6 +74,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-GB" className={`${inter.variable} ${barlowCondensed.variable}`}>
       <body className="flex min-h-screen flex-col bg-paper text-ink selection:bg-accent selection:text-white">
+        <div
+          id="page-top-sentinel"
+          aria-hidden="true"
+          className="h-px w-full pointer-events-none"
+        />
+        <div id="page-top-anchor" tabIndex={-1} className="sr-only" />
+        <ContactIconSprite />
         <JsonLd data={siteGraph} />
         <CartProvider>
           <ScrollToTopOnLoad />

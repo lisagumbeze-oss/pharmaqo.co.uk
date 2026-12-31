@@ -93,6 +93,22 @@
     scroll-behavior: smooth;
   }
 
+  :root {
+    --floating-bottom-offset: 5rem;
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --floating-bottom-offset: 1.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: var(--color-paper);
