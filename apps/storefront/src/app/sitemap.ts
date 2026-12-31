@@ -18,6 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${brand.url}/calculators`, lastModified, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${brand.url}/about`, lastModified, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${brand.url}/shipping`, lastModified, changeFrequency: 'monthly', priority: 0.6 },
+    {
+      url: `${brand.url}/how-to-pay-with-crypto`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
     { url: `${brand.url}/faq`, lastModified, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${brand.url}/contact`, lastModified, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${brand.url}/privacy`, lastModified, changeFrequency: 'yearly', priority: 0.3 },

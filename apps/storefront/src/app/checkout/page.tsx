@@ -269,6 +269,17 @@ export default function CheckoutPage() {
                 ? `Kindly contact us via WhatsApp or email with order reference ${confirmedOrder.reference} to receive our cryptocurrency wallet details.`
                 : `KINDLY CONTACT US VIA WHATSAPP FOR BANK TRANSFER DETAILS AFTER PLACING YOUR ORDER. Quote reference ${confirmedOrder.reference}.`}
             </p>
+            {confirmedOrder.paymentMethod === 'crypto' && (
+              <p className="leading-relaxed">
+                New to crypto?{' '}
+                <Link
+                  href="/how-to-pay-with-crypto"
+                  className="font-semibold text-[#5D0261] underline hover:text-[#47014A]"
+                >
+                  Follow our step-by-step crypto payment guide →
+                </Link>
+              </p>
+            )}
             {wholesaleConfig.whatsappNumber && (
               <a
                 href={`https://wa.me/${wholesaleConfig.whatsappNumber}?text=${encodeURIComponent(
@@ -627,12 +638,25 @@ export default function CheckoutPage() {
                       </span>
                     </div>
                     {effectivePaymentMethod === 'crypto' && (
-                      <p className="mt-3 pl-7 text-xs sm:text-sm leading-relaxed text-[#3D4650]">
-                        Save <strong className="text-[#5D0261]">5%</strong> ( −
-                        {formatWholesalePrice(Math.round(subtotal * 0.05), wholesaleConfig)}) when
-                        you pay with Cryptocurrency (BTC, USDT, USDC). Wallet details will be shared
-                        via WhatsApp / email after placing your order.
-                      </p>
+                      <div className="mt-3 pl-7 space-y-2 text-xs sm:text-sm leading-relaxed text-[#3D4650]">
+                        <p>
+                          Save <strong className="text-[#5D0261]">5%</strong> ( −
+                          {formatWholesalePrice(Math.round(subtotal * 0.05), wholesaleConfig)}) when
+                          you pay with Cryptocurrency (BTC, USDT, USDC). Wallet details will be
+                          shared via WhatsApp / email after placing your order.
+                        </p>
+                        <p>
+                          <Link
+                            href="/how-to-pay-with-crypto"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="font-semibold text-[#5D0261] underline hover:text-[#47014A]"
+                          >
+                            How to buy &amp; pay with crypto (step-by-step guide) →
+                          </Link>
+                        </p>
+                      </div>
                     )}
                   </label>
                 </div>
