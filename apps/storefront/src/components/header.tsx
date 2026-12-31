@@ -172,12 +172,6 @@ export default function Header() {
             <Link href="/shipping" className={navLinkClass(pathname === '/shipping')}>
               Shipping
             </Link>
-            <Link
-              href="/how-to-pay-with-crypto"
-              className={navLinkClass(pathname === '/how-to-pay-with-crypto')}
-            >
-              Crypto Guide
-            </Link>
             <Link href="/about" className={navLinkClass(pathname === '/about')}>
               About
             </Link>
