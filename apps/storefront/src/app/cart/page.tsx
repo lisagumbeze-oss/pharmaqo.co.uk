@@ -118,15 +118,6 @@ export default function CartPage() {
                 </div>
               </div>
 
-              {pricedCart.stockErrors.length > 0 && (
-                <div
-                  role="alert"
-                  className="mb-6 rounded-lg border border-error/40 bg-error/10 p-4 text-xs font-semibold text-error"
-                >
-                  {pricedCart.stockErrors.map((e) => e.message).join(' ')}
-                </div>
-              )}
-
               {/* Items List */}
               <div className="divide-y divide-[#E3E1DA]">
                 {items.map((it) => {

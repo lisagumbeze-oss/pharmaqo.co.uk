@@ -456,29 +456,11 @@ export function getNextTier(
 }
 
 export function validateQuantityAgainstStock(
-  qty: number,
-  stock: number | null | undefined,
+  _qty: number,
+  _stock: number | null | undefined,
 ): { valid: boolean; maxAllowed: number | null; message: string | null } {
-  const safeQty = Math.max(1, Math.floor(qty))
-  if (stock === null || stock === undefined) {
-    return { valid: true, maxAllowed: null, message: null }
-  }
-  const safeStock = Math.max(0, Math.floor(stock))
-  if (safeStock === 0) {
-    return {
-      valid: false,
-      maxAllowed: 0,
-      message: 'Currently out of stock.',
-    }
-  }
-  if (safeQty > safeStock) {
-    return {
-      valid: false,
-      maxAllowed: safeStock,
-      message: `Requested quantity (${safeQty}) exceeds available stock (${safeStock}).`,
-    }
-  }
-  return { valid: true, maxAllowed: safeStock, message: null }
+  // Inventory is unlimited: every product and quantity is always in stock.
+  return { valid: true, maxAllowed: null, message: null }
 }
 
 /**

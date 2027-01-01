@@ -124,15 +124,10 @@ export default function ProductView({ product, related }: ProductViewProps) {
 
   const handleQuantityChange = (nextVal: number) => {
     const clean = Math.max(1, Math.floor(nextVal))
-    if (typeof product.stock === 'number' && product.stock > 0) {
-      setQuantity(Math.min(product.stock, clean))
-    } else {
-      setQuantity(clean)
-    }
+    setQuantity(clean)
   }
 
   const handleAddToCart = () => {
-    if (!lineResult.stockValid) return
     const variantLabel =
       selectedSize.label === 'Standard' && purchaseMode === 'onetime'
         ? 'Standard'
@@ -473,16 +468,6 @@ export default function ProductView({ product, related }: ProductViewProps) {
             </label>
           </div>
 
-          {/* Stock Warning */}
-          {!lineResult.stockValid && lineResult.stockMessage && (
-            <div
-              role="alert"
-              className="rounded-lg border border-error/40 bg-error/10 px-4 py-2.5 text-xs font-semibold text-error"
-            >
-              {lineResult.stockMessage}
-            </div>
-          )}
-
           {/* Stepper + Add to Basket Button */}
           <div className="flex gap-3 items-stretch">
             <div className="flex items-center border-[1.5px] border-[#0E1116] rounded-md h-14 bg-white">
@@ -517,7 +502,6 @@ export default function ProductView({ product, related }: ProductViewProps) {
             <button
               type="button"
               onClick={handleAddToCart}
-              disabled={!lineResult.stockValid}
               className="flex-1 min-h-[56px] px-4 bg-accent text-white font-display font-bold text-base uppercase tracking-wider rounded-md hover:bg-accent-hover transition-all duration-150 shadow-sm disabled:opacity-50"
             >
               Add to basket · {formatWholesalePrice(lineResult.lineTotalMinor, wholesaleConfig)}
@@ -840,7 +824,6 @@ export default function ProductView({ product, related }: ProductViewProps) {
         <button
           type="button"
           onClick={handleAddToCart}
-          disabled={!lineResult.stockValid}
           className="min-h-[44px] px-5 bg-accent text-white font-display font-bold text-xs uppercase tracking-wider rounded-md hover:bg-accent-hover shrink-0"
         >
           Add · {formatWholesalePrice(lineResult.lineTotalMinor, wholesaleConfig)}

@@ -56,16 +56,15 @@ export default function BulkOrderBuilder() {
     })
   }, [eligibleProducts, activeCategory, search])
 
-  const setProductQty = (id: string, rawQty: number, stock?: number | null) => {
+  const setProductQty = (id: string, rawQty: number, _stock?: number | null) => {
     const clean = Math.max(0, Math.floor(rawQty))
-    const capped = typeof stock === 'number' && stock > 0 ? Math.min(stock, clean) : clean
     setQuantities((prev) => {
-      if (capped === 0) {
+      if (clean === 0) {
         const copy = { ...prev }
         delete copy[id]
         return copy
       }
-      return { ...prev, [id]: capped }
+      return { ...prev, [id]: clean }
     })
   }
 

@@ -69,8 +69,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             lowPrice: (lowPriceMinor / 100).toFixed(2),
             highPrice: (highPriceMinor / 100).toFixed(2),
             offerCount: tiers.length,
-            availability:
-              product.stock === 0 ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+            availability: 'https://schema.org/InStock',
             seller: { '@id': ORG_ID },
             offers: tiers.map((tier) => ({
               '@type': 'Offer',
@@ -79,10 +78,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               priceCurrency: config.currency,
               url: productUrl,
               itemCondition: 'https://schema.org/NewCondition',
-              availability:
-                product.stock === 0
-                  ? 'https://schema.org/OutOfStock'
-                  : 'https://schema.org/InStock',
+              availability: 'https://schema.org/InStock',
               seller: { '@id': ORG_ID },
               hasMerchantReturnPolicy: {
                 '@type': 'MerchantReturnPolicy',
@@ -103,8 +99,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             priceCurrency: config.currency,
             price: (product.price / 100).toFixed(2),
             itemCondition: 'https://schema.org/NewCondition',
-            availability:
-              product.stock === 0 ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+            availability: 'https://schema.org/InStock',
             seller: { '@id': ORG_ID },
             hasMerchantReturnPolicy: {
               '@type': 'MerchantReturnPolicy',

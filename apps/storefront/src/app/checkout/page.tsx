@@ -707,7 +707,7 @@ export default function CheckoutPage() {
 
               <button
                 type="submit"
-                disabled={submitting || !meetsMinimumOrder || pricedCart.stockErrors.length > 0}
+                disabled={submitting || !meetsMinimumOrder}
                 className="w-full h-14 bg-accent text-white font-display font-bold text-base uppercase tracking-wider rounded-md hover:bg-accent-hover transition-all shadow-md disabled:opacity-50"
               >
                 {submitting

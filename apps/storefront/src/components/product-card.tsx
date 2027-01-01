@@ -50,8 +50,7 @@ export default function ProductCard({ product, showFromTierPrice = false }: Prod
       setQty(1)
       return
     }
-    const maxAllowed = typeof product.stock === 'number' && product.stock > 0 ? product.stock : 9999
-    setQty(Math.min(maxAllowed, parsed))
+    setQty(parsed)
   }
 
   return (

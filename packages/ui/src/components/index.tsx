@@ -209,7 +209,7 @@ export interface QuantitySelectorProps {
 export function QuantitySelector({
   value,
   min = 1,
-  max = 99,
+  max,
   onChange,
   className,
 }: QuantitySelectorProps) {
@@ -240,15 +240,15 @@ export function QuantitySelector({
         max={max}
         onChange={(e) => {
           const v = parseInt(e.target.value, 10)
-          if (!isNaN(v) && v >= min && v <= max) onChange?.(v)
+          if (!isNaN(v) && v >= min && (max === undefined || v <= max)) onChange?.(v)
         }}
         className="h-11 w-12 border-x border-border bg-transparent text-center text-sm font-semibold text-ink focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         aria-label="Quantity"
       />
       <button
         type="button"
-        onClick={() => onChange?.(Math.min(max, value + 1))}
-        disabled={value >= max}
+        onClick={() => onChange?.(max !== undefined ? Math.min(max, value + 1) : value + 1)}
+        disabled={max !== undefined && value >= max}
         className="flex h-11 w-11 items-center justify-center text-muted transition-colors hover:bg-accent/10 hover:text-accent disabled:opacity-30"
         aria-label="Increase quantity"
       >

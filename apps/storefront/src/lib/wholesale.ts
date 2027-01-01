@@ -76,7 +76,7 @@ export function toWholesaleProduct(product: Product): WholesaleProductInput {
     categorySlug: product.categorySlug,
     price: product.price,
     salePrice: product.salePrice,
-    stock: product.stock,
+    stock: null,
     wholesaleOptOut: product.wholesaleOptOut,
     wholesaleTiers: product.wholesaleTiers,
   }

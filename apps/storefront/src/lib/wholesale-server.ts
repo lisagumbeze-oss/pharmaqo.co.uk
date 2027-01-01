@@ -1184,13 +1184,6 @@ export async function createValidatedWholesaleOrderServer(input: CreateServerOrd
 
   const priced = priceStorefrontCart(normalizedLines, pricingConfig)
 
-  if (priced.stockErrors.length > 0) {
-    return {
-      ok: false,
-      error: priced.stockErrors[0]?.message || 'Requested quantity exceeds stock.',
-    }
-  }
-
   const countryCode = sanitizePlainText(input.country, 10).toUpperCase() || 'GB'
   const deliveryMethod = input.deliveryMethod === 'express' ? 'express' : 'standard'
   const shippingDetails = getShippingDetails(countryCode)

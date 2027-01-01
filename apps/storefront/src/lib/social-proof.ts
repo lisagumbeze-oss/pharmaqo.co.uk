@@ -230,7 +230,6 @@ export function isEligibleProduct(
   config: SocialProofConfig,
 ): boolean {
   if (!product) return false
-  if (typeof product.stock === 'number' && product.stock <= 0) return false
   const catSlug = (product.categorySlug || '').toLowerCase()
   const handle = (product.handle || product.id || '').toLowerCase()
   if (config.excludeCategories.includes(catSlug)) return false
@@ -599,24 +598,6 @@ function buildFallbackNotices(
         productImage: prod.image || '',
         productUrl: `/product/${prod.handle}`,
         productKind: 'retail',
-      })
-    }
-  }
-
-  // 4. Live low-stock notice (only if product.stock is genuinely set between 1..5)
-  if (config.fallbackTypesEnabled.lowStock) {
-    const lowStockProd = eligibleCatalog.find(
-      (p) => typeof p.stock === 'number' && p.stock > 0 && p.stock <= 5,
-    )
-    if (lowStockProd) {
-      notices.push({
-        type: 'low_stock',
-        productId: lowStockProd.id,
-        productName: lowStockProd.name,
-        productImage: lowStockProd.image || '',
-        productUrl: `/product/${lowStockProd.handle}`,
-        productKind: 'retail',
-        quantityLabel: `Only ${lowStockProd.stock} left`,
       })
     }
   }
