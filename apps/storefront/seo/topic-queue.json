@@ -2,7 +2,7 @@
   "version": 1,
   "mode": "provided",
   "keywordsHash": "458ba7e13339a279",
-  "updatedAt": "2026-12-30T16:53:42.721Z",
+  "updatedAt": "2027-01-01T20:54:58.115Z",
   "topics": [
     {
       "id": "topic_pharmaqo_commercial",
@@ -494,12 +494,14 @@
       ],
       "targetPage": "/product/anavar-10mg-pharmaqo-labs",
       "priority": 1,
-      "status": "scheduled",
+      "status": "published",
       "publishAt": "2027-01-01",
       "week": 1,
-      "url": null,
+      "url": "/blog/anavar-in-uk-uk-catalog-specs-lab-verification-bulk-pricing",
       "quarantineReasons": [],
-      "gateResult": null
+      "gateResult": "passed",
+      "publishedAt": "2027-01-01T20:54:58.102Z",
+      "wordCount": 733
     },
     {
       "id": "topic_anavar-in-uk_informational",

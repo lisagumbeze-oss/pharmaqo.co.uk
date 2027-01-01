@@ -1,9 +1,9 @@
 # Pharmaqo Auto Blog — 12-Week Content Calendar
 
-- **Updated:** 2026-12-30T16:53:42.722Z
+- **Updated:** 2027-01-01T20:54:58.123Z
 - **Cadence:** 3 posts/week (Monday, Wednesday, Friday at 09:00 Europe/London)
 - **Automation Enabled:** `true` | **Require Approval:** `false`
-- **Totals:** 48 topics (18 published, 30 scheduled, 0 quarantined)
+- **Totals:** 48 topics (19 published, 29 scheduled, 0 quarantined)
 
 | Week | Publish Date | Status      | Type           | Primary Keyword           | Working Title                                                                                                                            | Target Page                                         |
 | ---: | ------------ | ----------- | -------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
@@ -25,7 +25,7 @@
 |   W1 | 2026-12-18   | `published` | buying-guide   | Test 400 UK               | [Test 400 UK: UK Catalog Specs, Lab Verification & Bulk Pricing](/blog/test-400-uk-uk-catalog-specs-lab-verification-bulk-pricing)       | `/product/tri-ester-test-400-pharmaqo-labs`         |
 |   W2 | 2026-12-21   | `published` | how-to-verify  | Test 400 UK               | [How to Verify Test 400 UK Batch Reports & Authenticity in the UK](/blog/how-to-verify-test-400-uk-batch-reports-authenticity-in-the-uk) | `/product/tri-ester-test-400-pharmaqo-labs`         |
 |   W2 | 2026-12-23   | `published` | comparison-faq | Test 400 UK               | [Test 400 UK UK Guide: Retail vs Bulk Pricing, Shipping & FAQ](/blog/test-400-uk-uk-guide-retail-vs-bulk-pricing-shipping-faq)           | `/product/tri-ester-test-400-pharmaqo-labs`         |
-|   W1 | 2027-01-01   | `scheduled` | buying-guide   | Anavar in UK              | Anavar in UK: UK Catalog Specs, Lab Verification & Bulk Pricing                                                                          | `/product/anavar-10mg-pharmaqo-labs`                |
+|   W1 | 2027-01-01   | `published` | buying-guide   | Anavar in UK              | [Anavar in UK: UK Catalog Specs, Lab Verification & Bulk Pricing](/blog/anavar-in-uk-uk-catalog-specs-lab-verification-bulk-pricing)     | `/product/anavar-10mg-pharmaqo-labs`                |
 |   W1 | 2027-01-04   | `scheduled` | how-to-verify  | Anavar in UK              | How to Verify Anavar in UK Batch Reports & Authenticity in the UK                                                                        | `/product/anavar-10mg-pharmaqo-labs`                |
 |   W1 | 2027-01-06   | `scheduled` | comparison-faq | Anavar in UK              | Anavar in UK UK Guide: Retail vs Bulk Pricing, Shipping & FAQ                                                                            | `/product/anavar-10mg-pharmaqo-labs`                |
 |   W2 | 2027-01-08   | `scheduled` | buying-guide   | buy Cabergoline           | buy Cabergoline: UK Catalog Specs, Lab Verification & Bulk Pricing                                                                       | `/product/caber-cabergoline-pharmaqo-labs-10tab1mg` |
