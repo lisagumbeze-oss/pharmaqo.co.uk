@@ -1,0 +1,723 @@
+{
+  "adjustmentId": "adj-2027-01-01T15-25-33-773Z",
+  "createdAt": "2027-01-01T15:25:33.774Z",
+  "seed": "c4a8e21f7b930d6541f29a8e3c7b51d4",
+  "mode": "permanent",
+  "currency": "GBP",
+  "products": [
+    {
+      "slug": "testosterone-e-300-test-e-pharmaqo-labs",
+      "price_gbp": 4199,
+      "price_raw": "£41.99",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "testosterone-e-250-test-e-pharmaqo-labs",
+      "price_gbp": 3500,
+      "price_raw": "£35.00",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "anavar-10mg-pharmaqo-labs",
+      "price_gbp": 4699,
+      "price_raw": "£46.99",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "anavar-50mg-pharmaqo-labs",
+      "price_gbp": 8190,
+      "price_raw": "£81.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "tri-ester-test-400-pharmaqo-labs",
+      "price_gbp": 4399,
+      "price_raw": "£43.99",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "supersus-400-pharmaqo-labs",
+      "price_gbp": 4390,
+      "price_raw": "£43.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "masteron-e-200-pharmaqo-labs",
+      "price_gbp": 5990,
+      "price_raw": "£59.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "clenbuterol-pharmaqo-labs",
+      "price_gbp": 3249,
+      "price_raw": "£32.49",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "trenabolone-ace-pharmaqo-labs",
+      "price_gbp": 4390,
+      "price_raw": "£43.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "dianabol-10mg-pharmaqo-labs",
+      "price_gbp": 3299,
+      "price_raw": "£32.99",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "testex-c-200-pharmaqo-labs",
+      "price_gbp": 3890,
+      "price_raw": "£38.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "tamoxifen-nolvadex-20mg-pharmaqo-labs",
+      "price_gbp": 3490,
+      "price_raw": "£34.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "sustanon-250-pharmaqo-labs",
+      "price_gbp": 3890,
+      "price_raw": "£38.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "superbolan-400-pharmaqo-labs",
+      "price_gbp": 5990,
+      "price_raw": "£59.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "pct-tabs-pharmaqo-labs-60tab100mg",
+      "price_gbp": 5290,
+      "price_raw": "£52.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "trenbolone-e-200-pharmaqo-labs",
+      "price_gbp": 5590,
+      "price_raw": "£55.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "boldenone-300-pharmaqo-labs",
+      "price_gbp": 4190,
+      "price_raw": "£41.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "winstrol-50mg-pharmaqo-labs",
+      "price_gbp": 6000,
+      "price_raw": "£60.00",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "arimidex-1mg-pharmaqo-labs",
+      "price_gbp": 4388,
+      "price_raw": "£43.88",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "nandrodec-300-pharmaqo-labs",
+      "price_gbp": 4390,
+      "price_raw": "£43.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "hcg-5000iu-pharmaqo-labs",
+      "price_gbp": 4390,
+      "price_raw": "£43.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "winstrol-10mg-pharmaqo-labs",
+      "price_gbp": 3390,
+      "price_raw": "£33.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "qomatropin-hgh-100iu-pharmaqo-labs",
+      "price_gbp": 19500,
+      "price_raw": "£195.00",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "anadrol-50mg-pharmaqo-labs",
+      "price_gbp": 5200,
+      "price_raw": "£52.00\n                                £46.90\n                                -10%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "trenbolone-hexy-pharmaqo-labs",
+      "price_gbp": 5990,
+      "price_raw": "£59.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "rad-140-20mg-pharmaqo-labs",
+      "price_gbp": 8790,
+      "price_raw": "£87.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "superdrol-25-pharmaqo-labs",
+      "price_gbp": 7088,
+      "price_raw": "£70.88",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "turinabol-10mg-pharmaqo-labs",
+      "price_gbp": 4890,
+      "price_raw": "£48.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "tri-tren-pharmaqo-labs",
+      "price_gbp": 5990,
+      "price_raw": "£59.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "proviron-pharmaqo-labs-50tab-25mg",
+      "price_gbp": 3890,
+      "price_raw": "£38.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "igf1-des-1-3-pharmaqo-labs",
+      "price_gbp": 3890,
+      "price_raw": "£38.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "semaglutide-5mg-pharmaqo",
+      "price_gbp": 8591,
+      "price_raw": "£85.90\n                                £78.90\n                                -8%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "igf1-lr3-pharmaqo-labs",
+      "price_gbp": 19500,
+      "price_raw": "£195.00",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "oxydrol-pharmaqo-labs",
+      "price_gbp": 4390,
+      "price_raw": "£43.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "buy-t3-pharmaqo-online-uk",
+      "price_gbp": 4000,
+      "price_raw": "£40.00\n                                £36.90\n                                -8%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "bulking-tablets-stack-oral-only-pharmaqo-labs",
+      "price_gbp": 11288,
+      "price_raw": "£112.88\n                                £105.00\n                                -7%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "ment-50-pharmaqo-labs",
+      "price_gbp": 7589,
+      "price_raw": "£75.89",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "androbolan-400-pharmaqo-labs",
+      "price_gbp": 7590,
+      "price_raw": "£75.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "mgf-pharmaqo-labs",
+      "price_gbp": 3900,
+      "price_raw": "£39.00",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "lgd-403-12mg-pharmaqo-labs",
+      "price_gbp": 5442,
+      "price_raw": "£54.42",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "trenbolone-hex-100mg-pharmaqo-labs-amps",
+      "price_gbp": 6891,
+      "price_raw": "£68.90\n                                £66.90\n                                -3%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "fermaprovi-5mg-100-tabs-pharmaqo-labs",
+      "price_gbp": 3890,
+      "price_raw": "£38.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "fermawin-2-5mg-100-tabs-pharmaqo-labs",
+      "price_gbp": 3190,
+      "price_raw": "£31.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "methyltrienolone-1mg-pharmaqo-labs",
+      "price_gbp": 4890,
+      "price_raw": "£48.90\n                                £43.90\n                                -10%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "halotestin-pharmaqo-labs-10mg-60tabs",
+      "price_gbp": 5990,
+      "price_raw": "£59.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "masteron-p-pharmaqo-labs",
+      "price_gbp": 3990,
+      "price_raw": "£39.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "dapoxetine-60mg-pharmaqo-labs-60mg-x-50-pills",
+      "price_gbp": 5490,
+      "price_raw": "£54.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "cutting-stack-injectable-tablets-pharmaqo-labs",
+      "price_gbp": 23528,
+      "price_raw": "£235.28",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "beginners-bulking-stack-injectable-tablets-pharmaqo-labs",
+      "price_gbp": 22068,
+      "price_raw": "£220.68\n                                £210.00\n                                -5%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "weight-loss-tablets-stack-pharmaqo-labs",
+      "price_gbp": 15129,
+      "price_raw": "£151.29\n                                £146.00\n                                -3%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "bulking-stack-injectable-tablets-pharmaqo-labs",
+      "price_gbp": 24867,
+      "price_raw": "£248.67\n                                £240.00\n                                -3%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "cutting-tablets-stack-oral-only-pharmaqo-labs",
+      "price_gbp": 18647,
+      "price_raw": "£186.47\n                                £180.13\n                                -3%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "yk11-5mg-pharmaqo-labs",
+      "price_gbp": 3890,
+      "price_raw": "£38.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "sr-9009-pharmaqo-labs",
+      "price_gbp": 7700,
+      "price_raw": "£77.00",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "npp-pharmaqo-labs",
+      "price_gbp": 3890,
+      "price_raw": "£38.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "beginners-cutting-stack-injectable-tablets-pharmaqo-labs",
+      "price_gbp": 19227,
+      "price_raw": "£192.27\n                                £187.48\n                                -2%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "testosterone-aq-50-pharmaqo-labs",
+      "price_gbp": 4090,
+      "price_raw": "£40.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "caber-cabergoline-pharmaqo-labs-10tab1mg",
+      "price_gbp": 7990,
+      "price_raw": "£79.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "pharmaqo-labs-ultimate-precontest-stack",
+      "price_gbp": 25000,
+      "price_raw": "£250.00\n                                £245.00\n                                -2%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "sarms-advanced-hardness-stack",
+      "price_gbp": 13000,
+      "price_raw": "£130.00\n                                £120.00\n                                -8%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "primobolan-depot-pharmaqo-labs",
+      "price_gbp": 5500,
+      "price_raw": "£55.00",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "fastrip150-pharmaqo-labs",
+      "price_gbp": 4890,
+      "price_raw": "£48.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "clomid-50mg-pharmaqo-labs",
+      "price_gbp": 4090,
+      "price_raw": "£40.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "trt-formula-pharmaqo-labs-200-5mg",
+      "price_gbp": 3890,
+      "price_raw": "£38.90\n                                £36.90\n                                -5%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "trenbolone-aq-50-pharmaqo-labs",
+      "price_gbp": 4890,
+      "price_raw": "£48.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "dhb-1-testosterone-cypionate-test-cyp-dhb-pharmaqo-labs",
+      "price_gbp": 4900,
+      "price_raw": "£49.00",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "superdrol-10mg-100-tabs-pharmaqo-labs",
+      "price_gbp": 5390,
+      "price_raw": "£53.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "primobol-5mg-pharmaqo-labs",
+      "price_gbp": 4290,
+      "price_raw": "£42.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "masteron-drostanolone-propionate-100mg-pharmaqo-labs-amps",
+      "price_gbp": 5000,
+      "price_raw": "£50.00\n                                £39.90\n                                -20%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "mt-2-melanotan-10mg-pharmaqo-labs",
+      "price_gbp": 3590,
+      "price_raw": "£35.90\n                                £28.90\n                                -19%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "drostanolone-e-200mg-pharmaqo-labs-amps",
+      "price_gbp": 4190,
+      "price_raw": "£41.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "testoprop-100-pharmaqo-labs",
+      "price_gbp": 3290,
+      "price_raw": "£32.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "eq-tren-400mg-pharmaqo-labs",
+      "price_gbp": 6000,
+      "price_raw": "£60.00",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "mk677-25mg-pharmaqo-labs",
+      "price_gbp": 7590,
+      "price_raw": "£75.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "xxx-tabs-pharmaqo-labs",
+      "price_gbp": 5400,
+      "price_raw": "£54.00",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "bpc-157-pharmaqo-labs-5mg",
+      "price_gbp": 4890,
+      "price_raw": "£48.90\n                                £44.00\n                                -10%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "drostanolone-e-100mg-pharmaqo",
+      "price_gbp": 5000,
+      "price_raw": "£50.00\n                                £39.90\n                                -20%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "super-lean-tab-pharmaqo-labs-60tabs-100mg",
+      "price_gbp": 7991,
+      "price_raw": "£79.90\n                                £73.90\n                                -8%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "masteron-p-100-pharmaqo-labs",
+      "price_gbp": 3990,
+      "price_raw": "£39.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "trenbolone-e-200mg-pharmaqo-labs-amps",
+      "price_gbp": 6591,
+      "price_raw": "£65.90\n                                £58.90\n                                -11%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "nandrolone-d-300mg-pharmaqo-labs-amps",
+      "price_gbp": 4890,
+      "price_raw": "£48.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "ostarine-mk2866-pharmaqo-labs",
+      "price_gbp": 4890,
+      "price_raw": "£48.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "winstrol-100-inject-pharmaqo-labs",
+      "price_gbp": 4290,
+      "price_raw": "£42.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "testosterone-c-200mg-pharmaqo-labs-amps",
+      "price_gbp": 4890,
+      "price_raw": "£48.90\n                                £41.90\n                                -14%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "eq-test-500mg-pharmaqo-labs",
+      "price_gbp": 7600,
+      "price_raw": "£76.00",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "testosterone-p-100mg-pharmaqo-labs-amps",
+      "price_gbp": 3290,
+      "price_raw": "£32.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "tadalafil-pharmaqo-labs-50tab20mg",
+      "price_gbp": 4990,
+      "price_raw": "£49.90\n                                £44.90\n                                -10%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "dianabolan-50-pharmaqo-labs",
+      "price_gbp": 4190,
+      "price_raw": "£41.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "ett-500-pharmaqo-labs",
+      "price_gbp": 5890,
+      "price_raw": "£58.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "gw-501516-cardarine-20mg-pharmaqo-labs",
+      "price_gbp": 6190,
+      "price_raw": "£61.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "trenbolone-acetate-100mg-pharmaqo-labs-amps",
+      "price_gbp": 4790,
+      "price_raw": "£47.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "primobolan-methenolone-e-100mg-pharmaqo-labs-amps",
+      "price_gbp": 6991,
+      "price_raw": "£69.90\n                                £67.90\n                                -3%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "testosterone-e-300mg-pharmaqo-labs-amps",
+      "price_gbp": 5900,
+      "price_raw": "£59.00",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "qomatropin-12mg-36iu-cartridge-pharmaqo-labs",
+      "price_gbp": 9901,
+      "price_raw": "£99.00\n                                £78.90\n                                -20%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "tb-500-pharmaqo-labs-10mg",
+      "price_gbp": 4890,
+      "price_raw": "£48.90\n                                £43.90\n                                -10%",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "sustanon-250-pharmaqo-labs-amps",
+      "price_gbp": 4490,
+      "price_raw": "£44.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "primobolan175-pharmaqo-labs",
+      "price_gbp": 8790,
+      "price_raw": "£87.90",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "old-scool-cut-cycle",
+      "price_gbp": 61800,
+      "price_raw": "£657.00\n£618.00",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "beginner-cut-cycle-pharmaqo-labs-transform-your-physique",
+      "price_gbp": 26100,
+      "price_raw": "£278.00\n£261.00",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "beginner-bulk-cycle",
+      "price_gbp": 18200,
+      "price_raw": "£197.00\n£182.00",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "advanced-cut-cycle",
+      "price_gbp": 60200,
+      "price_raw": "£650.00\n£602.00",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    },
+    {
+      "slug": "advanced-bulk-cycle-pharmaqo-labs-build-muscle-fast",
+      "price_gbp": 35200,
+      "price_raw": "£375.00\n£352.00",
+      "original_price_gbp": null,
+      "priceAdjustmentId": null
+    }
+  ]
+}

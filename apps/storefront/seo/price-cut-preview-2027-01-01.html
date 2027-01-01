@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Catalog Price Cut Dry-Run Preview (2027-01-01)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 2rem; color: #111827; }
+    h1 { margin-bottom: .25rem; }
+    .meta { color: #4b5563; margin-bottom: 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: .9rem; background: #f9fafb; }
+    .card .label { font-size: .78rem; color: #6b7280; text-transform: uppercase; }
+    .card .val { font-size: 1.25rem; font-weight: 700; margin-top: .25rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { border: 1px solid #e5e7eb; padding: .5rem .65rem; text-align: left; }
+    th { background: #f3f4f6; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <h1>Catalog Price Cut Dry-Run Preview (GBP)</h1>
+  <p class="meta">Date: 2027-01-01 · Mode: permanent · Seed: <code>c4a8e21f7b930d6541f29a8e3c7b51d4</code> · Range: 10%–15% (step 0.5%)</p>
+  <div class="grid">
+    <div class="card"><div class="label">Products Changed</div><div class="val">102 / 102</div></div>
+    <div class="card"><div class="label">Skipped</div><div class="val">0</div></div>
+    <div class="card"><div class="label">Avg / Median Cut</div><div class="val">12.74% / 12.61%</div></div>
+    <div class="card"><div class="label">Min / Max Cut</div><div class="val">10.01% / 15%</div></div>
+    <div class="card"><div class="label">Catalog Value Before</div><div class="val">£8617.92</div></div>
+    <div class="card"><div class="label">Catalog Value After</div><div class="val">£7505.25</div></div>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Product</th><th>Category</th><th>Family Key</th><th class="num">Old Price</th><th class="num">Target %</th><th class="num">New Price</th><th class="num">Effective %</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Testosterone-E 300 – Test E – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>testosterone-e</code></td><td class="num">£41.99</td><td class="num">14.5%</td><td class="num">£35.90</td><td class="num">14.50%</td><td>changed</td></tr>
+      <tr><td>Testosterone-E 250 – Test E – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>testosterone-e</code></td><td class="num">£35.00</td><td class="num">14.5%</td><td class="num">£29.90</td><td class="num">14.57%</td><td>changed</td></tr>
+      <tr><td>Anavar 10mg – Pharmaqo Labs</td><td>Oral Steroids</td><td><code>anavar</code></td><td class="num">£46.99</td><td class="num">14.0%</td><td class="num">£40.00</td><td class="num">14.88%</td><td>changed</td></tr>
+      <tr><td>Anavar 50mg – Pharmaqo Labs</td><td>Oral Steroids</td><td><code>anavar</code></td><td class="num">£81.90</td><td class="num">14.0%</td><td class="num">£70.00</td><td class="num">14.53%</td><td>changed</td></tr>
+      <tr><td>Tri Ester Test 400 – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>tri-ester-test-400</code></td><td class="num">£43.99</td><td class="num">12.5%</td><td class="num">£38.90</td><td class="num">11.57%</td><td>changed</td></tr>
+      <tr><td>Supersus 400 – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>supersus-400</code></td><td class="num">£43.90</td><td class="num">12.0%</td><td class="num">£38.90</td><td class="num">11.39%</td><td>changed</td></tr>
+      <tr><td>Masteron-E 200 – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>masteron-e-200</code></td><td class="num">£59.90</td><td class="num">11.0%</td><td class="num">£53.00</td><td class="num">11.52%</td><td>changed</td></tr>
+      <tr><td>Clenbuterol (Clen) 40mg – Pharmaqo Labs</td><td>Oral Steroids</td><td><code>clenbuterol</code></td><td class="num">£32.49</td><td class="num">10.5%</td><td class="num">£29.00</td><td class="num">10.74%</td><td>changed</td></tr>
+      <tr><td>Trenabolone Ace. – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>trenbolone-ace</code></td><td class="num">£43.90</td><td class="num">12.0%</td><td class="num">£38.90</td><td class="num">11.39%</td><td>changed</td></tr>
+      <tr><td>Dianabol 10mg – Pharmaqo Labs</td><td>Oral Steroids</td><td><code>dianabol</code></td><td class="num">£32.99</td><td class="num">11.0%</td><td class="num">£29.00</td><td class="num">12.09%</td><td>changed</td></tr>
+      <tr><td>Testex-C 200 – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>testex-c-200</code></td><td class="num">£38.90</td><td class="num">12.5%</td><td class="num">£34.00</td><td class="num">12.60%</td><td>changed</td></tr>
+      <tr><td>Tamoxifen / Nolvadex 20mg – Pharmaqo Labs</td><td>Oral Steroids</td><td><code>tamoxifen-nolvadex</code></td><td class="num">£34.90</td><td class="num">14.0%</td><td class="num">£30.00</td><td class="num">14.04%</td><td>changed</td></tr>
+      <tr><td>Sustanon 250 – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>sustanon-250</code></td><td class="num">£38.90</td><td class="num">13.5%</td><td class="num">£33.90</td><td class="num">12.85%</td><td>changed</td></tr>
+      <tr><td>Superbolan 400 – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>superbolan-400</code></td><td class="num">£59.90</td><td class="num">12.0%</td><td class="num">£52.90</td><td class="num">11.69%</td><td>changed</td></tr>
+      <tr><td>PCT Tabs – Pharmaqo Labs [60tab/100mg]</td><td>PCT</td><td><code>pct-tabs100mg</code></td><td class="num">£52.90</td><td class="num">14.5%</td><td class="num">£45.00</td><td class="num">14.93%</td><td>changed</td></tr>
+      <tr><td>Trenbolone-E 200 – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>trenbolone-e</code></td><td class="num">£55.90</td><td class="num">11.0%</td><td class="num">£49.90</td><td class="num">10.73%</td><td>changed</td></tr>
+      <tr><td>Boldenone 300 – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>boldenone-300</code></td><td class="num">£41.90</td><td class="num">11.5%</td><td class="num">£37.00</td><td class="num">11.69%</td><td>changed</td></tr>
+      <tr><td>Winstrol 50mg – Pharmaqo Labs</td><td>Oral Steroids</td><td><code>winstrol</code></td><td class="num">£60.00</td><td class="num">14.5%</td><td class="num">£51.00</td><td class="num">15.00%</td><td>changed</td></tr>
+      <tr><td>Arimidex 1mg – Pharmaqo Labs</td><td>Oral Steroids</td><td><code>arimidex</code></td><td class="num">£43.88</td><td class="num">13.0%</td><td class="num">£38.00</td><td class="num">13.40%</td><td>changed</td></tr>
+      <tr><td>Nandrodec 300 – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>nandrodec-300</code></td><td class="num">£43.90</td><td class="num">14.0%</td><td class="num">£37.90</td><td class="num">13.67%</td><td>changed</td></tr>
+      <tr><td>HCG 5000IU – PHARMAQO LABS</td><td>Injectable Steroids</td><td><code>hcg</code></td><td class="num">£43.90</td><td class="num">11.0%</td><td class="num">£39.00</td><td class="num">11.16%</td><td>changed</td></tr>
+      <tr><td>Winstrol 10mg – Pharmaqo Labs</td><td>Oral Steroids</td><td><code>winstrol</code></td><td class="num">£33.90</td><td class="num">14.5%</td><td class="num">£28.99</td><td class="num">14.48%</td><td>changed</td></tr>
+      <tr><td>QOMATROPIN HGH 100IU – PHARMAQO LABS</td><td>Sarms</td><td><code>qomatropin</code></td><td class="num">£195.00</td><td class="num">11.5%</td><td class="num">£172.90</td><td class="num">11.33%</td><td>changed</td></tr>
+      <tr><td>Anadrol 50mg – Pharmaqo Labs</td><td>Oral Steroids</td><td><code>anadrol</code></td><td class="num">£52.00</td><td class="num">12.0%</td><td class="num">£45.90</td><td class="num">11.73%</td><td>changed</td></tr>
+      <tr><td>Trenbolone Hexy – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>trenbolone-hex</code></td><td class="num">£59.90</td><td class="num">13.0%</td><td class="num">£52.00</td><td class="num">13.19%</td><td>changed</td></tr>
+      <tr><td>RAD 140 20mg – PHARMAQO LABS</td><td>Sarms</td><td><code>rad-140</code></td><td class="num">£87.90</td><td class="num">12.5%</td><td class="num">£76.90</td><td class="num">12.51%</td><td>changed</td></tr>
+      <tr><td>Superdrol 25 – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>superdrol</code></td><td class="num">£70.88</td><td class="num">14.5%</td><td class="num">£60.90</td><td class="num">14.08%</td><td>changed</td></tr>
+      <tr><td>Turinabol 10mg – Pharmaqo Labs</td><td>Oral Steroids</td><td><code>turinabol</code></td><td class="num">£48.90</td><td class="num">13.5%</td><td class="num">£42.00</td><td class="num">14.11%</td><td>changed</td></tr>
+      <tr><td>Tri-Tren – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>tri-tren</code></td><td class="num">£59.90</td><td class="num">14.0%</td><td class="num">£51.90</td><td class="num">13.36%</td><td>changed</td></tr>
+      <tr><td>Proviron – Pharmaqo Labs [50tab/25mg]</td><td>Oral Steroids</td><td><code>proviron</code></td><td class="num">£38.90</td><td class="num">12.0%</td><td class="num">£34.00</td><td class="num">12.60%</td><td>changed</td></tr>
+      <tr><td>IGF1-DES 1-3 – Pharmaqo Labs</td><td>Growth Hormone</td><td><code>igf1</code></td><td class="num">£38.90</td><td class="num">15.0%</td><td class="num">£33.90</td><td class="num">12.85%</td><td>changed</td></tr>
+      <tr><td>Semaglutide 5MG – PharmaQo</td><td>Injectable Steroids</td><td><code>semaglutide</code></td><td class="num">£85.91</td><td class="num">13.5%</td><td class="num">£74.00</td><td class="num">13.86%</td><td>changed</td></tr>
+      <tr><td>IGF1-LR3 – PHARMAQO LABS</td><td>Growth Hormone</td><td><code>igf1</code></td><td class="num">£195.00</td><td class="num">15.0%</td><td class="num">£165.90</td><td class="num">14.92%</td><td>changed</td></tr>
+      <tr><td>Oxydrol – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>oxydrol</code></td><td class="num">£43.90</td><td class="num">14.0%</td><td class="num">£37.90</td><td class="num">13.67%</td><td>changed</td></tr>
+      <tr><td>T3 – PharmaQo 25mcg</td><td>Injectable Steroids</td><td><code>buy-t3</code></td><td class="num">£40.00</td><td class="num">11.5%</td><td class="num">£35.00</td><td class="num">12.50%</td><td>changed</td></tr>
+      <tr><td>Bulking Tablets Stack (Oral only) – Pharmaqo Labs</td><td>Bundle Deals</td><td><code>bulking-tablets-stack-oral-only</code></td><td class="num">£112.88</td><td class="num">10.5%</td><td class="num">£101.00</td><td class="num">10.52%</td><td>changed</td></tr>
+      <tr><td>Ment 50 – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>ment-50</code></td><td class="num">£75.89</td><td class="num">12.0%</td><td class="num">£66.90</td><td class="num">11.85%</td><td>changed</td></tr>
+      <tr><td>Androbolan 400 – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>androbolan-400</code></td><td class="num">£75.90</td><td class="num">11.5%</td><td class="num">£67.00</td><td class="num">11.73%</td><td>changed</td></tr>
+      <tr><td>MGF – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>mgf</code></td><td class="num">£39.00</td><td class="num">14.5%</td><td class="num">£33.90</td><td class="num">13.08%</td><td>changed</td></tr>
+      <tr><td>LGD 4033 – PHARMAQO LABS</td><td>Oral Steroids</td><td><code>lgd-403</code></td><td class="num">£54.42</td><td class="num">11.0%</td><td class="num">£48.00</td><td class="num">11.80%</td><td>changed</td></tr>
+      <tr><td>Trenbolone Hex 100mg – PharmaQo Labs [Amps]</td><td>Injectable Steroids</td><td><code>trenbolone-hex</code></td><td class="num">£68.91</td><td class="num">13.0%</td><td class="num">£59.99</td><td class="num">12.94%</td><td>changed</td></tr>
+      <tr><td>FermaProvi 5mg 100 tabs – PharmaQo Labs</td><td>Oral Steroids</td><td><code>fermaprovi-100-tabs</code></td><td class="num">£38.90</td><td class="num">14.0%</td><td class="num">£33.90</td><td class="num">12.85%</td><td>changed</td></tr>
+      <tr><td>FermaWin 2.5mg 100 tabs – PharmaQo Labs</td><td>Oral Steroids</td><td><code>fermawin-2-100-tabs</code></td><td class="num">£31.90</td><td class="num">15.0%</td><td class="num">£27.90</td><td class="num">12.54%</td><td>changed</td></tr>
+      <tr><td>Methyltrienolone 1mg – PharmaQo Labs</td><td>Injectable Steroids</td><td><code>methyltrienolone</code></td><td class="num">£48.90</td><td class="num">11.0%</td><td class="num">£43.90</td><td class="num">10.22%</td><td>changed</td></tr>
+      <tr><td>Halotestin – Pharmaqo Labs [10mg/60tabs]</td><td>Oral Steroids</td><td><code>halotestins</code></td><td class="num">£59.90</td><td class="num">14.0%</td><td class="num">£51.90</td><td class="num">13.36%</td><td>changed</td></tr>
+      <tr><td>Drostanolone-P 100 – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>masteron-p</code></td><td class="num">£39.90</td><td class="num">13.0%</td><td class="num">£34.90</td><td class="num">12.53%</td><td>changed</td></tr>
+      <tr><td>Dapoxetine 60mg – PharmaQo Labs (60mg x 50 pills)</td><td>Oral Steroids</td><td><code>dapoxetine</code></td><td class="num">£54.90</td><td class="num">14.0%</td><td class="num">£47.00</td><td class="num">14.39%</td><td>changed</td></tr>
+      <tr><td>Cutting Stack (Injectable + Tablets) – Pharmaqo Labs</td><td>Bundle Deals</td><td><code>cutting-stackable-tablets</code></td><td class="num">£235.28</td><td class="num">13.5%</td><td class="num">£203.90</td><td class="num">13.34%</td><td>changed</td></tr>
+      <tr><td>Beginners Bulking Stack (Injectable + Tablets) – Pharmaqo Labs</td><td>Bundle Deals</td><td><code>beginners-bulking-stackable-tablets</code></td><td class="num">£220.68</td><td class="num">11.5%</td><td class="num">£195.00</td><td class="num">11.64%</td><td>changed</td></tr>
+      <tr><td>Weight Loss Tablets Stack – Pharmaqo Labs</td><td>Bundle Deals</td><td><code>weight-loss-tablets-stack</code></td><td class="num">£151.29</td><td class="num">13.0%</td><td class="num">£131.90</td><td class="num">12.82%</td><td>changed</td></tr>
+      <tr><td>Bulking Stack Injectable & Tablets – PharmaQo Labs</td><td>Bundle Deals</td><td><code>bulking-stackable-tablets</code></td><td class="num">£248.67</td><td class="num">14.5%</td><td class="num">£212.90</td><td class="num">14.38%</td><td>changed</td></tr>
+      <tr><td>Cutting Tablets Stack (Oral only) – Pharmaqo Labs</td><td>Bundle Deals</td><td><code>cutting-tablets-stack-oral-only</code></td><td class="num">£186.47</td><td class="num">11.5%</td><td class="num">£165.00</td><td class="num">11.51%</td><td>changed</td></tr>
+      <tr><td>YK11 5MG – PHARMAQO LABS</td><td>Sarms</td><td><code>yk11</code></td><td class="num">£38.90</td><td class="num">13.0%</td><td class="num">£33.90</td><td class="num">12.85%</td><td>changed</td></tr>
+      <tr><td>SR-9009 – PHARMAQO LABS</td><td>Sarms</td><td><code>sr-9009</code></td><td class="num">£77.00</td><td class="num">12.5%</td><td class="num">£67.00</td><td class="num">12.99%</td><td>changed</td></tr>
+      <tr><td>NPP – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>npp</code></td><td class="num">£38.90</td><td class="num">11.5%</td><td class="num">£34.00</td><td class="num">12.60%</td><td>changed</td></tr>
+      <tr><td>Beginners Cutting Stack (Injectable + Tablets) – Pharmaqo Labs</td><td>Bundle Deals</td><td><code>beginners-cutting-stackable-tablets</code></td><td class="num">£192.27</td><td class="num">12.5%</td><td class="num">£168.00</td><td class="num">12.62%</td><td>changed</td></tr>
+      <tr><td>Testosterone-AQ 50 – PharmaQo Labs</td><td>Injectable Steroids</td><td><code>testosterone-aq-50</code></td><td class="num">£40.90</td><td class="num">14.5%</td><td class="num">£34.99</td><td class="num">14.45%</td><td>changed</td></tr>
+      <tr><td>Caber Cabergoline – Pharmaqo Labs [10tab/1mg]</td><td>Oral Steroids</td><td><code>caber-cabergoline1mg</code></td><td class="num">£79.90</td><td class="num">10.0%</td><td class="num">£71.90</td><td class="num">10.01%</td><td>changed</td></tr>
+      <tr><td>PharmaQo Labs Ultimate Pre-contest Hardness Stack</td><td>Injectable Steroids</td><td><code>pharmaqo-labs-ultimate-precontest-stack</code></td><td class="num">£250.00</td><td class="num">11.0%</td><td class="num">£222.90</td><td class="num">10.84%</td><td>changed</td></tr>
+      <tr><td>Sarms Advanced Hardness Stack</td><td>Fat Burner</td><td><code>sarms-advanced-hardness-stack</code></td><td class="num">£130.00</td><td class="num">12.5%</td><td class="num">£113.90</td><td class="num">12.38%</td><td>changed</td></tr>
+      <tr><td>Primobolan Depot 100 – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>primobolan-depot</code></td><td class="num">£55.00</td><td class="num">10.0%</td><td class="num">£49.00</td><td class="num">10.91%</td><td>changed</td></tr>
+      <tr><td>Fastrip150 – Pharmaqo labs</td><td>Injectable Steroids</td><td><code>fastrip150</code></td><td class="num">£48.90</td><td class="num">12.5%</td><td class="num">£42.90</td><td class="num">12.27%</td><td>changed</td></tr>
+      <tr><td>Clomid 50mg – Pharmaqo Labs</td><td>Oral Steroids</td><td><code>clomid</code></td><td class="num">£40.90</td><td class="num">10.0%</td><td class="num">£36.00</td><td class="num">11.98%</td><td>changed</td></tr>
+      <tr><td>TRT Formula – PharmaQo Labs [200.5mg]</td><td>Injectable Steroids</td><td><code>trt-formula-200</code></td><td class="num">£38.90</td><td class="num">14.5%</td><td class="num">£33.90</td><td class="num">12.85%</td><td>changed</td></tr>
+      <tr><td>TRENBOLONE-AQ 50 PharmaQo Labs</td><td>Injectable Steroids</td><td><code>trenbolone-aq-50</code></td><td class="num">£48.90</td><td class="num">14.0%</td><td class="num">£42.00</td><td class="num">14.11%</td><td>changed</td></tr>
+      <tr><td>DHB 1-Testosterone Cypionate (Test Cyp – DHB) – PharmaQo Labs</td><td>Injectable Steroids</td><td><code>dhb-1-testosterone-cypionate-test-cyp-dhb</code></td><td class="num">£49.00</td><td class="num">13.0%</td><td class="num">£42.90</td><td class="num">12.45%</td><td>changed</td></tr>
+      <tr><td>Superdrol 10mg / 100 tabs – PharmaQo Labs</td><td>Oral Steroids</td><td><code>superdrol</code></td><td class="num">£53.90</td><td class="num">14.5%</td><td class="num">£46.00</td><td class="num">14.66%</td><td>changed</td></tr>
+      <tr><td>Primobol 5mg – PharmaQo Labs</td><td>Oral Steroids</td><td><code>primobol</code></td><td class="num">£42.90</td><td class="num">14.0%</td><td class="num">£36.90</td><td class="num">13.99%</td><td>changed</td></tr>
+      <tr><td>Masteron – Drostanolone Propionate 100mg – PharmaQo Labs [Amps]</td><td>Injectable Steroids</td><td><code>masteron-drostanolone-propionate</code></td><td class="num">£50.00</td><td class="num">15.0%</td><td class="num">£42.90</td><td class="num">14.20%</td><td>changed</td></tr>
+      <tr><td>MT-2 MELANOTAN 10mg – PharmaQo Labs</td><td>Injectable Steroids</td><td><code>mt-2-melanotan</code></td><td class="num">£35.90</td><td class="num">14.5%</td><td class="num">£30.90</td><td class="num">13.93%</td><td>changed</td></tr>
+      <tr><td>Drostanolone E 200mg – PharmaQo Labs [Amps]</td><td>Injectable Steroids</td><td><code>drostanolone-e</code></td><td class="num">£41.90</td><td class="num">11.0%</td><td class="num">£37.00</td><td class="num">11.69%</td><td>changed</td></tr>
+      <tr><td>TestoProp 100 – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>testoprop-100</code></td><td class="num">£32.90</td><td class="num">14.0%</td><td class="num">£28.00</td><td class="num">14.89%</td><td>changed</td></tr>
+      <tr><td>EQ-TREN 400mg PharmaQo Labs</td><td>Injectable Steroids</td><td><code>eq-tren</code></td><td class="num">£60.00</td><td class="num">12.0%</td><td class="num">£52.90</td><td class="num">11.83%</td><td>changed</td></tr>
+      <tr><td>MK677 25MG – PHARMAQO LABS</td><td>Oral Steroids</td><td><code>mk677</code></td><td class="num">£75.90</td><td class="num">13.5%</td><td class="num">£65.90</td><td class="num">13.18%</td><td>changed</td></tr>
+      <tr><td>XXX Tabs – PharmaQo Labs</td><td>Oral Steroids</td><td><code>xxx-tabs</code></td><td class="num">£54.00</td><td class="num">10.5%</td><td class="num">£48.00</td><td class="num">11.11%</td><td>changed</td></tr>
+      <tr><td>BPC-157 – PharmaQo Labs [5mg]</td><td>Injectable Steroids</td><td><code>bpc-157</code></td><td class="num">£48.90</td><td class="num">13.0%</td><td class="num">£42.90</td><td class="num">12.27%</td><td>changed</td></tr>
+      <tr><td>Drostanolone P 100mg – PharmaQo Labs [Amps]</td><td>Injectable Steroids</td><td><code>drostanolone-e</code></td><td class="num">£50.00</td><td class="num">11.0%</td><td class="num">£44.90</td><td class="num">10.20%</td><td>changed</td></tr>
+      <tr><td>Super Lean Tab – Pharmaqo Labs [60tabs/100mg]</td><td>Oral Steroids</td><td><code>super-lean-tabs</code></td><td class="num">£79.91</td><td class="num">15.0%</td><td class="num">£67.99</td><td class="num">14.92%</td><td>changed</td></tr>
+      <tr><td>Masteron-P 100 – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>masteron-p</code></td><td class="num">£39.90</td><td class="num">13.0%</td><td class="num">£34.90</td><td class="num">12.53%</td><td>changed</td></tr>
+      <tr><td>Trenbolone E 200mg – PharmaQo Labs [Amps]</td><td>Injectable Steroids</td><td><code>trenbolone-e</code></td><td class="num">£65.91</td><td class="num">11.0%</td><td class="num">£58.90</td><td class="num">10.64%</td><td>changed</td></tr>
+      <tr><td>Nandrolone D 300mg – PharmaQo Labs [Amps]</td><td>Injectable Steroids</td><td><code>nandrolone-d</code></td><td class="num">£48.90</td><td class="num">11.5%</td><td class="num">£43.00</td><td class="num">12.07%</td><td>changed</td></tr>
+      <tr><td>OSTARINE MK2866 – PHARMAQO LABS</td><td>Sarms</td><td><code>ostarine-mk2866</code></td><td class="num">£48.90</td><td class="num">14.0%</td><td class="num">£42.00</td><td class="num">14.11%</td><td>changed</td></tr>
+      <tr><td>Winstrol 100 (Inject.) – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>winstrol</code></td><td class="num">£42.90</td><td class="num">14.5%</td><td class="num">£36.90</td><td class="num">13.99%</td><td>changed</td></tr>
+      <tr><td>Testosterone C 200mg – PharmaQo Labs [Amps]</td><td>Testosterone</td><td><code>testosterone-c</code></td><td class="num">£48.90</td><td class="num">12.5%</td><td class="num">£42.90</td><td class="num">12.27%</td><td>changed</td></tr>
+      <tr><td>EQ-Test 500mg – PharmaQo Labs</td><td>Injectable Steroids</td><td><code>eq-test</code></td><td class="num">£76.00</td><td class="num">15.0%</td><td class="num">£64.90</td><td class="num">14.61%</td><td>changed</td></tr>
+      <tr><td>Testosterone P 100mg – PharmaQo Labs [Amps]</td><td>Injectable Steroids</td><td><code>testosterone-p</code></td><td class="num">£32.90</td><td class="num">13.0%</td><td class="num">£28.90</td><td class="num">12.16%</td><td>changed</td></tr>
+      <tr><td>Tadalafil – Pharmaqo Labs [50tab/20mg]</td><td>Oral Steroids</td><td><code>tadalafil20mg</code></td><td class="num">£49.90</td><td class="num">11.5%</td><td class="num">£44.00</td><td class="num">11.82%</td><td>changed</td></tr>
+      <tr><td>Dianabolan 50 – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>dianabolan-50</code></td><td class="num">£41.90</td><td class="num">13.5%</td><td class="num">£36.00</td><td class="num">14.08%</td><td>changed</td></tr>
+      <tr><td>ETT-500 – PharmaQo Labs</td><td>Injectable Steroids</td><td><code>ett-500</code></td><td class="num">£58.90</td><td class="num">14.5%</td><td class="num">£50.90</td><td class="num">13.58%</td><td>changed</td></tr>
+      <tr><td>GW 501516 Cardarine 20mg | Pharmaqo Labs</td><td>Fat Burner</td><td><code>gw-501516-cardarine</code></td><td class="num">£61.90</td><td class="num">11.0%</td><td class="num">£55.00</td><td class="num">11.15%</td><td>changed</td></tr>
+      <tr><td>Trenbolone Acetate 100mg – PharmaQo Labs [Amps]</td><td>Injectable Steroids</td><td><code>trenbolone-ace</code></td><td class="num">£47.90</td><td class="num">12.0%</td><td class="num">£42.00</td><td class="num">12.32%</td><td>changed</td></tr>
+      <tr><td>Primobolan Methenolone E 100mg Pharmaqo Labs [AMPS]</td><td>Injectable Steroids</td><td><code>primobolan-methenolone-e</code></td><td class="num">£69.91</td><td class="num">10.5%</td><td class="num">£62.90</td><td class="num">10.03%</td><td>changed</td></tr>
+      <tr><td>Testosterone E 300mg – PharmaQo Labs [Amps]</td><td>Injectable Steroids</td><td><code>testosterone-e</code></td><td class="num">£59.00</td><td class="num">14.5%</td><td class="num">£50.90</td><td class="num">13.73%</td><td>changed</td></tr>
+      <tr><td>Qomatropin 12mg 36iu Cartridge – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>qomatropin</code></td><td class="num">£99.01</td><td class="num">11.5%</td><td class="num">£87.90</td><td class="num">11.22%</td><td>changed</td></tr>
+      <tr><td>TB-500 – PharmaQo Labs [10mg]</td><td>Needles and Syringes</td><td><code>tb-500</code></td><td class="num">£48.90</td><td class="num">10.5%</td><td class="num">£43.90</td><td class="num">10.22%</td><td>changed</td></tr>
+      <tr><td>Sustanon 250 – PharmaQo Labs [Amps]</td><td>Sustanon</td><td><code>sustanon-250</code></td><td class="num">£44.90</td><td class="num">13.5%</td><td class="num">£38.90</td><td class="num">13.36%</td><td>changed</td></tr>
+      <tr><td>Primobolan Depot 175 – Pharmaqo Labs</td><td>Injectable Steroids</td><td><code>primobolan175</code></td><td class="num">£87.90</td><td class="num">11.0%</td><td class="num">£78.00</td><td class="num">11.26%</td><td>changed</td></tr>
+      <tr><td>Old School Cut Cycle – Pharmaqo Labs</td><td>PHARMAGRADE</td><td><code>old-scool-cut-cycle</code></td><td class="num">£618.00</td><td class="num">15.0%</td><td class="num">£525.90</td><td class="num">14.90%</td><td>changed</td></tr>
+      <tr><td>Beginner Cut Cycle – Pharmaqo Labs</td><td>PHARMAGRADE</td><td><code>beginner-cut-cycle-transform-your-physique</code></td><td class="num">£261.00</td><td class="num">11.5%</td><td class="num">£230.99</td><td class="num">11.50%</td><td>changed</td></tr>
+      <tr><td>Beginner Bulk Cycle – Pharmaqo Labs</td><td>PHARMAGRADE</td><td><code>beginner-bulk-cycle</code></td><td class="num">£182.00</td><td class="num">14.5%</td><td class="num">£155.90</td><td class="num">14.34%</td><td>changed</td></tr>
+      <tr><td>Advanced Cut Cycle – Pharmaqo Labs</td><td>PHARMAGRADE</td><td><code>advanced-cut-cycle</code></td><td class="num">£602.00</td><td class="num">14.0%</td><td class="num">£517.90</td><td class="num">13.97%</td><td>changed</td></tr>
+      <tr><td>Advanced Bulk Cycle – Pharmaqo Labs</td><td>PHARMAGRADE</td><td><code>advanced-bulk-cycle-build-muscle-fast</code></td><td class="num">£352.00</td><td class="num">13.5%</td><td class="num">£304.90</td><td class="num">13.38%</td><td>changed</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
