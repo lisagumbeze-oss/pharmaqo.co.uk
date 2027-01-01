@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { Inter, Barlow_Condensed } from 'next/font/google'
-import Script from 'next/script'
 import { brand } from '@/lib/brand'
 import { buildOrganizationAndWebsiteGraph } from '@/lib/seo'
 import Header from '@/components/header'
@@ -14,6 +13,7 @@ import { CartProvider } from '@/context/cart-context'
 import CartDrawerShell from '@/components/cart-drawer-shell'
 import LivePurchaseToast from '@/components/live-purchase-toast'
 import JsonLd from '@/components/json-ld'
+import SmartsuppWidget from '@/components/smartsupp-widget'
 import './globals.css'
 
 const inter = Inter({
@@ -92,34 +92,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <CartDrawerShell />
           <LivePurchaseToast />
         </CartProvider>
-        {/* Smartsupp Live Chat script */}
-        <Script id="smartsupp-live-chat" strategy="afterInteractive">
-          {`
-            window._smartsupp = window._smartsupp || {};
-            window._smartsupp.key = '0bdb3fb9e0920fff6f5fa54237b5821e00ff112f';
-            window._smartsupp.orientation = 'right';
-            window._smartsupp.offsetY = window.innerWidth < 768 ? 78 : 20;
-            if (!window.smartsupp) {
-              (function(d) {
-                var s, c, o = window.smartsupp = function() { o._.push(arguments); };
-                o._ = [];
-                s = d.getElementsByTagName('script')[0];
-                c = d.createElement('script');
-                c.type = 'text/javascript';
-                c.charset = 'utf-8';
-                c.async = true;
-                c.src = 'https://www.smartsuppchat.com/loader.js?';
-                s.parentNode.insertBefore(c, s);
-              })(document);
-            }
-          `}
-        </Script>
-        <noscript>
-          Powered by{' '}
-          <a href="https://www.smartsupp.com" target="_blank" rel="noopener noreferrer">
-            Smartsupp
-          </a>
-        </noscript>
+        <SmartsuppWidget />
       </body>
     </html>
   )
