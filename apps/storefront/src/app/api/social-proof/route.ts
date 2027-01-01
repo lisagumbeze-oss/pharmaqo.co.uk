@@ -25,7 +25,7 @@ export async function GET(req: Request) {
   ])
 
   const headers: Record<string, string> = {
-    'Cache-Control': 'public, max-age=120, s-maxage=180',
+    'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600',
   }
   if (origin && allowedOrigins.has(origin)) {
     headers['Access-Control-Allow-Origin'] = origin

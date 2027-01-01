@@ -15,7 +15,7 @@ import QuickAnswer from '@/components/quick-answer'
 import InternalLinkHub from '@/components/internal-link-hub'
 import JsonLd from '@/components/json-ld'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 const DEALS_TITLE = 'Winter Deals: Save Up to £25 + Free UK Delivery (£180+)'
 const DEALS_DESC =

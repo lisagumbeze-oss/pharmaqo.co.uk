@@ -71,7 +71,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const refreshWholesaleConfig = useCallback(async () => {
     try {
-      const res = await fetch('/api/wholesale/settings', { cache: 'no-store' })
+      const res = await fetch('/api/wholesale/settings')
       if (res.ok) {
         const data = (await res.json()) as { settings?: Partial<WholesalePricingConfig> }
         if (data.settings) {

@@ -5,13 +5,19 @@ import { getWholesaleSettingsServer, updateWholesaleSettingsServer } from '@/lib
 export const dynamic = 'force-dynamic'
 
 const NO_STORE_HEADERS = { 'Cache-Control': 'no-store, no-cache, must-revalidate' }
+const PUBLIC_CACHE_HEADERS = {
+  'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600',
+}
 
 export async function GET() {
   try {
     const settings = await getWholesaleSettingsServer()
     const session = await getAdminSession()
     const safeSettings = session ? settings : { ...settings, whatsappNumber: '' }
-    return NextResponse.json({ settings: safeSettings }, { headers: NO_STORE_HEADERS })
+    return NextResponse.json(
+      { settings: safeSettings },
+      { headers: session ? NO_STORE_HEADERS : PUBLIC_CACHE_HEADERS },
+    )
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Failed to load wholesale settings'
     return NextResponse.json({ error: message }, { status: 500, headers: NO_STORE_HEADERS })

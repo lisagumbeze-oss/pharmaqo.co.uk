@@ -11,6 +11,8 @@ const SESSION_SHOWN_COUNT_KEY = 'pq_social_proof_count'
 const SESSION_SEEN_IDS_KEY = 'pq_social_proof_seen'
 const SESSION_CLICK_KEY = 'pq_social_proof_click'
 
+let cachedFeed: SocialProofFeedResult | null = null
+
 const DEFAULT_EXCLUDED_PREFIXES = [
   '/cart',
   '/checkout',
@@ -149,6 +151,11 @@ export default function LivePurchaseToast() {
       return
     }
 
+    if (cachedFeed) {
+      setFeed(cachedFeed)
+      return
+    }
+
     let cancelled = false
     const startFetch = async () => {
       if (cancelled || document.hidden) return
@@ -156,6 +163,7 @@ export default function LivePurchaseToast() {
         const res = await fetch('/api/social-proof', { credentials: 'omit' })
         if (!res.ok) return
         const data = (await res.json()) as SocialProofFeedResult
+        cachedFeed = data
         if (!cancelled) {
           setFeed(data)
         }
@@ -176,7 +184,6 @@ export default function LivePurchaseToast() {
     }
 
     scheduleIdleFetch()
-    const refreshId = window.setInterval(() => void startFetch(), 300_000)
 
     return () => {
       cancelled = true
@@ -184,7 +191,6 @@ export default function LivePurchaseToast() {
         window.clearTimeout(fetchTimerRef.current)
         fetchTimerRef.current = null
       }
-      window.clearInterval(refreshId)
     }
   }, [pathname, turnedOff])
 

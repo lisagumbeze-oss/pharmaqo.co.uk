@@ -1,7 +1,7 @@
 import { brand } from '@/lib/brand'
 import { getAllBlogPosts } from '@/lib/blog'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 function escapeXml(value: string): string {
   return value

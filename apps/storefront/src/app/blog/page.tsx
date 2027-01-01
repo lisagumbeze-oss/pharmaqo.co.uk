@@ -4,7 +4,7 @@ import { getAllBlogPosts } from '@/lib/blog'
 import { buildBreadcrumbSchema, buildCollectionSchema, buildPageMetadata } from '@/lib/seo'
 import JsonLd from '@/components/json-ld'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 const BLOG_TITLE = 'Pharmaqo UK Guides & Lab Verification Journal'
 const BLOG_DESC =

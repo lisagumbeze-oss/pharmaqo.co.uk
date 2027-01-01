@@ -13,7 +13,7 @@ import {
 } from '@/lib/seo'
 import JsonLd from '@/components/json-ld'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>
